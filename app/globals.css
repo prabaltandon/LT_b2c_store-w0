@@ -4,6 +4,8 @@
 :root {
   --background: oklch(0.97 0.01 40);
   --foreground: oklch(0.2 0.02 20);
+  --background: oklch(0.97 0.01 40);
+  --foreground: oklch(0.2 0.02 20);
   --card: oklch(0.98 0.01 30);
   --card-foreground: oklch(0.25 0.02 120);
   --popover: oklch(0.98 0.01 30);
@@ -16,8 +18,17 @@
   --muted-foreground: oklch(0.45 0.02 20);
   --accent: oklch(0.85 0.03 60);
   --accent-foreground: oklch(0.2 0.02 20);
+  --primary: oklch(0.3 0.04 140);
+  --primary-foreground: oklch(0.98 0.01 40);
+  --secondary: oklch(0.93 0.02 45);
+  --secondary-foreground: oklch(0.3 0.04 140);
+  --muted: oklch(0.93 0.02 45);
+  --muted-foreground: oklch(0.45 0.02 20);
+  --accent: oklch(0.85 0.03 60);
+  --accent-foreground: oklch(0.2 0.02 20);
   --destructive: oklch(0.5 0.15 30);
   --destructive-foreground: oklch(0.98 0.01 30);
+  --border: oklch(0.88 0.01 20);
   --border: oklch(0.88 0.01 20);
   --input: oklch(0.85 0.01 120);
   --ring: oklch(0.35 0.05 120);
@@ -73,7 +84,7 @@
 }
 
 @theme inline {
-  /* Removed invalid @custom-variant syntax and kept only valid theme values */
+  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
   --font-sans: "Inter", "Geist", "Geist Fallback";
   --font-serif: "Playfair Display", "Times New Roman", serif;
   --color-background: var(--background);
