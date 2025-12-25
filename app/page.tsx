@@ -41,19 +41,23 @@ export default function HomePage() {
             design.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4 px-4">
-            <Button
-              size="lg"
-              className="rounded-full px-8 h-12 w-full sm:w-auto bg-primary text-primary-foreground hover:opacity-90"
-            >
-              Shop Women
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="rounded-full px-8 h-12 w-full sm:w-auto bg-background/50 backdrop-blur"
-            >
-              Shop Men
-            </Button>
+            <Link href="/shop/women">
+              <Button
+                size="lg"
+                className="rounded-full px-8 h-12 w-full sm:w-auto bg-primary text-primary-foreground hover:opacity-90"
+              >
+                Shop Women
+              </Button>
+            </Link>
+            <Link href="/shop/men">
+              <Button
+                size="lg"
+                variant="outline"
+                className="rounded-full px-8 h-12 w-full sm:w-auto bg-background/50 backdrop-blur"
+              >
+                Shop Men
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
