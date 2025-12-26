@@ -175,7 +175,7 @@ export default function HomePage() {
       <footer className="bg-primary text-primary-foreground py-16 md:py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
           <div className="space-y-6">
-            <h3 className="text-2xl font-serif tracking-tighter">AVENCIO</h3>
+            <h3 className="text-2xl font-serif tracking-tighter">Lagorithreads</h3>
             <p className="text-primary-foreground/60 text-sm leading-relaxed max-w-xs">
               Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
             </p>
@@ -246,7 +246,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="container mx-auto px-4 mt-20 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-[0.2em] text-primary-foreground/40">
-          <p>© 2025 AVENCIO. All rights reserved.</p>
+          <p>© 2025 Lagorithreads. All rights reserved.</p>
           <div className="flex gap-8">
             <Link href="#" className="hover:text-primary-foreground/60">
               Privacy Policy

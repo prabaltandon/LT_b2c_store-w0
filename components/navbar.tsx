@@ -11,10 +11,9 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
     <>
       <nav className="fixed top-0 left-0 right-0 z-navbar bg-background/80 backdrop-blur-md border-b border-border/50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4 md:gap-8">
-            <Link href="/" className="flex items-center gap-2 hover:opacity-70 transition-opacity">
-              <BrandLogo imageUrl={brandLogoUrl} altText="Lagorithreads" />
-              <span className="hidden sm:inline text-lg md:text-xl font-serif tracking-tighter">Lagorithreads</span>
+          <div className="flex items-center gap-8">
+            <Link href="/" className="text-xl md:text-2xl font-serif tracking-tighter">
+              Lagorithreads
             </Link>
             {/* Desktop navigation with better breakpoint */}
             {/* Desktop navigation with better breakpoint */}
