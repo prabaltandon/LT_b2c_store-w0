@@ -1,0 +1,246 @@
+import { client } from "@/sanity/lib/client"
+
+export interface SanityProduct {
+  _id: string
+  name: string
+  slug: string
+  price: number
+  category: string
+  image?: {
+    asset: {
+      _ref: string
+      url: string
+    }
+  }
+  fallbackImage?: string
+  description?: string
+  materials?: string[]
+  gender?: string
+  featured?: boolean
+}
+
+export interface SanityHeroSection {
+  _id: string
+  title: string
+  slug: string
+  description?: string
+  image?: {
+    asset: {
+      _ref: string
+      url: string
+    }
+  }
+  fallbackImage?: string
+  ctaText?: string
+  ctaLink?: string
+}
+
+export interface SanityCollection {
+  _id: string
+  title: string
+  slug: string
+  description?: string
+  image?: {
+    asset: {
+      _ref: string
+      url: string
+    }
+  }
+  fallbackImage?: string
+  products?: SanityProduct[]
+}
+
+// Fetch all products
+export async function getAllProducts(): Promise<SanityProduct[]> {
+  const query = `
+    *[_type == "product"] | order(_createdAt desc) {
+      _id,
+      name,
+      slug,
+      price,
+      category,
+      image,
+      fallbackImage,
+      description,
+      materials,
+      gender,
+      featured
+    }
+  `
+  try {
+    const data = await client.fetch<SanityProduct[]>(query, {}, { cache: "force-cache" })
+    return data
+  } catch (error) {
+    console.error("Error fetching products:", error)
+    return []
+  }
+}
+
+// Fetch products by gender
+export async function getProductsByGender(gender: string): Promise<SanityProduct[]> {
+  const query = `
+    *[_type == "product" && gender == $gender] | order(_createdAt desc) {
+      _id,
+      name,
+      slug,
+      price,
+      category,
+      image,
+      fallbackImage,
+      description,
+      materials,
+      gender,
+      featured
+    }
+  `
+  try {
+    const data = await client.fetch<SanityProduct[]>(query, { gender }, { cache: "force-cache" })
+    return data
+  } catch (error) {
+    console.error(`Error fetching products for gender ${gender}:`, error)
+    return []
+  }
+}
+
+// Fetch featured products
+export async function getFeaturedProducts(): Promise<SanityProduct[]> {
+  const query = `
+    *[_type == "product" && featured == true] | order(_createdAt desc) [0...4] {
+      _id,
+      name,
+      slug,
+      price,
+      category,
+      image,
+      fallbackImage,
+      description,
+      materials,
+      gender,
+      featured
+    }
+  `
+  try {
+    const data = await client.fetch<SanityProduct[]>(query, {}, { cache: "force-cache" })
+    return data
+  } catch (error) {
+    console.error("Error fetching featured products:", error)
+    return []
+  }
+}
+
+// Fetch single product by slug
+export async function getProductBySlug(slug: string): Promise<SanityProduct | null> {
+  const query = `
+    *[_type == "product" && slug.current == $slug][0] {
+      _id,
+      name,
+      slug,
+      price,
+      category,
+      image,
+      fallbackImage,
+      description,
+      materials,
+      gender,
+      featured
+    }
+  `
+  try {
+    const data = await client.fetch<SanityProduct | null>(query, { slug }, { cache: "force-cache" })
+    return data
+  } catch (error) {
+    console.error(`Error fetching product with slug ${slug}:`, error)
+    return null
+  }
+}
+
+// Fetch hero section by slug
+export async function getHeroSection(slug: string): Promise<SanityHeroSection | null> {
+  const query = `
+    *[_type == "heroSection" && slug.current == $slug][0] {
+      _id,
+      title,
+      slug,
+      description,
+      image,
+      fallbackImage,
+      ctaText,
+      ctaLink
+    }
+  `
+  try {
+    const data = await client.fetch<SanityHeroSection | null>(query, { slug }, { cache: "force-cache" })
+    return data
+  } catch (error) {
+    console.error(`Error fetching hero section with slug ${slug}:`, error)
+    return null
+  }
+}
+
+// Fetch all collections
+export async function getAllCollections(): Promise<SanityCollection[]> {
+  const query = `
+    *[_type == "collection"] | order(_createdAt desc) {
+      _id,
+      title,
+      slug,
+      description,
+      image,
+      fallbackImage,
+      "products": products[]->{
+        _id,
+        name,
+        slug,
+        price,
+        category,
+        image,
+        fallbackImage,
+        description,
+        materials,
+        gender,
+        featured
+      }
+    }
+  `
+  try {
+    const data = await client.fetch<SanityCollection[]>(query, {}, { cache: "force-cache" })
+    return data
+  } catch (error) {
+    console.error("Error fetching collections:", error)
+    return []
+  }
+}
+
+// Fetch collection by slug
+export async function getCollectionBySlug(slug: string): Promise<SanityCollection | null> {
+  const query = `
+    *[_type == "collection" && slug.current == $slug][0] {
+      _id,
+      title,
+      slug,
+      description,
+      image,
+      fallbackImage,
+      "products": products[]->{
+        _id,
+        name,
+        slug,
+        price,
+        category,
+        image,
+        fallbackImage,
+        description,
+        materials,
+        gender,
+        featured
+      }
+    }
+  `
+  try {
+    const data = await client.fetch<SanityCollection | null>(query, { slug }, { cache: "force-cache" })
+    return data
+  } catch (error) {
+    console.error(`Error fetching collection with slug ${slug}:`, error)
+    return null
+  }
+}

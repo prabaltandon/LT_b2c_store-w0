@@ -1,0 +1,101 @@
+import { defineField, defineType } from "sanity"
+
+export const productType = defineType({
+  name: "product",
+  title: "Product",
+  type: "document",
+  fields: [
+    defineField({
+      name: "name",
+      title: "Product Name",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "slug",
+      title: "Slug",
+      type: "slug",
+      options: { source: "name" },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "price",
+      title: "Price",
+      type: "number",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "category",
+      title: "Category",
+      type: "string",
+      options: {
+        list: [
+          { title: "Tops", value: "tops" },
+          { title: "Dresses", value: "dresses" },
+          { title: "Bottoms", value: "bottoms" },
+          { title: "Outerwear", value: "outerwear" },
+          { title: "Knitwear", value: "knitwear" },
+          { title: "Accessories", value: "accessories" },
+          { title: "Essentials", value: "essentials" },
+          { title: "Shirts", value: "shirts" },
+        ],
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "image",
+      title: "Product Image",
+      type: "image",
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: "fallbackImage",
+      title: "Fallback Public Image Path",
+      type: "string",
+      description: "Path to image in /public folder (e.g., /plain-white-organic-tee-woman.jpg)",
+    }),
+    defineField({
+      name: "description",
+      title: "Description",
+      type: "text",
+    }),
+    defineField({
+      name: "materials",
+      title: "Materials",
+      type: "array",
+      of: [{ type: "string" }],
+    }),
+    defineField({
+      name: "gender",
+      title: "Gender",
+      type: "string",
+      options: {
+        list: [
+          { title: "Men", value: "men" },
+          { title: "Women", value: "women" },
+          { title: "Unisex", value: "unisex" },
+        ],
+      },
+    }),
+    defineField({
+      name: "featured",
+      title: "Featured",
+      type: "boolean",
+      initialValue: false,
+    }),
+  ],
+  preview: {
+    select: {
+      title: "name",
+      price: "price",
+      image: "image",
+    },
+    prepare({ title, price, image }) {
+      return {
+        title: title,
+        subtitle: `$${price}`,
+        media: image,
+      }
+    },
+  },
+})
