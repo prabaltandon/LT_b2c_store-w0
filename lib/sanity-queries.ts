@@ -5,7 +5,6 @@ export interface SanityProduct {
   name: string
   slug: string
   price: number
-  color: string
   category: string
   image?: {
     asset: {
@@ -13,22 +12,11 @@ export interface SanityProduct {
       url: string
     }
   }
-  images?: Array<{
-    asset: {
-      _ref: string
-      url: string
-    }
-  }>
   fallbackImage?: string
-  description?: any[] // Block content array
+  description?: string
   materials?: string[]
   gender?: string
   featured?: boolean
-  sizeInventory?: Array<{
-    size: string
-    quantity: number
-  }>
-  amazonLink?: string
 }
 
 export interface SanityHeroSection {
@@ -62,41 +50,25 @@ export interface SanityCollection {
   products?: SanityProduct[]
 }
 
-export interface SanityBrandSettings {
-  _id: string
-  brandName: string
-  brandLogo?: {
-    asset: {
-      _ref: string
-      url: string
-    }
-  }
-  brandDescription?: string
-}
-
 // Fetch all products
 export async function getAllProducts(): Promise<SanityProduct[]> {
   const query = `
-    *[_type == $type] | order(_createdAt desc) {
+    *[_type == "product"] | order(_createdAt desc) {
       _id,
       name,
       slug,
       price,
-      color,
       category,
       image,
-      images,
       fallbackImage,
       description,
       materials,
       gender,
-      featured,
-      sizeInventory,
-      amazonLink
+      featured
     }
   `
   try {
-    const data = await client.fetch<SanityProduct[]>(query, { type: "product" })
+    const data = await client.fetch<SanityProduct[]>(query, {}, { cache: "force-cache" })
     return data
   } catch (error) {
     console.error("Error fetching products:", error)
@@ -106,47 +78,26 @@ export async function getAllProducts(): Promise<SanityProduct[]> {
 
 // Fetch products by gender
 export async function getProductsByGender(gender: string): Promise<SanityProduct[]> {
-  const normalizedGender = gender.toLowerCase()
   const query = `
-    *[_type == $type && gender == $gender] | order(_createdAt desc) {
+    *[_type == "product" && gender == $gender] | order(_createdAt desc) {
       _id,
       name,
       slug,
       price,
-      color,
       category,
       image,
-      images[] {
-        asset-> {
-          _id,
-          url
-        }
-      },
       fallbackImage,
-      description[] {
-        ...,
-        markDefs[] {
-          ...,
-          _type == "link" => {
-            "href": @.href
-          }
-        }
-      },
+      description,
       materials,
       gender,
-      featured,
-      sizeInventory,
-      amazonLink
+      featured
     }
   `
   try {
-    const data = await client.fetch<SanityProduct[]>(query, {
-      type: "product",
-      gender: normalizedGender,
-    })
+    const data = await client.fetch<SanityProduct[]>(query, { gender }, { cache: "force-cache" })
     return data
   } catch (error) {
-    console.error(`Error fetching products for gender ${normalizedGender}:`, error)
+    console.error(`Error fetching products for gender ${gender}:`, error)
     return []
   }
 }
@@ -154,26 +105,22 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
 // Fetch featured products
 export async function getFeaturedProducts(): Promise<SanityProduct[]> {
   const query = `
-    *[_type == $type && featured == true] | order(_createdAt desc) [0...8] {
+    *[_type == "product" && featured == true] | order(_createdAt desc) [0...4] {
       _id,
       name,
       slug,
       price,
-      color,
       category,
       image,
-      images,
       fallbackImage,
       description,
       materials,
       gender,
-      featured,
-      sizeInventory,
-      amazonLink
+      featured
     }
   `
   try {
-    const data = await client.fetch<SanityProduct[]>(query, { type: "product" })
+    const data = await client.fetch<SanityProduct[]>(query, {}, { cache: "force-cache" })
     return data
   } catch (error) {
     console.error("Error fetching featured products:", error)
@@ -184,43 +131,22 @@ export async function getFeaturedProducts(): Promise<SanityProduct[]> {
 // Fetch single product by slug
 export async function getProductBySlug(slug: string): Promise<SanityProduct | null> {
   const query = `
-    *[_type == $type && slug.current == $slug][0] {
+    *[_type == "product" && slug.current == $slug][0] {
       _id,
       name,
       slug,
       price,
-      color,
       category,
       image,
-      images[] {
-        asset-> {
-          _id,
-          url
-        }
-      },
       fallbackImage,
-      description[] {
-        ...,
-        markDefs[] {
-          ...,
-          _type == "link" => {
-            "href": @.href
-          }
-        }
-      },
+      description,
       materials,
       gender,
-      featured,
-      sizeInventory,
-      amazonLink
+      featured
     }
   `
   try {
-    const data = await client.fetch<SanityProduct | null>(query, {
-      type: "product",
-      slug,
-    })
-    console.log("[v0] Product data fetched:", data?.name, "Description:", data?.description)
+    const data = await client.fetch<SanityProduct | null>(query, { slug }, { cache: "force-cache" })
     return data
   } catch (error) {
     console.error(`Error fetching product with slug ${slug}:`, error)
@@ -266,17 +192,13 @@ export async function getAllCollections(): Promise<SanityCollection[]> {
         name,
         slug,
         price,
-        color,
         category,
         image,
-        images,
         fallbackImage,
         description,
         materials,
         gender,
-        featured,
-        sizeInventory,
-        amazonLink
+        featured
       }
     }
   `
@@ -304,17 +226,13 @@ export async function getCollectionBySlug(slug: string): Promise<SanityCollectio
         name,
         slug,
         price,
-        color,
         category,
         image,
-        images,
         fallbackImage,
         description,
         materials,
         gender,
-        featured,
-        sizeInventory,
-        amazonLink
+        featured
       }
     }
   `
@@ -323,25 +241,6 @@ export async function getCollectionBySlug(slug: string): Promise<SanityCollectio
     return data
   } catch (error) {
     console.error(`Error fetching collection with slug ${slug}:`, error)
-    return null
-  }
-}
-
-// Fetch brand settings
-export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
-  const query = `
-    *[_type == "brandSettings"][0] {
-      _id,
-      brandName,
-      brandLogo,
-      brandDescription
-    }
-  `
-  try {
-    const data = await client.fetch<SanityBrandSettings | null>(query, {}, { cache: "force-cache" })
-    return data
-  } catch (error) {
-    console.error("Error fetching brand settings:", error)
     return null
   }
 }

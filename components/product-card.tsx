@@ -1,19 +1,23 @@
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
+import { getOptimizedImageUrl } from "@/lib/image-utils"
 
 interface ProductCardProps {
   name: string
-  price: string
-  image: string
+  price: number | string
+  image?: any
+  fallbackImage?: string
   category: string
 }
 
-export function ProductCard({ name, price, image, category }: ProductCardProps) {
+export function ProductCard({ name, price, image, fallbackImage, category }: ProductCardProps) {
+  const imageUrl = getOptimizedImageUrl(image, fallbackImage, 400, 500)
+
   return (
     <div className="group cursor-pointer">
       <div className="relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg mb-3">
         <Image
-          src={image || "/placeholder.svg"}
+          src={imageUrl || "/placeholder.svg"}
           alt={name}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -30,7 +34,7 @@ export function ProductCard({ name, price, image, category }: ProductCardProps) 
       <div className="space-y-0.5 md:space-y-1 px-1">
         <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest">{category}</p>
         <h3 className="text-sm md:text-lg font-serif leading-tight">{name}</h3>
-        <p className="text-sm font-medium pt-0.5">{price}</p>
+        <p className="text-sm font-medium pt-0.5">${typeof price === "number" ? price.toFixed(2) : price}</p>
       </div>
     </div>
   )
