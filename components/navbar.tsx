@@ -41,11 +41,11 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
               </Link>
               <Link
                 href="/shop/kids"
-                className="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary h-full flex items-center"
+                className="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary pb-1"
               >
                 Kids
               </Link>
-              <Link href="/shop/new" className="hover:opacity-60 transition-opacity h-full flex items-center">
+              <Link href="/shop/new" className="hover:opacity-60 transition-opacity">
                 New Arrivals
               </Link>
             </div>
@@ -106,6 +106,13 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Men
+              </Link>
+              <Link
+                href="/shop/kids"
+                className="text-lg font-medium hover:opacity-60 transition-opacity py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Kids
               </Link>
               <Link
                 href="/shop/new"
