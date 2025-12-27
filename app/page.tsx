@@ -1,10 +1,16 @@
+"use client"
+
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
 import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
+import { useState } from "react"
+import { ContactModal } from "@/components/contact-modal"
 
 export default function HomePage() {
+  const [contactOpen, setContactOpen] = useState(false)
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -219,9 +225,12 @@ export default function HomePage() {
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                <button
+                  onClick={() => setContactOpen(true)}
+                  className="hover:text-primary-foreground transition-colors text-left"
+                >
                   Contact Us
-                </Link>
+                </button>
               </li>
             </ul>
           </div>
@@ -252,6 +261,9 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+
+      {/* ContactModal Component */}
+      <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
     </div>
   )
 }
