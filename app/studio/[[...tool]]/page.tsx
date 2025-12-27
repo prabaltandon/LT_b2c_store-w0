@@ -7,8 +7,7 @@
  * https://github.com/sanity-io/next-sanity
  */
 
-"use client"
-
+// and metadata/viewport exports are only valid in Server Components
 import { NextStudio } from "next-sanity/studio"
 import sanityConfig from "@/sanity.config.ts"
 
