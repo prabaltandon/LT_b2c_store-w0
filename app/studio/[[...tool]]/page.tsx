@@ -8,7 +8,7 @@
  */
 
 import { NextStudio } from "next-sanity/studio"
-import sanityConfig from "@/sanity.config"
+import sanityConfig from "@/sanity.config.ts"
 
 export const dynamic = "force-static"
 
