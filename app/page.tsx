@@ -1,15 +1,16 @@
-import type { Metadata } from "next"
-import ClientHomePage from "./client-page"
+"use client"
 
-export const metadata: Metadata = {
-  title: "Lagorithreads - Sustainable Fashion for Men, Women & Kids",
-  description:
-    "Shop premium sustainable fashion at Lagorithreads. Discover timeless essentials for men, women, and kids crafted with ethical materials and minimalist design. Free shipping on orders over $100.",
-  keywords:
-    "sustainable fashion, eco-friendly clothing, organic cotton, minimalist design, men's fashion, women's fashion, kids clothing",
-}
+import Link from "next/link"
+import { Navbar } from "@/components/navbar"
+import { ProductCard } from "@/components/product-card"
+import { Button } from "@/components/ui/button"
+import Image from "next/image"
+import { useState } from "react"
+import { ContactModal } from "@/components/contact-modal"
 
 export default function HomePage() {
+  const [contactOpen, setContactOpen] = useState(false)
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -224,9 +225,12 @@ export default function HomePage() {
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                <button
+                  onClick={() => setContactOpen(true)}
+                  className="hover:text-primary-foreground transition-colors text-left"
+                >
                   Contact Us
-                </Link>
+                </button>
               </li>
             </ul>
           </div>
@@ -257,6 +261,9 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+
+      {/* ContactModal Component */}
+      <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
     </div>
   )
 }
