@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 :root {
   --background: oklch(0.97 0.01 40);
   --foreground: oklch(0.2 0.02 20);
@@ -75,7 +73,7 @@
 }
 
 @theme inline {
-  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
+  /* Removed invalid @custom-variant syntax and kept only valid theme values */
   --font-sans: "Inter", "Geist", "Geist Fallback";
   --font-serif: "Playfair Display", "Times New Roman", serif;
   --color-background: var(--background);
