@@ -20,15 +20,8 @@ export const productType = defineType({
     }),
     defineField({
       name: "price",
-      title: "Price (in INR)",
+      title: "Price",
       type: "number",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "color",
-      title: "Color",
-      type: "string",
-      description: "Enter color as hex code (e.g., #FF5733, #000000, #FFFFFF)",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -37,11 +30,14 @@ export const productType = defineType({
       type: "string",
       options: {
         list: [
-          { title: "T-shirts", value: "t-shirts" },
-          { title: "Hoodies", value: "hoodies" },
           { title: "Tops", value: "tops" },
-          { title: "Tank Tops", value: "tank-tops" },
-          { title: "Oversized", value: "oversized" },
+          { title: "Dresses", value: "dresses" },
+          { title: "Bottoms", value: "bottoms" },
+          { title: "Outerwear", value: "outerwear" },
+          { title: "Knitwear", value: "knitwear" },
+          { title: "Accessories", value: "accessories" },
+          { title: "Essentials", value: "essentials" },
+          { title: "Shirts", value: "shirts" },
         ],
       },
       validation: (rule) => rule.required(),
@@ -51,19 +47,6 @@ export const productType = defineType({
       title: "Product Image",
       type: "image",
       options: { hotspot: true },
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "images",
-      title: "Product Images Gallery",
-      type: "array",
-      of: [
-        {
-          type: "image",
-          options: { hotspot: true },
-        },
-      ],
-      description: "Upload multiple images for the product gallery",
     }),
     defineField({
       name: "fallbackImage",
@@ -74,52 +57,13 @@ export const productType = defineType({
     defineField({
       name: "description",
       title: "Description",
-      type: "array",
-      of: [
-        {
-          type: "block",
-          styles: [
-            { title: "Normal", value: "normal" },
-            { title: "H1", value: "h1" },
-            { title: "H2", value: "h2" },
-            { title: "H3", value: "h3" },
-            { title: "Quote", value: "blockquote" },
-          ],
-          lists: [
-            { title: "Bullet", value: "bullet" },
-            { title: "Numbered", value: "number" },
-          ],
-          marks: {
-            decorators: [
-              { title: "Strong", value: "strong" },
-              { title: "Emphasis", value: "em" },
-              { title: "Underline", value: "underline" },
-            ],
-            annotations: [
-              {
-                title: "URL",
-                name: "link",
-                type: "object",
-                fields: [
-                  {
-                    title: "URL",
-                    name: "href",
-                    type: "url",
-                  },
-                ],
-              },
-            ],
-          },
-        },
-      ],
-      validation: (rule) => rule.required(),
+      type: "text",
     }),
     defineField({
       name: "materials",
       title: "Materials",
       type: "array",
       of: [{ type: "string" }],
-      validation: (rule) => rule.required().min(1),
     }),
     defineField({
       name: "gender",
@@ -129,11 +73,9 @@ export const productType = defineType({
         list: [
           { title: "Men", value: "men" },
           { title: "Women", value: "women" },
-          { title: "Kids", value: "kids" },
           { title: "Unisex", value: "unisex" },
         ],
       },
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "featured",
@@ -141,54 +83,17 @@ export const productType = defineType({
       type: "boolean",
       initialValue: false,
     }),
-    defineField({
-      name: "sizeInventory",
-      title: "Size Inventory",
-      type: "array",
-      of: [
-        defineType({
-          type: "object",
-          fields: [
-            defineField({
-              name: "size",
-              title: "Size",
-              type: "string",
-              options: {
-                list: ["XS", "S", "M", "L", "XL", "XXL"],
-              },
-            }),
-            defineField({
-              name: "quantity",
-              title: "Available Quantity",
-              type: "number",
-              initialValue: 0,
-            }),
-          ],
-        }),
-      ],
-    }),
-    defineField({
-      name: "amazonLink",
-      title: "Amazon Product Link",
-      type: "url",
-      validation: (rule) =>
-        rule.uri({
-          scheme: ["http", "https"],
-        }),
-      description: "Direct link to the product on Amazon",
-    }),
   ],
   preview: {
     select: {
       title: "name",
       price: "price",
       image: "image",
-      color: "color",
     },
-    prepare({ title, price, image, color }) {
+    prepare({ title, price, image }) {
       return {
         title: title,
-        subtitle: `₹${price} • ${color}`,
+        subtitle: `$${price}`,
         media: image,
       }
     },
