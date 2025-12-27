@@ -73,6 +73,7 @@ export const productType = defineType({
         list: [
           { title: "Men", value: "men" },
           { title: "Women", value: "women" },
+          { title: "Kids", value: "kids" },
           { title: "Unisex", value: "unisex" },
         ],
       },
