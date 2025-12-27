@@ -84,7 +84,7 @@
 }
 
 @theme inline {
-  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
+  /* Removed invalid @custom-variant syntax and kept only valid theme values */
   --font-sans: "Inter", "Geist", "Geist Fallback";
   --font-serif: "Playfair Display", "Times New Roman", serif;
   --color-background: var(--background);
