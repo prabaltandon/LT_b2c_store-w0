@@ -1,0 +1,10 @@
+# Allow all search engines
+User-agent: *
+Allow: /
+
+# Disallow admin and studio areas
+Disallow: /studio/
+Disallow: /admin/
+
+# Sitemap location
+Sitemap: https://www.lagorithreads.co.in/sitemap.xml
