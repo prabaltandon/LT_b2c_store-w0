@@ -190,19 +190,21 @@ export async function GET(request: Request) {
 
     console.log("[v0] Starting to seed products to Sanity...")
 
-    // Add _type directly to each product object instead of wrapping in 'create' transaction
-    const createOperations = sampleProducts.map((product) => product)
+    const createOperations = sampleProducts.map((product) => ({
+      ...product,
+      slug: product.slug.current, // Convert slug from { current: "..." } to string
+    }))
 
-    // Execute the batch creation
-    const result = await writeClient.create(createOperations)
+    // Execute the batch creation - create() expects individual documents
+    const results = await Promise.all(createOperations.map((product) => writeClient.create(product)))
 
-    console.log("[v0] Successfully created products:", result)
+    console.log("[v0] Successfully created products:", results)
 
     return Response.json(
       {
         success: true,
-        message: `Successfully created products`,
-        products: result,
+        message: `Successfully created ${results.length} products`,
+        products: results,
       },
       { status: 200 },
     )
