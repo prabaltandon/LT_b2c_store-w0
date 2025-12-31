@@ -9,8 +9,9 @@ export async function GET() {
     console.log("[v0] Total documents:", allDocs.length)
 
     // Query 2: All unique _type values
-    const types = await client.fetch('*[defined(_type)] | {"type": _type} | unique(type)')
-    console.log("[v0] All document types:", types)
+    const typeQuery = await client.fetch("*[defined(_type)] { _type }")
+    const uniqueTypes = [...new Set(typeQuery.map((doc: any) => doc._type))]
+    console.log("[v0] All document types:", uniqueTypes)
 
     // Query 3: All products
     const allProducts = await client.fetch('*[_type == "product"]')
@@ -22,8 +23,8 @@ export async function GET() {
     }
 
     // Query 5: All unique gender values in products
-    const genders = await client.fetch('*[_type == "product"] | {"gender": gender} | unique(gender)')
-    console.log("[v0] All unique genders:", genders)
+    const uniqueGenders = Array.from(new Set(allProducts.map((p: any) => p.gender)))
+    console.log("[v0] All unique genders:", uniqueGenders)
 
     // Query 6: Products by gender
     const menProducts = await client.fetch('*[_type == "product" && gender == "men"]')
@@ -37,10 +38,10 @@ export async function GET() {
     return Response.json({
       success: true,
       totalDocuments: allDocs.length,
-      documentTypes: types,
+      documentTypes: uniqueTypes,
       totalProducts: allProducts.length,
       sampleProduct: allProducts[0] || null,
-      uniqueGenders: genders,
+      uniqueGenders: uniqueGenders,
       menProductsCount: menProducts.length,
       womenProductsCount: womenProducts.length,
       kidsProductsCount: kidsProducts.length,
