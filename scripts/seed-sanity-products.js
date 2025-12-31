@@ -1,11 +1,11 @@
-import { createClient } from "next-sanity"
+import { createClient } from "@sanity/client"
 
 // Configure Sanity client
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
   apiVersion: "2024-01-01",
-  token: process.env.SANITY_API_READ_TOKEN, // Needs write access
+  token: process.env.SANITY_API_WRITE_TOKEN, // Use write token for creating documents
   useCdn: false,
 })
 
@@ -181,6 +181,18 @@ function createSlug(name) {
 // Function to seed products
 async function seedProducts() {
   console.log("[v0] Starting to seed Sanity products...")
+  console.log(`[v0] Project ID: ${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}`)
+  console.log(`[v0] Dataset: ${process.env.NEXT_PUBLIC_SANITY_DATASET}`)
+  if (
+    !process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ||
+    !process.env.NEXT_PUBLIC_SANITY_DATASET ||
+    !process.env.SANITY_API_WRITE_TOKEN
+  ) {
+    console.error(
+      "[v0] Error: Missing required environment variables (NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET, or SANITY_API_WRITE_TOKEN)",
+    )
+    process.exit(1)
+  }
 
   try {
     for (const product of sampleProducts) {
@@ -202,15 +214,16 @@ async function seedProducts() {
 
       try {
         const result = await client.create(doc)
-        console.log(`[v0] Created product: ${result.name} (${result._id})`)
+        console.log(`[v0] ✓ Created product: ${result.name} (${result._id})`)
       } catch (error) {
-        console.error(`[v0] Error creating ${product.name}:`, error.message)
+        console.error(`[v0] ✗ Error creating ${product.name}:`, error.message)
       }
     }
 
     console.log("[v0] Seeding complete!")
   } catch (error) {
-    console.error("[v0] Error during seeding:", error)
+    console.error("[v0] Fatal error during seeding:", error)
+    process.exit(1)
   }
 }
 
