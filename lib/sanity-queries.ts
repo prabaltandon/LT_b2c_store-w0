@@ -68,7 +68,7 @@ export async function getAllProducts(): Promise<SanityProduct[]> {
     }
   `
   try {
-    const data = await client.fetch<SanityProduct[]>(query, {}, { cache: "force-cache" })
+    const data = await client.fetch<SanityProduct[]>(query)
     return data
   } catch (error) {
     console.error("Error fetching products:", error)
@@ -94,7 +94,7 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
     }
   `
   try {
-    const data = await client.fetch<SanityProduct[]>(query, { gender }, { cache: "force-cache" })
+    const data = await client.fetch<SanityProduct[]>(query, { gender })
     return data
   } catch (error) {
     console.error(`Error fetching products for gender ${gender}:`, error)
@@ -120,7 +120,7 @@ export async function getFeaturedProducts(): Promise<SanityProduct[]> {
     }
   `
   try {
-    const data = await client.fetch<SanityProduct[]>(query, {}, { cache: "force-cache" })
+    const data = await client.fetch<SanityProduct[]>(query)
     return data
   } catch (error) {
     console.error("Error fetching featured products:", error)
@@ -146,7 +146,7 @@ export async function getProductBySlug(slug: string): Promise<SanityProduct | nu
     }
   `
   try {
-    const data = await client.fetch<SanityProduct | null>(query, { slug }, { cache: "force-cache" })
+    const data = await client.fetch<SanityProduct | null>(query, { slug })
     return data
   } catch (error) {
     console.error(`Error fetching product with slug ${slug}:`, error)
