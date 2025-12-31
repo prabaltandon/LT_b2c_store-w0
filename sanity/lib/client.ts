@@ -16,5 +16,5 @@ export const client = createClient({
   dataset,
   apiVersion,
   useCdn: true,
-  token: readToken,
+  ...(readToken ? { token: readToken } : {}),
 })
