@@ -11,7 +11,7 @@ interface ProductCardProps {
   image?: any
   fallbackImage?: string
   category: string
-  slug?: string
+  slug?: string | { current: string }
   href?: string
   sanityImage?: any
   gender?: string
@@ -29,7 +29,9 @@ export function ProductCard({
   gender = "kids",
 }: ProductCardProps) {
   const imageUrl = getOptimizedImageUrl(sanityImage || image, fallbackImage, 400, 500)
-  const productLink = href || (slug ? `/shop/${gender}/${slug}` : "#")
+
+  const slugString = typeof slug === "string" ? slug : slug?.current || ""
+  const productLink = href || (slugString ? `/shop/${gender}/${slugString}` : "#")
 
   return (
     <Link href={productLink}>
