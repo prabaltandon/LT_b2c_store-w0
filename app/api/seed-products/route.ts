@@ -13,6 +13,7 @@ const writeClient = createClient({
 const sampleProducts = [
   // Men's Products
   {
+    _type: "product",
     name: "Classic Cotton T-Shirt",
     slug: { current: "classic-cotton-tshirt" },
     price: 1999,
@@ -169,30 +170,24 @@ const sampleProducts = [
 
 export async function GET(request: Request) {
   try {
-    // Check if write token exists
     if (!process.env.SANITY_API_WRITE_TOKEN) {
       return Response.json({ error: "SANITY_API_WRITE_TOKEN is not configured" }, { status: 400 })
     }
 
     console.log("[v0] Starting to seed products to Sanity...")
 
-    // Create transactions for each product
-    const transactions = sampleProducts.map((product) => ({
-      create: {
-        _type: "product",
-        ...product,
-      },
-    }))
+    // Add _type directly to each product object instead of wrapping in 'create' transaction
+    const createOperations = sampleProducts.map((product) => product)
 
-    // Execute the batch transaction
-    const result = await writeClient.transaction(transactions).commit()
+    // Execute the batch creation
+    const result = await writeClient.create(createOperations)
 
-    console.log("[v0] Successfully created products:", result.length)
+    console.log("[v0] Successfully created products:", result)
 
     return Response.json(
       {
         success: true,
-        message: `Successfully created ${result.length} products`,
+        message: `Successfully created products`,
         products: result,
       },
       { status: 200 },
