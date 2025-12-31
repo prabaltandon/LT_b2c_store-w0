@@ -1,14 +1,17 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Navbar } from "@/components/navbar"
 import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react"
+import { getProductsByGender } from "@/lib/sanity-queries"
+import type { SanityProduct } from "@/lib/sanity-queries"
 
 export default function WomenClient() {
+  const [products, setProducts] = useState<SanityProduct[]>([])
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
   const [selectedSizes, setSelectedSizes] = useState<string[]>([])
@@ -16,6 +19,14 @@ export default function WomenClient() {
   const categories = ["Tops", "Dresses", "Bottoms", "Outerwear", "Knitwear", "Accessories"]
   const sizes = ["XS", "S", "M", "L", "XL"]
   const colors = ["Black", "White", "Beige", "Navy", "Olive"]
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      const womenProducts = await getProductsByGender("women")
+      setProducts(womenProducts)
+    }
+    fetchProducts()
+  }, [])
 
   const toggleCategory = (category: string) => {
     setSelectedCategories((prev) =>
@@ -73,7 +84,7 @@ export default function WomenClient() {
         <div className="flex items-center justify-between mb-8 md:mb-12">
           <div>
             <h2 className="text-2xl md:text-3xl font-serif mb-2">All Products</h2>
-            <p className="text-sm text-muted-foreground">148 items</p>
+            <p className="text-sm text-muted-foreground">{products.length} items</p>
           </div>
           <div className="flex items-center gap-4">
             {/* Mobile Filter Toggle */}
@@ -287,86 +298,32 @@ export default function WomenClient() {
           {/* Product Grid */}
           <div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-6 gap-y-10 md:gap-y-12">
-              <ProductCard
-                name="Organic Cotton Tee"
-                price="$45"
-                category="Essentials"
-                image="/plain-white-organic-tee-woman.jpg"
-              />
-              <ProductCard
-                name="Linen Midi Dress"
-                price="$125"
-                category="Dresses"
-                image="/minimalist-fashion-editorial-woman.jpg"
-              />
-              <ProductCard
-                name="Recycled Linen Pant"
-                price="$95"
-                category="Bottoms"
-                image="/beige-linen-trousers.jpg"
-              />
-              <ProductCard
-                name="Merino Wool Sweater"
-                price="$135"
-                category="Knitwear"
-                image="/charcoal-wool-sweater-man.jpg"
-              />
-              <ProductCard
-                name="Canvas Tote Bag"
-                price="$35"
-                category="Accessories"
-                image="/minimalist-canvas-bag.jpg"
-              />
-              <ProductCard
-                name="Summer Linen Shirt"
-                price="$85"
-                category="Tops"
-                image="/summer-collection-editorial-woman.jpg"
-              />
-              <ProductCard
-                name="Organic Cotton Tee"
-                price="$45"
-                category="Essentials"
-                image="/plain-white-organic-tee-woman.jpg"
-              />
-              <ProductCard
-                name="Linen Midi Dress"
-                price="$125"
-                category="Dresses"
-                image="/minimalist-fashion-editorial-woman.jpg"
-              />
-              <ProductCard
-                name="Recycled Linen Pant"
-                price="$95"
-                category="Bottoms"
-                image="/beige-linen-trousers.jpg"
-              />
-              <ProductCard
-                name="Merino Wool Sweater"
-                price="$135"
-                category="Knitwear"
-                image="/charcoal-wool-sweater-man.jpg"
-              />
-              <ProductCard
-                name="Canvas Tote Bag"
-                price="$35"
-                category="Accessories"
-                image="/minimalist-canvas-bag.jpg"
-              />
-              <ProductCard
-                name="Summer Linen Shirt"
-                price="$85"
-                category="Tops"
-                image="/summer-collection-editorial-woman.jpg"
-              />
+              {products.length > 0 ? (
+                products.map((product) => (
+                  <ProductCard
+                    key={product._id}
+                    name={product.name}
+                    price={`$${product.price}`}
+                    category={product.category}
+                    image={product.fallbackImage || "/minimalist-fashion-editorial-woman.jpg"}
+                    sanityImage={product.image}
+                  />
+                ))
+              ) : (
+                <div className="col-span-full text-center py-12">
+                  <p className="text-muted-foreground">No products available yet.</p>
+                </div>
+              )}
             </div>
 
             {/* Load More */}
-            <div className="mt-12 md:mt-16 text-center">
-              <Button variant="outline" size="lg" className="rounded-full px-8 bg-transparent">
-                Load More Products
-              </Button>
-            </div>
+            {products.length > 0 && (
+              <div className="mt-12 md:mt-16 text-center">
+                <Button variant="outline" size="lg" className="rounded-full px-8 bg-transparent">
+                  Load More Products
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </div>
