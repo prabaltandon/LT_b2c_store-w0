@@ -94,7 +94,9 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
     }
   `
   try {
+    console.log("[v0] Fetching products for gender:", gender)
     const data = await client.fetch<SanityProduct[]>(query, { gender })
+    console.log("[v0] Products returned:", data.length, data)
     return data
   } catch (error) {
     console.error(`Error fetching products for gender ${gender}:`, error)
@@ -131,7 +133,7 @@ export async function getFeaturedProducts(): Promise<SanityProduct[]> {
 // Fetch single product by slug
 export async function getProductBySlug(slug: string): Promise<SanityProduct | null> {
   const query = `
-    *[_type == "product" && slug.current == $slug][0] {
+    *[_type == "product" && slug == $slug][0] {
       _id,
       name,
       slug,
