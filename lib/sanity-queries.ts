@@ -78,6 +78,7 @@ export async function getAllProducts(): Promise<SanityProduct[]> {
 
 // Fetch products by gender
 export async function getProductsByGender(gender: string): Promise<SanityProduct[]> {
+  const normalizedGender = gender.toLowerCase()
   const query = `
     *[_type == "product" && gender == $gender] | order(_createdAt desc) {
       _id,
@@ -94,12 +95,12 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
     }
   `
   try {
-    console.log("[v0] Fetching products for gender:", gender)
-    const data = await client.fetch<SanityProduct[]>(query, { gender })
+    console.log("[v0] Fetching products for gender:", normalizedGender)
+    const data = await client.fetch<SanityProduct[]>(query, { gender: normalizedGender })
     console.log("[v0] Products returned:", data.length, data)
     return data
   } catch (error) {
-    console.error(`Error fetching products for gender ${gender}:`, error)
+    console.error(`Error fetching products for gender ${normalizedGender}:`, error)
     return []
   }
 }
