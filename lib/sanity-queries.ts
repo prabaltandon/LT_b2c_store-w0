@@ -97,6 +97,13 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
   try {
     console.log("[v0] === QUERY EXECUTION DEBUG ===")
     console.log("[v0] Fetching products for gender:", normalizedGender)
+
+    console.log("[v0] Query string:", query)
+    console.log("[v0] Query parameters:", {
+      type: "product",
+      gender: normalizedGender,
+    })
+
     console.log("[v0] Client config:", {
       projectId: client.config().projectId,
       dataset: client.config().dataset,
@@ -104,15 +111,22 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
       useCdn: client.config().useCdn,
       token: client.config().token ? `SET (length: ${client.config().token.length})` : "EMPTY",
     })
+
     const data = await client.fetch<SanityProduct[]>(query, {
       type: "product",
       gender: normalizedGender,
     })
+
     console.log("[v0] Products returned:", data.length)
+    if (data.length > 0) {
+      console.log("[v0] Sample product:", data[0])
+      console.log("[v0] Sample product gender value:", data[0].gender)
+    }
     console.log("[v0] === END QUERY DEBUG ===")
     return data
   } catch (error) {
     console.error(`[v0] Error fetching products for gender ${normalizedGender}:`, error)
+    console.error("[v0] Error details:", error instanceof Error ? error.message : error)
     return []
   }
 }
