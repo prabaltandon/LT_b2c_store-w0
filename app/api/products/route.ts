@@ -12,7 +12,9 @@ export async function GET(request: NextRequest) {
     if (featured === "true") {
       products = await getFeaturedProducts()
     } else if (gender) {
+      console.log("[v0] Fetching products for gender:", gender)
       products = await getProductsByGender(gender)
+      console.log("[v0] Products returned:", products.length, products)
     } else {
       products = await getAllProducts()
     }
