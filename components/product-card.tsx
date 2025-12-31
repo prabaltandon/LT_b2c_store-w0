@@ -13,11 +13,23 @@ interface ProductCardProps {
   category: string
   slug?: string
   href?: string
+  sanityImage?: any
+  gender?: string
 }
 
-export function ProductCard({ name, price, image, fallbackImage, category, slug, href }: ProductCardProps) {
-  const imageUrl = getOptimizedImageUrl(image, fallbackImage, 400, 500)
-  const productLink = href || (slug ? `/shop/kids/${slug}` : "#")
+export function ProductCard({
+  name,
+  price,
+  image,
+  fallbackImage,
+  category,
+  slug,
+  href,
+  sanityImage,
+  gender = "kids",
+}: ProductCardProps) {
+  const imageUrl = getOptimizedImageUrl(sanityImage || image, fallbackImage, 400, 500)
+  const productLink = href || (slug ? `/shop/${gender}/${slug}` : "#")
 
   return (
     <Link href={productLink}>
