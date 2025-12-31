@@ -311,8 +311,9 @@ export default function KidsClientPage() {
                     name={product.name}
                     price={`$${product.price}`}
                     category={product.category}
-                    image={product.fallbackImage || "/minimalist-fashion-editorial-man.jpg"}
                     sanityImage={product.image}
+                    fallbackImage={product.fallbackImage}
+                    slug={product.slug}
                   />
                 ))
               ) : (
