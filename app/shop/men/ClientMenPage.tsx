@@ -7,7 +7,6 @@ import { Navbar } from "@/components/navbar"
 import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react"
-import { getProductsByGender } from "@/lib/sanity-queries"
 import type { SanityProduct } from "@/lib/sanity-queries"
 
 export default function ClientMenPage() {
@@ -22,8 +21,15 @@ export default function ClientMenPage() {
 
   useEffect(() => {
     const fetchProducts = async () => {
-      const menProducts = await getProductsByGender("men")
-      setProducts(menProducts)
+      try {
+        const response = await fetch("/api/products?gender=men")
+        if (!response.ok) throw new Error("Failed to fetch products")
+        const menProducts = await response.json()
+        setProducts(menProducts)
+      } catch (error) {
+        console.error("[v0] Error fetching products:", error)
+        setProducts([])
+      }
     }
     fetchProducts()
   }, [])
