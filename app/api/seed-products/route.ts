@@ -192,7 +192,6 @@ export async function GET(request: Request) {
 
     const createOperations = sampleProducts.map((product) => ({
       ...product,
-      slug: product.slug.current, // Convert slug from { current: "..." } to string
     }))
 
     // Execute the batch creation - create() expects individual documents
