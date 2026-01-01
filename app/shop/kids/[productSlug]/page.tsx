@@ -63,10 +63,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
                 <p className="text-2xl font-medium">
-                  ₹{typeof product.price === "number" ? (product.price * 83).toFixed(2) : product.price}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  (${typeof product.price === "number" ? product.price.toFixed(2) : product.price})
+                  ₹{typeof product.price === "number" ? product.price.toFixed(0) : product.price}
                 </p>
               </div>
 
@@ -142,7 +139,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
               {/* Additional Info */}
               <div className="pt-6 border-t border-border space-y-3 text-sm text-muted-foreground">
-                <p>Free shipping on orders over $100</p>
+                <p>Free shipping on orders over ₹5000</p>
                 <p>Easy returns within 30 days</p>
                 <p>Premium sustainable materials</p>
               </div>
