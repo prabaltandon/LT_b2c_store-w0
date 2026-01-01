@@ -123,7 +123,7 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
 // Fetch featured products
 export async function getFeaturedProducts(): Promise<SanityProduct[]> {
   const query = `
-    *[_type == $type && featured == true] | order(_createdAt desc) [0...4] {
+    *[_type == $type && featured == true] | order(_createdAt desc) [0...8] {
       _id,
       name,
       slug,
