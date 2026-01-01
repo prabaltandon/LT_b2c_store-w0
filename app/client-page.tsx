@@ -82,20 +82,20 @@ export default function ClientHomePage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
           <ProductCard
             name="The Organic Cotton Tee"
-            price="$45"
+            price={3750}
             category="Essentials"
             image="/plain-white-organic-tee-woman.jpg"
           />
           <ProductCard
             name="Relaxed Wool Knit"
-            price="$125"
+            price={10375}
             category="Knitwear"
             image="/charcoal-wool-sweater-man.jpg"
           />
-          <ProductCard name="Recycled Linen Pant" price="$95" category="Bottoms" image="/beige-linen-trousers.jpg" />
+          <ProductCard name="Recycled Linen Pant" price={7875} category="Bottoms" image="/beige-linen-trousers.jpg" />
           <ProductCard
             name="Sustainable Canvas Tote"
-            price="$35"
+            price={2900}
             category="Accessories"
             image="/minimalist-canvas-bag.jpg"
           />

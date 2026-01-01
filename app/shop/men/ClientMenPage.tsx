@@ -188,28 +188,28 @@ export default function ClientMenPage() {
                     type="checkbox"
                     className="w-4 h-4 rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
                   />
-                  <span className="text-sm group-hover:text-foreground transition-colors">Under $50</span>
+                  <span className="text-sm group-hover:text-foreground transition-colors">Under ₹2500</span>
                 </label>
                 <label className="flex items-center gap-3 cursor-pointer group">
                   <input
                     type="checkbox"
                     className="w-4 h-4 rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
                   />
-                  <span className="text-sm group-hover:text-foreground transition-colors">$50 - $100</span>
+                  <span className="text-sm group-hover:text-foreground transition-colors">₹2500 - ₹5000</span>
                 </label>
                 <label className="flex items-center gap-3 cursor-pointer group">
                   <input
                     type="checkbox"
                     className="w-4 h-4 rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
                   />
-                  <span className="text-sm group-hover:text-foreground transition-colors">$100 - $150</span>
+                  <span className="text-sm group-hover:text-foreground transition-colors">₹5000 - ₹7500</span>
                 </label>
                 <label className="flex items-center gap-3 cursor-pointer group">
                   <input
                     type="checkbox"
                     className="w-4 h-4 rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
                   />
-                  <span className="text-sm group-hover:text-foreground transition-colors">Over $150</span>
+                  <span className="text-sm group-hover:text-foreground transition-colors">Over ₹7500</span>
                 </label>
               </div>
             </div>
@@ -309,7 +309,7 @@ export default function ClientMenPage() {
                   <ProductCard
                     key={product._id}
                     name={product.name}
-                    price={`$${product.price}`}
+                    price={`₹${product.price}`}
                     category={product.category}
                     sanityImage={product.image}
                     fallbackImage={product.fallbackImage}
