@@ -48,7 +48,7 @@ export default async function MenProductPage({ params }: ProductPageProps) {
 
         {/* Product Details */}
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
-          <div className="sticky top-20 h-fit">
+          <div className="md:sticky md:top-20 md:h-fit">
             <ProductImageGallery
               images={product.images || (product.image ? [product.image] : [])}
               fallbackImage={product.fallbackImage}
@@ -58,7 +58,7 @@ export default async function MenProductPage({ params }: ProductPageProps) {
 
           {/* Product Info Section */}
           <div>
-            <div className="sticky top-20 space-y-8">
+            <div className="md:sticky md:top-20 space-y-8">
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
