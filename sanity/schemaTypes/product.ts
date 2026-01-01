@@ -49,6 +49,18 @@ export const productType = defineType({
       options: { hotspot: true },
     }),
     defineField({
+      name: "images",
+      title: "Product Images Gallery",
+      type: "array",
+      of: [
+        {
+          type: "image",
+          options: { hotspot: true },
+        },
+      ],
+      description: "Upload multiple images for the product gallery",
+    }),
+    defineField({
       name: "fallbackImage",
       title: "Fallback Public Image Path",
       type: "string",

@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import Image from "next/image"
 import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
+import { ProductImageGallery } from "@/components/product-image-gallery"
 import { getProductBySlug } from "@/lib/sanity-queries"
-import { getOptimizedImageUrl } from "@/lib/image-utils"
 import { ArrowLeft, Check, Minus, Plus } from "lucide-react"
 
 interface ProductPageProps {
@@ -20,8 +19,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!product) {
     notFound()
   }
-
-  const imageUrl = getOptimizedImageUrl(product.image, product.fallbackImage, 800, 1000)
 
   return (
     <div className="min-h-screen bg-background">
@@ -51,11 +48,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         {/* Product Details */}
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
-          {/* Image Section */}
-          <div>
-            <div className="relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg sticky top-20">
-              <Image src={imageUrl || "/placeholder.svg"} alt={product.name} fill className="object-cover" priority />
-            </div>
+          <div className="sticky top-20 h-fit">
+            <ProductImageGallery
+              images={product.images || (product.image ? [product.image] : [])}
+              fallbackImage={product.fallbackImage}
+              productName={product.name}
+            />
           </div>
 
           {/* Product Info Section */}
