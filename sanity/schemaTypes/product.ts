@@ -20,7 +20,7 @@ export const productType = defineType({
     }),
     defineField({
       name: "price",
-      title: "Price",
+      title: "Price (in USD)",
       type: "number",
       validation: (rule) => rule.required(),
     }),
@@ -83,6 +83,32 @@ export const productType = defineType({
       title: "Featured",
       type: "boolean",
       initialValue: false,
+    }),
+    defineField({
+      name: "sizeInventory",
+      title: "Size Inventory",
+      type: "array",
+      of: [
+        defineType({
+          type: "object",
+          fields: [
+            defineField({
+              name: "size",
+              title: "Size",
+              type: "string",
+              options: {
+                list: ["XS", "S", "M", "L", "XL", "XXL"],
+              },
+            }),
+            defineField({
+              name: "quantity",
+              title: "Available Quantity",
+              type: "number",
+              initialValue: 0,
+            }),
+          ],
+        }),
+      ],
     }),
   ],
   preview: {
