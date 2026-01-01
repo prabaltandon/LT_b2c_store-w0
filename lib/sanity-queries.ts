@@ -12,6 +12,12 @@ export interface SanityProduct {
       url: string
     }
   }
+  images?: Array<{
+    asset: {
+      _ref: string
+      url: string
+    }
+  }>
   fallbackImage?: string
   description?: string
   materials?: string[]
@@ -64,6 +70,7 @@ export async function getAllProducts(): Promise<SanityProduct[]> {
       price,
       category,
       image,
+      images,
       fallbackImage,
       description,
       materials,
@@ -92,6 +99,7 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
       price,
       category,
       image,
+      images,
       fallbackImage,
       description,
       materials,
@@ -122,6 +130,7 @@ export async function getFeaturedProducts(): Promise<SanityProduct[]> {
       price,
       category,
       image,
+      images,
       fallbackImage,
       description,
       materials,
@@ -149,6 +158,7 @@ export async function getProductBySlug(slug: string): Promise<SanityProduct | nu
       price,
       category,
       image,
+      images,
       fallbackImage,
       description,
       materials,
@@ -209,6 +219,7 @@ export async function getAllCollections(): Promise<SanityCollection[]> {
         price,
         category,
         image,
+        images,
         fallbackImage,
         description,
         materials,
@@ -244,6 +255,7 @@ export async function getCollectionBySlug(slug: string): Promise<SanityCollectio
         price,
         category,
         image,
+        images,
         fallbackImage,
         description,
         materials,
