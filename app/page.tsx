@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import ClientHomePage from "./(client)/page"
+import ClientHomePage from "./client-page"
 
 export const metadata: Metadata = {
   title: "Lagorithreads - Sustainable Fashion for Men, Women & Kids",
