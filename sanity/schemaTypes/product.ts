@@ -20,7 +20,7 @@ export const productType = defineType({
     }),
     defineField({
       name: "price",
-      title: "Price (in USD)",
+      title: "Price (in INR)",
       type: "number",
       validation: (rule) => rule.required(),
     }),
@@ -132,7 +132,7 @@ export const productType = defineType({
     prepare({ title, price, image }) {
       return {
         title: title,
-        subtitle: `$${price}`,
+        subtitle: `₹${price}`,
         media: image,
       }
     },
