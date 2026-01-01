@@ -66,7 +66,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
                 <p className="text-2xl font-medium">
-                  ${typeof product.price === "number" ? product.price.toFixed(2) : product.price}
+                  ₹{typeof product.price === "number" ? (product.price * 83).toFixed(2) : product.price}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  (${typeof product.price === "number" ? product.price.toFixed(2) : product.price})
                 </p>
               </div>
 
@@ -97,14 +100,27 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <div>
                 <h2 className="text-sm font-medium uppercase tracking-wider mb-4">Size</h2>
                 <div className="grid grid-cols-4 gap-3">
-                  {["XS", "S", "M", "L", "XL", "XXL"].map((size) => (
-                    <button
-                      key={size}
-                      className="py-3 px-4 border border-border rounded-lg hover:border-foreground transition-colors text-sm font-medium"
-                    >
-                      {size}
-                    </button>
-                  ))}
+                  {["XS", "S", "M", "L", "XL", "XXL"].map((size) => {
+                    const sizeData = product.sizeInventory?.find((s) => s.size === size)
+                    const quantity = sizeData?.quantity ?? 0
+                    const isAvailable = quantity > 0
+                    return (
+                      <button
+                        key={size}
+                        disabled={!isAvailable}
+                        className={`py-3 px-4 border rounded-lg transition-colors text-sm font-medium flex flex-col items-center gap-1 ${
+                          isAvailable
+                            ? "border-border hover:border-foreground cursor-pointer"
+                            : "border-muted bg-muted/50 cursor-not-allowed opacity-50"
+                        }`}
+                      >
+                        <span>{size}</span>
+                        <span className="text-xs text-muted-foreground">
+                          {quantity > 0 ? `${quantity} in stock` : "Out of stock"}
+                        </span>
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
 
