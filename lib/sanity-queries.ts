@@ -135,7 +135,7 @@ export async function getFeaturedProducts(): Promise<SanityProduct[]> {
 // Fetch single product by slug
 export async function getProductBySlug(slug: string): Promise<SanityProduct | null> {
   const query = `
-    *[_type == $type && slug == $slug][0] {
+    *[_type == $type && slug.current == $slug][0] {
       _id,
       name,
       slug,
