@@ -2,37 +2,14 @@
 
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
+import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { ContactModal } from "@/components/contact-modal"
-import { FeaturedProductsScroll } from "@/components/featured-products-scroll"
-import type { SanityProduct } from "@/lib/sanity-queries"
-import { Footer } from "@/components/footer"
 
 export default function ClientHomePage() {
   const [contactOpen, setContactOpen] = useState(false)
-  const [featuredProducts, setFeaturedProducts] = useState<SanityProduct[]>([])
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    async function fetchFeaturedProducts() {
-      try {
-        const response = await fetch("/api/products?featured=true")
-        if (response.ok) {
-          const result = await response.json()
-          const products = Array.isArray(result.data) ? result.data : result
-          setFeaturedProducts(Array.isArray(products) ? products.slice(0, 8) : [])
-        }
-      } catch (error) {
-        console.error("Error fetching featured products:", error)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchFeaturedProducts()
-  }, [])
 
   return (
     <div className="min-h-screen bg-background">
@@ -87,19 +64,43 @@ export default function ClientHomePage() {
                 Shop Men
               </Button>
             </Link>
-            <Link href="/shop/kids">
-              <Button
-                size="lg"
-                className="rounded-full px-8 h-12 w-full sm:w-auto bg-primary text-primary-foreground hover:opacity-90"
-              >
-                Shop Kids
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
 
-      {!loading && <FeaturedProductsScroll products={featuredProducts} />}
+      <section className="container mx-auto px-4 py-16 md:py-24">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-8 md:mb-12 gap-4">
+          <div className="space-y-2">
+            <h2 className="text-2xl md:text-3xl font-serif">New Arrivals</h2>
+            <p className="text-sm md:text-base text-muted-foreground">The latest from our sustainable collections.</p>
+          </div>
+          <Button variant="link" className="text-primary font-medium self-start sm:self-auto">
+            View All
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+          <ProductCard
+            name="The Organic Cotton Tee"
+            price="$45"
+            category="Essentials"
+            image="/plain-white-organic-tee-woman.jpg"
+          />
+          <ProductCard
+            name="Relaxed Wool Knit"
+            price="$125"
+            category="Knitwear"
+            image="/charcoal-wool-sweater-man.jpg"
+          />
+          <ProductCard name="Recycled Linen Pant" price="$95" category="Bottoms" image="/beige-linen-trousers.jpg" />
+          <ProductCard
+            name="Sustainable Canvas Tote"
+            price="$35"
+            category="Accessories"
+            image="/minimalist-canvas-bag.jpg"
+          />
+        </div>
+      </section>
 
       {/* Philosophy Section - Inspired by the provided image/Allbirds */}
       <section className="bg-secondary py-16 md:py-24 overflow-hidden">
@@ -135,6 +136,7 @@ export default function ClientHomePage() {
         </div>
       </section>
 
+      {/* Categories - Functional like Amazon/ASOS */}
       <section className="container mx-auto px-4 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
           <div className="relative aspect-[4/3] sm:aspect-[16/9] group overflow-hidden rounded-2xl cursor-pointer">
@@ -170,8 +172,97 @@ export default function ClientHomePage() {
         </div>
       </section>
 
-      <Footer />
+      {/* Footer - Professional & Detailed */}
+      <footer className="bg-primary text-primary-foreground py-16 md:py-20">
+        <div className="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
+          <div className="space-y-6">
+            <h3 className="text-2xl font-serif tracking-tighter">Lagorithreads</h3>
+            <p className="text-primary-foreground/60 text-sm leading-relaxed max-w-xs">
+              Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
+            </p>
+          </div>
+          <div className="space-y-6">
+            <h4 className="text-sm font-medium uppercase tracking-widest">Shop</h4>
+            <ul className="space-y-4 text-sm text-primary-foreground/60">
+              <li>
+                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                  Women&apos;s New Arrivals
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                  Men&apos;s New Arrivals
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                  Best Sellers
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                  Sustainability
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="space-y-6">
+            <h4 className="text-sm font-medium uppercase tracking-widest">Help</h4>
+            <ul className="space-y-4 text-sm text-primary-foreground/60">
+              <li>
+                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                  Order Tracking
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                  Returns & Exchanges
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                  Size Guide
+                </Link>
+              </li>
+              <li>
+                <button
+                  onClick={() => setContactOpen(true)}
+                  className="hover:text-primary-foreground transition-colors text-left"
+                >
+                  Contact Us
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div className="space-y-6">
+            <h4 className="text-sm font-medium uppercase tracking-widest">Join Us</h4>
+            <p className="text-sm text-primary-foreground/60">Subscribe for early access and sustainability updates.</p>
+            <div className="flex gap-2">
+              <input
+                type="email"
+                placeholder="Email address"
+                className="bg-transparent border-b border-primary-foreground/30 py-2 text-sm focus:border-primary-foreground outline-none flex-grow"
+              />
+              <Button variant="ghost" size="sm" className="hover:bg-primary-foreground/10">
+                Sign Up
+              </Button>
+            </div>
+          </div>
+        </div>
+        <div className="container mx-auto px-4 mt-20 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-[0.2em] text-primary-foreground/40">
+          <p>© 2025 Lagorithreads. All rights reserved.</p>
+          <div className="flex gap-8">
+            <Link href="#" className="hover:text-primary-foreground/60">
+              Privacy Policy
+            </Link>
+            <Link href="#" className="hover:text-primary-foreground/60">
+              Terms of Service
+            </Link>
+          </div>
+        </div>
+      </footer>
 
+      {/* ContactModal Component */}
       <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
     </div>
   )
