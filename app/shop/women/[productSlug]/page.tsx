@@ -1,12 +1,11 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
+import Image from "next/image"
 import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
-import { ProductImageGallery } from "@/components/product-image-gallery"
 import { getProductBySlug } from "@/lib/sanity-queries"
-import { ArrowLeft, Check, ExternalLink } from "lucide-react"
-import { ProductShareButtons } from "@/components/product-share-buttons"
-import { CollapsibleDescription } from "@/components/collapsible-description"
+import { getOptimizedImageUrl } from "@/lib/image-utils"
+import { ArrowLeft, Check, Minus, Plus } from "lucide-react"
 
 interface ProductPageProps {
   params: Promise<{
@@ -22,7 +21,7 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
     notFound()
   }
 
-  const productUrl = `${process.env.NEXT_PUBLIC_APP_URL || "https://lagorithreads.com"}/shop/women/${productSlug}`
+  const imageUrl = getOptimizedImageUrl(product.image, product.fallbackImage, 800, 1000)
 
   return (
     <div className="min-h-screen bg-background">
@@ -52,47 +51,31 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
 
         {/* Product Details */}
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
-          <div className="md:sticky md:top-20 md:h-fit">
-            <ProductImageGallery
-              images={product.images || (product.image ? [product.image] : [])}
-              fallbackImage={product.fallbackImage}
-              productName={product.name}
-            />
+          {/* Image Section */}
+          <div>
+            <div className="relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg sticky top-20">
+              <Image src={imageUrl || "/placeholder.svg"} alt={product.name} fill className="object-cover" priority />
+            </div>
           </div>
 
           {/* Product Info Section */}
           <div>
-            <div className="md:sticky md:top-20 space-y-8">
+            <div className="sticky top-20 space-y-8">
               <div>
-                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-4">{product.category}</p>
+                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
-                <div className="flex items-center gap-3 mb-3">
-                  <div
-                    className="w-8 h-8 rounded-full border-2 border-border"
-                    style={{ backgroundColor: product.color }}
-                    title={product.color}
-                  />
-                  <p className="text-sm text-muted-foreground">Color: {product.color}</p>
-                </div>
-                <p className="text-2xl font-medium text-muted-foreground">Check price on Amazon</p>
+                <p className="text-2xl font-medium">
+                  ${typeof product.price === "number" ? product.price.toFixed(2) : product.price}
+                </p>
               </div>
 
-              {/* Shop on Amazon Button */}
-              {product.amazonLink ? (
-                <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full">
-                  <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
-                    Shop on Amazon
-                    <ExternalLink className="w-4 h-4" />
-                  </Button>
-                </a>
-              ) : (
-                <Button size="lg" disabled className="w-full h-12 text-base" title="Amazon link not available">
-                  Shop on Amazon
-                </Button>
-              )}
-
               {/* Description */}
-              {product.description && <CollapsibleDescription value={product.description} />}
+              {product.description && (
+                <div>
+                  <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Description</h2>
+                  <p className="text-muted-foreground leading-relaxed">{product.description}</p>
+                </div>
+              )}
 
               {/* Materials */}
               {product.materials && product.materials.length > 0 && (
@@ -109,11 +92,43 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                 </div>
               )}
 
-              <ProductShareButtons productName={product.name} productUrl={productUrl} />
+              {/* Size Selection */}
+              <div>
+                <h2 className="text-sm font-medium uppercase tracking-wider mb-4">Size</h2>
+                <div className="grid grid-cols-4 gap-3">
+                  {["XS", "S", "M", "L", "XL", "XXL"].map((size) => (
+                    <button
+                      key={size}
+                      className="py-3 px-4 border border-border rounded-lg hover:border-foreground transition-colors text-sm font-medium"
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Quantity */}
+              <div>
+                <h2 className="text-sm font-medium uppercase tracking-wider mb-4">Quantity</h2>
+                <div className="flex items-center gap-4 border border-border rounded-lg w-fit p-2">
+                  <button className="p-1 hover:bg-secondary rounded transition-colors">
+                    <Minus className="w-4 h-4" />
+                  </button>
+                  <span className="text-sm font-medium w-8 text-center">1</span>
+                  <button className="p-1 hover:bg-secondary rounded transition-colors">
+                    <Plus className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Add to Cart Button */}
+              <Button size="lg" className="w-full h-12 text-base">
+                Add to Cart
+              </Button>
 
               {/* Additional Info */}
               <div className="pt-6 border-t border-border space-y-3 text-sm text-muted-foreground">
-                <p>Free shipping on orders over ₹5000</p>
+                <p>Free shipping on orders over $100</p>
                 <p>Easy returns within 30 days</p>
                 <p>Premium sustainable materials</p>
               </div>
