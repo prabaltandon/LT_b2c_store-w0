@@ -2,14 +2,35 @@
 
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
-import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { ContactModal } from "@/components/contact-modal"
+import { FeaturedProductsScroll } from "@/components/featured-products-scroll"
+import type { SanityProduct } from "@/lib/sanity-queries"
 
 export default function ClientHomePage() {
   const [contactOpen, setContactOpen] = useState(false)
+  const [featuredProducts, setFeaturedProducts] = useState<SanityProduct[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    async function fetchFeaturedProducts() {
+      try {
+        const response = await fetch("/api/products?featured=true")
+        if (response.ok) {
+          const data = await response.json()
+          setFeaturedProducts(data.slice(0, 8))
+        }
+      } catch (error) {
+        console.error("Error fetching featured products:", error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchFeaturedProducts()
+  }, [])
 
   return (
     <div className="min-h-screen bg-background">
@@ -68,39 +89,7 @@ export default function ClientHomePage() {
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-16 md:py-24">
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-8 md:mb-12 gap-4">
-          <div className="space-y-2">
-            <h2 className="text-2xl md:text-3xl font-serif">New Arrivals</h2>
-            <p className="text-sm md:text-base text-muted-foreground">The latest from our sustainable collections.</p>
-          </div>
-          <Button variant="link" className="text-primary font-medium self-start sm:self-auto">
-            View All
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
-          <ProductCard
-            name="The Organic Cotton Tee"
-            price={3750}
-            category="Essentials"
-            image="/plain-white-organic-tee-woman.jpg"
-          />
-          <ProductCard
-            name="Relaxed Wool Knit"
-            price={10375}
-            category="Knitwear"
-            image="/charcoal-wool-sweater-man.jpg"
-          />
-          <ProductCard name="Recycled Linen Pant" price={7875} category="Bottoms" image="/beige-linen-trousers.jpg" />
-          <ProductCard
-            name="Sustainable Canvas Tote"
-            price={2900}
-            category="Accessories"
-            image="/minimalist-canvas-bag.jpg"
-          />
-        </div>
-      </section>
+      {!loading && <FeaturedProductsScroll products={featuredProducts} />}
 
       {/* Philosophy Section - Inspired by the provided image/Allbirds */}
       <section className="bg-secondary py-16 md:py-24 overflow-hidden">
@@ -136,7 +125,6 @@ export default function ClientHomePage() {
         </div>
       </section>
 
-      {/* Categories - Functional like Amazon/ASOS */}
       <section className="container mx-auto px-4 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
           <div className="relative aspect-[4/3] sm:aspect-[16/9] group overflow-hidden rounded-2xl cursor-pointer">
@@ -172,7 +160,6 @@ export default function ClientHomePage() {
         </div>
       </section>
 
-      {/* Footer - Professional & Detailed */}
       <footer className="bg-primary text-primary-foreground py-16 md:py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
           <div className="space-y-6">
@@ -262,7 +249,6 @@ export default function ClientHomePage() {
         </div>
       </footer>
 
-      {/* ContactModal Component */}
       <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
     </div>
   )
