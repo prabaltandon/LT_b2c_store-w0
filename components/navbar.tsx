@@ -19,12 +19,12 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
       <nav className="fixed top-0 left-0 right-0 z-navbar bg-background/80 backdrop-blur-md border-b border-border/50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-8">
-            <button
-              onClick={handleLogoClick}
-              className="text-xl md:text-2xl font-serif tracking-tighter hover:opacity-70 transition-opacity cursor-pointer"
+            <Link
+              href="/"
+              className="text-xl md:text-2xl font-serif tracking-tighter hover:opacity-70 transition-opacity"
             >
               Lagorithreads
-            </button>
+            </Link>
             {/* Desktop navigation with better breakpoint */}
             <div className="hidden lg:flex items-center gap-6 text-sm font-medium">
               <Link
