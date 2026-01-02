@@ -21,8 +21,8 @@ export default function NewArrivalsClient() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background via-background to-secondary/5 pt-24">
-      {/* Hero Section */}
+    <main className="min-h-screen bg-background pt-24">
+      {/* Simple container */}
       <div className="container mx-auto px-4 py-16 md:py-24 lg:py-32 flex flex-col items-center justify-center text-center">
         {/* Badge */}
         <div className="inline-flex items-center gap-2 mb-6 md:mb-8">
