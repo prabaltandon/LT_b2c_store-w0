@@ -4,7 +4,7 @@ import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
 import { ProductImageGallery } from "@/components/product-image-gallery"
 import { getProductBySlug } from "@/lib/sanity-queries"
-import { ArrowLeft, Check, Minus, Plus } from "lucide-react"
+import { ArrowLeft, Check, ExternalLink } from "lucide-react"
 
 interface ProductPageProps {
   params: Promise<{
@@ -62,9 +62,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
-                <p className="text-2xl font-medium">
-                  ₹{typeof product.price === "number" ? product.price.toFixed(0) : product.price}
-                </p>
+                <p className="text-2xl font-medium text-muted-foreground">Check price on Amazon</p>
               </div>
 
               {/* Description */}
@@ -90,54 +88,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 </div>
               )}
 
-              {/* Size Selection */}
-              <div>
-                <h2 className="text-sm font-medium uppercase tracking-wider mb-4">Size</h2>
-                <div className="grid grid-cols-4 gap-3">
-                  {["XS", "S", "M", "L", "XL", "XXL"].map((size) => {
-                    const sizeData = product.sizeInventory?.find((s) => s.size === size)
-                    const quantity = sizeData?.quantity ?? 0
-                    const isAvailable = quantity > 0
-                    return (
-                      <button
-                        key={size}
-                        disabled={!isAvailable}
-                        className={`py-3 px-4 border rounded-lg transition-colors text-sm font-medium flex flex-col items-center gap-1 ${
-                          isAvailable
-                            ? "border-border hover:border-foreground cursor-pointer"
-                            : "border-muted bg-muted/50 cursor-not-allowed opacity-50"
-                        }`}
-                      >
-                        <span>{size}</span>
-                        <span className="text-xs text-muted-foreground">
-                          {quantity > 0 ? `${quantity} in stock` : "Out of stock"}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              {/* Quantity */}
-              <div>
-                <h2 className="text-sm font-medium uppercase tracking-wider mb-4">Quantity</h2>
-                <div className="flex items-center gap-4 border border-border rounded-lg w-fit p-2">
-                  <button className="p-1 hover:bg-secondary rounded transition-colors">
-                    <Minus className="w-4 h-4" />
-                  </button>
-                  <span className="text-sm font-medium w-8 text-center">1</span>
-                  <button className="p-1 hover:bg-secondary rounded transition-colors">
-                    <Plus className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Sign Up to Purchase Button */}
-              <Link href="/auth/signup" className="w-full">
-                <Button size="lg" className="w-full h-12 text-base">
-                  Sign Up to Purchase
+              {/* Shop on Amazon Button */}
+              <a href="https://www.amazon.in" target="_blank" rel="noopener noreferrer" className="w-full">
+                <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
+                  Shop on Amazon
+                  <ExternalLink className="w-4 h-4" />
                 </Button>
-              </Link>
+              </a>
 
               {/* Additional Info */}
               <div className="pt-6 border-t border-border space-y-3 text-sm text-muted-foreground">
