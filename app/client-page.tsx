@@ -19,8 +19,9 @@ export default function ClientHomePage() {
       try {
         const response = await fetch("/api/products?featured=true")
         if (response.ok) {
-          const data = await response.json()
-          setFeaturedProducts(data.slice(0, 8))
+          const result = await response.json()
+          const products = Array.isArray(result.data) ? result.data : result
+          setFeaturedProducts(Array.isArray(products) ? products.slice(0, 8) : [])
         }
       } catch (error) {
         console.error("Error fetching featured products:", error)
