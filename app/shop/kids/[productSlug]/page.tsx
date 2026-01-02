@@ -132,10 +132,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 </div>
               </div>
 
-              {/* Add to Cart Button */}
-              <Button size="lg" className="w-full h-12 text-base">
-                Add to Cart
-              </Button>
+              {/* Sign Up to Purchase Button */}
+              <Link href="/auth/signup" className="w-full">
+                <Button size="lg" className="w-full h-12 text-base">
+                  Sign Up to Purchase
+                </Button>
+              </Link>
 
               {/* Additional Info */}
               <div className="pt-6 border-t border-border space-y-3 text-sm text-muted-foreground">
