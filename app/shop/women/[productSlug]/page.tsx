@@ -63,6 +63,7 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
+                <p className="text-sm text-muted-foreground mb-3 capitalize">Color: {product.color}</p>
                 <p className="text-2xl font-medium text-muted-foreground">Check price on Amazon</p>
               </div>
 
