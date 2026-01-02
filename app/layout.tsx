@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Navbar } from "@/components/navbar"
+import { getBrandSettings } from "@/lib/sanity-queries"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -32,18 +33,25 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+async function LayoutContent({ children }: Readonly<{ children: React.ReactNode }>) {
+  const brandSettings = await getBrandSettings()
+  const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
+
   return (
     <html lang="en">
       <body className={`font-sans antialiased`}>
-        <Navbar />
+        <Navbar brandLogoUrl={brandLogoUrl} />
         {children}
         <Analytics />
       </body>
     </html>
   )
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return <LayoutContent>{children}</LayoutContent>
 }

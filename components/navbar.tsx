@@ -1,29 +1,20 @@
 "use client"
-
-import type React from "react"
-
 import Link from "next/link"
 import { ShoppingBag, Search, Menu, X } from "lucide-react"
-import { useState, useCallback } from "react"
+import { useState } from "react"
+import { BrandLogo } from "./brand-logo"
 
-export function Navbar() {
+export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
-  const handleLogoClick = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault()
-    window.scrollTo({ top: 0, behavior: "smooth" })
-  }, [])
 
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-8">
-            <Link
-              href="/"
-              className="text-xl md:text-2xl font-serif tracking-tighter hover:opacity-70 transition-opacity"
-            >
-              Lagorithreads
+          <div className="flex items-center gap-4 md:gap-8">
+            <Link href="/" className="flex items-center gap-2 hover:opacity-70 transition-opacity">
+              <BrandLogo imageUrl={brandLogoUrl} altText="Lagorithreads" />
+              <span className="hidden sm:inline text-lg md:text-xl font-serif tracking-tighter">Lagorithreads</span>
             </Link>
             {/* Desktop navigation with better breakpoint */}
             <div className="hidden lg:flex items-center gap-6 text-sm font-medium">
