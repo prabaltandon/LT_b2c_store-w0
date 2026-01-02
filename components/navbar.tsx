@@ -20,23 +20,23 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
             <div className="hidden lg:flex items-center gap-6 text-sm font-medium">
               <Link
                 href="/shop/women"
-                className="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary pb-1"
+                className="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary h-full flex items-center"
               >
                 Women
               </Link>
               <Link
                 href="/shop/men"
-                className="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary pb-1"
+                className="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary h-full flex items-center"
               >
                 Men
               </Link>
               <Link
                 href="/shop/kids"
-                className="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary pb-1"
+                className="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary h-full flex items-center"
               >
                 Kids
               </Link>
-              <Link href="/shop/new" className="hover:opacity-60 transition-opacity">
+              <Link href="/shop/new" className="hover:opacity-60 transition-opacity h-full flex items-center">
                 New Arrivals
               </Link>
             </div>
