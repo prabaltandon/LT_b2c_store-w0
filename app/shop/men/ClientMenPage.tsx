@@ -14,7 +14,7 @@ export default function ClientMenPage() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
   const [selectedSizes, setSelectedSizes] = useState<string[]>([])
 
-  const categories = ["Tops", "Shirts", "Bottoms", "Outerwear", "Knitwear", "Accessories"]
+  const categories = ["T-shirts", "Hoodies", "Tops", "Tank Tops", "Oversized"]
   const sizes = ["S", "M", "L", "XL", "XXL"]
   const colors = ["Black", "White", "Grey", "Navy", "Olive"]
 

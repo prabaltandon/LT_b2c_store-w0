@@ -30,14 +30,11 @@ export const productType = defineType({
       type: "string",
       options: {
         list: [
+          { title: "T-shirts", value: "t-shirts" },
+          { title: "Hoodies", value: "hoodies" },
           { title: "Tops", value: "tops" },
-          { title: "Dresses", value: "dresses" },
-          { title: "Bottoms", value: "bottoms" },
-          { title: "Outerwear", value: "outerwear" },
-          { title: "Knitwear", value: "knitwear" },
-          { title: "Accessories", value: "accessories" },
-          { title: "Essentials", value: "essentials" },
-          { title: "Shirts", value: "shirts" },
+          { title: "Tank Tops", value: "tank-tops" },
+          { title: "Oversized", value: "oversized" },
         ],
       },
       validation: (rule) => rule.required(),
