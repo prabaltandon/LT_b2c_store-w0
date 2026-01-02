@@ -25,6 +25,28 @@ export const productType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "color",
+      title: "Color",
+      type: "string",
+      options: {
+        list: [
+          { title: "Black", value: "black" },
+          { title: "White", value: "white" },
+          { title: "Grey", value: "grey" },
+          { title: "Navy", value: "navy" },
+          { title: "Olive", value: "olive" },
+          { title: "Beige", value: "beige" },
+          { title: "Red", value: "red" },
+          { title: "Blue", value: "blue" },
+          { title: "Green", value: "green" },
+          { title: "Yellow", value: "yellow" },
+          { title: "Purple", value: "purple" },
+          { title: "Pink", value: "pink" },
+        ],
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: "category",
       title: "Category",
       type: "string",
@@ -44,6 +66,7 @@ export const productType = defineType({
       title: "Product Image",
       type: "image",
       options: { hotspot: true },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "images",
@@ -67,12 +90,14 @@ export const productType = defineType({
       name: "description",
       title: "Description",
       type: "text",
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "materials",
       title: "Materials",
       type: "array",
       of: [{ type: "string" }],
+      validation: (rule) => rule.required().min(1),
     }),
     defineField({
       name: "gender",
@@ -86,6 +111,7 @@ export const productType = defineType({
           { title: "Unisex", value: "unisex" },
         ],
       },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "featured",
@@ -135,11 +161,12 @@ export const productType = defineType({
       title: "name",
       price: "price",
       image: "image",
+      color: "color",
     },
-    prepare({ title, price, image }) {
+    prepare({ title, price, image, color }) {
       return {
         title: title,
-        subtitle: `₹${price}`,
+        subtitle: `₹${price} • ${color}`,
         media: image,
       }
     },

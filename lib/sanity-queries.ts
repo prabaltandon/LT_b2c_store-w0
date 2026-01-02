@@ -5,6 +5,7 @@ export interface SanityProduct {
   name: string
   slug: string
   price: number
+  color: string
   category: string
   image?: {
     asset: {
@@ -69,6 +70,7 @@ export async function getAllProducts(): Promise<SanityProduct[]> {
       name,
       slug,
       price,
+      color,
       category,
       image,
       images,
@@ -99,6 +101,7 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
       name,
       slug,
       price,
+      color,
       category,
       image,
       images,
@@ -131,6 +134,7 @@ export async function getFeaturedProducts(): Promise<SanityProduct[]> {
       name,
       slug,
       price,
+      color,
       category,
       image,
       images,
@@ -160,6 +164,7 @@ export async function getProductBySlug(slug: string): Promise<SanityProduct | nu
       name,
       slug,
       price,
+      color,
       category,
       image,
       images,
@@ -222,6 +227,7 @@ export async function getAllCollections(): Promise<SanityCollection[]> {
         name,
         slug,
         price,
+        color,
         category,
         image,
         images,
@@ -259,6 +265,7 @@ export async function getCollectionBySlug(slug: string): Promise<SanityCollectio
         name,
         slug,
         price,
+        color,
         category,
         image,
         images,

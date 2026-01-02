@@ -12,10 +12,6 @@ export default function KidsClientPage() {
   const [products, setProducts] = useState<SanityProduct[]>([])
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
-  const [selectedSizes, setSelectedSizes] = useState<string[]>([])
-
-  const categories = ["T-shirts", "Hoodies", "Tops", "Tank Tops", "Oversized"]
-  const sizes = ["XS", "S", "M", "L", "XL"]
   const colors = ["Black", "White", "Grey", "Navy", "Olive"]
 
   useEffect(() => {
@@ -37,10 +33,6 @@ export default function KidsClientPage() {
     setSelectedCategories((prev) =>
       prev.includes(category) ? prev.filter((c) => c !== category) : [...prev, category],
     )
-  }
-
-  const toggleSize = (size: string) => {
-    setSelectedSizes((prev) => (prev.includes(size) ? prev.filter((s) => s !== size) : [...prev, size]))
   }
 
   return (
@@ -95,7 +87,7 @@ export default function KidsClientPage() {
             <div className="space-y-4">
               <h3 className="text-sm font-medium uppercase tracking-wider">Category</h3>
               <div className="space-y-3">
-                {categories.map((category) => (
+                {["T-shirts", "Hoodies", "Tops", "Tank Tops", "Oversized"].map((category) => (
                   <label key={category} className="flex items-center gap-3 cursor-pointer group">
                     <input
                       type="checkbox"
@@ -105,26 +97,6 @@ export default function KidsClientPage() {
                     />
                     <span className="text-sm group-hover:text-foreground transition-colors">{category}</span>
                   </label>
-                ))}
-              </div>
-            </div>
-
-            {/* Sizes */}
-            <div className="space-y-4">
-              <h3 className="text-sm font-medium uppercase tracking-wider">Size</h3>
-              <div className="flex flex-wrap gap-2">
-                {sizes.map((size) => (
-                  <button
-                    key={size}
-                    onClick={() => toggleSize(size)}
-                    className={`px-4 py-2 text-sm rounded-full border transition-colors ${
-                      selectedSizes.includes(size)
-                        ? "bg-primary text-primary-foreground border-primary"
-                        : "border-border hover:border-foreground"
-                    }`}
-                  >
-                    {size}
-                  </button>
                 ))}
               </div>
             </div>
@@ -155,41 +127,6 @@ export default function KidsClientPage() {
                 ))}
               </div>
             </div>
-
-            {/* Price Range */}
-            <div className="space-y-4">
-              <h3 className="text-sm font-medium uppercase tracking-wider">Price</h3>
-              <div className="space-y-3">
-                <label className="flex items-center gap-3 cursor-pointer group">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
-                  />
-                  <span className="text-sm group-hover:text-foreground transition-colors">Under ₹2500</span>
-                </label>
-                <label className="flex items-center gap-3 cursor-pointer group">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
-                  />
-                  <span className="text-sm group-hover:text-foreground transition-colors">₹2500 - ₹5000</span>
-                </label>
-                <label className="flex items-center gap-3 cursor-pointer group">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
-                  />
-                  <span className="text-sm group-hover:text-foreground transition-colors">₹5000 - ₹7500</span>
-                </label>
-                <label className="flex items-center gap-3 cursor-pointer group">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
-                  />
-                  <span className="text-sm group-hover:text-foreground transition-colors">Over ₹7500</span>
-                </label>
-              </div>
-            </div>
           </aside>
 
           {/* Mobile Filters */}
@@ -208,7 +145,7 @@ export default function KidsClientPage() {
                   <div className="space-y-4">
                     <h3 className="text-sm font-medium uppercase tracking-wider">Category</h3>
                     <div className="space-y-3">
-                      {categories.map((category) => (
+                      {["T-shirts", "Hoodies", "Tops", "Tank Tops", "Oversized"].map((category) => (
                         <label key={category} className="flex items-center gap-3 cursor-pointer">
                           <input
                             type="checkbox"
@@ -218,26 +155,6 @@ export default function KidsClientPage() {
                           />
                           <span className="text-sm">{category}</span>
                         </label>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Sizes */}
-                  <div className="space-y-4">
-                    <h3 className="text-sm font-medium uppercase tracking-wider">Size</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {sizes.map((size) => (
-                        <button
-                          key={size}
-                          onClick={() => toggleSize(size)}
-                          className={`px-4 py-2 text-sm rounded-full border transition-colors ${
-                            selectedSizes.includes(size)
-                              ? "bg-primary text-primary-foreground border-primary"
-                              : "border-border"
-                          }`}
-                        >
-                          {size}
-                        </button>
                       ))}
                     </div>
                   </div>
