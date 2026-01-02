@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { Navbar } from "@/components/navbar"
 import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
@@ -47,28 +46,6 @@ export default function WomenClient() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-
-      {/* Hero Section */}
-      <section className="relative h-[50vh] md:h-[60vh] lg:h-[70vh] overflow-hidden mt-16">
-        <Image
-          src="/minimalist-fashion-editorial-woman.jpg"
-          alt="Women's Collection"
-          fill
-          className="object-cover brightness-90"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-        <div className="absolute inset-0 flex flex-col justify-end pb-12 md:pb-20 lg:pb-24">
-          <div className="container mx-auto px-4">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-white mb-4 text-balance">
-              Women's Collection
-            </h1>
-            <p className="text-lg md:text-xl text-white/80 max-w-xl text-pretty">
-              Timeless pieces crafted with sustainable materials and designed for the modern woman.
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* Breadcrumb */}
       <div className="container mx-auto px-4 py-6 md:py-8">
