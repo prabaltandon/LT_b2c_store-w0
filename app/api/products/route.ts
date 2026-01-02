@@ -1,6 +1,21 @@
 import { getProductsByGender, getAllProducts, getFeaturedProducts } from "@/lib/sanity-queries"
 import { type NextRequest, NextResponse } from "next/server"
 
+function getFilterOptions(products: any[]) {
+  const categories = new Set<string>()
+  const colors = new Set<string>()
+
+  products.forEach((product) => {
+    if (product.category) categories.add(product.category)
+    if (product.color) colors.add(product.color)
+  })
+
+  return {
+    categories: Array.from(categories).sort(),
+    colors: Array.from(colors).sort(),
+  }
+}
+
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams
@@ -17,11 +32,16 @@ export async function GET(request: NextRequest) {
       products = await getAllProducts()
     }
 
-    return NextResponse.json(products, {
-      headers: {
-        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120",
+    const filterOptions = getFilterOptions(products)
+
+    return NextResponse.json(
+      { products, filterOptions },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120",
+        },
       },
-    })
+    )
   } catch (error) {
     console.error("Error fetching products:", error)
     return NextResponse.json({ error: "Failed to fetch products" }, { status: 500 })
