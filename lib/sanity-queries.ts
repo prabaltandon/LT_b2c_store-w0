@@ -62,6 +62,18 @@ export interface SanityCollection {
   products?: SanityProduct[]
 }
 
+export interface SanityBrandSettings {
+  _id: string
+  brandName: string
+  brandLogo?: {
+    asset: {
+      _ref: string
+      url: string
+    }
+  }
+  brandDescription?: string
+}
+
 // Fetch all products
 export async function getAllProducts(): Promise<SanityProduct[]> {
   const query = `
@@ -284,6 +296,25 @@ export async function getCollectionBySlug(slug: string): Promise<SanityCollectio
     return data
   } catch (error) {
     console.error(`Error fetching collection with slug ${slug}:`, error)
+    return null
+  }
+}
+
+// Fetch brand settings
+export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
+  const query = `
+    *[_type == "brandSettings"][0] {
+      _id,
+      brandName,
+      brandLogo,
+      brandDescription
+    }
+  `
+  try {
+    const data = await client.fetch<SanityBrandSettings | null>(query, {}, { cache: "force-cache" })
+    return data
+  } catch (error) {
+    console.error("Error fetching brand settings:", error)
     return null
   }
 }
