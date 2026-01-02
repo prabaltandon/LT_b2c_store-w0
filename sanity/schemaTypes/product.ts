@@ -122,6 +122,16 @@ export const productType = defineType({
         }),
       ],
     }),
+    defineField({
+      name: "amazonLink",
+      title: "Amazon Product Link",
+      type: "url",
+      validation: (rule) =>
+        rule.uri({
+          scheme: ["http", "https"],
+        }),
+      description: "Direct link to the product on Amazon",
+    }),
   ],
   preview: {
     select: {
