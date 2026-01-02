@@ -169,26 +169,36 @@ export default function ClientHomePage() {
             </p>
           </div>
           <div className="space-y-6">
-            <h4 className="text-sm font-medium uppercase tracking-widest">Shop</h4>
+            <h4 className="text-sm font-medium uppercase tracking-widest">Sitemap</h4>
             <ul className="space-y-4 text-sm text-primary-foreground/60">
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors">
-                  Women&apos;s New Arrivals
+                <Link href="/" className="hover:text-primary-foreground transition-colors">
+                  Home
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors">
-                  Men&apos;s New Arrivals
+                <Link href="/shop/new" className="hover:text-primary-foreground transition-colors">
+                  New Arrivals
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors">
-                  Best Sellers
+                <Link href="/shop/women" className="hover:text-primary-foreground transition-colors">
+                  Women
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors">
-                  Sustainability
+                <Link href="/shop/men" className="hover:text-primary-foreground transition-colors">
+                  Men
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop/kids" className="hover:text-primary-foreground transition-colors">
+                  Kids
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop/featured" className="hover:text-primary-foreground transition-colors">
+                  Featured
                 </Link>
               </li>
             </ul>
