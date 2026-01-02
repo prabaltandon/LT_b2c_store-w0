@@ -27,6 +27,7 @@ export interface SanityProduct {
     size: string
     quantity: number
   }>
+  amazonLink?: string
 }
 
 export interface SanityHeroSection {
@@ -76,7 +77,8 @@ export async function getAllProducts(): Promise<SanityProduct[]> {
       materials,
       gender,
       featured,
-      sizeInventory
+      sizeInventory,
+      amazonLink
     }
   `
   try {
@@ -105,7 +107,8 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
       materials,
       gender,
       featured,
-      sizeInventory
+      sizeInventory,
+      amazonLink
     }
   `
   try {
@@ -136,7 +139,8 @@ export async function getFeaturedProducts(): Promise<SanityProduct[]> {
       materials,
       gender,
       featured,
-      sizeInventory
+      sizeInventory,
+      amazonLink
     }
   `
   try {
@@ -164,7 +168,8 @@ export async function getProductBySlug(slug: string): Promise<SanityProduct | nu
       materials,
       gender,
       featured,
-      sizeInventory
+      sizeInventory,
+      amazonLink
     }
   `
   try {
@@ -225,7 +230,8 @@ export async function getAllCollections(): Promise<SanityCollection[]> {
         materials,
         gender,
         featured,
-        sizeInventory
+        sizeInventory,
+        amazonLink
       }
     }
   `
@@ -261,7 +267,8 @@ export async function getCollectionBySlug(slug: string): Promise<SanityCollectio
         materials,
         gender,
         featured,
-        sizeInventory
+        sizeInventory,
+        amazonLink
       }
     }
   `

@@ -89,12 +89,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
               )}
 
               {/* Shop on Amazon Button */}
-              <a href="https://www.amazon.in" target="_blank" rel="noopener noreferrer" className="w-full">
-                <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
+              {product.amazonLink ? (
+                <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full">
+                  <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
+                    Shop on Amazon
+                    <ExternalLink className="w-4 h-4" />
+                  </Button>
+                </a>
+              ) : (
+                <Button size="lg" disabled className="w-full h-12 text-base" title="Amazon link not available">
                   Shop on Amazon
-                  <ExternalLink className="w-4 h-4" />
                 </Button>
-              </a>
+              )}
 
               {/* Additional Info */}
               <div className="pt-6 border-t border-border space-y-3 text-sm text-muted-foreground">
