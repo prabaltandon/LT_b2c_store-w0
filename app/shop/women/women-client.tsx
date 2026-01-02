@@ -12,15 +12,19 @@ export default function WomenClient() {
   const [products, setProducts] = useState<SanityProduct[]>([])
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
-  const colors = ["Black", "White", "Beige", "Navy", "Olive"]
+  const [categories, setCategories] = useState<string[]>([])
+  const [colors, setColors] = useState<string[]>([])
+  const [selectedColors, setSelectedColors] = useState<string[]>([])
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         const response = await fetch("/api/products?gender=women")
         if (!response.ok) throw new Error("Failed to fetch products")
-        const womenProducts = await response.json()
+        const { products: womenProducts, filterOptions } = await response.json()
         setProducts(womenProducts)
+        setCategories(filterOptions.categories)
+        setColors(filterOptions.colors)
       } catch (error) {
         console.error("[v0] Error fetching products:", error)
         setProducts([])
@@ -33,6 +37,10 @@ export default function WomenClient() {
     setSelectedCategories((prev) =>
       prev.includes(category) ? prev.filter((c) => c !== category) : [...prev, category],
     )
+  }
+
+  const toggleColor = (color: string) => {
+    setSelectedColors((prev) => (prev.includes(color) ? prev.filter((c) => c !== color) : [...prev, color]))
   }
 
   return (
@@ -87,7 +95,7 @@ export default function WomenClient() {
             <div className="space-y-4">
               <h3 className="text-sm font-medium uppercase tracking-wider">Category</h3>
               <div className="space-y-3">
-                {["T-shirts", "Hoodies", "Tops", "Tank Tops", "Oversized"].map((category) => (
+                {categories.map((category) => (
                   <label key={category} className="flex items-center gap-3 cursor-pointer group">
                     <input
                       type="checkbox"
@@ -105,24 +113,13 @@ export default function WomenClient() {
             <div className="space-y-4">
               <h3 className="text-sm font-medium uppercase tracking-wider">Color</h3>
               <div className="space-y-3">
-                {colors.map((color) => (
-                  <label key={color} className="flex items-center gap-3 cursor-pointer group">
+                {colors.map((colorHex) => (
+                  <label key={colorHex} className="flex items-center gap-3 cursor-pointer group">
                     <div
                       className="w-6 h-6 rounded-full border-2 border-border"
-                      style={{
-                        backgroundColor:
-                          color === "Black"
-                            ? "#000"
-                            : color === "White"
-                              ? "#fff"
-                              : color === "Beige"
-                                ? "#E8DCC4"
-                                : color === "Navy"
-                                  ? "#1E3A5F"
-                                  : "#556B2F",
-                      }}
+                      style={{ backgroundColor: colorHex }}
                     />
-                    <span className="text-sm group-hover:text-foreground transition-colors">{color}</span>
+                    <span className="text-sm group-hover:text-foreground transition-colors">{colorHex}</span>
                   </label>
                 ))}
               </div>
@@ -145,7 +142,7 @@ export default function WomenClient() {
                   <div className="space-y-4">
                     <h3 className="text-sm font-medium uppercase tracking-wider">Category</h3>
                     <div className="space-y-3">
-                      {["T-shirts", "Hoodies", "Tops", "Tank Tops", "Oversized"].map((category) => (
+                      {categories.map((category) => (
                         <label key={category} className="flex items-center gap-3 cursor-pointer">
                           <input
                             type="checkbox"
@@ -163,24 +160,13 @@ export default function WomenClient() {
                   <div className="space-y-4">
                     <h3 className="text-sm font-medium uppercase tracking-wider">Color</h3>
                     <div className="space-y-3">
-                      {colors.map((color) => (
-                        <label key={color} className="flex items-center gap-3 cursor-pointer">
+                      {colors.map((colorHex) => (
+                        <label key={colorHex} className="flex items-center gap-3 cursor-pointer">
                           <div
                             className="w-6 h-6 rounded-full border-2 border-border"
-                            style={{
-                              backgroundColor:
-                                color === "Black"
-                                  ? "#000"
-                                  : color === "White"
-                                    ? "#fff"
-                                    : color === "Beige"
-                                      ? "#E8DCC4"
-                                      : color === "Navy"
-                                        ? "#1E3A5F"
-                                        : "#556B2F",
-                            }}
+                            style={{ backgroundColor: colorHex }}
                           />
-                          <span className="text-sm">{color}</span>
+                          <span className="text-sm">{colorHex}</span>
                         </label>
                       ))}
                     </div>

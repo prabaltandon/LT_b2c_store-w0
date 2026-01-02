@@ -28,22 +28,7 @@ export const productType = defineType({
       name: "color",
       title: "Color",
       type: "string",
-      options: {
-        list: [
-          { title: "Black", value: "black" },
-          { title: "White", value: "white" },
-          { title: "Grey", value: "grey" },
-          { title: "Navy", value: "navy" },
-          { title: "Olive", value: "olive" },
-          { title: "Beige", value: "beige" },
-          { title: "Red", value: "red" },
-          { title: "Blue", value: "blue" },
-          { title: "Green", value: "green" },
-          { title: "Yellow", value: "yellow" },
-          { title: "Purple", value: "purple" },
-          { title: "Pink", value: "pink" },
-        ],
-      },
+      description: "Enter color as hex code (e.g., #FF5733, #000000, #FFFFFF)",
       validation: (rule) => rule.required(),
     }),
     defineField({
