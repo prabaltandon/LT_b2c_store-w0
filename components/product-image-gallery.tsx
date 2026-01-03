@@ -126,7 +126,7 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
 
       {isModalOpen && (
         <div
-          className="fixed inset-0 top-0 left-0 right-0 bottom-0 w-screen h-screen bg-black/80 backdrop-blur-sm z-modal-overlay overflow-hidden flex flex-col items-center justify-center pointer-events-auto"
+          className="fixed inset-0 w-screen h-screen bg-black/80 backdrop-blur-sm z-modal-overlay overflow-hidden flex flex-col items-center justify-center pointer-events-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[40vw] md:h-[80vh] md:rounded-lg"
           onClick={handleBackdropClick}
         >
           {/* Close button */}
@@ -150,9 +150,9 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
             <ChevronLeft size={32} />
           </button>
 
-          {/* Main image display - takes full height */}
+          {/* Main image display */}
           <div
-            className="relative w-full h-full max-w-4xl flex items-center justify-center px-4 md:px-0 z-[9997]"
+            className="relative w-full h-full max-w-none flex items-center justify-center px-4 md:px-0 z-[9997]"
             onClick={(e) => e.stopPropagation()}
           >
             <Image
