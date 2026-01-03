@@ -97,44 +97,46 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black z-[9999] flex items-center justify-center">
+        <div className="fixed inset-0 bg-black z-[9999] flex items-center justify-center overflow-hidden">
           <button
             onClick={() => setIsModalOpen(false)}
-            className="absolute top-4 right-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
+            className="absolute top-6 right-6 bg-white/20 hover:bg-white/30 text-white p-2 rounded-md transition-colors z-[10001]"
             aria-label="Close modal"
           >
-            <X size={24} />
+            <X size={20} />
           </button>
 
           <button
             onClick={handlePrevImage}
-            className="absolute left-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
+            className="absolute left-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-[10000]"
             aria-label="Previous image"
           >
             <ChevronLeft size={32} />
           </button>
 
-          <div className="relative w-full h-full max-w-4xl max-h-[90vh]">
-            <Image
-              src={
-                getOptimizedImageUrl(displayImages[currentImageIndex], fallbackImage, 800, 1000) || "/placeholder.svg"
-              }
-              alt={`${productName} - Image ${currentImageIndex + 1}`}
-              fill
-              className="object-contain"
-            />
+          <div className="relative w-full h-full flex items-center justify-center px-4">
+            <div className="relative w-full max-w-4xl max-h-[90vh]">
+              <Image
+                src={
+                  getOptimizedImageUrl(displayImages[currentImageIndex], fallbackImage, 800, 1000) || "/placeholder.svg"
+                }
+                alt={`${productName} - Image ${currentImageIndex + 1}`}
+                fill
+                className="object-contain"
+              />
+            </div>
           </div>
 
           <button
             onClick={handleNextImage}
-            className="absolute right-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
+            className="absolute right-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-[10000]"
             aria-label="Next image"
           >
             <ChevronRight size={32} />
           </button>
 
           {/* Image counter */}
-          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white bg-black/50 px-4 py-2 rounded-full">
+          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white bg-black/50 px-4 py-2 rounded-full z-[10000]">
             {currentImageIndex + 1} / {displayImages.length}
           </div>
         </div>
