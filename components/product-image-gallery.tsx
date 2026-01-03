@@ -135,7 +135,7 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
               e.stopPropagation()
               setIsModalOpen(false)
             }}
-            className="absolute top-6 right-6 bg-white/20 hover:bg-white/30 text-white p-2 rounded-md transition-colors z-modal-controls"
+            className="absolute top-4 right-4 bg-white/20 hover:bg-white/30 text-white p-2 rounded-md transition-colors z-modal-controls"
             aria-label="Close modal"
           >
             <X size={20} />
@@ -152,7 +152,7 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
 
           {/* Main image display - takes full height */}
           <div
-            className="relative w-full h-full flex items-center justify-center px-4 z-modal-content"
+            className="relative w-full h-full max-w-4xl flex items-center justify-center px-4 md:px-0 z-modal-content"
             onClick={(e) => e.stopPropagation()}
           >
             <Image
