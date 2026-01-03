@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Image from "next/image"
 import { getOptimizedImageUrl } from "@/lib/image-utils"
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types"
@@ -12,53 +12,55 @@ interface ProductImageGalleryProps {
 }
 
 export function ProductImageGallery({ images, fallbackImage, productName }: ProductImageGalleryProps) {
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0)
+  const [displayedCount, setDisplayedCount] = useState(4) // Initially show 2x2 grid (4 images)
+  const [hasObserver, setHasObserver] = useState(false)
 
-  // Use gallery images if available, otherwise fall back to single image
   const displayImages = images && images.length > 0 ? images : []
-  const selectedImage = displayImages[selectedImageIndex]
-  const imageUrl = getOptimizedImageUrl(selectedImage, fallbackImage, 800, 1000)
+  const visibleImages = displayImages.slice(0, displayedCount)
+
+  useEffect(() => {
+    if (!displayImages || displayImages.length <= displayedCount) return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && displayedCount < displayImages.length) {
+        setDisplayedCount((prev) => Math.min(prev + 4, displayImages.length))
+      }
+    })
+
+    const lastElement = document.getElementById("gallery-sentinel")
+    if (lastElement) {
+      observer.observe(lastElement)
+      setHasObserver(true)
+    }
+
+    return () => {
+      if (lastElement) {
+        observer.unobserve(lastElement)
+      }
+    }
+  }, [displayedCount, displayImages])
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Main Image */}
-      <div className="relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg">
-        <Image
-          src={imageUrl || "/placeholder.svg"}
-          alt={productName}
-          fill
-          className="object-cover"
-          priority
-          key={selectedImageIndex}
-        />
+      <div className="grid grid-cols-2 gap-3 md:gap-4">
+        {visibleImages.map((image, index) => {
+          const imageUrl = getOptimizedImageUrl(image, fallbackImage, 400, 500)
+          return (
+            <div key={index} className="relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg">
+              <Image
+                src={imageUrl || "/placeholder.svg"}
+                alt={`${productName} - Image ${index + 1}`}
+                fill
+                className="object-cover"
+                loading={index < 2 ? "eager" : "lazy"}
+              />
+            </div>
+          )
+        })}
       </div>
 
-      {/* Thumbnail Gallery */}
-      {displayImages.length > 1 && (
-        <div className="flex gap-3 overflow-x-auto">
-          {displayImages.map((image, index) => {
-            const thumbUrl = getOptimizedImageUrl(image, fallbackImage, 100, 120)
-            return (
-              <button
-                key={index}
-                onClick={() => setSelectedImageIndex(index)}
-                className={`relative w-20 h-24 rounded-lg overflow-hidden flex-shrink-0 border-2 transition-colors ${
-                  selectedImageIndex === index
-                    ? "border-foreground"
-                    : "border-transparent hover:border-muted-foreground"
-                }`}
-              >
-                <Image
-                  src={thumbUrl || "/placeholder.svg"}
-                  alt={`${productName} - Image ${index + 1}`}
-                  fill
-                  className="object-cover"
-                />
-              </button>
-            )
-          })}
-        </div>
-      )}
+      {/* Sentinel element for lazy loading trigger */}
+      {displayedCount < displayImages.length && <div id="gallery-sentinel" className="h-1" />}
     </div>
   )
 }
