@@ -39,7 +39,7 @@ async function LayoutContent({ children }: Readonly<{ children: React.ReactNode 
 
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`font-sans antialiased`}>
+      <body className={`font-sans antialiased overflow-x-hidden`}>
         <Navbar brandLogoUrl={brandLogoUrl} />
         {children}
         <Analytics />

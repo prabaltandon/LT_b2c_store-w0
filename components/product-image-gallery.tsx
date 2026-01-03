@@ -126,7 +126,7 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
 
       {isModalOpen && (
         <div
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[9999] overflow-hidden"
+          className="fixed inset-0 top-0 left-0 right-0 bottom-0 w-screen h-screen bg-black/80 backdrop-blur-sm z-modal-overlay overflow-hidden flex flex-col items-center justify-center"
           onClick={handleBackdropClick}
         >
           {/* Close button */}
@@ -135,7 +135,7 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
               e.stopPropagation()
               setIsModalOpen(false)
             }}
-            className="absolute top-6 right-6 bg-white/20 hover:bg-white/30 text-white p-2 rounded-md transition-colors z-[10001]"
+            className="absolute top-6 right-6 bg-white/20 hover:bg-white/30 text-white p-2 rounded-md transition-colors z-modal-controls"
             aria-label="Close modal"
           >
             <X size={20} />
@@ -144,15 +144,15 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
           {/* Previous button */}
           <button
             onClick={handlePrevImage}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-[10000]"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-modal-controls"
             aria-label="Previous image"
           >
             <ChevronLeft size={32} />
           </button>
 
-          {/* Main image display */}
+          {/* Main image display - takes full height */}
           <div
-            className="relative w-full h-[calc(100vh-100px)] flex items-center justify-center px-4"
+            className="relative w-full h-full flex items-center justify-center px-4 z-modal-content"
             onClick={(e) => e.stopPropagation()}
           >
             <Image
@@ -168,13 +168,13 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
           {/* Next button */}
           <button
             onClick={handleNextImage}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-[10000]"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-modal-controls"
             aria-label="Next image"
           >
             <ChevronRight size={32} />
           </button>
 
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6 flex flex-col gap-4 z-[10000]">
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6 flex flex-col gap-4 z-modal-controls">
             <div className="text-white text-center text-sm">
               {currentImageIndex + 1} / {displayImages.length}
             </div>
