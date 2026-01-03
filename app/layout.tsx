@@ -38,7 +38,7 @@ async function LayoutContent({ children }: Readonly<{ children: React.ReactNode 
   const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
 
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body className={`font-sans antialiased`}>
         <Navbar brandLogoUrl={brandLogoUrl} />
         {children}
