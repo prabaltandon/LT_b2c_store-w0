@@ -43,6 +43,18 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
     }
   }, [displayedCount, displayImages])
 
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.style.overflow = "hidden"
+    } else {
+      document.body.style.overflow = "unset"
+    }
+
+    return () => {
+      document.body.style.overflow = "unset"
+    }
+  }, [isModalOpen])
+
   const handlePrevImage = () => {
     setCurrentImageIndex((prev) => (prev === 0 ? displayImages.length - 1 : prev - 1))
   }
@@ -85,7 +97,7 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 bg-black z-50 flex items-center justify-center">
           <button
             onClick={() => setIsModalOpen(false)}
             className="absolute top-4 right-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
