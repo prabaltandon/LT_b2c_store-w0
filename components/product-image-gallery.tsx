@@ -97,7 +97,7 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black z-50 flex items-center justify-center">
+        <div className="fixed inset-0 bg-black z-[9999] flex items-center justify-center">
           <button
             onClick={() => setIsModalOpen(false)}
             className="absolute top-4 right-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
