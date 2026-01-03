@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import { getOptimizedImageUrl } from "@/lib/image-utils"
+import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types"
 
 interface ProductImageGalleryProps {
@@ -14,6 +15,8 @@ interface ProductImageGalleryProps {
 export function ProductImageGallery({ images, fallbackImage, productName }: ProductImageGalleryProps) {
   const [displayedCount, setDisplayedCount] = useState(4) // Initially show 2x2 grid (4 images)
   const [hasObserver, setHasObserver] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
   const displayImages = images && images.length > 0 ? images : []
   const visibleImages = displayImages.slice(0, displayedCount)
@@ -40,27 +43,90 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
     }
   }, [displayedCount, displayImages])
 
+  const handlePrevImage = () => {
+    setCurrentImageIndex((prev) => (prev === 0 ? displayImages.length - 1 : prev - 1))
+  }
+
+  const handleNextImage = () => {
+    setCurrentImageIndex((prev) => (prev === displayImages.length - 1 ? 0 : prev + 1))
+  }
+
+  const handleImageClick = (index: number) => {
+    setCurrentImageIndex(index)
+    setIsModalOpen(true)
+  }
+
   return (
-    <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3 md:gap-4">
-        {visibleImages.map((image, index) => {
-          const imageUrl = getOptimizedImageUrl(image, fallbackImage, 400, 500)
-          return (
-            <div key={index} className="relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg">
-              <Image
-                src={imageUrl || "/placeholder.svg"}
-                alt={`${productName} - Image ${index + 1}`}
-                fill
-                className="object-cover"
-                loading={index < 2 ? "eager" : "lazy"}
-              />
-            </div>
-          )
-        })}
+    <>
+      <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-2 gap-3 md:gap-4">
+          {visibleImages.map((image, index) => {
+            const imageUrl = getOptimizedImageUrl(image, fallbackImage, 400, 500)
+            return (
+              <div
+                key={index}
+                className="relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg cursor-pointer"
+                onClick={() => handleImageClick(index)}
+              >
+                <Image
+                  src={imageUrl || "/placeholder.svg"}
+                  alt={`${productName} - Image ${index + 1}`}
+                  fill
+                  className="object-cover transition-transform duration-300 hover:scale-110"
+                  loading={index < 2 ? "eager" : "lazy"}
+                />
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Sentinel element for lazy loading trigger */}
+        {displayedCount < displayImages.length && <div id="gallery-sentinel" className="h-1" />}
       </div>
 
-      {/* Sentinel element for lazy loading trigger */}
-      {displayedCount < displayImages.length && <div id="gallery-sentinel" className="h-1" />}
-    </div>
+      {isModalOpen && (
+        <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center">
+          <button
+            onClick={() => setIsModalOpen(false)}
+            className="absolute top-4 right-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
+            aria-label="Close modal"
+          >
+            <X size={24} />
+          </button>
+
+          <button
+            onClick={handlePrevImage}
+            className="absolute left-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
+            aria-label="Previous image"
+          >
+            <ChevronLeft size={32} />
+          </button>
+
+          <div className="relative w-full h-full max-w-4xl max-h-[90vh]">
+            <Image
+              src={
+                getOptimizedImageUrl(displayImages[currentImageIndex], fallbackImage, 800, 1000) || "/placeholder.svg"
+              }
+              alt={`${productName} - Image ${currentImageIndex + 1}`}
+              fill
+              className="object-contain"
+            />
+          </div>
+
+          <button
+            onClick={handleNextImage}
+            className="absolute right-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
+            aria-label="Next image"
+          >
+            <ChevronRight size={32} />
+          </button>
+
+          {/* Image counter */}
+          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white bg-black/50 px-4 py-2 rounded-full">
+            {currentImageIndex + 1} / {displayImages.length}
+          </div>
+        </div>
+      )}
+    </>
   )
 }
