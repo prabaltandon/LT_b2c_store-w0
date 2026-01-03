@@ -4,7 +4,6 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
 import { ContactModal } from "@/components/contact-modal"
-import { SocialMediaLinks } from "@/components/social-media-links"
 
 export function Footer() {
   const [contactOpen, setContactOpen] = useState(false)
@@ -18,7 +17,6 @@ export function Footer() {
             <p className="text-primary-foreground/60 text-sm leading-relaxed max-w-xs">
               Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
             </p>
-            <SocialMediaLinks variant="light" />
           </div>
           <div className="space-y-6">
             <h4 className="text-sm font-medium uppercase tracking-widest">Sitemap</h4>
