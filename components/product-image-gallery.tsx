@@ -126,7 +126,7 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
 
       {isModalOpen && (
         <div
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[9999] flex items-center justify-center overflow-hidden"
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[9999] overflow-hidden"
           onClick={handleBackdropClick}
         >
           {/* Close button */}
@@ -144,7 +144,7 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
           {/* Previous button */}
           <button
             onClick={handlePrevImage}
-            className="absolute left-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-[10000]"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-[10000]"
             aria-label="Previous image"
           >
             <ChevronLeft size={32} />
@@ -152,56 +152,55 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
 
           {/* Main image display */}
           <div
-            className="relative w-full h-full flex items-center justify-center px-4"
+            className="relative w-full h-[calc(100vh-100px)] flex items-center justify-center px-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative w-full max-w-4xl max-h-[90vh]">
-              <Image
-                src={
-                  getOptimizedImageUrl(displayImages[currentImageIndex], fallbackImage, 800, 1000) || "/placeholder.svg"
-                }
-                alt={`${productName} - Image ${currentImageIndex + 1}`}
-                fill
-                className="object-contain"
-              />
-            </div>
+            <Image
+              src={
+                getOptimizedImageUrl(displayImages[currentImageIndex], fallbackImage, 1200, 1400) || "/placeholder.svg"
+              }
+              alt={`${productName} - Image ${currentImageIndex + 1}`}
+              fill
+              className="object-contain"
+            />
           </div>
 
           {/* Next button */}
           <button
             onClick={handleNextImage}
-            className="absolute right-4 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-[10000]"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-[10000]"
             aria-label="Next image"
           >
             <ChevronRight size={32} />
           </button>
 
-          {/* Image counter */}
-          <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 text-white bg-black/50 px-4 py-2 rounded-full z-[10000]">
-            {currentImageIndex + 1} / {displayImages.length}
-          </div>
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6 flex flex-col gap-4 z-[10000]">
+            <div className="text-white text-center text-sm">
+              {currentImageIndex + 1} / {displayImages.length}
+            </div>
 
-          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 px-4 z-[10000] max-w-full overflow-x-auto">
-            {displayImages.map((image, index) => {
-              const thumbUrl = getOptimizedImageUrl(image, fallbackImage, 80, 100)
-              return (
-                <button
-                  key={index}
-                  onClick={(e) => handleThumbnailClick(e, index)}
-                  className={`relative w-16 h-20 rounded-md overflow-hidden flex-shrink-0 transition-all ${
-                    currentImageIndex === index ? "ring-2 ring-white opacity-100" : "opacity-60 hover:opacity-100"
-                  }`}
-                  aria-label={`View image ${index + 1}`}
-                >
-                  <Image
-                    src={thumbUrl || "/placeholder.svg"}
-                    alt={`Thumbnail ${index + 1}`}
-                    fill
-                    className="object-cover"
-                  />
-                </button>
-              )
-            })}
+            <div className="flex gap-2 justify-center overflow-x-auto px-2">
+              {displayImages.map((image, index) => {
+                const thumbUrl = getOptimizedImageUrl(image, fallbackImage, 80, 100)
+                return (
+                  <button
+                    key={index}
+                    onClick={(e) => handleThumbnailClick(e, index)}
+                    className={`relative w-16 h-20 rounded-md overflow-hidden flex-shrink-0 transition-all ${
+                      currentImageIndex === index ? "ring-2 ring-white opacity-100" : "opacity-60 hover:opacity-100"
+                    }`}
+                    aria-label={`View image ${index + 1}`}
+                  >
+                    <Image
+                      src={thumbUrl || "/placeholder.svg"}
+                      alt={`Thumbnail ${index + 1}`}
+                      fill
+                      className="object-cover"
+                    />
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </div>
       )}
