@@ -126,7 +126,7 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
 
       {isModalOpen && (
         <div
-          className="fixed inset-0 w-screen h-screen bg-black/80 backdrop-blur-sm z-modal-overlay overflow-hidden flex flex-col items-center justify-center pointer-events-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[40vw] md:h-[80vh] md:rounded-lg"
+          className="fixed inset-0 w-screen h-screen bg-black/80 backdrop-blur-sm z-70 overflow-hidden flex flex-col items-center justify-center pointer-events-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[40vw] md:h-[80vh] md:rounded-lg"
           onClick={handleBackdropClick}
         >
           {/* Close button */}
