@@ -1,0 +1,115 @@
+"use client"
+
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { useState } from "react"
+import { ContactModal } from "@/components/contact-modal"
+
+export function Footer() {
+  const [contactOpen, setContactOpen] = useState(false)
+
+  return (
+    <>
+      <footer className="bg-primary text-primary-foreground py-16 md:py-20">
+        <div className="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
+          <div className="space-y-6">
+            <h3 className="text-2xl font-serif tracking-tighter">Lagorithreads</h3>
+            <p className="text-primary-foreground/60 text-sm leading-relaxed max-w-xs">
+              Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
+            </p>
+          </div>
+          <div className="space-y-6">
+            <h4 className="text-sm font-medium uppercase tracking-widest">Sitemap</h4>
+            <ul className="space-y-4 text-sm text-primary-foreground/60">
+              <li>
+                <Link href="/" className="hover:text-primary-foreground transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop/new" className="hover:text-primary-foreground transition-colors">
+                  New Arrivals
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop/women" className="hover:text-primary-foreground transition-colors">
+                  Women
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop/men" className="hover:text-primary-foreground transition-colors">
+                  Men
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop/kids" className="hover:text-primary-foreground transition-colors">
+                  Kids
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop/featured" className="hover:text-primary-foreground transition-colors">
+                  Featured
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="space-y-6">
+            <h4 className="text-sm font-medium uppercase tracking-widest">Help</h4>
+            <ul className="space-y-4 text-sm text-primary-foreground/60">
+              <li>
+                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                  Order Tracking
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                  Returns & Exchanges
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-primary-foreground transition-colors">
+                  Size Guide
+                </Link>
+              </li>
+              <li>
+                <button
+                  onClick={() => setContactOpen(true)}
+                  className="hover:text-primary-foreground transition-colors text-left"
+                >
+                  Contact Us
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div className="space-y-6">
+            <h4 className="text-sm font-medium uppercase tracking-widest">Join Us</h4>
+            <p className="text-sm text-primary-foreground/60">Subscribe for early access and sustainability updates.</p>
+            <div className="flex gap-2">
+              <input
+                type="email"
+                placeholder="Email address"
+                className="bg-transparent border-b border-primary-foreground/30 py-2 text-sm focus:border-primary-foreground outline-none flex-grow"
+              />
+              <Button variant="ghost" size="sm" className="hover:bg-primary-foreground/10">
+                Sign Up
+              </Button>
+            </div>
+          </div>
+        </div>
+        <div className="container mx-auto px-4 mt-20 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-[0.2em] text-primary-foreground/40">
+          <p>© 2025 Lagorithreads. All rights reserved.</p>
+          <div className="flex gap-8">
+            <Link href="#" className="hover:text-primary-foreground/60">
+              Privacy Policy
+            </Link>
+            <Link href="#" className="hover:text-primary-foreground/60">
+              Terms of Service
+            </Link>
+          </div>
+        </div>
+      </footer>
+
+      <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
+    </>
+  )
+}
