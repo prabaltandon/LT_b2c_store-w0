@@ -7,6 +7,7 @@ import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react"
 import type { SanityProduct } from "@/lib/sanity-queries"
+import { Footer } from "@/components/footer"
 
 export default function KidsClientPage() {
   const [products, setProducts] = useState<SanityProduct[]>([])
@@ -215,6 +216,9 @@ export default function KidsClientPage() {
           </div>
         </div>
       </div>
+
+      {/* Footer */}
+      <Footer />
     </div>
   )
 }
