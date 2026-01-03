@@ -122,3 +122,47 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Added Z-Index Stacking Context Documentation and CSS Variables */
+/* 
+ * Z-INDEX STACKING CONTEXT HIERARCHY:
+ * Layer 0: Body (background, no z-index needed)
+ * Layer 10: Sticky/Fixed Elements (navbar, breadcrumbs)
+ * Layer 20: Dropdowns & Popovers (navigation menus, tooltips)
+ * Layer 30: Mobile Menu Backdrop
+ * Layer 40: Mobile Menu Content
+ * Layer 50: Modal/Dialog Overlay (backdrop)
+ * Layer 60: Modal Content (images, text inside modal)
+ * Layer 70: Modal Controls (close button, navigation arrows)
+ */
+
+@layer utilities {
+  /* Z-Index Scale */
+  .z-navbar {
+    @apply z-10;
+  }
+
+  .z-dropdown {
+    @apply z-20;
+  }
+
+  .z-mobile-menu-backdrop {
+    @apply z-30;
+  }
+
+  .z-mobile-menu {
+    @apply z-40;
+  }
+
+  .z-modal-overlay {
+    @apply z-50;
+  }
+
+  .z-modal-content {
+    @apply z-60;
+  }
+
+  .z-modal-controls {
+    @apply z-70;
+  }
+}
