@@ -76,9 +76,9 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
       {/* Mobile menu drawer */}
       {/* Mobile menu drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-mobile-menu-backdrop lg:hidden">
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
-          <div className="absolute top-16 left-0 right-0 bg-background border-b border-border shadow-lg">
+          <div className="absolute top-16 left-0 right-0 bg-background border-b border-border shadow-lg z-mobile-menu">
             <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
               <Link
                 href="/shop/women"
