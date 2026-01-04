@@ -87,6 +87,15 @@ export default function ClientHomePage() {
                 Shop Men
               </Button>
             </Link>
+            <Link href="/shop/kids">
+              <Button
+                size="lg"
+                variant="outline"
+                className="rounded-full px-8 h-12 w-full sm:w-auto bg-background/50 backdrop-blur"
+              >
+                Shop Kids
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
