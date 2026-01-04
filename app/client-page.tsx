@@ -90,8 +90,7 @@ export default function ClientHomePage() {
             <Link href="/shop/kids">
               <Button
                 size="lg"
-                variant="outline"
-                className="rounded-full px-8 h-12 w-full sm:w-auto bg-background/50 backdrop-blur"
+                className="rounded-full px-8 h-12 w-full sm:w-auto bg-primary text-primary-foreground hover:opacity-90"
               >
                 Shop Kids
               </Button>
