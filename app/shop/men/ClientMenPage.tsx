@@ -1,48 +1,27 @@
 "use client"
 
-import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
-import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
-import { ChevronDown, SlidersHorizontal, X } from "lucide-react"
-import type { SanityProduct } from "@/lib/sanity-queries"
+import { ChevronDown, SlidersHorizontal } from "lucide-react"
+import { useProductFilters } from "@/hooks/useProductFilters"
+import { DesktopFilterSidebar } from "@/components/ProductFilters/DesktopFilterSidebar"
+import { MobileFilterDrawer } from "@/components/ProductFilters/MobileFilterDrawer"
+import { ProductGrid } from "@/components/ProductFilters/ProductGrid"
 import { Footer } from "@/components/footer"
 
 export default function ClientMenPage() {
-  const [products, setProducts] = useState<SanityProduct[]>([])
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([])
-  const [categories, setCategories] = useState<string[]>([])
-  const [colors, setColors] = useState<string[]>([])
-  const [selectedColors, setSelectedColors] = useState<string[]>([])
-
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const response = await fetch("/api/products?gender=men")
-        if (!response.ok) throw new Error("Failed to fetch products")
-        const { products: menProducts, filterOptions } = await response.json()
-        setProducts(menProducts)
-        setCategories(filterOptions.categories)
-        setColors(filterOptions.colors)
-      } catch (error) {
-        console.error("[v0] Error fetching products:", error)
-        setProducts([])
-      }
-    }
-    fetchProducts()
-  }, [])
-
-  const toggleCategory = (category: string) => {
-    setSelectedCategories((prev) =>
-      prev.includes(category) ? prev.filter((c) => c !== category) : [...prev, category],
-    )
-  }
-
-  const toggleColor = (color: string) => {
-    setSelectedColors((prev) => (prev.includes(color) ? prev.filter((c) => c !== color) : [...prev, color]))
-  }
+  const {
+    products,
+    mobileFiltersOpen,
+    setMobileFiltersOpen,
+    selectedCategories,
+    categories,
+    colors,
+    selectedColors,
+    toggleCategory,
+    toggleColor,
+  } = useProductFilters("men")
 
   return (
     <div className="min-h-screen bg-background">
@@ -90,130 +69,27 @@ export default function ClientMenPage() {
         </div>
 
         <div className="grid lg:grid-cols-[240px_1fr] xl:grid-cols-[280px_1fr] gap-8 lg:gap-12">
-          {/* Desktop Filters Sidebar */}
-          <aside className="hidden lg:block space-y-8 sticky top-24 self-start">
-            {/* Categories */}
-            <div className="space-y-4">
-              <h3 className="text-sm font-medium uppercase tracking-wider">Category</h3>
-              <div className="space-y-3">
-                {categories.map((category) => (
-                  <label key={category} className="flex items-center gap-3 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      checked={selectedCategories.includes(category)}
-                      onChange={() => toggleCategory(category)}
-                      className="w-4 h-4 rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
-                    />
-                    <span className="text-sm group-hover:text-foreground transition-colors">{category}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
+          <DesktopFilterSidebar
+            categories={categories}
+            colors={colors}
+            selectedCategories={selectedCategories}
+            selectedColors={selectedColors}
+            onCategoryToggle={toggleCategory}
+            onColorToggle={toggleColor}
+          />
 
-            {/* Colors */}
-            <div className="space-y-4">
-              <h3 className="text-sm font-medium uppercase tracking-wider">Color</h3>
-              <div className="space-y-3">
-                {colors.map((colorHex) => (
-                  <label key={colorHex} className="flex items-center gap-3 cursor-pointer group">
-                    <div
-                      className="w-6 h-6 rounded-full border-2 border-border"
-                      style={{ backgroundColor: colorHex }}
-                    />
-                    <span className="text-sm group-hover:text-foreground transition-colors">{colorHex}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-          </aside>
+          <MobileFilterDrawer
+            isOpen={mobileFiltersOpen}
+            onClose={() => setMobileFiltersOpen(false)}
+            categories={categories}
+            colors={colors}
+            selectedCategories={selectedCategories}
+            selectedColors={selectedColors}
+            onCategoryToggle={toggleCategory}
+            onColorToggle={toggleColor}
+          />
 
-          {/* Mobile Filters */}
-          {mobileFiltersOpen && (
-            <div className="fixed inset-0 z-50 lg:hidden">
-              <div className="absolute inset-0 bg-black/50" onClick={() => setMobileFiltersOpen(false)} />
-              <div className="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-background shadow-xl overflow-y-auto">
-                <div className="sticky top-0 bg-background border-b border-border px-4 py-4 flex items-center justify-between">
-                  <h2 className="text-lg font-medium">Filters</h2>
-                  <button onClick={() => setMobileFiltersOpen(false)} className="p-2">
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-                <div className="p-4 space-y-8">
-                  {/* Categories */}
-                  <div className="space-y-4">
-                    <h3 className="text-sm font-medium uppercase tracking-wider">Category</h3>
-                    <div className="space-y-3">
-                      {categories.map((category) => (
-                        <label key={category} className="flex items-center gap-3 cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={selectedCategories.includes(category)}
-                            onChange={() => toggleCategory(category)}
-                            className="w-4 h-4 rounded border-border text-primary focus:ring-primary"
-                          />
-                          <span className="text-sm">{category}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Colors */}
-                  <div className="space-y-4">
-                    <h3 className="text-sm font-medium uppercase tracking-wider">Color</h3>
-                    <div className="space-y-3">
-                      {colors.map((colorHex) => (
-                        <label key={colorHex} className="flex items-center gap-3 cursor-pointer">
-                          <div
-                            className="w-6 h-6 rounded-full border-2 border-border"
-                            style={{ backgroundColor: colorHex }}
-                          />
-                          <span className="text-sm">{colorHex}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div className="sticky bottom-0 bg-background border-t border-border p-4">
-                  <Button className="w-full" onClick={() => setMobileFiltersOpen(false)}>
-                    Apply Filters
-                  </Button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Product Grid */}
-          <div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-6 gap-y-10 md:gap-y-12">
-              {products.length > 0 ? (
-                products.map((product) => (
-                  <ProductCard
-                    key={product._id}
-                    name={product.name}
-                    price={`₹${product.price}`}
-                    category={product.category}
-                    sanityImage={product.image}
-                    fallbackImage={product.fallbackImage}
-                    slug={product.slug}
-                    gender="men"
-                  />
-                ))
-              ) : (
-                <div className="col-span-full text-center py-12">
-                  <p className="text-muted-foreground">No products available yet.</p>
-                </div>
-              )}
-            </div>
-
-            {/* Load More */}
-            {products.length > 0 && (
-              <div className="mt-12 md:mt-16 text-center">
-                <Button variant="outline" size="lg" className="rounded-full px-8 bg-transparent">
-                  Load More Products
-                </Button>
-              </div>
-            )}
-          </div>
+          <ProductGrid products={products} gender="men" />
         </div>
       </div>
 
