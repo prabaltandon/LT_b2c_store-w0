@@ -12,8 +12,6 @@ interface MobileFilterDrawerProps {
   selectedColors: string[]
   onCategoryToggle: (category: string) => void
   onColorToggle: (color: string) => void
-  onApplyFilters: () => void
-  onClearFilters: () => void
 }
 
 export function MobileFilterDrawer({
@@ -25,15 +23,8 @@ export function MobileFilterDrawer({
   selectedColors,
   onCategoryToggle,
   onColorToggle,
-  onApplyFilters,
-  onClearFilters,
 }: MobileFilterDrawerProps) {
   if (!isOpen) return null
-
-  const handleApply = () => {
-    onApplyFilters()
-    onClose()
-  }
 
   return (
     <div className="fixed inset-0 z-50 lg:hidden">
@@ -70,12 +61,6 @@ export function MobileFilterDrawer({
             <div className="space-y-3">
               {colors.map((colorHex) => (
                 <label key={colorHex} className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={selectedColors.includes(colorHex)}
-                    onChange={() => onColorToggle(colorHex)}
-                    className="w-4 h-4 rounded border-border text-primary focus:ring-primary"
-                  />
                   <div className="w-6 h-6 rounded-full border-2 border-border" style={{ backgroundColor: colorHex }} />
                   <span className="text-sm">{colorHex}</span>
                 </label>
@@ -83,16 +68,9 @@ export function MobileFilterDrawer({
             </div>
           </div>
         </div>
-        <div className="sticky bottom-0 bg-background border-t border-border p-4 space-y-2">
-          <Button className="w-full transition-all active:scale-95 active:bg-primary/80" onClick={handleApply}>
+        <div className="sticky bottom-0 bg-background border-t border-border p-4">
+          <Button className="w-full" onClick={onClose}>
             Apply Filters
-          </Button>
-          <Button
-            variant="outline"
-            className="w-full bg-transparent transition-all active:scale-95 active:bg-muted"
-            onClick={onClearFilters}
-          >
-            Clear Filters
           </Button>
         </div>
       </div>
