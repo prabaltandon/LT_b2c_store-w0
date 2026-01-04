@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { ProductImageGallery } from "@/components/product-image-gallery"
 import { getProductBySlug } from "@/lib/sanity-queries"
 import { ArrowLeft, Check, ExternalLink } from "lucide-react"
+import { ProductShareButtons } from "@/components/product-share-buttons"
 
 interface ProductPageProps {
   params: Promise<{
@@ -19,6 +20,8 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
   if (!product) {
     notFound()
   }
+
+  const productUrl = `${process.env.NEXT_PUBLIC_APP_URL || "https://lagorithreads.com"}/shop/women/${productSlug}`
 
   return (
     <div className="min-h-screen bg-background">
@@ -109,6 +112,8 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                   Shop on Amazon
                 </Button>
               )}
+
+              <ProductShareButtons productName={product.name} productUrl={productUrl} />
 
               {/* Additional Info */}
               <div className="pt-6 border-t border-border space-y-3 text-sm text-muted-foreground">
