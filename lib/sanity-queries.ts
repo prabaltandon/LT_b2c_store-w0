@@ -116,9 +116,22 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
       color,
       category,
       image,
-      images,
+      images[] {
+        asset-> {
+          _id,
+          url
+        }
+      },
       fallbackImage,
-      description,
+      description[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
       materials,
       gender,
       featured,
@@ -179,9 +192,22 @@ export async function getProductBySlug(slug: string): Promise<SanityProduct | nu
       color,
       category,
       image,
-      images,
+      images[] {
+        asset-> {
+          _id,
+          url
+        }
+      },
       fallbackImage,
-      description,
+      description[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
       materials,
       gender,
       featured,
@@ -194,6 +220,7 @@ export async function getProductBySlug(slug: string): Promise<SanityProduct | nu
       type: "product",
       slug,
     })
+    console.log("[v0] Product data fetched:", data?.name, "Description:", data?.description)
     return data
   } catch (error) {
     console.error(`Error fetching product with slug ${slug}:`, error)
