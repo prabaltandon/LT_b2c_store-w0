@@ -78,10 +78,14 @@ export function MobileFilterDrawer({
           </div>
         </div>
         <div className="sticky bottom-0 bg-background border-t border-border p-4 space-y-2">
-          <Button className="w-full" onClick={handleApply}>
+          <Button className="w-full transition-all active:scale-95 active:bg-primary/80" onClick={handleApply}>
             Apply Filters
           </Button>
-          <Button variant="outline" className="w-full bg-transparent" onClick={onClearFilters}>
+          <Button
+            variant="outline"
+            className="w-full bg-transparent transition-all active:scale-95 active:bg-muted"
+            onClick={onClearFilters}
+          >
             Clear Filters
           </Button>
         </div>
