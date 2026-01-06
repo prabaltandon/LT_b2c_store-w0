@@ -42,7 +42,20 @@ interface PortableTextDescriptionProps {
 }
 
 export function PortableTextDescription({ value }: PortableTextDescriptionProps) {
-  if (!value || !Array.isArray(value)) {
+  console.log("[v0] PortableTextDescription received value:", value)
+
+  if (!value) {
+    console.log("[v0] No description value provided")
+    return null
+  }
+
+  if (!Array.isArray(value)) {
+    console.log("[v0] Description is not an array:", typeof value)
+    return null
+  }
+
+  if (value.length === 0) {
+    console.log("[v0] Description array is empty")
     return null
   }
 
