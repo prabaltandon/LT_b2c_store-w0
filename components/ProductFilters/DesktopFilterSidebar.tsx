@@ -49,6 +49,12 @@ export function DesktopFilterSidebar({
         <div className="space-y-3">
           {colors.map((colorHex) => (
             <label key={colorHex} className="flex items-center gap-3 cursor-pointer group">
+              <input
+                type="checkbox"
+                checked={selectedColors.includes(colorHex)}
+                onChange={() => onColorToggle(colorHex)}
+                className="w-4 h-4 rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
+              />
               <div className="w-6 h-6 rounded-full border-2 border-border" style={{ backgroundColor: colorHex }} />
               <span className="text-sm group-hover:text-foreground transition-colors">{colorHex}</span>
             </label>
