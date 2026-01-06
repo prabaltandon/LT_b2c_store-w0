@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import type { SanityProduct } from "@/lib/sanity-queries"
 
 interface FilterOptions {
@@ -67,8 +67,32 @@ export function useProductFilters(gender?: string) {
     setPendingColors([])
   }
 
+  const filteredProducts = useMemo(() => {
+    let filtered = [...products]
+
+    // Apply category filter
+    if (selectedCategories.length > 0) {
+      filtered = filtered.filter((product) => selectedCategories.includes(product.category))
+    }
+
+    // Apply color filter
+    if (selectedColors.length > 0) {
+      filtered = filtered.filter((product) => selectedColors.includes(product.color))
+    }
+
+    console.log("[v0] Filtered products:", {
+      total: products.length,
+      filtered: filtered.length,
+      selectedCategories,
+      selectedColors,
+    })
+
+    return filtered
+  }, [products, selectedCategories, selectedColors])
+
   return {
-    products,
+    products: filteredProducts, // Return filtered products instead of all products
+    allProducts: products, // Also expose all products for reference if needed
     mobileFiltersOpen,
     setMobileFiltersOpen,
     selectedCategories,
