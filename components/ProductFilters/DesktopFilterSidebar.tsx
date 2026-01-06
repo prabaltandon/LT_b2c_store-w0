@@ -1,5 +1,7 @@
 "use client"
 
+import { Button } from "@/components/ui/button"
+
 interface DesktopFilterSidebarProps {
   categories: string[]
   colors: string[]
@@ -7,6 +9,8 @@ interface DesktopFilterSidebarProps {
   selectedColors: string[]
   onCategoryToggle: (category: string) => void
   onColorToggle: (color: string) => void
+  onApplyFilters: () => void
+  onClearFilters: () => void
 }
 
 export function DesktopFilterSidebar({
@@ -16,6 +20,8 @@ export function DesktopFilterSidebar({
   selectedColors,
   onCategoryToggle,
   onColorToggle,
+  onApplyFilters,
+  onClearFilters,
 }: DesktopFilterSidebarProps) {
   return (
     <aside className="hidden lg:block space-y-8 sticky top-24 self-start">
@@ -48,6 +54,15 @@ export function DesktopFilterSidebar({
             </label>
           ))}
         </div>
+      </div>
+
+      <div className="space-y-3 pt-4 border-t border-border">
+        <Button onClick={onApplyFilters} className="w-full">
+          Apply Filters
+        </Button>
+        <Button onClick={onClearFilters} variant="outline" className="w-full bg-transparent">
+          Clear Filters
+        </Button>
       </div>
     </aside>
   )

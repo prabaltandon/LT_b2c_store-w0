@@ -12,6 +12,8 @@ interface MobileFilterDrawerProps {
   selectedColors: string[]
   onCategoryToggle: (category: string) => void
   onColorToggle: (color: string) => void
+  onApplyFilters: () => void
+  onClearFilters: () => void
 }
 
 export function MobileFilterDrawer({
@@ -23,8 +25,15 @@ export function MobileFilterDrawer({
   selectedColors,
   onCategoryToggle,
   onColorToggle,
+  onApplyFilters,
+  onClearFilters,
 }: MobileFilterDrawerProps) {
   if (!isOpen) return null
+
+  const handleApply = () => {
+    onApplyFilters()
+    onClose()
+  }
 
   return (
     <div className="fixed inset-0 z-50 lg:hidden">
@@ -68,9 +77,12 @@ export function MobileFilterDrawer({
             </div>
           </div>
         </div>
-        <div className="sticky bottom-0 bg-background border-t border-border p-4">
-          <Button className="w-full" onClick={onClose}>
+        <div className="sticky bottom-0 bg-background border-t border-border p-4 space-y-2">
+          <Button className="w-full" onClick={handleApply}>
             Apply Filters
+          </Button>
+          <Button variant="outline" className="w-full bg-transparent" onClick={onClearFilters}>
+            Clear Filters
           </Button>
         </div>
       </div>

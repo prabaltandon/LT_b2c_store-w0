@@ -15,12 +15,14 @@ export default function KidsClientPage() {
     products,
     mobileFiltersOpen,
     setMobileFiltersOpen,
-    selectedCategories,
+    pendingCategories,
     categories,
     colors,
-    selectedColors,
+    pendingColors,
     toggleCategory,
     toggleColor,
+    applyFilters,
+    resetFilters,
   } = useProductFilters("kids")
 
   return (
@@ -72,10 +74,12 @@ export default function KidsClientPage() {
           <DesktopFilterSidebar
             categories={categories}
             colors={colors}
-            selectedCategories={selectedCategories}
-            selectedColors={selectedColors}
+            selectedCategories={pendingCategories}
+            selectedColors={pendingColors}
             onCategoryToggle={toggleCategory}
             onColorToggle={toggleColor}
+            onApplyFilters={applyFilters}
+            onClearFilters={resetFilters}
           />
 
           <MobileFilterDrawer
@@ -83,10 +87,12 @@ export default function KidsClientPage() {
             onClose={() => setMobileFiltersOpen(false)}
             categories={categories}
             colors={colors}
-            selectedCategories={selectedCategories}
-            selectedColors={selectedColors}
+            selectedCategories={pendingCategories}
+            selectedColors={pendingColors}
             onCategoryToggle={toggleCategory}
             onColorToggle={toggleColor}
+            onApplyFilters={applyFilters}
+            onClearFilters={resetFilters}
           />
 
           <ProductGrid products={products} gender="kids" />
