@@ -57,10 +57,14 @@ export function DesktopFilterSidebar({
       </div>
 
       <div className="space-y-3 pt-4 border-t border-border">
-        <Button onClick={onApplyFilters} className="w-full">
+        <Button onClick={onApplyFilters} className="w-full transition-all active:scale-95 active:bg-primary/80">
           Apply Filters
         </Button>
-        <Button onClick={onClearFilters} variant="outline" className="w-full bg-transparent">
+        <Button
+          onClick={onClearFilters}
+          variant="outline"
+          className="w-full bg-transparent transition-all active:scale-95 active:bg-muted"
+        >
           Clear Filters
         </Button>
       </div>
