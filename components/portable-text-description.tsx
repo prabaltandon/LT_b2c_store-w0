@@ -38,33 +38,14 @@ const components: PortableTextComponents = {
 }
 
 interface PortableTextDescriptionProps {
-  value: any[] | string
+  value: any[]
 }
 
 export function PortableTextDescription({ value }: PortableTextDescriptionProps) {
-  console.log("[v0] PortableTextDescription received value:", value, "Type:", typeof value)
-
-  if (!value) {
-    console.log("[v0] No description value provided")
-    return <p className="text-muted-foreground leading-relaxed">No description available.</p>
+  if (!value || !Array.isArray(value)) {
+    return null
   }
 
-  if (typeof value === "string") {
-    console.log("[v0] Description is plain text, rendering as paragraph")
-    return <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{value}</p>
-  }
-
-  if (!Array.isArray(value)) {
-    console.log("[v0] Description is not an array or string:", typeof value, value)
-    return <p className="text-muted-foreground leading-relaxed">Invalid description format.</p>
-  }
-
-  if (value.length === 0) {
-    console.log("[v0] Description array is empty")
-    return <p className="text-muted-foreground leading-relaxed">No description available.</p>
-  }
-
-  console.log("[v0] Rendering block content with", value.length, "blocks")
   return (
     <div className="prose prose-sm max-w-none">
       <PortableText value={value} components={components} />
