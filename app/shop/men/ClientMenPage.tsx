@@ -15,12 +15,14 @@ export default function ClientMenPage() {
     products,
     mobileFiltersOpen,
     setMobileFiltersOpen,
-    selectedCategories,
+    pendingCategories,
     categories,
     colors,
-    selectedColors,
+    pendingColors,
     toggleCategory,
     toggleColor,
+    applyFilters,
+    resetFilters,
   } = useProductFilters("men")
 
   return (
@@ -72,10 +74,12 @@ export default function ClientMenPage() {
           <DesktopFilterSidebar
             categories={categories}
             colors={colors}
-            selectedCategories={selectedCategories}
-            selectedColors={selectedColors}
+            selectedCategories={pendingCategories}
+            selectedColors={pendingColors}
             onCategoryToggle={toggleCategory}
             onColorToggle={toggleColor}
+            onApplyFilters={applyFilters}
+            onClearFilters={resetFilters}
           />
 
           <MobileFilterDrawer
@@ -83,10 +87,12 @@ export default function ClientMenPage() {
             onClose={() => setMobileFiltersOpen(false)}
             categories={categories}
             colors={colors}
-            selectedCategories={selectedCategories}
-            selectedColors={selectedColors}
+            selectedCategories={pendingCategories}
+            selectedColors={pendingColors}
             onCategoryToggle={toggleCategory}
             onColorToggle={toggleColor}
+            onApplyFilters={applyFilters}
+            onClearFilters={resetFilters}
           />
 
           <ProductGrid products={products} gender="men" />

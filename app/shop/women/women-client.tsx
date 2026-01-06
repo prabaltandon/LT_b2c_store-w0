@@ -15,12 +15,14 @@ export default function WomenClient() {
     products,
     mobileFiltersOpen,
     setMobileFiltersOpen,
-    selectedCategories,
+    pendingCategories,
     categories,
     colors,
-    selectedColors,
+    pendingColors,
     toggleCategory,
     toggleColor,
+    applyFilters,
+    resetFilters,
   } = useProductFilters("women")
 
   return (
@@ -72,10 +74,12 @@ export default function WomenClient() {
           <DesktopFilterSidebar
             categories={categories}
             colors={colors}
-            selectedCategories={selectedCategories}
-            selectedColors={selectedColors}
+            selectedCategories={pendingCategories}
+            selectedColors={pendingColors}
             onCategoryToggle={toggleCategory}
             onColorToggle={toggleColor}
+            onApplyFilters={applyFilters}
+            onClearFilters={resetFilters}
           />
 
           <MobileFilterDrawer
@@ -83,10 +87,12 @@ export default function WomenClient() {
             onClose={() => setMobileFiltersOpen(false)}
             categories={categories}
             colors={colors}
-            selectedCategories={selectedCategories}
-            selectedColors={selectedColors}
+            selectedCategories={pendingCategories}
+            selectedColors={pendingColors}
             onCategoryToggle={toggleCategory}
             onColorToggle={toggleColor}
+            onApplyFilters={applyFilters}
+            onClearFilters={resetFilters}
           />
 
           <ProductGrid products={products} gender="women" />
