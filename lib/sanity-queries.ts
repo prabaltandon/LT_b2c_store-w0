@@ -20,7 +20,7 @@ export interface SanityProduct {
     }
   }>
   fallbackImage?: string
-  description?: string
+  description?: any[] // Block content array
   materials?: string[]
   gender?: string
   featured?: boolean

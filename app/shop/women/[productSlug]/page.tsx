@@ -6,6 +6,7 @@ import { ProductImageGallery } from "@/components/product-image-gallery"
 import { getProductBySlug } from "@/lib/sanity-queries"
 import { ArrowLeft, Check, ExternalLink } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
+import { PortableTextDescription } from "@/components/portable-text-description"
 
 interface ProductPageProps {
   params: Promise<{
@@ -80,7 +81,7 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
               {product.description && (
                 <div>
                   <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Description</h2>
-                  <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{product.description}</p>
+                  <PortableTextDescription value={product.description} />
                 </div>
               )}
 
