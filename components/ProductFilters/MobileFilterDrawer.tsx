@@ -70,6 +70,12 @@ export function MobileFilterDrawer({
             <div className="space-y-3">
               {colors.map((colorHex) => (
                 <label key={colorHex} className="flex items-center gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={selectedColors.includes(colorHex)}
+                    onChange={() => onColorToggle(colorHex)}
+                    className="w-4 h-4 rounded border-border text-primary focus:ring-primary"
+                  />
                   <div className="w-6 h-6 rounded-full border-2 border-border" style={{ backgroundColor: colorHex }} />
                   <span className="text-sm">{colorHex}</span>
                 </label>
