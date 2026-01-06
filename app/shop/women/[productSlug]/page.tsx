@@ -81,7 +81,7 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
               {product.description && (
                 <div>
                   <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Description</h2>
-                  <p className="text-muted-foreground leading-relaxed">{product.description}</p>
+                  <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{product.description}</p>
                 </div>
               )}
 
