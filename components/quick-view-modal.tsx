@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { createPortal } from "react-dom"
 import { ProductImageGallery } from "@/components/product-image-gallery"
-import { X } from "lucide-react"
+import { X, Check } from "lucide-react"
 import type { SanityProduct } from "@/lib/sanity-queries"
 
 interface QuickViewModalProps {
@@ -52,30 +52,40 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
 
           {/* Product Details */}
           <div className="flex flex-col gap-4">
+            {/* Product Name - Main heading */}
             <div>
-              <h3 className="text-xs uppercase text-muted-foreground">Category</h3>
-              <p className="text-foreground font-medium">{product.category}</p>
+              <h1 className="text-2xl font-serif mb-2">{product.name}</h1>
+              <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3">{product.category}</p>
             </div>
 
-            <div>
-              <h3 className="text-xs uppercase text-muted-foreground">Product Name</h3>
-              <p className="text-lg font-bold text-foreground">{product.name}</p>
-            </div>
-
+            {/* Color with swatch */}
             {product.color && (
-              <div>
-                <h3 className="text-xs uppercase text-muted-foreground">Color</h3>
-                <p className="text-foreground">{product.color}</p>
+              <div className="flex items-center gap-3 mb-2">
+                <div
+                  className="w-6 h-6 rounded-full border-2 border-border"
+                  style={{ backgroundColor: product.color }}
+                  title={product.color}
+                />
+                <p className="text-sm text-muted-foreground">Color: {product.color}</p>
               </div>
             )}
 
+            {/* Materials */}
             {product.materials && product.materials.length > 0 && (
-              <div>
-                <h3 className="text-xs uppercase text-muted-foreground">Materials</h3>
-                <p className="text-sm text-foreground">{product.materials.join(", ")}</p>
+              <div className="mt-4">
+                <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Materials</h2>
+                <ul className="space-y-2">
+                  {product.materials.map((material) => (
+                    <li key={material} className="flex items-start gap-3 text-sm">
+                      <Check className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                      <span>{material}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 
+            {/* View Full Details Button */}
             <div className="mt-auto pt-4">
               <a
                 href={`/shop/${product.category?.toLowerCase()}/` + product.slug.current}
