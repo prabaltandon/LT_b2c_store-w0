@@ -50,18 +50,11 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
               className="p-2 hover:bg-secondary rounded-full transition-colors relative"
               aria-label="Shopping bag"
             >
-            <button
-              className="p-2 hover:bg-secondary rounded-full transition-colors relative"
-              aria-label="Shopping bag"
-            >
               <ShoppingBag className="w-5 h-5" />
               <span className="absolute top-1 right-1 w-4 h-4 bg-primary text-primary-foreground text-[10px] flex items-center justify-center rounded-full">
                 0
               </span>
             </button>
-            {/* Mobile menu button with toggle state */}
-            <button
-            {/* Mobile menu button with toggle state */}
             <button
               className="lg:hidden p-2 hover:bg-secondary rounded-full transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -74,7 +67,6 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
       </nav>
 
       {/* Mobile menu drawer */}
-      {/* Mobile menu drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-mobile-menu-backdrop lg:hidden">
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
@@ -82,15 +74,11 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
             <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
               <Link
                 href="/shop/women"
-              <Link
-                href="/shop/women"
                 className="text-lg font-medium hover:opacity-60 transition-opacity py-2"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Women
               </Link>
-              <Link
-                href="/shop/men"
               <Link
                 href="/shop/men"
                 className="text-lg font-medium hover:opacity-60 transition-opacity py-2"
@@ -115,15 +103,11 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
               <div className="border-t border-border pt-4 mt-2">
                 <Link
                   href="/sustainability"
-                <Link
-                  href="/sustainability"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors py-2 block"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Sustainability
                 </Link>
-                <Link
-                  href="/about"
                 <Link
                   href="/about"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors py-2 block"
