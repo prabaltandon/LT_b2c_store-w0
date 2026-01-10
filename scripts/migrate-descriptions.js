@@ -1,7 +1,7 @@
 import dotenv from "dotenv"
 import path from "path"
 import { fileURLToPath } from "url"
-import { createClient } from "next-sanity"
+import { createClient } from "@sanity/client"
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
