@@ -1,10 +1,19 @@
+import dotenv from "dotenv"
+import path from "path"
+import { fileURLToPath } from "url"
 import { createClient } from "next-sanity"
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
+// Load .env.local from project root
+dotenv.config({ path: path.resolve(__dirname, "../.env.local") })
 
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
   apiVersion: "2024-01-01",
-  token: process.env.SANITY_API_READ_TOKEN,
+  token: process.env.SANITY_API_WRITE_TOKEN,
   useCdn: false,
 })
 
