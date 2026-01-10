@@ -55,7 +55,12 @@ export function ProductCard({ product, gender = "kids" }: ProductCardProps) {
         </div>
       </Link>
 
-      <QuickViewModal product={product} isOpen={isQuickViewOpen} onClose={() => setIsQuickViewOpen(false)} />
+      <QuickViewModal
+        product={product}
+        isOpen={isQuickViewOpen}
+        onClose={() => setIsQuickViewOpen(false)}
+        gender={gender}
+      />
     </>
   )
 }

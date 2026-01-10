@@ -10,9 +10,10 @@ interface QuickViewModalProps {
   product: SanityProduct
   isOpen: boolean
   onClose: () => void
+  gender?: string
 }
 
-export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps) {
+export function QuickViewModal({ product, isOpen, onClose, gender = "kids" }: QuickViewModalProps) {
   const [mounted, setMounted] = useState(false)
 
   // Ensure component is mounted before rendering portal
@@ -88,7 +89,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
             {/* View Full Details Button */}
             <div className="mt-auto pt-4">
               <a
-                href={`/shop/${product.category?.toLowerCase()}/` + product.slug.current}
+                href={`/shop/${gender}/${product.slug.current}`}
                 className="inline-block px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
               >
                 View Full Details
