@@ -6,7 +6,7 @@ import { ProductImageGallery } from "@/components/product-image-gallery"
 import { getProductBySlug } from "@/lib/sanity-queries"
 import { ArrowLeft, Check, ExternalLink } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
-import { PortableTextDescription } from "@/components/portable-text-description"
+import { CollapsibleDescription } from "@/components/collapsible-description"
 
 interface ProductPageProps {
   params: Promise<{
@@ -77,13 +77,22 @@ export default async function MenProductPage({ params }: ProductPageProps) {
                 <p className="text-2xl font-medium text-muted-foreground">Check price on Amazon</p>
               </div>
 
-              {/* Description */}
-              {product.description && (
-                <div>
-                  <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Description</h2>
-                  <PortableTextDescription value={product.description} />
-                </div>
+              {/* Shop on Amazon Button */}
+              {product.amazonLink ? (
+                <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full">
+                  <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
+                    Shop on Amazon
+                    <ExternalLink className="w-4 h-4" />
+                  </Button>
+                </a>
+              ) : (
+                <Button size="lg" disabled className="w-full h-12 text-base" title="Amazon link not available">
+                  Shop on Amazon
+                </Button>
               )}
+
+              {/* Description */}
+              {product.description && <CollapsibleDescription value={product.description} />}
 
               {/* Materials */}
               {product.materials && product.materials.length > 0 && (
@@ -98,20 +107,6 @@ export default async function MenProductPage({ params }: ProductPageProps) {
                     ))}
                   </ul>
                 </div>
-              )}
-
-              {/* Shop on Amazon Button */}
-              {product.amazonLink ? (
-                <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full">
-                  <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
-                    Shop on Amazon
-                    <ExternalLink className="w-4 h-4" />
-                  </Button>
-                </a>
-              ) : (
-                <Button size="lg" disabled className="w-full h-12 text-base" title="Amazon link not available">
-                  Shop on Amazon
-                </Button>
               )}
 
               <ProductShareButtons productName={product.name} productUrl={productUrl} />
