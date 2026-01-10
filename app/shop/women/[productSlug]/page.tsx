@@ -64,7 +64,7 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
           <div>
             <div className="md:sticky md:top-20 space-y-8">
               <div>
-                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
+                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-4">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
                 <div className="flex items-center gap-3 mb-3">
                   <div
