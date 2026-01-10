@@ -24,6 +24,7 @@ export function ProductGrid({ products, gender }: ProductGridProps) {
               fallbackImage={product.fallbackImage}
               slug={product.slug}
               gender={gender}
+              product={product}
             />
           ))
         ) : (
