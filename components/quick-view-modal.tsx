@@ -66,11 +66,6 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
               </div>
             </div>
 
-            <div>
-              <p className="text-lg font-medium">Check price on Amazon</p>
-              <p className="text-2xl font-semibold mt-1">₹{product.price}</p>
-            </div>
-
             {/* Materials */}
             {product.materials && product.materials.length > 0 && (
               <div>
