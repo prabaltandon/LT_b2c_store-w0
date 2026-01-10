@@ -24,17 +24,16 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
 
   const modalContent = (
     <div
-      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-70 flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
         className="bg-background rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto relative"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 bg-white/20 hover:bg-white/30 text-white p-2 rounded-md transition-colors z-10"
+          className="absolute top-4 right-4 bg-muted hover:bg-muted/80 text-foreground p-2 rounded-md transition-colors z-90"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
@@ -51,7 +50,41 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
             />
           </div>
 
-          {/* Existing code goes here */}
+          {/* Product Details */}
+          <div className="flex flex-col gap-4">
+            <div>
+              <h3 className="text-xs uppercase text-muted-foreground">Category</h3>
+              <p className="text-foreground font-medium">{product.category}</p>
+            </div>
+
+            <div>
+              <h3 className="text-xs uppercase text-muted-foreground">Product Name</h3>
+              <p className="text-lg font-bold text-foreground">{product.name}</p>
+            </div>
+
+            {product.color && (
+              <div>
+                <h3 className="text-xs uppercase text-muted-foreground">Color</h3>
+                <p className="text-foreground">{product.color}</p>
+              </div>
+            )}
+
+            {product.materials && product.materials.length > 0 && (
+              <div>
+                <h3 className="text-xs uppercase text-muted-foreground">Materials</h3>
+                <p className="text-sm text-foreground">{product.materials.join(", ")}</p>
+              </div>
+            )}
+
+            <div className="mt-auto pt-4">
+              <a
+                href={`/shop/${product.category?.toLowerCase()}/` + product.slug.current}
+                className="inline-block px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
+              >
+                View Full Details
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
