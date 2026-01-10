@@ -1,4 +1,4 @@
-import dotenv from "dotenv"
+import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
 import { createClient } from "@sanity/client"
@@ -6,14 +6,30 @@ import { createClient } from "@sanity/client"
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-// Load .env.local from project root
-dotenv.config({ path: path.resolve(__dirname, "../.env.local") })
+function loadEnvFile() {
+  const envPath = path.resolve(__dirname, "../.env.local")
+  const envContent = fs.readFileSync(envPath, "utf-8")
+  const env = {}
+
+  envContent.split("\n").forEach((line) => {
+    const trimmed = line.trim()
+    if (!trimmed || trimmed.startsWith("#")) return
+
+    const [key, ...valueParts] = trimmed.split("=")
+    const value = valueParts.join("=").replace(/^["']|["']$/g, "")
+    env[key.trim()] = value
+  })
+
+  return env
+}
+
+const env = loadEnvFile()
 
 const client = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
+  projectId: env.NEXT_PUBLIC_SANITY_PROJECT_ID,
+  dataset: env.NEXT_PUBLIC_SANITY_DATASET,
   apiVersion: "2024-01-01",
-  token: process.env.SANITY_API_WRITE_TOKEN,
+  token: env.SANITY_API_WRITE_TOKEN,
   useCdn: false,
 })
 
