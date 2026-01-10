@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 import { ProductImageGallery } from "@/components/product-image-gallery"
 import { X, Check } from "lucide-react"
@@ -16,12 +16,11 @@ interface QuickViewModalProps {
 export function QuickViewModal({ product, isOpen, onClose, gender = "kids" }: QuickViewModalProps) {
   const [mounted, setMounted] = useState(false)
 
-  // Ensure component is mounted before rendering portal
-  if (typeof window !== "undefined" && !mounted) {
+  useEffect(() => {
     setMounted(true)
-  }
+  }, [])
 
-  if (!isOpen) return null
+  if (!mounted || !isOpen) return null
 
   const modalContent = (
     <div
@@ -101,5 +100,5 @@ export function QuickViewModal({ product, isOpen, onClose, gender = "kids" }: Qu
     </div>
   )
 
-  return mounted ? createPortal(modalContent, document.body) : null
+  return createPortal(modalContent, document.body)
 }
