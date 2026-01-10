@@ -5,7 +5,7 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react"
 // Custom components for rendering block content
 const components: PortableTextComponents = {
   block: {
-    normal: ({ children }) => <p className="text-muted-foreground leading-relaxed mb-4">{children}</p>,
+    normal: ({ children }) => <p className="text-sm text-muted-foreground leading-relaxed mb-4">{children}</p>,
     h1: ({ children }) => <h1 className="text-3xl font-bold mb-4">{children}</h1>,
     h2: ({ children }) => <h2 className="text-2xl font-bold mb-3">{children}</h2>,
     h3: ({ children }) => <h3 className="text-xl font-semibold mb-2">{children}</h3>,
@@ -15,10 +15,10 @@ const components: PortableTextComponents = {
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="list-disc list-inside space-y-2 mb-4 text-muted-foreground">{children}</ul>
+      <ul className="list-disc list-inside space-y-2 mb-4 text-sm text-muted-foreground">{children}</ul>
     ),
     number: ({ children }) => (
-      <ol className="list-decimal list-inside space-y-2 mb-4 text-muted-foreground">{children}</ol>
+      <ol className="list-decimal list-inside space-y-2 mb-4 text-sm text-muted-foreground">{children}</ol>
     ),
   },
   listItem: {
