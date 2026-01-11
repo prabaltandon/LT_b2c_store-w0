@@ -76,7 +76,7 @@ export function QuickViewModal({ product, isOpen, onClose, gender = "kids" }: Qu
             <div className="mt-auto pt-4 flex items-center gap-2 group cursor-pointer">
               <a
                 href={`/shop/${gender}/${product.slug.current}`}
-                className="text-xs font-medium text-muted-foreground hover:text-primary transition-colors leading-relaxed"
+                className={`${productDetailsStyles.section.title} hover:text-primary transition-colors leading-relaxed`}
               >
                 View Full Details
               </a>
