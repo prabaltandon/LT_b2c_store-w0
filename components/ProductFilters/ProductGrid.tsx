@@ -14,18 +14,7 @@ export function ProductGrid({ products, gender }: ProductGridProps) {
     <div>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-6 gap-y-10 md:gap-y-12">
         {products.length > 0 ? (
-          products.map((product) => (
-            <ProductCard
-              key={product._id}
-              name={product.name}
-              price={`₹${product.price}`}
-              category={product.category}
-              sanityImage={product.image}
-              fallbackImage={product.fallbackImage}
-              slug={product.slug}
-              gender={gender}
-            />
-          ))
+          products.map((product) => <ProductCard key={product._id} product={product} gender={gender} />)
         ) : (
           <div className="col-span-full text-center py-12">
             <p className="text-muted-foreground">No products available yet.</p>

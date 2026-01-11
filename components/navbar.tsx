@@ -55,7 +55,6 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 0
               </span>
             </button>
-            {/* Mobile menu button with toggle state */}
             <button
               className="lg:hidden p-2 hover:bg-secondary rounded-full transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

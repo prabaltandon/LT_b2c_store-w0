@@ -73,7 +73,7 @@
 }
 
 @theme inline {
-  /* Removed invalid @custom-variant syntax and kept only valid theme values */
+  /* Removed duplicate CSS variable definitions */
   --font-sans: "Inter", "Geist", "Geist Fallback";
   --font-serif: "Playfair Display", "Times New Roman", serif;
   --color-background: var(--background);
@@ -123,7 +123,7 @@
   }
 }
 
-/* Added Z-Index Stacking Context Documentation and CSS Variables */
+/* Z-INDEX STACKING CONTEXT DOCUMENTATION */
 /* 
  * Z-INDEX STACKING CONTEXT HIERARCHY:
  * Layer 0: Body (background, no z-index needed)
@@ -131,10 +131,10 @@
  * Layer 20: Dropdowns & Popovers (navigation menus)
  * Layer 30: Mobile Menu Backdrop
  * Layer 40: Mobile Menu Content
- * Layer 70: Modal/Dialog Overlay (backdrop) - increased by 20 from 50
- * Layer 80: Modal Content (images, text inside modal) - increased by 20 from 60
- * Layer 90: Modal Controls (close button, navigation arrows) - increased by 20 from 70
- * Layer 100: Tooltips (popovers, hints) - increased by 20 relative to modal controls
+ * Layer 70: Modal/Dialog Overlay (backdrop)
+ * Layer 80: Modal Content (images, text inside modal)
+ * Layer 90: Modal Controls (close button, navigation arrows)
+ * Layer 100: Tooltips (popovers, hints)
  */
 
 @layer utilities {
@@ -156,18 +156,18 @@
   }
 
   .z-modal-overlay {
-    @apply z-70; /* changed from z-50 */
+    @apply z-70;
   }
 
   .z-modal-content {
-    @apply z-80; /* changed from z-60 */
+    @apply z-80;
   }
 
   .z-modal-controls {
-    @apply z-90; /* changed from z-70 */
+    @apply z-90;
   }
 
   .z-tooltip {
-    @apply z-100; /* added tooltip layer with 20 point increment */
+    @apply z-100;
   }
 }

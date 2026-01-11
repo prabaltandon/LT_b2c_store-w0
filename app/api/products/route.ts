@@ -22,10 +22,14 @@ export async function GET(request: NextRequest) {
     const gender = searchParams.get("gender")
     const featured = searchParams.get("featured")
 
+    console.log("[v0] API products route - featured:", featured, "gender:", gender)
+
     let products = []
 
     if (featured === "true") {
+      console.log("[v0] Fetching featured products from API...")
       products = await getFeaturedProducts()
+      console.log("[v0] Featured products returned from API:", products.length)
     } else if (gender) {
       products = await getProductsByGender(gender)
     } else {

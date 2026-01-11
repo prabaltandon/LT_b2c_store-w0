@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
 import { getBrandSettings } from "@/lib/sanity-queries"
 import "./globals.css"
 
@@ -42,6 +43,7 @@ async function LayoutContent({ children }: Readonly<{ children: React.ReactNode 
       <body className={`font-sans antialiased overflow-x-hidden`}>
         <Navbar brandLogoUrl={brandLogoUrl} />
         {children}
+        <Footer />
         <Analytics />
       </body>
     </html>

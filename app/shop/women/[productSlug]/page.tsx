@@ -4,9 +4,9 @@ import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
 import { ProductImageGallery } from "@/components/product-image-gallery"
 import { getProductBySlug } from "@/lib/sanity-queries"
-import { ArrowLeft, Check, ExternalLink } from "lucide-react"
+import { ArrowLeft, ExternalLink } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
-import { PortableTextDescription } from "@/components/portable-text-description"
+import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
 
 interface ProductPageProps {
   params: Promise<{
@@ -16,7 +16,66 @@ interface ProductPageProps {
 
 export default async function WomenProductPage({ params }: ProductPageProps) {
   const { productSlug } = await params
+
+  console.log("[v0] Starting product fetch for slug:", productSlug)
+
   const product = await getProductBySlug(productSlug)
+
+  if (product) {
+    console.log("\n========== PRODUCT DATA DEBUG ==========")
+    console.log("[v0] Product Name:", product.name)
+    console.log("[v0] Product ID:", product._id)
+
+    console.log("\n--- Product Description ---")
+    console.log("[v0] Type:", typeof product.productDescription)
+    console.log("[v0] Is Array:", Array.isArray(product.productDescription))
+    console.log("[v0] Length:", product.productDescription?.length)
+    console.log("[v0] Raw Content:", JSON.stringify(product.productDescription, null, 2))
+
+    console.log("\n--- Design Description ---")
+    console.log("[v0] Type:", typeof product.designDescription)
+    console.log("[v0] Is Array:", Array.isArray(product.designDescription))
+    console.log("[v0] Length:", product.designDescription?.length)
+    console.log("[v0] Raw Content:", JSON.stringify(product.designDescription, null, 2))
+
+    console.log("\n--- Fabric Quality ---")
+    console.log("[v0] Type:", typeof product.fabricQuality)
+    console.log("[v0] Is Array:", Array.isArray(product.fabricQuality))
+    console.log("[v0] Length:", product.fabricQuality?.length)
+    console.log("[v0] Raw Content:", JSON.stringify(product.fabricQuality, null, 2))
+
+    console.log("\n--- Why You'll Love It ---")
+    console.log("[v0] Type:", typeof product.whyYouWillLoveIt)
+    console.log("[v0] Is Array:", Array.isArray(product.whyYouWillLoveIt))
+    console.log("[v0] Length:", product.whyYouWillLoveIt?.length)
+    console.log("[v0] Raw Content:", JSON.stringify(product.whyYouWillLoveIt, null, 2))
+
+    console.log("\n--- Styling Suggestions ---")
+    console.log("[v0] Type:", typeof product.stylingSuggestions)
+    console.log("[v0] Is Array:", Array.isArray(product.stylingSuggestions))
+    console.log("[v0] Length:", product.stylingSuggestions?.length)
+    console.log("[v0] Raw Content:", JSON.stringify(product.stylingSuggestions, null, 2))
+
+    console.log("\n--- Size Guide ---")
+    console.log("[v0] Type:", typeof product.sizeGuide)
+    console.log("[v0] Is Array:", Array.isArray(product.sizeGuide))
+    console.log("[v0] Length:", product.sizeGuide?.length)
+    console.log("[v0] Raw Content:", JSON.stringify(product.sizeGuide, null, 2))
+
+    console.log("\n--- Wash Care ---")
+    console.log("[v0] Type:", typeof product.washCare)
+    console.log("[v0] Is Array:", Array.isArray(product.washCare))
+    console.log("[v0] Length:", product.washCare?.length)
+    console.log("[v0] Raw Content:", JSON.stringify(product.washCare, null, 2))
+
+    console.log("\n--- Perfect For ---")
+    console.log("[v0] Type:", typeof product.perfectFor)
+    console.log("[v0] Is Array:", Array.isArray(product.perfectFor))
+    console.log("[v0] Length:", product.perfectFor?.length)
+    console.log("[v0] Raw Content:", JSON.stringify(product.perfectFor, null, 2))
+
+    console.log("\n========== END DEBUG ==========\n")
+  }
 
   if (!product) {
     notFound()
@@ -74,19 +133,23 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                   />
                   <p className="text-sm text-muted-foreground">Color: {product.color}</p>
                 </div>
-                <p className="text-2xl font-medium text-muted-foreground">Check price on Amazon</p>
+                {/* Shop on Amazon button below color */}
+                {product.amazonLink ? (
+                  <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full block mt-4">
+                    <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
+                      Shop on Amazon
+                      <ExternalLink className="w-4 h-4" />
+                    </Button>
+                  </a>
+                ) : (
+                  <Button size="lg" disabled className="w-full h-12 text-base mt-4" title="Amazon link not available">
+                    Shop on Amazon
+                  </Button>
+                )}
               </div>
 
-              {/* Description */}
-              {product.description && (
-                <div>
-                  <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Description</h2>
-                  <PortableTextDescription value={product.description} />
-                </div>
-              )}
-
               {/* Materials */}
-              {product.materials && product.materials.length > 0 && (
+              {/* {false && product.materials && product.materials.length > 0 && (
                 <div>
                   <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Materials</h2>
                   <ul className="space-y-2">
@@ -98,21 +161,18 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                     ))}
                   </ul>
                 </div>
-              )}
+              )} */}
 
-              {/* Shop on Amazon Button */}
-              {product.amazonLink ? (
-                <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full">
-                  <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
-                    Shop on Amazon
-                    <ExternalLink className="w-4 h-4" />
-                  </Button>
-                </a>
-              ) : (
-                <Button size="lg" disabled className="w-full h-12 text-base" title="Amazon link not available">
-                  Shop on Amazon
-                </Button>
-              )}
+              <div className="space-y-4">
+                <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
+                <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
+                <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
+                <ProductDetailsCollapsible title="Why You'll Love It" content={product.whyYouWillLoveIt} />
+                <ProductDetailsCollapsible title="Styling Suggestions" content={product.stylingSuggestions} />
+                <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
+                <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
+                <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
+              </div>
 
               <ProductShareButtons productName={product.name} productUrl={productUrl} />
 

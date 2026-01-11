@@ -4,9 +4,9 @@ import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
 import { ProductImageGallery } from "@/components/product-image-gallery"
 import { getProductBySlug } from "@/lib/sanity-queries"
-import { ArrowLeft, Check, ExternalLink } from "lucide-react"
+import { ArrowLeft, ExternalLink } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
-import { PortableTextDescription } from "@/components/portable-text-description"
+import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
 
 interface ProductPageProps {
   params: Promise<{
@@ -52,7 +52,7 @@ export default async function MenProductPage({ params }: ProductPageProps) {
 
         {/* Product Details */}
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
-          <div>
+          <div className="md:sticky md:top-20 md:h-fit">
             <ProductImageGallery
               images={product.images || (product.image ? [product.image] : [])}
               fallbackImage={product.fallbackImage}
@@ -62,7 +62,7 @@ export default async function MenProductPage({ params }: ProductPageProps) {
 
           {/* Product Info Section */}
           <div>
-            <div className="space-y-8">
+            <div className="md:sticky md:top-20 space-y-8">
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
@@ -74,19 +74,34 @@ export default async function MenProductPage({ params }: ProductPageProps) {
                   />
                   <p className="text-sm text-muted-foreground">Color: {product.color}</p>
                 </div>
-                <p className="text-2xl font-medium text-muted-foreground">Check price on Amazon</p>
+                {product.amazonLink ? (
+                  <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full block mt-4">
+                    <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
+                      Shop on Amazon
+                      <ExternalLink className="w-4 h-4" />
+                    </Button>
+                  </a>
+                ) : (
+                  <Button size="lg" disabled className="w-full h-12 text-base mt-4" title="Amazon link not available">
+                    Shop on Amazon
+                  </Button>
+                )}
               </div>
 
-              {/* Description */}
-              {product.description && (
-                <div>
-                  <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Description</h2>
-                  <PortableTextDescription value={product.description} />
-                </div>
-              )}
+              {/* Product Details Sections */}
+              <div className="space-y-4">
+                <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
+                <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
+                <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
+                <ProductDetailsCollapsible title="Why You'll Love It" content={product.whyYouWillLoveIt} />
+                <ProductDetailsCollapsible title="Styling Suggestions" content={product.stylingSuggestions} />
+                <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
+                <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
+                <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
+              </div>
 
               {/* Materials */}
-              {product.materials && product.materials.length > 0 && (
+              {/* {false && product.materials && product.materials.length > 0 && (
                 <div>
                   <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Materials</h2>
                   <ul className="space-y-2">
@@ -98,21 +113,7 @@ export default async function MenProductPage({ params }: ProductPageProps) {
                     ))}
                   </ul>
                 </div>
-              )}
-
-              {/* Shop on Amazon Button */}
-              {product.amazonLink ? (
-                <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full">
-                  <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
-                    Shop on Amazon
-                    <ExternalLink className="w-4 h-4" />
-                  </Button>
-                </a>
-              ) : (
-                <Button size="lg" disabled className="w-full h-12 text-base" title="Amazon link not available">
-                  Shop on Amazon
-                </Button>
-              )}
+              )} */}
 
               <ProductShareButtons productName={product.name} productUrl={productUrl} />
 
