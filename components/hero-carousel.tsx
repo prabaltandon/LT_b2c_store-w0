@@ -66,6 +66,15 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
   }
 
   useEffect(() => {
+    if (!isAutoplay && isTransitioning === false && currentIndex !== undefined) {
+      const autoplayResumeTimer = setTimeout(() => {
+        setIsAutoplay(true)
+      }, 2000)
+      return () => clearTimeout(autoplayResumeTimer)
+    }
+  }, [isAutoplay, isTransitioning, currentIndex])
+
+  useEffect(() => {
     if (!isAutoplay) return
 
     const timer = setTimeout(() => {
