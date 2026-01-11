@@ -26,30 +26,31 @@ const DEFAULT_ITEMS: CarouselItem[] = [
 export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAutoplay, setIsAutoplay] = useState(true)
+  const [direction, setDirection] = useState<"left" | "right">("right")
 
-  // Handle circular navigation to the left
   const goToPrevious = () => {
+    setDirection("left")
     setCurrentIndex((prevIndex) => (prevIndex === 0 ? items.length - 1 : prevIndex - 1))
     setIsAutoplay(false)
   }
 
-  // Handle circular navigation to the right
   const goToNext = () => {
+    setDirection("right")
     setCurrentIndex((prevIndex) => (prevIndex === items.length - 1 ? 0 : prevIndex + 1))
     setIsAutoplay(false)
   }
 
-  // Handle position indicator click
   const goToSlide = (index: number) => {
+    setDirection(index > currentIndex ? "right" : "left")
     setCurrentIndex(index)
     setIsAutoplay(false)
   }
 
-  // Autoplay effect
   useEffect(() => {
     if (!isAutoplay) return
 
     const timer = setTimeout(() => {
+      setDirection("right")
       setCurrentIndex((prevIndex) => (prevIndex === items.length - 1 ? 0 : prevIndex + 1))
     }, 5000)
 
@@ -57,18 +58,19 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
   }, [isAutoplay, currentIndex, items.length])
 
   const currentItem = items[currentIndex]
+  const animationClass = direction === "right" ? "animate-slide-in-right" : "animate-slide-in-left"
 
   return (
     <section className="relative w-full bg-background overflow-hidden pt-16">
       {/* Main Carousel Container */}
       <div className="relative w-full h-[280px] sm:h-[350px] md:h-[420px] lg:h-[480px] flex items-center justify-center">
-        {/* Current Image */}
-        <div className="relative w-full h-full">
+        {/* Current Image with smooth slide animation */}
+        <div className={`relative w-full h-full ${animationClass}`}>
           <Image
             src={currentItem.image || "/placeholder.svg"}
             alt={currentItem.alt}
             fill
-            className="object-cover transition-opacity duration-500"
+            className="object-cover"
             priority
           />
           {/* Dark Overlay */}
@@ -93,13 +95,13 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
           <ChevronRight className="w-6 h-6 md:w-8 md:h-8 text-white group-hover:scale-110 transition-transform" />
         </button>
 
-        {/* Product Counter (optional) */}
+        {/* Product Counter */}
         <div className="absolute top-6 right-6 md:top-8 md:right-8 text-white bg-black/30 backdrop-blur-sm px-3 md:px-4 py-2 rounded-full text-sm font-medium">
           {currentIndex + 1} / {items.length}
         </div>
       </div>
 
-      {/* Position Indicators - Small Circles Below Carousel */}
+      {/* Position Indicators */}
       <div className="flex justify-center items-center gap-3 md:gap-4 py-8 md:py-12 bg-background">
         {items.map((_, index) => (
           <button
