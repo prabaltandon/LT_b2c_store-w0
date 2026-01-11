@@ -12,15 +12,16 @@ interface ProductDetailsCollapsibleProps {
 export function ProductDetailsCollapsible({ title, content }: ProductDetailsCollapsibleProps) {
   const [isOpen, setIsOpen] = useState(false)
 
-  console.log(`[v0] ProductDetailsCollapsible - ${title}:`, {
+  console.log(`[v0] ProductDetailsCollapsible mounted - ${title}:`, {
     title,
-    hasContent: !!content,
     contentType: typeof content,
-    contentLength: Array.isArray(content) ? content.length : "not-array",
-    content: content,
+    isArray: Array.isArray(content),
+    contentLength: Array.isArray(content) ? content.length : "N/A",
+    contentValue: content,
+    contentStringified: JSON.stringify(content),
   })
 
-  const hasContent = content && content.length > 0
+  const hasContent = content && Array.isArray(content) && content.length > 0
 
   return (
     <div className="border border-border rounded-lg overflow-hidden">

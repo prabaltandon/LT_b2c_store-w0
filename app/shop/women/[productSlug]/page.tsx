@@ -16,29 +16,24 @@ interface ProductPageProps {
 
 export default async function WomenProductPage({ params }: ProductPageProps) {
   const { productSlug } = await params
+
+  console.log("[v0] Starting product fetch for slug:", productSlug)
+
   const product = await getProductBySlug(productSlug)
 
-  console.log("[v0] Product fetched:", {
+  console.log("[v0] Product fetched from getProductBySlug:", {
     productSlug,
+    productExists: !!product,
     productName: product?.name,
-    hasProductDescription: !!product?.productDescription,
-    productDescriptionLength: product?.productDescription?.length,
-    productDescriptionContent: product?.productDescription,
-    hasDesignDescription: !!product?.designDescription,
-    designDescriptionLength: product?.designDescription?.length,
-    hasFabricQuality: !!product?.fabricQuality,
-    fabricQualityLength: product?.fabricQuality?.length,
-    whyYouWillLoveItLength: product?.whyYouWillLoveIt?.length,
-    allFields: {
-      productDescription: product?.productDescription,
-      designDescription: product?.designDescription,
-      fabricQuality: product?.fabricQuality,
-      whyYouWillLoveIt: product?.whyYouWillLoveIt,
-      stylingSuggestions: product?.stylingSuggestions,
-      sizeGuide: product?.sizeGuide,
-      washCare: product?.washCare,
-      perfectFor: product?.perfectFor,
-    },
+    productKeys: product ? Object.keys(product) : [],
+    productDescription: product?.productDescription,
+    designDescription: product?.designDescription,
+    fabricQuality: product?.fabricQuality,
+    whyYouWillLoveIt: product?.whyYouWillLoveIt,
+    stylingSuggestions: product?.stylingSuggestions,
+    sizeGuide: product?.sizeGuide,
+    washCare: product?.washCare,
+    perfectFor: product?.perfectFor,
   })
 
   if (!product) {
