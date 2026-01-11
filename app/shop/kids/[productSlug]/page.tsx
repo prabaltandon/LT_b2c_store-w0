@@ -101,7 +101,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </div>
 
               {/* Materials */}
-              {product.materials && product.materials.length > 0 && (
+              {false && product.materials && product.materials.length > 0 && (
                 <div>
                   <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Materials</h2>
                   <ul className="space-y-2">

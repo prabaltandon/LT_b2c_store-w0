@@ -4,7 +4,7 @@ import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
 import { ProductImageGallery } from "@/components/product-image-gallery"
 import { getProductBySlug } from "@/lib/sanity-queries"
-import { ArrowLeft, Check, ExternalLink } from "lucide-react"
+import { ArrowLeft, ExternalLink } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
 import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
 
@@ -149,7 +149,7 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
               </div>
 
               {/* Materials */}
-              {product.materials && product.materials.length > 0 && (
+              {/* {false && product.materials && product.materials.length > 0 && (
                 <div>
                   <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Materials</h2>
                   <ul className="space-y-2">
@@ -161,7 +161,7 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                     ))}
                   </ul>
                 </div>
-              )}
+              )} */}
 
               <div className="space-y-4">
                 <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />

@@ -2,7 +2,7 @@ export const productDetailsStyles = {
   // Section container styling
   section: {
     container: "border border-border rounded-lg overflow-hidden",
-    header: "w-full flex items-center justify-between px-4 py-3 hover:bg-muted/50 transition-colors",
+    header: "w-full flex items-center justify-between px-3 py-2 hover:bg-muted/50 transition-colors",
     headerDisabled: "disabled:cursor-not-allowed",
     title: "text-xs font-bold uppercase tracking-wider text-foreground",
     chevron: "w-4 h-4 text-muted-foreground transition-transform duration-300 flex-shrink-0",
