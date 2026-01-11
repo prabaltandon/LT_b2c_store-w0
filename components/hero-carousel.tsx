@@ -61,7 +61,7 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
   return (
     <section className="relative w-full bg-background overflow-hidden pt-16">
       {/* Main Carousel Container */}
-      <div className="relative w-full h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] flex items-center justify-center">
+      <div className="relative w-full h-[280px] sm:h-[350px] md:h-[420px] lg:h-[480px] flex items-center justify-center">
         {/* Current Image */}
         <div className="relative w-full h-full">
           <Image
