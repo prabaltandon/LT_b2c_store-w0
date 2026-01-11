@@ -231,7 +231,7 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
 // Fetch featured products
 export async function getFeaturedProducts(): Promise<SanityProduct[]> {
   const query = `
-    *[_type == $type && featured == true] | order(_createdAt desc) [0...8] {
+    *[_type == "product" && featured == true] | order(_createdAt desc) [0...8] {
       _id,
       name,
       slug,
@@ -257,7 +257,9 @@ export async function getFeaturedProducts(): Promise<SanityProduct[]> {
     }
   `
   try {
+    console.log("[v0] Fetching featured products...")
     const data = await client.fetch<SanityProduct[]>(query, { type: "product" })
+    console.log("[v0] Featured products fetched:", data.length, "products")
     return data
   } catch (error) {
     console.error("Error fetching featured products:", error)
