@@ -74,7 +74,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   />
                   <p className="text-sm text-muted-foreground">Color: {product.color}</p>
                 </div>
-                {/* Shop on Amazon button below color */}
                 {product.amazonLink ? (
                   <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full block mt-4">
                     <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
@@ -87,6 +86,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     Shop on Amazon
                   </Button>
                 )}
+              </div>
+
+              {/* Product Details Sections */}
+              <div className="space-y-4">
+                <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
+                <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
+                <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
+                <ProductDetailsCollapsible title="Why You'll Love It" content={product.whyYouWillLoveIt} />
+                <ProductDetailsCollapsible title="Styling Suggestions" content={product.stylingSuggestions} />
+                <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
+                <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
+                <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
               </div>
 
               {/* Materials */}
@@ -114,18 +125,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="space-y-4 mt-16">
-          <h2 className="text-2xl font-serif mb-6">Product Details</h2>
-          <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
-          <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
-          <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
-          <ProductDetailsCollapsible title="Why You'll Love It" content={product.whyYouWillLoveIt} />
-          <ProductDetailsCollapsible title="Styling Suggestions" content={product.stylingSuggestions} />
-          <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
-          <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
-          <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
         </div>
       </div>
     </div>

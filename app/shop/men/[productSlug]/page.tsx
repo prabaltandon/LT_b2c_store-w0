@@ -52,7 +52,7 @@ export default async function MenProductPage({ params }: ProductPageProps) {
 
         {/* Product Details */}
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
-          <div>
+          <div className="md:sticky md:top-20 md:h-fit">
             <ProductImageGallery
               images={product.images || (product.image ? [product.image] : [])}
               fallbackImage={product.fallbackImage}
@@ -62,7 +62,7 @@ export default async function MenProductPage({ params }: ProductPageProps) {
 
           {/* Product Info Section */}
           <div>
-            <div className="space-y-8">
+            <div className="md:sticky md:top-20 space-y-8">
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
@@ -86,6 +86,18 @@ export default async function MenProductPage({ params }: ProductPageProps) {
                     Shop on Amazon
                   </Button>
                 )}
+              </div>
+
+              {/* Product Details Sections */}
+              <div className="space-y-4">
+                <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
+                <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
+                <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
+                <ProductDetailsCollapsible title="Why You'll Love It" content={product.whyYouWillLoveIt} />
+                <ProductDetailsCollapsible title="Styling Suggestions" content={product.stylingSuggestions} />
+                <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
+                <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
+                <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
               </div>
 
               {/* Materials */}
@@ -113,18 +125,6 @@ export default async function MenProductPage({ params }: ProductPageProps) {
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="space-y-4 mt-16">
-          <h2 className="text-2xl font-serif mb-6">Product Details</h2>
-          <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
-          <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
-          <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
-          <ProductDetailsCollapsible title="Why You'll Love It" content={product.whyYouWillLoveIt} />
-          <ProductDetailsCollapsible title="Styling Suggestions" content={product.stylingSuggestions} />
-          <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
-          <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
-          <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
         </div>
       </div>
     </div>
