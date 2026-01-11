@@ -99,9 +99,7 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
           return (
             <div
               key={item.id}
-              className={`absolute inset-0 w-full h-full transition-transform duration-1200 ease-out ${
-                isActive ? "z-20" : "z-10"
-              }`}
+              className="absolute inset-0 w-full h-full transition-transform duration-1200 ease-out z-20 will-change-transform"
               style={{
                 transform: `translateX(${translateX}%)`,
               }}
