@@ -10,6 +10,17 @@ interface ProductDetailsCollapsibleProps {
   content: any[] | string
 }
 
+const sectionIcons: Record<string, string> = {
+  "Product Description": "🧠",
+  "Design Description": "👕",
+  "Fabric & Quality Details": "🧵",
+  "Why You'll Love It": "🎯",
+  "Styling Suggestions": "👖",
+  "Size Guide": "📏",
+  "Wash Care": "🧼",
+  "Perfect For": "✨",
+}
+
 export function ProductDetailsCollapsible({ title, content }: ProductDetailsCollapsibleProps) {
   const [isOpen, setIsOpen] = useState(false)
 
@@ -24,6 +35,8 @@ export function ProductDetailsCollapsible({ title, content }: ProductDetailsColl
 
   const hasContent = parsedContent && (Array.isArray(parsedContent) ? parsedContent.length > 0 : Boolean(parsedContent))
 
+  const icon = sectionIcons[title] || "📋"
+
   return (
     <div className={productDetailsStyles.section.container}>
       <button
@@ -31,7 +44,10 @@ export function ProductDetailsCollapsible({ title, content }: ProductDetailsColl
         className={`${productDetailsStyles.section.header} ${productDetailsStyles.section.headerDisabled}`}
         disabled={!hasContent}
       >
-        <h2 className={productDetailsStyles.section.title}>{title}</h2>
+        <div className="flex items-center gap-2">
+          <span className="text-base">{icon}</span>
+          <h2 className={productDetailsStyles.section.title}>{title}</h2>
+        </div>
         <ChevronDown
           className={`${productDetailsStyles.section.chevron} ${
             isOpen && hasContent ? productDetailsStyles.section.chevronOpen : ""
