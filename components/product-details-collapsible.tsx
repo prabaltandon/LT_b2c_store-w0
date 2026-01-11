@@ -12,16 +12,28 @@ interface ProductDetailsCollapsibleProps {
 export function ProductDetailsCollapsible({ title, content }: ProductDetailsCollapsibleProps) {
   const [isOpen, setIsOpen] = useState(false)
 
+  console.log(`[v0] ProductDetailsCollapsible - ${title}:`, {
+    contentType: typeof content,
+    isArray: Array.isArray(content),
+    length: Array.isArray(content) ? content.length : "N/A",
+    firstItem: Array.isArray(content) ? content[0] : null,
+    fullContent: JSON.stringify(content).substring(0, 200),
+  })
+
   let parsedContent = content
   if (typeof content === "string") {
     try {
       parsedContent = JSON.parse(content)
+      console.log(`[v0] Successfully parsed ${title} from string to:`, parsedContent)
     } catch (e) {
+      console.log(`[v0] Failed to parse ${title}, keeping as string:`, e)
       parsedContent = content
     }
   }
 
   const hasContent = parsedContent && (Array.isArray(parsedContent) ? parsedContent.length > 0 : Boolean(parsedContent))
+
+  console.log(`[v0] ${title} - hasContent:`, hasContent)
 
   return (
     <div className="border border-border rounded-lg overflow-hidden">
