@@ -1,0 +1,120 @@
+"use client"
+
+import { useState, useEffect } from "react"
+import Image from "next/image"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+
+interface CarouselItem {
+  id: number
+  image: string
+  alt: string
+}
+
+interface HeroCarouselProps {
+  items?: CarouselItem[]
+}
+
+const DEFAULT_ITEMS: CarouselItem[] = [
+  { id: 1, image: "/carousel-1.jpg", alt: "Product 1" },
+  { id: 2, image: "/carousel-2.jpg", alt: "Product 2" },
+  { id: 3, image: "/carousel-3.jpg", alt: "Product 3" },
+  { id: 4, image: "/carousel-4.jpg", alt: "Product 4" },
+  { id: 5, image: "/carousel-5.jpg", alt: "Product 5" },
+  { id: 6, image: "/carousel-6.jpg", alt: "Product 6" },
+]
+
+export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [isAutoplay, setIsAutoplay] = useState(true)
+
+  // Handle circular navigation to the left
+  const goToPrevious = () => {
+    setCurrentIndex((prevIndex) => (prevIndex === 0 ? items.length - 1 : prevIndex - 1))
+    setIsAutoplay(false)
+  }
+
+  // Handle circular navigation to the right
+  const goToNext = () => {
+    setCurrentIndex((prevIndex) => (prevIndex === items.length - 1 ? 0 : prevIndex + 1))
+    setIsAutoplay(false)
+  }
+
+  // Handle position indicator click
+  const goToSlide = (index: number) => {
+    setCurrentIndex(index)
+    setIsAutoplay(false)
+  }
+
+  // Autoplay effect
+  useEffect(() => {
+    if (!isAutoplay) return
+
+    const timer = setTimeout(() => {
+      setCurrentIndex((prevIndex) => (prevIndex === items.length - 1 ? 0 : prevIndex + 1))
+    }, 5000)
+
+    return () => clearTimeout(timer)
+  }, [isAutoplay, currentIndex, items.length])
+
+  const currentItem = items[currentIndex]
+
+  return (
+    <section className="relative w-full bg-background overflow-hidden pt-16">
+      {/* Main Carousel Container */}
+      <div className="relative w-full h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] flex items-center justify-center">
+        {/* Current Image */}
+        <div className="relative w-full h-full">
+          <Image
+            src={currentItem.image || "/placeholder.svg"}
+            alt={currentItem.alt}
+            fill
+            className="object-cover transition-opacity duration-500"
+            priority
+          />
+          {/* Dark Overlay */}
+          <div className="absolute inset-0 bg-black/20" />
+        </div>
+
+        {/* Left Chevron Button */}
+        <button
+          onClick={goToPrevious}
+          className="absolute left-4 md:left-8 z-10 p-2 md:p-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors backdrop-blur-sm group"
+          aria-label="Previous slide"
+        >
+          <ChevronLeft className="w-6 h-6 md:w-8 md:h-8 text-white group-hover:scale-110 transition-transform" />
+        </button>
+
+        {/* Right Chevron Button */}
+        <button
+          onClick={goToNext}
+          className="absolute right-4 md:right-8 z-10 p-2 md:p-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors backdrop-blur-sm group"
+          aria-label="Next slide"
+        >
+          <ChevronRight className="w-6 h-6 md:w-8 md:h-8 text-white group-hover:scale-110 transition-transform" />
+        </button>
+
+        {/* Product Counter (optional) */}
+        <div className="absolute top-6 right-6 md:top-8 md:right-8 text-white bg-black/30 backdrop-blur-sm px-3 md:px-4 py-2 rounded-full text-sm font-medium">
+          {currentIndex + 1} / {items.length}
+        </div>
+      </div>
+
+      {/* Position Indicators - Small Circles Below Carousel */}
+      <div className="flex justify-center items-center gap-3 md:gap-4 py-8 md:py-12 bg-background">
+        {items.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => goToSlide(index)}
+            className={`transition-all duration-300 rounded-full cursor-pointer ${
+              currentIndex === index
+                ? "w-3 h-3 md:w-4 md:h-4 bg-primary"
+                : "w-2 h-2 md:w-3 md:h-3 bg-muted-foreground/40 hover:bg-muted-foreground/60"
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+            aria-current={currentIndex === index}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
