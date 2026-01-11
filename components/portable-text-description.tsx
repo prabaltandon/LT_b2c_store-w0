@@ -58,9 +58,5 @@ export function PortableTextDescription({ value }: PortableTextDescriptionProps)
     return <p className="text-muted-foreground leading-relaxed">No description available.</p>
   }
 
-  return (
-    <div className="prose prose-sm max-w-none">
-      <PortableText value={value} components={components} />
-    </div>
-  )
+  return <PortableText value={value} components={components} />
 }

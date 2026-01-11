@@ -16,21 +16,12 @@ export function ProductDetailsCollapsible({ title, content }: ProductDetailsColl
   if (typeof content === "string") {
     try {
       parsedContent = JSON.parse(content)
-      console.log(`[v0] Parsed stringified content for ${title}:`, parsedContent)
     } catch (e) {
-      console.log(`[v0] Content is a plain string for ${title}:`, content)
       parsedContent = content
     }
   }
 
-  console.log(`[v0] ProductDetailsCollapsible ${title}:`, {
-    originalContent: content,
-    parsedContent,
-    isArray: Array.isArray(parsedContent),
-    contentLength: Array.isArray(parsedContent) ? parsedContent.length : "N/A",
-  })
-
-  const hasContent = parsedContent && (Array.isArray(parsedContent) ? parsedContent.length > 0 : true)
+  const hasContent = parsedContent && (Array.isArray(parsedContent) ? parsedContent.length > 0 : Boolean(parsedContent))
 
   return (
     <div className="border border-border rounded-lg overflow-hidden">
@@ -48,10 +39,8 @@ export function ProductDetailsCollapsible({ title, content }: ProductDetailsColl
       </button>
 
       {isOpen && hasContent && (
-        <div className="border-t border-border px-6 py-4 bg-background">
-          <div className="prose prose-sm max-w-none">
-            <PortableTextDescription value={parsedContent} />
-          </div>
+        <div className="border-t border-border px-6 py-4 bg-background prose prose-sm max-w-none">
+          <PortableTextDescription value={parsedContent} />
         </div>
       )}
 
