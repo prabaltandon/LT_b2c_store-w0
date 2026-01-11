@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 import { ProductImageGallery } from "@/components/product-image-gallery"
-import { X, Check } from "lucide-react"
+import { X, ArrowRight } from "lucide-react"
 import type { SanityProduct } from "@/lib/sanity-queries"
 import { productDetailsStyles } from "@/lib/product-details-styles"
+import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
 
 interface QuickViewModalProps {
   product: SanityProduct
@@ -61,26 +62,25 @@ export function QuickViewModal({ product, isOpen, onClose, gender = "kids" }: Qu
               </div>
             )}
 
-            {/* Materials */}
-            {product.materials && product.materials.length > 0 && (
-              <div className={productDetailsStyles.materials.container}>
-                <h2 className={productDetailsStyles.materials.title}>Materials</h2>
-                <ul className={productDetailsStyles.materials.list}>
-                  {product.materials.map((material) => (
-                    <li key={material} className={productDetailsStyles.materials.item}>
-                      <Check className={productDetailsStyles.materials.icon} />
-                      <span>{material}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {/* Product Description */}
+            {product.productDescription && (
+              <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
+            )}
+
+            {/* Fabric & Quality Details */}
+            {product.fabricQuality && (
+              <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
             )}
 
             {/* View Full Details Button */}
-            <div className="mt-auto pt-4">
-              <a href={`/shop/${gender}/${product.slug.current}`} className={productDetailsStyles.buttons.primary}>
+            <div className="mt-auto pt-4 flex items-center gap-2 group cursor-pointer">
+              <a
+                href={`/shop/${gender}/${product.slug.current}`}
+                className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+              >
                 View Full Details
               </a>
+              <ArrowRight className="w-4 h-4 text-foreground group-hover:text-primary transition-colors group-hover:translate-x-1" />
             </div>
           </div>
         </div>
