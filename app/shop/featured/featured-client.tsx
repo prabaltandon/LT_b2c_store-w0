@@ -39,17 +39,7 @@ export default function FeaturedProductsPage({ products }: FeaturedProductsPageP
         {products.length > 0 ? (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
             {products.map((product) => (
-              <ProductCard
-                key={product._id}
-                name={product.name}
-                price={product.price}
-                category={product.category}
-                image={product.image}
-                sanityImage={product.image}
-                fallbackImage={product.fallbackImage}
-                slug={product.slug}
-                gender={product.gender || "shop"}
-              />
+              <ProductCard key={product._id} product={product} gender={product.gender || "shop"} />
             ))}
           </div>
         ) : (
