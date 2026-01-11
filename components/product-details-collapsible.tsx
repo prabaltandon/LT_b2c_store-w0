@@ -12,27 +12,34 @@ interface ProductDetailsCollapsibleProps {
 export function ProductDetailsCollapsible({ title, content }: ProductDetailsCollapsibleProps) {
   const [isOpen, setIsOpen] = useState(false)
 
-  if (!content || content.length === 0) {
-    return null
-  }
+  const hasContent = content && content.length > 0
 
   return (
     <div className="border border-border rounded-lg overflow-hidden">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between px-6 py-4 hover:bg-muted/50 transition-colors"
+        className="w-full flex items-center justify-between px-6 py-4 hover:bg-muted/50 transition-colors disabled:cursor-not-allowed"
+        disabled={!hasContent}
       >
         <h2 className="text-sm font-medium uppercase tracking-wider text-foreground">{title}</h2>
         <ChevronDown
-          className={`w-5 h-5 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+          className={`w-5 h-5 text-muted-foreground transition-transform duration-300 ${
+            isOpen && hasContent ? "rotate-180" : ""
+          }`}
         />
       </button>
 
-      {isOpen && (
+      {isOpen && hasContent && (
         <div className="border-t border-border px-6 py-4 bg-background">
           <div className="prose prose-sm max-w-none">
             <PortableTextDescription value={content} />
           </div>
+        </div>
+      )}
+
+      {isOpen && !hasContent && (
+        <div className="border-t border-border px-6 py-4 bg-muted/20 text-muted-foreground text-sm italic">
+          No content available for this section.
         </div>
       )}
     </div>
