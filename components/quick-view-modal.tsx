@@ -76,11 +76,11 @@ export function QuickViewModal({ product, isOpen, onClose, gender = "kids" }: Qu
             <div className="mt-auto pt-4 flex items-center gap-2 group cursor-pointer">
               <a
                 href={`/shop/${gender}/${product.slug.current}`}
-                className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+                className="text-xs font-medium text-muted-foreground hover:text-primary transition-colors leading-relaxed"
               >
                 View Full Details
               </a>
-              <ArrowRight className="w-4 h-4 text-foreground group-hover:text-primary transition-colors group-hover:translate-x-1" />
+              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors group-hover:translate-x-1" />
             </div>
           </div>
         </div>
