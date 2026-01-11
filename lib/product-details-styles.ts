@@ -2,17 +2,17 @@ export const productDetailsStyles = {
   // Section container styling
   section: {
     container: "border border-border rounded-lg overflow-hidden",
-    header: "w-full flex items-center justify-between px-6 py-4 hover:bg-muted/50 transition-colors",
+    header: "w-full flex items-center justify-between px-4 py-3 hover:bg-muted/50 transition-colors",
     headerDisabled: "disabled:cursor-not-allowed",
-    title: "text-sm font-medium uppercase tracking-wider text-foreground",
-    chevron: "w-5 h-5 text-muted-foreground transition-transform duration-300",
+    title: "text-xs font-bold uppercase tracking-wider text-foreground",
+    chevron: "w-4 h-4 text-muted-foreground transition-transform duration-300 flex-shrink-0",
     chevronOpen: "rotate-180",
   },
 
   // Content styling
   content: {
-    container: "border-t border-border px-6 py-4 bg-background",
-    empty: "border-t border-border px-6 py-4 bg-muted/20 text-muted-foreground text-sm italic",
+    container: "border-t border-border px-4 py-3 bg-background",
+    empty: "border-t border-border px-4 py-3 bg-muted/20 text-muted-foreground text-xs italic",
   },
 
   // Materials list styling (for consistency with existing pattern)
