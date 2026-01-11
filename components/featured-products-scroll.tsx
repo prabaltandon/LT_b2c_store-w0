@@ -87,16 +87,7 @@ export function FeaturedProductsScroll({ products }: FeaturedProductsScrollProps
       >
         {products.map((product) => (
           <div key={product._id} className="flex-shrink-0 w-[250px] md:w-[280px]">
-            <ProductCard
-              name={product.name}
-              price={product.price}
-              category={product.category}
-              image={product.image}
-              sanityImage={product.image}
-              fallbackImage={product.fallbackImage}
-              slug={product.slug}
-              gender={product.gender || "shop"}
-            />
+            <ProductCard product={product} gender={product.gender || "shop"} />
           </div>
         ))}
       </div>
