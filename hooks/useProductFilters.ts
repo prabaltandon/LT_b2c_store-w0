@@ -80,13 +80,6 @@ export function useProductFilters(gender?: string) {
       filtered = filtered.filter((product) => selectedColors.includes(product.color))
     }
 
-    console.log("[v0] Filtered products:", {
-      total: products.length,
-      filtered: filtered.length,
-      selectedCategories,
-      selectedColors,
-    })
-
     return filtered
   }, [products, selectedCategories, selectedColors])
 

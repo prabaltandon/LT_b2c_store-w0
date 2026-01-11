@@ -4,8 +4,6 @@
 :root {
   --background: oklch(0.97 0.01 40);
   --foreground: oklch(0.2 0.02 20);
-  --background: oklch(0.97 0.01 40);
-  --foreground: oklch(0.2 0.02 20);
   --card: oklch(0.98 0.01 30);
   --card-foreground: oklch(0.25 0.02 120);
   --popover: oklch(0.98 0.01 30);
@@ -18,17 +16,8 @@
   --muted-foreground: oklch(0.45 0.02 20);
   --accent: oklch(0.85 0.03 60);
   --accent-foreground: oklch(0.2 0.02 20);
-  --primary: oklch(0.3 0.04 140);
-  --primary-foreground: oklch(0.98 0.01 40);
-  --secondary: oklch(0.93 0.02 45);
-  --secondary-foreground: oklch(0.3 0.04 140);
-  --muted: oklch(0.93 0.02 45);
-  --muted-foreground: oklch(0.45 0.02 20);
-  --accent: oklch(0.85 0.03 60);
-  --accent-foreground: oklch(0.2 0.02 20);
   --destructive: oklch(0.5 0.15 30);
   --destructive-foreground: oklch(0.98 0.01 30);
-  --border: oklch(0.88 0.01 20);
   --border: oklch(0.88 0.01 20);
   --input: oklch(0.85 0.01 120);
   --ring: oklch(0.35 0.05 120);
@@ -84,7 +73,7 @@
 }
 
 @theme inline {
-  /* Removed invalid @custom-variant syntax and kept only valid theme values */
+  /* Removed duplicate CSS variable definitions */
   --font-sans: "Inter", "Geist", "Geist Fallback";
   --font-serif: "Playfair Display", "Times New Roman", serif;
   --color-background: var(--background);
@@ -134,7 +123,7 @@
   }
 }
 
-/* Added Z-Index Stacking Context Documentation and CSS Variables */
+/* Z-INDEX STACKING CONTEXT DOCUMENTATION */
 /* 
  * Z-INDEX STACKING CONTEXT HIERARCHY:
  * Layer 0: Body (background, no z-index needed)
@@ -142,10 +131,10 @@
  * Layer 20: Dropdowns & Popovers (navigation menus)
  * Layer 30: Mobile Menu Backdrop
  * Layer 40: Mobile Menu Content
- * Layer 70: Modal/Dialog Overlay (backdrop) - increased by 20 from 50
- * Layer 80: Modal Content (images, text inside modal) - increased by 20 from 60
- * Layer 90: Modal Controls (close button, navigation arrows) - increased by 20 from 70
- * Layer 100: Tooltips (popovers, hints) - increased by 20 relative to modal controls
+ * Layer 70: Modal/Dialog Overlay (backdrop)
+ * Layer 80: Modal Content (images, text inside modal)
+ * Layer 90: Modal Controls (close button, navigation arrows)
+ * Layer 100: Tooltips (popovers, hints)
  */
 
 @layer utilities {
@@ -167,18 +156,18 @@
   }
 
   .z-modal-overlay {
-    @apply z-70; /* changed from z-50 */
+    @apply z-70;
   }
 
   .z-modal-content {
-    @apply z-80; /* changed from z-60 */
+    @apply z-80;
   }
 
   .z-modal-controls {
-    @apply z-90; /* changed from z-70 */
+    @apply z-90;
   }
 
   .z-tooltip {
-    @apply z-100; /* added tooltip layer with 20 point increment */
+    @apply z-100;
   }
 }
