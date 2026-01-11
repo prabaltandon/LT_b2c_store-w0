@@ -170,4 +170,58 @@
   .z-tooltip {
     @apply z-100;
   }
+
+  /* Add carousel slide animations */
+  /* Remove opacity from animations to prevent repaints and flicker */
+  @keyframes slideInFromRight {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInFromLeft {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideOutToLeft {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes slideOutToRight {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-slide-in-right {
+    animation: slideInFromRight 1.2s ease-out;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInFromLeft 1.2s ease-out;
+  }
+
+  .animate-slide-out-left {
+    animation: slideOutToLeft 1.2s ease-out;
+  }
+
+  .animate-slide-out-right {
+    animation: slideOutToRight 1.2s ease-out;
+  }
 }

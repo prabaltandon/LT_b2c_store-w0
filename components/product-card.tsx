@@ -48,9 +48,6 @@ export function ProductCard({ product, gender = "kids" }: ProductCardProps) {
           <div className="space-y-0.5 md:space-y-1 px-1">
             <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest">{product.category}</p>
             <h3 className="text-sm md:text-lg font-serif leading-tight">{product.name}</h3>
-            <p className="text-sm font-medium pt-0.5">
-              ₹{typeof product.price === "number" ? (product.price * 83).toFixed(0) : product.price}
-            </p>
           </div>
         </div>
       </Link>
