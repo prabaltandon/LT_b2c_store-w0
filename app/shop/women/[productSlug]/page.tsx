@@ -18,6 +18,29 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
   const { productSlug } = await params
   const product = await getProductBySlug(productSlug)
 
+  console.log("[v0] Product fetched:", {
+    productSlug,
+    productName: product?.name,
+    hasProductDescription: !!product?.productDescription,
+    productDescriptionLength: product?.productDescription?.length,
+    productDescriptionContent: product?.productDescription,
+    hasDesignDescription: !!product?.designDescription,
+    designDescriptionLength: product?.designDescription?.length,
+    hasFabricQuality: !!product?.fabricQuality,
+    fabricQualityLength: product?.fabricQuality?.length,
+    whyYouWillLoveItLength: product?.whyYouWillLoveIt?.length,
+    allFields: {
+      productDescription: product?.productDescription,
+      designDescription: product?.designDescription,
+      fabricQuality: product?.fabricQuality,
+      whyYouWillLoveIt: product?.whyYouWillLoveIt,
+      stylingSuggestions: product?.stylingSuggestions,
+      sizeGuide: product?.sizeGuide,
+      washCare: product?.washCare,
+      perfectFor: product?.perfectFor,
+    },
+  })
+
   if (!product) {
     notFound()
   }

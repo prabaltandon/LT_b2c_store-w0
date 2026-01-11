@@ -12,6 +12,14 @@ interface ProductDetailsCollapsibleProps {
 export function ProductDetailsCollapsible({ title, content }: ProductDetailsCollapsibleProps) {
   const [isOpen, setIsOpen] = useState(false)
 
+  console.log(`[v0] ProductDetailsCollapsible - ${title}:`, {
+    title,
+    hasContent: !!content,
+    contentType: typeof content,
+    contentLength: Array.isArray(content) ? content.length : "not-array",
+    content: content,
+  })
+
   const hasContent = content && content.length > 0
 
   return (
