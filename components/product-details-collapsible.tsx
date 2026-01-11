@@ -6,22 +6,31 @@ import { PortableTextDescription } from "./portable-text-description"
 
 interface ProductDetailsCollapsibleProps {
   title: string
-  content: any[]
+  content: any[] | string
 }
 
 export function ProductDetailsCollapsible({ title, content }: ProductDetailsCollapsibleProps) {
   const [isOpen, setIsOpen] = useState(false)
 
-  console.log(`[v0] ProductDetailsCollapsible mounted - ${title}:`, {
-    title,
-    contentType: typeof content,
-    isArray: Array.isArray(content),
-    contentLength: Array.isArray(content) ? content.length : "N/A",
-    contentValue: content,
-    contentStringified: JSON.stringify(content),
+  let parsedContent = content
+  if (typeof content === "string") {
+    try {
+      parsedContent = JSON.parse(content)
+      console.log(`[v0] Parsed stringified content for ${title}:`, parsedContent)
+    } catch (e) {
+      console.log(`[v0] Content is a plain string for ${title}:`, content)
+      parsedContent = content
+    }
+  }
+
+  console.log(`[v0] ProductDetailsCollapsible ${title}:`, {
+    originalContent: content,
+    parsedContent,
+    isArray: Array.isArray(parsedContent),
+    contentLength: Array.isArray(parsedContent) ? parsedContent.length : "N/A",
   })
 
-  const hasContent = content && Array.isArray(content) && content.length > 0
+  const hasContent = parsedContent && (Array.isArray(parsedContent) ? parsedContent.length > 0 : true)
 
   return (
     <div className="border border-border rounded-lg overflow-hidden">
@@ -41,7 +50,7 @@ export function ProductDetailsCollapsible({ title, content }: ProductDetailsColl
       {isOpen && hasContent && (
         <div className="border-t border-border px-6 py-4 bg-background">
           <div className="prose prose-sm max-w-none">
-            <PortableTextDescription value={content} />
+            <PortableTextDescription value={parsedContent} />
           </div>
         </div>
       )}
