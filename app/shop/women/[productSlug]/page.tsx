@@ -75,7 +75,19 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                   />
                   <p className="text-sm text-muted-foreground">Color: {product.color}</p>
                 </div>
-                <p className="text-2xl font-medium text-muted-foreground">Check price on Amazon</p>
+                {/* Shop on Amazon button below color */}
+                {product.amazonLink ? (
+                  <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full block mt-4">
+                    <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
+                      Shop on Amazon
+                      <ExternalLink className="w-4 h-4" />
+                    </Button>
+                  </a>
+                ) : (
+                  <Button size="lg" disabled className="w-full h-12 text-base mt-4" title="Amazon link not available">
+                    Shop on Amazon
+                  </Button>
+                )}
               </div>
 
               {/* Description */}
@@ -99,20 +111,6 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                     ))}
                   </ul>
                 </div>
-              )}
-
-              {/* Shop on Amazon Button */}
-              {product.amazonLink ? (
-                <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full">
-                  <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
-                    Shop on Amazon
-                    <ExternalLink className="w-4 h-4" />
-                  </Button>
-                </a>
-              ) : (
-                <Button size="lg" disabled className="w-full h-12 text-base" title="Amazon link not available">
-                  Shop on Amazon
-                </Button>
               )}
 
               <ProductShareButtons productName={product.name} productUrl={productUrl} />
