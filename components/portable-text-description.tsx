@@ -42,21 +42,36 @@ interface PortableTextDescriptionProps {
 }
 
 export function PortableTextDescription({ value }: PortableTextDescriptionProps) {
+  console.log("[v0] PortableTextDescription received value:", {
+    type: typeof value,
+    isArray: Array.isArray(value),
+    isNull: value === null,
+    isUndefined: value === undefined,
+    length: Array.isArray(value) ? value.length : "N/A",
+    firstItemType: Array.isArray(value) ? typeof value[0] : "N/A",
+    firstItem: Array.isArray(value) ? JSON.stringify(value[0]).substring(0, 200) : "N/A",
+  })
+
   if (!value) {
+    console.log("[v0] Value is null/undefined, returning no description")
     return <p className="text-muted-foreground leading-relaxed">No description available.</p>
   }
 
   if (typeof value === "string") {
+    console.log("[v0] Value is string, rendering as text")
     return <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{value}</p>
   }
 
   if (!Array.isArray(value)) {
+    console.log("[v0] Value is not array and not string, type:", typeof value)
     return <p className="text-muted-foreground leading-relaxed">Invalid description format.</p>
   }
 
   if (value.length === 0) {
+    console.log("[v0] Array is empty")
     return <p className="text-muted-foreground leading-relaxed">No description available.</p>
   }
 
+  console.log("[v0] Rendering PortableText with value:", value)
   return <PortableText value={value} components={components} />
 }

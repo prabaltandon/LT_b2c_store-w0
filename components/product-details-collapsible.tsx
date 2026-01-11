@@ -12,28 +12,27 @@ interface ProductDetailsCollapsibleProps {
 export function ProductDetailsCollapsible({ title, content }: ProductDetailsCollapsibleProps) {
   const [isOpen, setIsOpen] = useState(false)
 
-  console.log(`[v0] ProductDetailsCollapsible - ${title}:`, {
+  console.log(`[v0] ProductDetailsCollapsible - ${title} received:`, {
     contentType: typeof content,
     isArray: Array.isArray(content),
     length: Array.isArray(content) ? content.length : "N/A",
     firstItem: Array.isArray(content) ? content[0] : null,
-    fullContent: JSON.stringify(content).substring(0, 200),
   })
 
   let parsedContent = content
-  if (typeof content === "string") {
+  if (typeof content === "string" && content.startsWith("[")) {
     try {
       parsedContent = JSON.parse(content)
-      console.log(`[v0] Successfully parsed ${title} from string to:`, parsedContent)
+      console.log(`[v0] Parsed ${title} from string to array`)
     } catch (e) {
-      console.log(`[v0] Failed to parse ${title}, keeping as string:`, e)
+      console.log(`[v0] Failed to parse ${title}:`, e)
       parsedContent = content
     }
   }
 
   const hasContent = parsedContent && (Array.isArray(parsedContent) ? parsedContent.length > 0 : Boolean(parsedContent))
 
-  console.log(`[v0] ${title} - hasContent:`, hasContent)
+  console.log(`[v0] ${title} - hasContent: ${hasContent}, isOpen: ${isOpen}, finalContent:`, parsedContent)
 
   return (
     <div className="border border-border rounded-lg overflow-hidden">
@@ -51,7 +50,7 @@ export function ProductDetailsCollapsible({ title, content }: ProductDetailsColl
       </button>
 
       {isOpen && hasContent && (
-        <div className="border-t border-border px-6 py-4 bg-background prose prose-sm max-w-none">
+        <div className="border-t border-border px-6 py-4 bg-background">
           <PortableTextDescription value={parsedContent} />
         </div>
       )}
