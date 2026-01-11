@@ -5,6 +5,7 @@ import { createPortal } from "react-dom"
 import { ProductImageGallery } from "@/components/product-image-gallery"
 import { X, Check } from "lucide-react"
 import type { SanityProduct } from "@/lib/sanity-queries"
+import { productDetailsStyles } from "@/lib/product-details-styles"
 
 interface QuickViewModalProps {
   product: SanityProduct
@@ -23,24 +24,14 @@ export function QuickViewModal({ product, isOpen, onClose, gender = "kids" }: Qu
   if (!mounted || !isOpen) return null
 
   const modalContent = (
-    <div
-      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-70 flex items-center justify-center p-4"
-      onClick={onClose}
-    >
-      <div
-        className="bg-background rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto relative"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 bg-muted hover:bg-muted/80 text-foreground p-2 rounded-md transition-colors z-90"
-          aria-label="Close modal"
-        >
+    <div className={productDetailsStyles.modal.overlay} onClick={onClose}>
+      <div className={productDetailsStyles.modal.content} onClick={(e) => e.stopPropagation()}>
+        <button onClick={onClose} className={productDetailsStyles.buttons.closeButton} aria-label="Close modal">
           <X className="w-5 h-5" />
         </button>
 
         {/* Modal Content */}
-        <div className="grid md:grid-cols-2 gap-6 p-6 pt-12">
+        <div className={productDetailsStyles.modal.grid}>
           {/* Image Gallery */}
           <div>
             <ProductImageGallery
@@ -51,33 +42,33 @@ export function QuickViewModal({ product, isOpen, onClose, gender = "kids" }: Qu
           </div>
 
           {/* Product Details */}
-          <div className="flex flex-col gap-4">
+          <div className={productDetailsStyles.productInfo.container}>
             {/* Product Name - Main heading */}
-            <div>
-              <h1 className="text-2xl font-serif mb-2">{product.name}</h1>
-              <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3">{product.category}</p>
+            <div className={productDetailsStyles.productInfo.nameContainer}>
+              <h1 className={productDetailsStyles.productInfo.name}>{product.name}</h1>
+              <p className={productDetailsStyles.productInfo.category}>{product.category}</p>
             </div>
 
             {/* Color with swatch */}
             {product.color && (
-              <div className="flex items-center gap-3 mb-2">
+              <div className={productDetailsStyles.productInfo.colorContainer}>
                 <div
-                  className="w-6 h-6 rounded-full border-2 border-border"
+                  className={productDetailsStyles.productInfo.colorSwatch}
                   style={{ backgroundColor: product.color }}
                   title={product.color}
                 />
-                <p className="text-sm text-muted-foreground">Color: {product.color}</p>
+                <p className={productDetailsStyles.productInfo.colorText}>Color: {product.color}</p>
               </div>
             )}
 
             {/* Materials */}
             {product.materials && product.materials.length > 0 && (
-              <div className="mt-4">
-                <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Materials</h2>
-                <ul className="space-y-2">
+              <div className={productDetailsStyles.materials.container}>
+                <h2 className={productDetailsStyles.materials.title}>Materials</h2>
+                <ul className={productDetailsStyles.materials.list}>
                   {product.materials.map((material) => (
-                    <li key={material} className="flex items-start gap-3 text-sm">
-                      <Check className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                    <li key={material} className={productDetailsStyles.materials.item}>
+                      <Check className={productDetailsStyles.materials.icon} />
                       <span>{material}</span>
                     </li>
                   ))}
@@ -87,10 +78,7 @@ export function QuickViewModal({ product, isOpen, onClose, gender = "kids" }: Qu
 
             {/* View Full Details Button */}
             <div className="mt-auto pt-4">
-              <a
-                href={`/shop/${gender}/${product.slug.current}`}
-                className="inline-block px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
-              >
+              <a href={`/shop/${gender}/${product.slug.current}`} className={productDetailsStyles.buttons.primary}>
                 View Full Details
               </a>
             </div>

@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { ChevronDown } from "lucide-react"
 import { PortableTextDescription } from "./portable-text-description"
+import { productDetailsStyles } from "@/lib/product-details-styles"
 
 interface ProductDetailsCollapsibleProps {
   title: string
@@ -12,53 +13,40 @@ interface ProductDetailsCollapsibleProps {
 export function ProductDetailsCollapsible({ title, content }: ProductDetailsCollapsibleProps) {
   const [isOpen, setIsOpen] = useState(false)
 
-  console.log(`[v0] ProductDetailsCollapsible - ${title} received:`, {
-    contentType: typeof content,
-    isArray: Array.isArray(content),
-    length: Array.isArray(content) ? content.length : "N/A",
-    firstItem: Array.isArray(content) ? content[0] : null,
-  })
-
   let parsedContent = content
   if (typeof content === "string" && content.startsWith("[")) {
     try {
       parsedContent = JSON.parse(content)
-      console.log(`[v0] Parsed ${title} from string to array`)
     } catch (e) {
-      console.log(`[v0] Failed to parse ${title}:`, e)
       parsedContent = content
     }
   }
 
   const hasContent = parsedContent && (Array.isArray(parsedContent) ? parsedContent.length > 0 : Boolean(parsedContent))
 
-  console.log(`[v0] ${title} - hasContent: ${hasContent}, isOpen: ${isOpen}, finalContent:`, parsedContent)
-
   return (
-    <div className="border border-border rounded-lg overflow-hidden">
+    <div className={productDetailsStyles.section.container}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between px-6 py-4 hover:bg-muted/50 transition-colors disabled:cursor-not-allowed"
+        className={`${productDetailsStyles.section.header} ${productDetailsStyles.section.headerDisabled}`}
         disabled={!hasContent}
       >
-        <h2 className="text-sm font-medium uppercase tracking-wider text-foreground">{title}</h2>
+        <h2 className={productDetailsStyles.section.title}>{title}</h2>
         <ChevronDown
-          className={`w-5 h-5 text-muted-foreground transition-transform duration-300 ${
-            isOpen && hasContent ? "rotate-180" : ""
+          className={`${productDetailsStyles.section.chevron} ${
+            isOpen && hasContent ? productDetailsStyles.section.chevronOpen : ""
           }`}
         />
       </button>
 
       {isOpen && hasContent && (
-        <div className="border-t border-border px-6 py-4 bg-background">
+        <div className={productDetailsStyles.content.container}>
           <PortableTextDescription value={parsedContent} />
         </div>
       )}
 
       {isOpen && !hasContent && (
-        <div className="border-t border-border px-6 py-4 bg-muted/20 text-muted-foreground text-sm italic">
-          No content available for this section.
-        </div>
+        <div className={productDetailsStyles.content.empty}>No content available for this section.</div>
       )}
     </div>
   )
