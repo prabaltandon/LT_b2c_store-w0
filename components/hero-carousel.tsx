@@ -65,7 +65,7 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
       {/* Main Carousel Container */}
       <div className="relative w-full h-[280px] sm:h-[350px] md:h-[420px] lg:h-[480px] flex items-center justify-center">
         {/* Current Image with smooth slide animation */}
-        <div className={`relative w-full h-full ${animationClass}`}>
+        <div key={currentIndex} className={`relative w-full h-full ${animationClass}`}>
           <Image
             src={currentItem.image || "/placeholder.svg"}
             alt={currentItem.alt}
