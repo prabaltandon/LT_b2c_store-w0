@@ -52,7 +52,7 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
     const timer = setTimeout(() => {
       setDirection("right")
       setCurrentIndex((prevIndex) => (prevIndex === items.length - 1 ? 0 : prevIndex + 1))
-    }, 5000)
+    }, 8000)
 
     return () => clearTimeout(timer)
   }, [isAutoplay, currentIndex, items.length])

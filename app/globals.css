@@ -217,18 +217,18 @@
   }
 
   .animate-slide-in-right {
-    animation: slideInFromRight 0.6s ease-out;
+    animation: slideInFromRight 1.2s ease-out;
   }
 
   .animate-slide-in-left {
-    animation: slideInFromLeft 0.6s ease-out;
+    animation: slideInFromLeft 1.2s ease-out;
   }
 
   .animate-slide-out-left {
-    animation: slideOutToLeft 0.6s ease-out;
+    animation: slideOutToLeft 1.2s ease-out;
   }
 
   .animate-slide-out-right {
-    animation: slideOutToRight 0.6s ease-out;
+    animation: slideOutToRight 1.2s ease-out;
   }
 }
