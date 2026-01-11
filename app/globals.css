@@ -172,46 +172,39 @@
   }
 
   /* Add carousel slide animations */
+  /* Remove opacity from animations to prevent repaints and flicker */
   @keyframes slideInFromRight {
     from {
-      opacity: 0;
       transform: translateX(100%);
     }
     to {
-      opacity: 1;
       transform: translateX(0);
     }
   }
 
   @keyframes slideInFromLeft {
     from {
-      opacity: 0;
       transform: translateX(-100%);
     }
     to {
-      opacity: 1;
       transform: translateX(0);
     }
   }
 
   @keyframes slideOutToLeft {
     from {
-      opacity: 1;
       transform: translateX(0);
     }
     to {
-      opacity: 0;
       transform: translateX(-100%);
     }
   }
 
   @keyframes slideOutToRight {
     from {
-      opacity: 1;
       transform: translateX(0);
     }
     to {
-      opacity: 0;
       transform: translateX(100%);
     }
   }

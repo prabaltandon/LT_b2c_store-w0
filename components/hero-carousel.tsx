@@ -99,9 +99,11 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
           return (
             <div
               key={item.id}
-              className="absolute inset-0 w-full h-full transition-transform duration-1200 ease-out z-20 will-change-transform"
+              className="absolute inset-0 w-full h-full transition-transform duration-1200 ease-out will-change-transform"
               style={{
                 transform: `translateX(${translateX}%)`,
+                backfaceVisibility: "hidden",
+                WebkitBackfaceVisibility: "hidden",
               }}
             >
               <Image
@@ -109,7 +111,8 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
                 alt={item.alt}
                 fill
                 className="object-cover"
-                priority={isActive}
+                priority={currentIndex === 0}
+                quality={85}
               />
               {/* Dark Overlay */}
               <div className="absolute inset-0 bg-black/20" />
