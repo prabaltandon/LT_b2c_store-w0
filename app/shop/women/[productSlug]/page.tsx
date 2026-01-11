@@ -6,7 +6,7 @@ import { ProductImageGallery } from "@/components/product-image-gallery"
 import { getProductBySlug } from "@/lib/sanity-queries"
 import { ArrowLeft, Check, ExternalLink } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
-import { PortableTextDescription } from "@/components/portable-text-description"
+import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
 
 interface ProductPageProps {
   params: Promise<{
@@ -65,7 +65,6 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
             <div className="md:sticky md:top-20 space-y-8">
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
-                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
                 <div className="flex items-center gap-3 mb-3">
                   <div
@@ -89,14 +88,6 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                   </Button>
                 )}
               </div>
-
-              {/* Description */}
-              {product.description && (
-                <div>
-                  <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Description</h2>
-                  <PortableTextDescription value={product.description} />
-                </div>
-              )}
 
               {/* Materials */}
               {product.materials && product.materials.length > 0 && (
@@ -123,6 +114,18 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="space-y-4 mt-16">
+          <h2 className="text-2xl font-serif mb-6">Product Details</h2>
+          <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
+          <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
+          <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
+          <ProductDetailsCollapsible title="Why You'll Love It" content={product.whyYouWillLoveIt} />
+          <ProductDetailsCollapsible title="Styling Suggestions" content={product.stylingSuggestions} />
+          <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
+          <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
+          <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
         </div>
       </div>
     </div>
