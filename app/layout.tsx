@@ -11,6 +11,21 @@ import "./globals.css"
 const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
+console.log(
+  "[v0] NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:",
+  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.substring(0, 10) + "...",
+)
+console.log("[v0] CLERK_SECRET_KEY:", process.env.CLERK_SECRET_KEY ? "SET" : "NOT SET")
+console.log("[v0] Environment: server-side")
+
+const isClerkEnabled = !!(
+  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY &&
+  process.env.CLERK_SECRET_KEY &&
+  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY.startsWith("pk_")
+)
+
+console.log("[v0] isClerkEnabled:", isClerkEnabled)
+
 export const metadata: Metadata = {
   title: "Lagorithreads - Sustainable Fashion",
   description:
@@ -35,20 +50,6 @@ export const metadata: Metadata = {
   },
 }
 
-const isV0Preview =
-  typeof window !== "undefined" &&
-  (window.location.hostname.includes("vusercontent.net") ||
-    window.location.hostname.includes("v0.dev") ||
-    window.location.hostname.includes("vercel.app"))
-
-const isClerkEnabled =
-  !isV0Preview &&
-  !!(
-    process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY &&
-    process.env.CLERK_SECRET_KEY &&
-    process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY.startsWith("pk_")
-  )
-
 async function LayoutContent({ children }: Readonly<{ children: React.ReactNode }>) {
   const brandSettings = await getBrandSettings()
   const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
@@ -70,6 +71,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  console.log("[v0] RootLayout - isClerkEnabled:", isClerkEnabled)
+
   if (isClerkEnabled) {
     return (
       <ClerkProvider dynamic>
