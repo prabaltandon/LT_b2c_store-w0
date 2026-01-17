@@ -35,6 +35,8 @@ export const metadata: Metadata = {
   },
 }
 
+const isClerkEnabled = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+
 async function LayoutContent({ children }: Readonly<{ children: React.ReactNode }>) {
   const brandSettings = await getBrandSettings()
   const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
@@ -56,9 +58,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  return (
-    <ClerkProvider dynamic>
-      <LayoutContent>{children}</LayoutContent>
-    </ClerkProvider>
-  )
+  if (isClerkEnabled) {
+    return (
+      <ClerkProvider dynamic>
+        <LayoutContent>{children}</LayoutContent>
+      </ClerkProvider>
+    )
+  }
+
+  return <LayoutContent>{children}</LayoutContent>
 }
