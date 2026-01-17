@@ -2,44 +2,32 @@
 
 import { User } from "lucide-react"
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useState } from "react"
+import dynamic from "next/dynamic"
 
 const isClerkEnabled =
   typeof window !== "undefined"
     ? !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
     : !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
 
+const ClerkUserButton = dynamic(() => import("@clerk/nextjs").then((mod) => mod.UserButton), {
+  ssr: false,
+  loading: () => <UserButtonFallback />,
+})
+
+function UserButtonFallback() {
+  return (
+    <Link href="/sign-in" className="p-2 hover:bg-secondary rounded-full transition-colors" aria-label="Sign in">
+      <User className="w-5 h-5" />
+    </Link>
+  )
+}
+
 export function UserButton() {
-  const [mounted, setMounted] = useState(false)
-  const [ClerkUserButton, setClerkUserButton] = useState<any>(null)
+  const [showClerk] = useState(isClerkEnabled)
 
-  useEffect(() => {
-    setMounted(true)
-    if (isClerkEnabled) {
-      try {
-        const { UserButton: CUB } = require("@clerk/nextjs")
-        setClerkUserButton(() => CUB)
-      } catch (e) {
-        console.error("Clerk not available:", e)
-      }
-    }
-  }, [])
-
-  // Avoid rendering during SSR to prevent context errors
-  if (!mounted) {
-    return (
-      <Link href="/sign-in" className="p-2 hover:bg-secondary rounded-full transition-colors" aria-label="Sign in">
-        <User className="w-5 h-5" />
-      </Link>
-    )
-  }
-
-  if (!isClerkEnabled || !ClerkUserButton) {
-    return (
-      <Link href="/sign-in" className="p-2 hover:bg-secondary rounded-full transition-colors" aria-label="Sign in">
-        <User className="w-5 h-5" />
-      </Link>
-    )
+  if (!showClerk) {
+    return <UserButtonFallback />
   }
 
   return (
