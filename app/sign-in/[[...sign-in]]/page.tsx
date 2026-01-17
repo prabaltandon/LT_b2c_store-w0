@@ -1,24 +1,11 @@
 "use client"
 
 import { SignIn } from "@clerk/nextjs"
-import { useRouter } from "next/navigation"
 
 export default function SignInPage() {
-  const router = useRouter()
-
   return (
-    <main className="min-h-screen pt-24 pb-16 flex items-center justify-center">
-      <div className="relative w-full max-w-md">
-        <button
-          onClick={() => router.back()}
-          className="absolute -top-12 right-0 text-muted-foreground hover:text-foreground transition-colors z-50"
-          aria-label="Close"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-
+    <div className="min-h-screen flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
         <SignIn
           routing="path"
           path="/sign-in"
@@ -33,6 +20,6 @@ export default function SignInPage() {
           }}
         />
       </div>
-    </main>
+    </div>
   )
 }
