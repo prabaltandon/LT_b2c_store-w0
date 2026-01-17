@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { ClerkProvider } from "@clerk/nextjs"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { getBrandSettings } from "@/lib/sanity-queries"
@@ -55,5 +56,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  return <LayoutContent>{children}</LayoutContent>
+  return (
+    <ClerkProvider dynamic>
+      <LayoutContent>{children}</LayoutContent>
+    </ClerkProvider>
+  )
 }

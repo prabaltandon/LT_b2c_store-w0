@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ShoppingBag, Search, Menu, X } from "lucide-react"
 import { useState } from "react"
 import { BrandLogo } from "./brand-logo"
+import { UserButton } from "./user-button"
 
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -55,6 +56,7 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 0
               </span>
             </button>
+            <UserButton />
             <button
               className="lg:hidden p-2 hover:bg-secondary rounded-full transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
