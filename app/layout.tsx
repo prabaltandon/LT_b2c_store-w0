@@ -35,7 +35,11 @@ export const metadata: Metadata = {
   },
 }
 
-const isClerkEnabled = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+const isClerkEnabled = !!(
+  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY &&
+  process.env.CLERK_SECRET_KEY &&
+  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY.startsWith("pk_")
+)
 
 async function LayoutContent({ children }: Readonly<{ children: React.ReactNode }>) {
   const brandSettings = await getBrandSettings()

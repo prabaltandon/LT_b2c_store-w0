@@ -19,14 +19,13 @@ function UserButtonFallback() {
 }
 
 export function UserButton() {
-  const [showClerk, setShowClerk] = useState(false)
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    const clerkEnabled = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
-    setShowClerk(clerkEnabled)
+    setMounted(true)
   }, [])
 
-  if (!showClerk) {
+  if (!mounted) {
     return <UserButtonFallback />
   }
 
