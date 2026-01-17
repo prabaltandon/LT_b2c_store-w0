@@ -1,22 +1,27 @@
-import { type NextRequest, NextResponse } from "next/server"
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server"
+import { NextResponse, type NextRequest } from "next/server"
 
-export function proxy(request: NextRequest) {
-  // Only apply auth middleware to the dev deployment
+// Define protected routes that require authentication
+const isProtectedRoute = createRouteMatcher(["/account(.*)", "/orders(.*)", "/wishlist(.*)"])
+
+// Define public routes that don't need basic auth
+const isPublicApiRoute = createRouteMatcher(["/api/webhooks(.*)"])
+
+export default clerkMiddleware(async (auth, request: NextRequest) => {
+  // Skip auth for webhook routes
+  if (isPublicApiRoute(request)) {
+    return NextResponse.next()
+  }
+
+  // Basic auth for dev domain
   const host = request.headers.get("host")
-
-  // Check if this is the dev domain
   if (host?.includes("dev.lagorithreads.co.in")) {
-    // Get the authorization header
     const authHeader = request.headers.get("authorization")
-
-    // Define credentials (change these to your desired username and password)
     const username = process.env.BASIC_AUTH_USERNAME || "admin"
     const password = process.env.BASIC_AUTH_PASSWORD || "lagorithreads123"
     const credentials = Buffer.from(`${username}:${password}`).toString("base64")
 
-    // Check if authorization header exists and is correct
     if (!authHeader || authHeader !== `Basic ${credentials}`) {
-      // Return 401 Unauthorized with a challenge
       return new NextResponse("Unauthorized", {
         status: 401,
         headers: {
@@ -26,11 +31,19 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  // If not dev domain or auth is valid, proceed
-  return NextResponse.next()
-}
+  // Protect routes that require authentication
+  if (isProtectedRoute(request)) {
+    await auth.protect()
+  }
 
-// Apply middleware to all routes
+  return NextResponse.next()
+})
+
 export const config = {
-  matcher: ["/((?!_next|api|public).*)"],
+  matcher: [
+    // Skip Next.js internals and static files
+    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    // Always run for API routes
+    "/(api|trpc)(.*)",
+  ],
 }
