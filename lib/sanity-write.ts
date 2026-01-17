@@ -1,8 +1,6 @@
 import { createClient } from "next-sanity"
+import { projectId, dataset, apiVersion } from "../sanity/env"
 
-const projectId = process.env.LT_PUBLIC_SANITY_PROJECT_ID || process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
-const dataset = process.env.LT_PUBLIC_SANITY_DATASET || process.env.NEXT_PUBLIC_SANITY_DATASET
-const apiVersion = "2024-01-01"
 const token = process.env.SANITY_API_WRITE_TOKEN
 
 if (!projectId || !dataset) {
