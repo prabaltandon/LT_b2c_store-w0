@@ -2,13 +2,8 @@
 
 import { User } from "lucide-react"
 import Link from "next/link"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import dynamic from "next/dynamic"
-
-const isClerkEnabled =
-  typeof window !== "undefined"
-    ? !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
-    : !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
 
 const ClerkUserButton = dynamic(() => import("@clerk/nextjs").then((mod) => mod.UserButton), {
   ssr: false,
@@ -24,7 +19,12 @@ function UserButtonFallback() {
 }
 
 export function UserButton() {
-  const [showClerk] = useState(isClerkEnabled)
+  const [showClerk, setShowClerk] = useState(false)
+
+  useEffect(() => {
+    const clerkEnabled = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+    setShowClerk(clerkEnabled)
+  }, [])
 
   if (!showClerk) {
     return <UserButtonFallback />
