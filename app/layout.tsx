@@ -11,18 +11,27 @@ import "./globals.css"
 const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
+// Check if running in v0 preview environment by looking at the host header
+const isV0PreviewEnvironment =
+  process.env.VERCEL_URL?.includes("vusercontent.net") ||
+  process.env.VERCEL_URL?.includes("v0.dev") ||
+  process.env.VERCEL_ENV === "preview"
+
 console.log(
   "[v0] NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:",
   process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.substring(0, 10) + "...",
 )
 console.log("[v0] CLERK_SECRET_KEY:", process.env.CLERK_SECRET_KEY ? "SET" : "NOT SET")
-console.log("[v0] Environment: server-side")
+console.log("[v0] isV0PreviewEnvironment:", isV0PreviewEnvironment)
 
-const isClerkEnabled = !!(
-  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY &&
-  process.env.CLERK_SECRET_KEY &&
-  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY.startsWith("pk_")
-)
+// Only enable Clerk if keys are properly set AND not in v0 preview
+const isClerkEnabled =
+  !isV0PreviewEnvironment &&
+  !!(
+    process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY &&
+    process.env.CLERK_SECRET_KEY &&
+    process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY.startsWith("pk_")
+  )
 
 console.log("[v0] isClerkEnabled:", isClerkEnabled)
 
@@ -75,7 +84,7 @@ export default function RootLayout({
 
   if (isClerkEnabled) {
     return (
-      <ClerkProvider dynamic>
+      <ClerkProvider>
         <LayoutContent>{children}</LayoutContent>
       </ClerkProvider>
     )
