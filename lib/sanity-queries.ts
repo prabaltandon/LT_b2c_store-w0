@@ -658,33 +658,52 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
 
 // Fetch all policies
 export async function getPolicies(): Promise<SanityPolicy | null> {
-  const query = `*[_type == "policy" && slug.current == "policies"][0] {
-    _id,
-    title,
-    slug,
-    refundPolicy,
-    shippingPolicy,
-    privacyPolicy,
-    termsOfService
-  }`
   try {
+    // First, try to fetch ALL policy documents to see what exists
+    const allPoliciesQuery = `*[_type == "policy"]`
+    console.log("[v0] Attempting to fetch all policy documents...")
+    const allPolicies = await client.fetch(allPoliciesQuery)
+    console.log("[v0] All policy documents found:", allPolicies)
+    console.log("[v0] Number of policy documents:", allPolicies?.length || 0)
+    
+    if (allPolicies && allPolicies.length > 0) {
+      allPolicies.forEach((doc: any, index: number) => {
+        console.log(`[v0] Policy doc ${index}:`, {
+          id: doc._id,
+          title: doc.title,
+          slug: doc.slug?.current,
+          hasRefundPolicy: !!doc.refundPolicy,
+          hasShippingPolicy: !!doc.shippingPolicy,
+          hasPrivacyPolicy: !!doc.privacyPolicy,
+          hasTermsOfService: !!doc.termsOfService,
+        })
+      })
+    }
+    
+    // Now try the slug-based query
+    const query = `*[_type == "policy" && slug.current == "policies"][0] {
+      _id,
+      title,
+      slug,
+      refundPolicy,
+      shippingPolicy,
+      privacyPolicy,
+      termsOfService
+    }`
+    console.log("[v0] Attempting to fetch policy with slug 'policies'...")
     const data = await client.fetch<SanityPolicy | null>(query)
     console.log("[v0] Sanity policy query result:", data)
     
     if (!data) {
-      console.warn("[v0] No policy document found in Sanity. Please ensure:")
-      console.warn("[v0]   1. You have created a 'Policy' document in Sanity Studio")
-      console.warn("[v0]   2. The document is published (not just drafted)")
-      console.warn("[v0]   3. The document slug is set to 'policies'")
-      console.warn("[v0]   4. It has the 4 fields filled: refundPolicy, shippingPolicy, privacyPolicy, termsOfService")
+      console.warn("[v0] No policy document found with slug 'policies'. Available documents printed above.")
       return null
     }
     
     console.log("[v0] Policy document retrieved successfully")
-    console.log("[v0] Refund policy:", data.refundPolicy ? "present" : "missing")
-    console.log("[v0] Shipping policy:", data.shippingPolicy ? "present" : "missing")
-    console.log("[v0] Privacy policy:", data.privacyPolicy ? "present" : "missing")
-    console.log("[v0] Terms of service:", data.termsOfService ? "present" : "missing")
+    console.log("[v0] Refund policy:", data.refundPolicy ? `${(data.refundPolicy as any[]).length} blocks` : "missing")
+    console.log("[v0] Shipping policy:", data.shippingPolicy ? `${(data.shippingPolicy as any[]).length} blocks` : "missing")
+    console.log("[v0] Privacy policy:", data.privacyPolicy ? `${(data.privacyPolicy as any[]).length} blocks` : "missing")
+    console.log("[v0] Terms of service:", data.termsOfService ? `${(data.termsOfService as any[]).length} blocks` : "missing")
     return data
   } catch (error) {
     console.error("[v0] Error fetching policies from Sanity:", error)
