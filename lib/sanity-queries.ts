@@ -658,55 +658,33 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
 
 // Fetch all policies
 export async function getPolicies(): Promise<SanityPolicy | null> {
-  const query = `
-    *[_type == "policy"][0] {
-      _id,
-      title,
-      slug,
-      refundPolicy[] {
-        ...,
-        markDefs[] {
-          ...,
-          _type == "link" => {
-            "href": @.href
-          }
-        }
-      },
-      shippingPolicy[] {
-        ...,
-        markDefs[] {
-          ...,
-          _type == "link" => {
-            "href": @.href
-          }
-        }
-      },
-      privacyPolicy[] {
-        ...,
-        markDefs[] {
-          ...,
-          _type == "link" => {
-            "href": @.href
-          }
-        }
-      },
-      termsOfService[] {
-        ...,
-        markDefs[] {
-          ...,
-          _type == "link" => {
-            "href": @.href
-          }
-        }
-      }
-    }
-  `
+  const query = `*[_type == "policy" && slug.current == "policies"][0] {
+    _id,
+    title,
+    slug,
+    refundPolicy,
+    shippingPolicy,
+    privacyPolicy,
+    termsOfService
+  }`
   try {
-    const data = await client.fetch<SanityPolicy | null>(query, {}, { cache: "force-cache" })
+    const data = await client.fetch<SanityPolicy | null>(query)
     console.log("[v0] Sanity policy query result:", data)
+    
     if (!data) {
-      console.warn("[v0] No policy document found in Sanity. Please create a 'policy' document in Sanity Studio with the 4 fields: refundPolicy, shippingPolicy, privacyPolicy, termsOfService")
+      console.warn("[v0] No policy document found in Sanity. Please ensure:")
+      console.warn("[v0]   1. You have created a 'Policy' document in Sanity Studio")
+      console.warn("[v0]   2. The document is published (not just drafted)")
+      console.warn("[v0]   3. The document slug is set to 'policies'")
+      console.warn("[v0]   4. It has the 4 fields filled: refundPolicy, shippingPolicy, privacyPolicy, termsOfService")
+      return null
     }
+    
+    console.log("[v0] Policy document retrieved successfully")
+    console.log("[v0] Refund policy:", data.refundPolicy ? "present" : "missing")
+    console.log("[v0] Shipping policy:", data.shippingPolicy ? "present" : "missing")
+    console.log("[v0] Privacy policy:", data.privacyPolicy ? "present" : "missing")
+    console.log("[v0] Terms of service:", data.termsOfService ? "present" : "missing")
     return data
   } catch (error) {
     console.error("[v0] Error fetching policies from Sanity:", error)

@@ -25,10 +25,17 @@ export function Footer() {
         setLoading(true)
         const data = await getPolicies()
         console.log("[v0] Policies fetched from Sanity:", data)
+        console.log("[v0] Policy data type:", typeof data)
+        console.log("[v0] Policy keys:", data ? Object.keys(data) : "null")
         setPolicies(data)
         if (!data) {
           console.warn("[v0] No policies found in Sanity")
           setError("No policies found")
+        } else {
+          console.log("[v0] Refund policy content:", data.refundPolicy)
+          console.log("[v0] Shipping policy content:", data.shippingPolicy)
+          console.log("[v0] Privacy policy content:", data.privacyPolicy)
+          console.log("[v0] Terms policy content:", data.termsOfService)
         }
       } catch (err) {
         console.error("[v0] Error fetching policies:", err)
