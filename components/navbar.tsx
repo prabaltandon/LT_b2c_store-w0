@@ -5,10 +5,7 @@ import { useState } from "react"
 import { BrandLogo } from "./brand-logo"
 import { UserButton } from "./user-button"
 
-console.log("[v0] Navbar module loaded - importing UserButton")
-
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
-  console.log("[v0] Navbar component rendering, UserButton will be rendered below")
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (

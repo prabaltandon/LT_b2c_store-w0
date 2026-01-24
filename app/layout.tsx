@@ -11,34 +11,14 @@ import "./globals.css"
 const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
-// Environment Detection and Configuration Logging
-const vercelUrl = process.env.VERCEL_URL || ""
-const nodeEnv = process.env.NODE_ENV || ""
-const vercelEnv = process.env.VERCEL_ENV || ""
+// Environment variable check for Clerk
+const clerkPublishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+const clerkSecretKey = process.env.CLERK_SECRET_KEY
 
-const isProduction = vercelEnv === "production" && !vercelUrl.includes("dev.")
-const isDevelopment = vercelEnv === "preview" || vercelUrl.includes("dev.") || nodeEnv === "development"
-const isV0Preview = vercelUrl.includes("vusercontent.net") || vercelUrl.includes("v0.dev")
-
-console.log("[v0] ===== ENVIRONMENT CONFIGURATION =====")
-console.log("[v0] Current Environment:")
-console.log("[v0]   VERCEL_ENV:", vercelEnv)
-console.log("[v0]   NODE_ENV:", nodeEnv)
-console.log("[v0]   VERCEL_URL:", vercelUrl)
-console.log("[v0] Environment Detection:")
-console.log("[v0]   isProduction:", isProduction)
-console.log("[v0]   isDevelopment:", isDevelopment)
-console.log("[v0]   isV0Preview:", isV0Preview)
-console.log("[v0] Clerk Configuration:")
-console.log("[v0]   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:", process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? "SET" : "NOT SET")
-console.log("[v0]   CLERK_SECRET_KEY:", process.env.CLERK_SECRET_KEY ? "SET" : "NOT SET")
-console.log("[v0]   CLERK_WEBHOOK_SECRET:", process.env.CLERK_WEBHOOK_SECRET ? "SET" : "NOT SET")
-console.log("[v0] Sanity Configuration:")
-console.log("[v0]   NEXT_PUBLIC_SANITY_PROJECT_ID:", process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ? "SET" : "NOT SET")
-console.log("[v0]   NEXT_PUBLIC_SANITY_DATASET:", process.env.NEXT_PUBLIC_SANITY_DATASET || "NOT SET")
-console.log("[v0]   SANITY_API_READ_TOKEN:", process.env.SANITY_API_READ_TOKEN ? "SET" : "NOT SET")
-console.log("[v0]   SANITY_API_WRITE_TOKEN:", process.env.SANITY_API_WRITE_TOKEN ? "SET" : "NOT SET")
-console.log("[v0] ===== END ENVIRONMENT CONFIGURATION =====")
+// Validate Clerk keys are set
+if (!clerkPublishableKey) {
+  console.warn("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is not set")
+}
 
 export const metadata: Metadata = {
   title: "Lagorithreads - Sustainable Fashion",
@@ -87,11 +67,8 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider
-      publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
-      secretKey={process.env.CLERK_SECRET_KEY}
-      skipNetworkRequest={!!isV0Preview}
-      dangerousAllowInsecureRequestUrl={!!isV0Preview}
-      noCache={true}
+      publishableKey={clerkPublishableKey}
+      secretKey={clerkSecretKey}
     >
       <LayoutContent>{children}</LayoutContent>
     </ClerkProvider>
