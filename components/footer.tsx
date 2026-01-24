@@ -16,17 +16,34 @@ export function Footer() {
     type: "refundPolicy" | "shippingPolicy" | "privacyPolicy" | "termsOfService"
     title: string
   } | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const fetchPolicies = async () => {
-      const data = await getPolicies()
-      setPolicies(data)
+      try {
+        setLoading(true)
+        const data = await getPolicies()
+        console.log("[v0] Policies fetched from Sanity:", data)
+        setPolicies(data)
+        if (!data) {
+          console.warn("[v0] No policies found in Sanity")
+          setError("No policies found")
+        }
+      } catch (err) {
+        console.error("[v0] Error fetching policies:", err)
+        setError(err instanceof Error ? err.message : "Failed to fetch policies")
+      } finally {
+        setLoading(false)
+      }
     }
     fetchPolicies()
   }, [])
 
   const policyContent =
     selectedPolicy && policies ? policies[selectedPolicy.type] : null
+
+  console.log("[v0] Footer rendered - policies:", policies, "loading:", loading, "error:", error)
 
   return (
     <>
@@ -86,6 +103,7 @@ export function Footer() {
                     })
                   }
                   className="hover:text-primary-foreground transition-colors text-left"
+                  disabled={!policies?.refundPolicy}
                 >
                   Refund Policy
                 </button>
@@ -99,6 +117,7 @@ export function Footer() {
                     })
                   }
                   className="hover:text-primary-foreground transition-colors text-left"
+                  disabled={!policies?.shippingPolicy}
                 >
                   Shipping Policy
                 </button>
@@ -112,6 +131,7 @@ export function Footer() {
                     })
                   }
                   className="hover:text-primary-foreground transition-colors text-left"
+                  disabled={!policies?.privacyPolicy}
                 >
                   Privacy Policy
                 </button>
@@ -125,6 +145,7 @@ export function Footer() {
                     })
                   }
                   className="hover:text-primary-foreground transition-colors text-left"
+                  disabled={!policies?.termsOfService}
                 >
                   Terms of Service
                 </button>
@@ -170,6 +191,7 @@ export function Footer() {
                 })
               }
               className="hover:text-primary-foreground/60 transition-colors"
+              disabled={!policies?.privacyPolicy}
             >
               Privacy Policy
             </button>
@@ -181,6 +203,7 @@ export function Footer() {
                 })
               }
               className="hover:text-primary-foreground/60 transition-colors"
+              disabled={!policies?.termsOfService}
             >
               Terms of Service
             </button>
@@ -189,7 +212,7 @@ export function Footer() {
       </footer>
 
       <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
-      {selectedPolicy && (
+      {selectedPolicy && policyContent && (
         <PolicyModal
           isOpen={!!selectedPolicy}
           onClose={() => setSelectedPolicy(null)}
