@@ -643,20 +643,32 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
     *[_type == "brandSettings"][0] {
       _id,
       brandName,
-      brandLogo,
+      brandLogo {
+        asset -> {
+          _ref,
+          url
+        }
+      },
       brandDescription,
       downtime {
         isEnabled,
-        downtimeIcon,
+        downtimeIcon {
+          asset -> {
+            _ref,
+            url
+          }
+        },
         downtimeDescription
       }
     }
   `
   try {
+    console.log("[v0] Fetching brand settings with query...")
     const data = await client.fetch<SanityBrandSettings | null>(query, {}, { cache: "force-cache" })
+    console.log("[v0] Brand settings fetched:", data)
     return data
   } catch (error) {
-    console.error("Error fetching brand settings:", error)
+    console.error("[v0] Error fetching brand settings:", error)
     return null
   }
 }

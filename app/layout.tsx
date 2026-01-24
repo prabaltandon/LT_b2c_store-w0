@@ -50,8 +50,12 @@ async function LayoutContent({ children }: Readonly<{ children: React.ReactNode 
   const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
   const isComingSoon = brandSettings?.downtime?.isEnabled
 
+  console.log("[v0] Layout - isComingSoon:", isComingSoon)
+  console.log("[v0] Layout - downtime settings:", brandSettings?.downtime)
+
   // If coming soon mode is enabled from Sanity, redirect to the dedicated coming-soon page
   if (isComingSoon) {
+    console.log("[v0] Redirecting to coming-soon page")
     redirect("/coming-soon")
   }
 
