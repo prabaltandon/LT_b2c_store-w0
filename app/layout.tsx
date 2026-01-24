@@ -15,7 +15,7 @@ console.log("[v0] Layout - Clerk environment check:")
 console.log("[v0]   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:", process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? "SET" : "NOT SET")
 console.log("[v0]   CLERK_SECRET_KEY:", process.env.CLERK_SECRET_KEY ? "SET" : "NOT SET")
 console.log("[v0]   NODE_ENV:", process.env.NODE_ENV)
-console.log("[v0]   skipNetworkRequest:", process.env.NODE_ENV === "development")
+console.log("[v0]   VERCEL_URL:", process.env.VERCEL_URL)
 
 export const metadata: Metadata = {
   title: "Lagorithreads - Sustainable Fashion",
@@ -62,12 +62,19 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  console.log("[v0] RootLayout rendering with ClerkProvider")
+  const isV0Preview =
+    process.env.VERCEL_URL?.includes("vusercontent.net") ||
+    process.env.VERCEL_URL?.includes("v0.dev") ||
+    process.env.VERCEL_URL?.includes(".vercel.app")
+
+  console.log("[v0] RootLayout rendering with ClerkProvider - isV0Preview:", isV0Preview)
+
   return (
     <ClerkProvider
       publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
       secretKey={process.env.CLERK_SECRET_KEY}
-      skipNetworkRequest={process.env.NODE_ENV === "development"}
+      skipNetworkRequest={!!isV0Preview}
+      dangerousAllowInsecureRequestUrl={!!isV0Preview}
     >
       <LayoutContent>{children}</LayoutContent>
     </ClerkProvider>
