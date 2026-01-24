@@ -1,12 +1,10 @@
 "use client"
-import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import { useState, useEffect } from "react"
 import { ContactModal } from "@/components/contact-modal"
 import { FeaturedProductsScroll } from "@/components/featured-products-scroll"
 import type { SanityProduct } from "@/lib/sanity-queries"
-import { Footer } from "@/components/footer"
 import { HeroCarousel } from "@/components/hero-carousel"
 
 export default function ClientHomePage() {
@@ -40,8 +38,6 @@ export default function ClientHomePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
-
       <HeroCarousel />
 
       {!loading && <FeaturedProductsScroll products={featuredProducts} />}
@@ -114,8 +110,6 @@ export default function ClientHomePage() {
           </div>
         </div>
       </section>
-
-      <Footer />
 
       <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
     </div>

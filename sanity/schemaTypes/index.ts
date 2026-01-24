@@ -4,7 +4,8 @@ import { heroSectionType } from "./heroSection"
 import { collectionType } from "./collection"
 import { brandSettingsType } from "./brandSettings"
 import { userType } from "./user"
+import { policyType } from "./policy"
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [productType, heroSectionType, collectionType, brandSettingsType, userType],
+  types: [productType, heroSectionType, collectionType, brandSettingsType, userType, policyType],
 }
