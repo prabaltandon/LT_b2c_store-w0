@@ -3,14 +3,16 @@
 import { User } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { AccountModal } from "./account-modal"
+import dynamic from "next/dynamic"
+
+// Dynamically import Clerk components to prevent server-side loading
+const ClerkUserButton = dynamic(() => import("@clerk/nextjs").then((mod) => mod.UserButton), {
+  ssr: false,
+})
 
 export function UserButton() {
   const [mounted, setMounted] = useState(false)
   const [isV0Preview, setIsV0Preview] = useState(false)
-  const [modalOpen, setModalOpen] = useState(false)
-  const [user, setUser] = useState(null)
-  const [isLoaded, setIsLoaded] = useState(false)
 
   useEffect(() => {
     setMounted(true)
@@ -21,16 +23,6 @@ export function UserButton() {
         window.location.hostname.includes("v0.dev") ||
         window.location.hostname.includes("localhost")
       setIsV0Preview(isPreview)
-
-      // Only load Clerk user if not in v0 preview
-      if (!isPreview) {
-        import("@clerk/nextjs").then(({ useUser: clerkUseUser }) => {
-          // This is a workaround - we'll use a dynamic approach instead
-          setIsLoaded(true)
-        })
-      } else {
-        setIsLoaded(true)
-      }
     }
   }, [])
 
@@ -38,7 +30,7 @@ export function UserButton() {
     return null
   }
 
-  // In v0 preview, show a simple fallback link instead of modal
+  // In v0 preview, show a simple fallback link instead of Clerk button
   if (isV0Preview) {
     return (
       <Link href="/sign-in" className="p-2 hover:bg-secondary rounded-full transition-colors" aria-label="Sign in">
@@ -47,31 +39,16 @@ export function UserButton() {
     )
   }
 
-  // Show account modal on button click
+  // Use Clerk's built-in UserButton with ManageAccount modal
   return (
-    <>
-      <button
-        onClick={() => setModalOpen(true)}
-        className="p-2 hover:bg-secondary rounded-full transition-colors"
-        aria-label="Account"
-      >
-        {isLoaded && user ? (
-          // Show user avatar if available
-          user.profileImageUrl ? (
-            <img
-              src={user.profileImageUrl || "/placeholder.svg"}
-              alt={user.firstName || "User"}
-              className="w-5 h-5 rounded-full"
-            />
-          ) : (
-            <User className="w-5 h-5" />
-          )
-        ) : (
-          <User className="w-5 h-5" />
-        )}
-      </button>
-
-      <AccountModal isOpen={modalOpen} onClose={() => setModalOpen(false)} isAuthenticated={!!user} />
-    </>
+    <ClerkUserButton
+      fallbackRedirectUrl="/"
+      appearance={{
+        elements: {
+          avatarBox: "w-8 h-8",
+          userButtonTrigger: "p-1 hover:bg-secondary rounded-full transition-colors",
+        },
+      }}
+    />
   )
 }
