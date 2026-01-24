@@ -2,12 +2,31 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { ContactModal } from "@/components/contact-modal"
 import { SocialMediaLinks } from "@/components/social-media-links"
+import { PolicyModal } from "@/components/policy-modal"
+import { getPolicies } from "@/lib/sanity-queries"
+import type { SanityPolicy } from "@/lib/sanity-queries"
 
 export function Footer() {
   const [contactOpen, setContactOpen] = useState(false)
+  const [policies, setPolicies] = useState<SanityPolicy | null>(null)
+  const [selectedPolicy, setSelectedPolicy] = useState<{
+    type: "refundPolicy" | "shippingPolicy" | "privacyPolicy" | "termsOfService"
+    title: string
+  } | null>(null)
+
+  useEffect(() => {
+    const fetchPolicies = async () => {
+      const data = await getPolicies()
+      setPolicies(data)
+    }
+    fetchPolicies()
+  }, [])
+
+  const policyContent =
+    selectedPolicy && policies ? policies[selectedPolicy.type] : null
 
   return (
     <>
@@ -59,14 +78,56 @@ export function Footer() {
             <h4 className="text-sm font-medium uppercase tracking-widest">Help</h4>
             <ul className="space-y-4 text-sm text-primary-foreground/60">
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors">
-                  Order Tracking
-                </Link>
+                <button
+                  onClick={() =>
+                    setSelectedPolicy({
+                      type: "refundPolicy",
+                      title: "Refund Policy",
+                    })
+                  }
+                  className="hover:text-primary-foreground transition-colors text-left"
+                >
+                  Refund Policy
+                </button>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors">
-                  Returns & Exchanges
-                </Link>
+                <button
+                  onClick={() =>
+                    setSelectedPolicy({
+                      type: "shippingPolicy",
+                      title: "Shipping Policy",
+                    })
+                  }
+                  className="hover:text-primary-foreground transition-colors text-left"
+                >
+                  Shipping Policy
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() =>
+                    setSelectedPolicy({
+                      type: "privacyPolicy",
+                      title: "Privacy Policy",
+                    })
+                  }
+                  className="hover:text-primary-foreground transition-colors text-left"
+                >
+                  Privacy Policy
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() =>
+                    setSelectedPolicy({
+                      type: "termsOfService",
+                      title: "Terms of Service",
+                    })
+                  }
+                  className="hover:text-primary-foreground transition-colors text-left"
+                >
+                  Terms of Service
+                </button>
               </li>
               <li>
                 <Link href="#" className="hover:text-primary-foreground transition-colors">
@@ -101,17 +162,41 @@ export function Footer() {
         <div className="container mx-auto px-4 mt-20 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-[0.2em] text-primary-foreground/40">
           <p>© 2025 Lagorithreads. All rights reserved.</p>
           <div className="flex gap-8">
-            <Link href="#" className="hover:text-primary-foreground/60">
+            <button
+              onClick={() =>
+                setSelectedPolicy({
+                  type: "privacyPolicy",
+                  title: "Privacy Policy",
+                })
+              }
+              className="hover:text-primary-foreground/60 transition-colors"
+            >
               Privacy Policy
-            </Link>
-            <Link href="#" className="hover:text-primary-foreground/60">
+            </button>
+            <button
+              onClick={() =>
+                setSelectedPolicy({
+                  type: "termsOfService",
+                  title: "Terms of Service",
+                })
+              }
+              className="hover:text-primary-foreground/60 transition-colors"
+            >
               Terms of Service
-            </Link>
+            </button>
           </div>
         </div>
       </footer>
 
       <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
+      {selectedPolicy && (
+        <PolicyModal
+          isOpen={!!selectedPolicy}
+          onClose={() => setSelectedPolicy(null)}
+          title={selectedPolicy.title}
+          content={policyContent}
+        />
+      )}
     </>
   )
 }

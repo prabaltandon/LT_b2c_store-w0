@@ -81,6 +81,16 @@ export interface SanityBrandSettings {
   brandDescription?: string
 }
 
+export interface SanityPolicy {
+  _id: string
+  title: string
+  slug: string
+  refundPolicy?: any[]
+  shippingPolicy?: any[]
+  privacyPolicy?: any[]
+  termsOfService?: any[]
+}
+
 // Fetch all products
 export async function getAllProducts(): Promise<SanityProduct[]> {
   const query = `
@@ -644,4 +654,67 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
     console.error("Error fetching brand settings:", error)
     return null
   }
+}
+
+// Fetch all policies
+export async function getPolicies(): Promise<SanityPolicy | null> {
+  const query = `
+    *[_type == "policy"][0] {
+      _id,
+      title,
+      slug,
+      refundPolicy[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      shippingPolicy[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      privacyPolicy[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      termsOfService[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      }
+    }
+  `
+  try {
+    const data = await client.fetch<SanityPolicy | null>(query, {}, { cache: "force-cache" })
+    return data
+  } catch (error) {
+    console.error("Error fetching policies:", error)
+    return null
+  }
+}
+
+// Fetch specific policy by type (refundPolicy, shippingPolicy, privacyPolicy, termsOfService)
+export async function getPolicyContent(
+  policyType: "refundPolicy" | "shippingPolicy" | "privacyPolicy" | "termsOfService"
+): Promise<any[] | null> {
+  const policies = await getPolicies()
+  if (!policies) return null
+  return policies[policyType] || null
 }
