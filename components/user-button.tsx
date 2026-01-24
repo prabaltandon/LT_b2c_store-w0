@@ -8,6 +8,11 @@ import dynamic from "next/dynamic"
 // Dynamically import Clerk components to prevent server-side loading
 const ClerkUserButton = dynamic(() => import("@clerk/nextjs").then((mod) => mod.UserButton), {
   ssr: false,
+  loading: () => (
+    <button className="p-2 hover:bg-secondary rounded-full transition-colors" disabled>
+      <User className="w-5 h-5" />
+    </button>
+  ),
 })
 
 export function UserButton() {
@@ -40,15 +45,19 @@ export function UserButton() {
   }
 
   // Use Clerk's built-in UserButton with ManageAccount modal
+  // The UserButton automatically shows:
+  // - Sign In button when user is not authenticated
+  // - ManageAccount modal when user is authenticated
   return (
     <ClerkUserButton
-      fallbackRedirectUrl="/"
       appearance={{
         elements: {
           avatarBox: "w-8 h-8",
           userButtonTrigger: "p-1 hover:bg-secondary rounded-full transition-colors",
+          userButtonBox: "flex justify-center",
         },
       }}
+      afterSignOutUrl="/"
     />
   )
 }
