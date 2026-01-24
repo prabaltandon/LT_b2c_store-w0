@@ -1,6 +1,4 @@
 "use client"
-
-import Link from "next/link"
 import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
@@ -9,6 +7,7 @@ import { ContactModal } from "@/components/contact-modal"
 import { FeaturedProductsScroll } from "@/components/featured-products-scroll"
 import type { SanityProduct } from "@/lib/sanity-queries"
 import { Footer } from "@/components/footer"
+import { HeroCarousel } from "@/components/hero-carousel"
 
 export default function ClientHomePage() {
   const [contactOpen, setContactOpen] = useState(false)
@@ -21,11 +20,16 @@ export default function ClientHomePage() {
         const response = await fetch("/api/products?featured=true")
         if (response.ok) {
           const result = await response.json()
-          const products = Array.isArray(result.data) ? result.data : result
+          console.log("[v0] Featured products response:", result)
+          const products = result.products || result.data || []
+          console.log("[v0] Extracted products:", products)
           setFeaturedProducts(Array.isArray(products) ? products.slice(0, 8) : [])
+          console.log("[v0] Featured products set to state:", products.slice(0, 8))
+        } else {
+          console.log("[v0] API response not ok:", response.status)
         }
       } catch (error) {
-        console.error("Error fetching featured products:", error)
+        console.error("[v0] Error fetching featured products:", error)
       } finally {
         setLoading(false)
       }
@@ -38,66 +42,7 @@ export default function ClientHomePage() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <section className="relative min-h-[60vh] md:min-h-[80vh] lg:h-screen flex items-center justify-center pt-16">
-        <div className="absolute inset-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-border/20">
-          <div className="relative h-full min-h-[60vh] md:min-h-0 overflow-hidden">
-            <Image
-              src="/minimalist-fashion-editorial-woman.jpg"
-              alt="Editorial"
-              fill
-              className="object-cover opacity-90"
-            />
-          </div>
-          <div className="relative h-full overflow-hidden hidden sm:block">
-            <Image src="/sustainable-textile-close-up.jpg" alt="Fabric" fill className="object-cover opacity-80" />
-          </div>
-          <div className="relative h-full overflow-hidden hidden md:block">
-            <Image
-              src="/minimalist-fashion-editorial-man.jpg"
-              alt="Editorial"
-              fill
-              className="object-cover opacity-90"
-            />
-          </div>
-        </div>
-
-        <div className="relative z-10 text-center space-y-6 md:space-y-8 px-4 max-w-4xl mx-auto">
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-serif tracking-tight text-balance leading-tight">
-            Natural comfort meets refined design.
-          </h1>
-          <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-xl mx-auto text-pretty px-4">
-            Thoughtfully crafted essentials designed for the modern lifestyle. Sustainable by nature, comfortable by
-            design.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4 px-4">
-            <Link href="/shop/women">
-              <Button
-                size="lg"
-                className="rounded-full px-8 h-12 w-full sm:w-auto bg-primary text-primary-foreground hover:opacity-90"
-              >
-                Shop Women
-              </Button>
-            </Link>
-            <Link href="/shop/men">
-              <Button
-                size="lg"
-                variant="outline"
-                className="rounded-full px-8 h-12 w-full sm:w-auto bg-background/50 backdrop-blur"
-              >
-                Shop Men
-              </Button>
-            </Link>
-            <Link href="/shop/kids">
-              <Button
-                size="lg"
-                className="rounded-full px-8 h-12 w-full sm:w-auto bg-primary text-primary-foreground hover:opacity-90"
-              >
-                Shop Kids
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HeroCarousel />
 
       {!loading && <FeaturedProductsScroll products={featuredProducts} />}
 

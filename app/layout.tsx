@@ -2,12 +2,23 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { ClerkProvider } from "@clerk/nextjs"
 import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
 import { getBrandSettings } from "@/lib/sanity-queries"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
+
+// Environment variable check for Clerk
+const clerkPublishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+const clerkSecretKey = process.env.CLERK_SECRET_KEY
+
+// Validate Clerk keys are set
+if (!clerkPublishableKey) {
+  console.warn("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is not set")
+}
 
 export const metadata: Metadata = {
   title: "Lagorithreads - Sustainable Fashion",
@@ -42,6 +53,7 @@ async function LayoutContent({ children }: Readonly<{ children: React.ReactNode 
       <body className={`font-sans antialiased overflow-x-hidden`}>
         <Navbar brandLogoUrl={brandLogoUrl} />
         {children}
+        <Footer />
         <Analytics />
       </body>
     </html>
@@ -53,5 +65,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  return <LayoutContent>{children}</LayoutContent>
+  return (
+    <ClerkProvider
+      publishableKey={clerkPublishableKey}
+      secretKey={clerkSecretKey}
+    >
+      <LayoutContent>{children}</LayoutContent>
+    </ClerkProvider>
+  )
 }

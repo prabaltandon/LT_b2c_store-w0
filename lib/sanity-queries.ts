@@ -20,7 +20,14 @@ export interface SanityProduct {
     }
   }>
   fallbackImage?: string
-  description?: any[] // Block content array
+  productDescription?: any[] // Block content array
+  designDescription?: any[]
+  fabricQuality?: any[]
+  whyYouWillLoveIt?: any[]
+  stylingSuggestions?: any[]
+  sizeGuide?: any[]
+  washCare?: any[]
+  perfectFor?: any[]
   materials?: string[]
   gender?: string
   featured?: boolean
@@ -85,9 +92,85 @@ export async function getAllProducts(): Promise<SanityProduct[]> {
       color,
       category,
       image,
-      images,
+      images[] {
+        asset-> {
+          _id,
+          url
+        }
+      },
       fallbackImage,
-      description,
+      productDescription[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      designDescription[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      fabricQuality[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      whyYouWillLoveIt[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      stylingSuggestions[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      sizeGuide[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      washCare[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      perfectFor[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
       materials,
       gender,
       featured,
@@ -123,7 +206,70 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
         }
       },
       fallbackImage,
-      description[] {
+      productDescription[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      designDescription[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      fabricQuality[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      whyYouWillLoveIt[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      stylingSuggestions[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      sizeGuide[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      washCare[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      perfectFor[] {
         ...,
         markDefs[] {
           ...,
@@ -154,7 +300,7 @@ export async function getProductsByGender(gender: string): Promise<SanityProduct
 // Fetch featured products
 export async function getFeaturedProducts(): Promise<SanityProduct[]> {
   const query = `
-    *[_type == $type && featured == true] | order(_createdAt desc) [0...8] {
+    *[_type == "product" && featured == true] | order(_createdAt desc) [0...8] {
       _id,
       name,
       slug,
@@ -162,9 +308,85 @@ export async function getFeaturedProducts(): Promise<SanityProduct[]> {
       color,
       category,
       image,
-      images,
+      images[] {
+        asset-> {
+          _id,
+          url
+        }
+      },
       fallbackImage,
-      description,
+      productDescription[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      designDescription[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      fabricQuality[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      whyYouWillLoveIt[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      stylingSuggestions[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      sizeGuide[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      washCare[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      perfectFor[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
       materials,
       gender,
       featured,
@@ -173,11 +395,13 @@ export async function getFeaturedProducts(): Promise<SanityProduct[]> {
     }
   `
   try {
+    console.log("[v0] Fetching featured products...")
     const data = await client.fetch<SanityProduct[]>(query, { type: "product" })
+    console.log("[v0] Featured products fetched:", data.length, "products")
     return data
   } catch (error) {
     console.error("Error fetching featured products:", error)
-    return []
+    return getAllProducts().then((products) => products.slice(0, 8))
   }
 }
 
@@ -199,7 +423,70 @@ export async function getProductBySlug(slug: string): Promise<SanityProduct | nu
         }
       },
       fallbackImage,
-      description[] {
+      productDescription[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      designDescription[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      fabricQuality[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      whyYouWillLoveIt[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      stylingSuggestions[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      sizeGuide[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      washCare[] {
+        ...,
+        markDefs[] {
+          ...,
+          _type == "link" => {
+            "href": @.href
+          }
+        }
+      },
+      perfectFor[] {
         ...,
         markDefs[] {
           ...,
@@ -220,7 +507,6 @@ export async function getProductBySlug(slug: string): Promise<SanityProduct | nu
       type: "product",
       slug,
     })
-    console.log("[v0] Product data fetched:", data?.name, "Description:", data?.description)
     return data
   } catch (error) {
     console.error(`Error fetching product with slug ${slug}:`, error)
@@ -271,7 +557,14 @@ export async function getAllCollections(): Promise<SanityCollection[]> {
         image,
         images,
         fallbackImage,
-        description,
+        productDescription,
+        designDescription,
+        fabricQuality,
+        whyYouWillLoveIt,
+        stylingSuggestions,
+        sizeGuide,
+        washCare,
+        perfectFor,
         materials,
         gender,
         featured,
@@ -309,7 +602,14 @@ export async function getCollectionBySlug(slug: string): Promise<SanityCollectio
         image,
         images,
         fallbackImage,
-        description,
+        productDescription,
+        designDescription,
+        fabricQuality,
+        whyYouWillLoveIt,
+        stylingSuggestions,
+        sizeGuide,
+        washCare,
+        perfectFor,
         materials,
         gender,
         featured,

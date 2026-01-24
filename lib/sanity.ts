@@ -1,14 +1,8 @@
 import { createClient } from "next-sanity"
-
-const projectId = process.env.LT_PUBLIC_SANITY_PROJECT_ID
-const dataset = process.env.LT_PUBLIC_SANITY_DATASET
-const apiVersion = "2024-01-01"
-const token = process.env.SANITY_API_READ_TOKEN
+import { projectId, dataset, apiVersion, readToken } from "../sanity/env"
 
 if (!projectId || !dataset) {
-  throw new Error(
-    "Missing required Sanity environment variables: LT_PUBLIC_SANITY_PROJECT_ID and LT_PUBLIC_SANITY_DATASET",
-  )
+  throw new Error("Missing required Sanity environment variables: projectId and dataset")
 }
 
 export const sanityClient = createClient({
@@ -16,7 +10,7 @@ export const sanityClient = createClient({
   dataset,
   apiVersion,
   useCdn: true,
-  token,
+  token: readToken,
 })
 
 // Helper function to fetch data from Sanity
