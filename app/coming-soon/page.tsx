@@ -9,10 +9,6 @@ export default async function ComingSoonPage() {
   const downtimeIcon = downtimeSettings?.downtimeIcon?.asset?.url
   const downtimeDescription = downtimeSettings?.downtimeDescription
 
-  console.log("[v0] Coming Soon Page - Loaded")
-  console.log("[v0] Coming Soon Page - downtimeIcon:", downtimeIcon)
-  console.log("[v0] Coming Soon Page - downtimeDescription:", downtimeDescription)
-
   return (
     <main className="min-h-screen bg-background flex flex-col items-center justify-center px-6">
       <div className="flex flex-col items-center text-center max-w-2xl">

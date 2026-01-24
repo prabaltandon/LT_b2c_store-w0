@@ -663,9 +663,14 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
     }
   `
   try {
-    console.log("[v0] Fetching brand settings with query...")
+    console.log("[v0] Fetching brand settings with query...", { projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID, dataset: process.env.NEXT_PUBLIC_SANITY_DATASET })
     const data = await client.fetch<SanityBrandSettings | null>(query, {}, { cache: "force-cache" })
     console.log("[v0] Brand settings fetched:", data)
+    
+    if (!data) {
+      console.warn("[v0] No brand settings document found in Sanity. Make sure you have created a brandSettings document.")
+    }
+    
     return data
   } catch (error) {
     console.error("[v0] Error fetching brand settings:", error)
