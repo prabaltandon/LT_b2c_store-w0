@@ -78,7 +78,17 @@ export interface SanityBrandSettings {
       url: string
     }
   }
-  brandDescription?: string
+  brandDescription?: any[]
+  downtime?: {
+    isEnabled?: boolean
+    downtimeIcon?: {
+      asset: {
+        _ref: string
+        url: string
+      }
+    }
+    downtimeDescription?: any[]
+  }
 }
 
 // Fetch all products
@@ -634,7 +644,12 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
       _id,
       brandName,
       brandLogo,
-      brandDescription
+      brandDescription,
+      downtime {
+        isEnabled,
+        downtimeIcon,
+        downtimeDescription
+      }
     }
   `
   try {
