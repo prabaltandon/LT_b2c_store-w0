@@ -5,7 +5,10 @@ import { useState } from "react"
 import { BrandLogo } from "./brand-logo"
 import { UserButton } from "./user-button"
 
+console.log("[v0] Navbar module loaded - importing UserButton")
+
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
+  console.log("[v0] Navbar component rendering, UserButton will be rendered below")
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
@@ -56,7 +59,9 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 0
               </span>
             </button>
-            <UserButton />
+            <div className="flex items-center">
+              <UserButton />
+            </div>
             <button
               className="lg:hidden p-2 hover:bg-secondary rounded-full transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

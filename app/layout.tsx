@@ -11,6 +11,12 @@ import "./globals.css"
 const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
+console.log("[v0] Layout - Clerk environment check:")
+console.log("[v0]   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:", process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? "SET" : "NOT SET")
+console.log("[v0]   CLERK_SECRET_KEY:", process.env.CLERK_SECRET_KEY ? "SET" : "NOT SET")
+console.log("[v0]   NODE_ENV:", process.env.NODE_ENV)
+console.log("[v0]   skipNetworkRequest:", process.env.NODE_ENV === "development")
+
 export const metadata: Metadata = {
   title: "Lagorithreads - Sustainable Fashion",
   description:
@@ -56,10 +62,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  console.log("[v0] RootLayout rendering with ClerkProvider")
   return (
     <ClerkProvider
       publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
       secretKey={process.env.CLERK_SECRET_KEY}
+      skipNetworkRequest={process.env.NODE_ENV === "development"}
     >
       <LayoutContent>{children}</LayoutContent>
     </ClerkProvider>
