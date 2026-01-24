@@ -12,7 +12,6 @@ const isV0Preview = (host: string | null) => {
   return (
     host?.includes("vusercontent.net") ||
     host?.includes("v0.dev") ||
-    host?.includes("vercel.app") ||
     host?.includes("localhost")
   )
 }
@@ -94,6 +93,7 @@ function handleWithoutClerk(request: NextRequest) {
 
 export default async function middleware(request: NextRequest) {
   const host = request.headers.get("host")
+  const pathname = request.nextUrl.pathname
 
   // Always bypass everything for v0 preview
   if (isV0Preview(host)) {
@@ -110,9 +110,12 @@ export default async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Skip Next.js internals and static files
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
-    // Always run for API routes
-    "/(api|trpc)(.*)",
+    // Explicitly match only routes we want to protect
+    "/account/:path*",
+    "/orders/:path*",
+    "/wishlist/:path*",
+    "/api/webhooks/:path*",
+    // Exclude all Next.js internals and static files
+    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)",
   ],
 }
