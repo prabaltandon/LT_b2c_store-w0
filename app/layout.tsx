@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/next"
 import { ClerkProvider } from "@clerk/nextjs"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { redirect } from "next/navigation"
 import { getBrandSettings } from "@/lib/sanity-queries"
 import "./globals.css"
 
@@ -48,16 +47,8 @@ export const metadata: Metadata = {
 async function LayoutContent({ children }: Readonly<{ children: React.ReactNode }>) {
   const brandSettings = await getBrandSettings()
   const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
-  const isComingSoon = brandSettings?.downtime?.isEnabled
 
-  console.log("[v0] Layout - isComingSoon:", isComingSoon)
-  console.log("[v0] Layout - downtime settings:", brandSettings?.downtime)
-
-  // If coming soon mode is enabled from Sanity, redirect to the dedicated coming-soon page
-  if (isComingSoon) {
-    console.log("[v0] Redirecting to coming-soon page")
-    redirect("/coming-soon")
-  }
+  console.log("[v0] Layout - Brand settings loaded:", !!brandSettings)
 
   return (
     <html lang="en" className="scroll-smooth">

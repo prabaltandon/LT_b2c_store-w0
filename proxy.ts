@@ -25,6 +25,31 @@ async function handleWithClerk(request: NextRequest) {
 
   return clerkMiddleware(async (auth, req) => {
     const host = req.headers.get("host")
+    const pathname = req.nextUrl.pathname
+
+    // Check for coming soon mode - but skip if already on coming-soon page
+    if (!pathname.startsWith("/coming-soon") && !isV0Preview(host)) {
+      try {
+        const brandSettings = await fetch(
+          `https://${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}.api.sanity.io/v${process.env.NEXT_PUBLIC_SANITY_API_VERSION}/data/query/${process.env.NEXT_PUBLIC_SANITY_DATASET || "production"}?query=*[_type == "brandSettings"][0] { downtime { isEnabled } }`,
+          {
+            headers: {
+              Authorization: `Bearer ${process.env.SANITY_API_READ_TOKEN}`,
+            },
+          }
+        )
+
+        if (brandSettings.ok) {
+          const data = await brandSettings.json()
+          if (data.result?.downtime?.isEnabled) {
+            console.log("[v0] Middleware - Redirecting to coming-soon page")
+            return NextResponse.redirect(new URL("/coming-soon", req.url))
+          }
+        }
+      } catch (error) {
+        console.error("[v0] Middleware - Error checking coming soon mode:", error)
+      }
+    }
 
     // Skip all auth for v0 preview
     if (isV0Preview(host)) {
