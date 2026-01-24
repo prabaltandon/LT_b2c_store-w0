@@ -43,7 +43,7 @@ export function Footer() {
   const policyContent =
     selectedPolicy && policies ? policies[selectedPolicy.type] : null
 
-  console.log("[v0] Footer rendered - policies:", policies, "loading:", loading, "error:", error)
+  console.log("[v0] Footer rendered - selectedPolicy:", selectedPolicy, "policyContent:", policyContent)
 
   return (
     <>
@@ -96,56 +96,56 @@ export function Footer() {
             <ul className="space-y-4 text-sm text-primary-foreground/60">
               <li>
                 <button
-                  onClick={() =>
+                  onClick={() => {
+                    console.log("[v0] Refund Policy clicked")
                     setSelectedPolicy({
                       type: "refundPolicy",
                       title: "Refund Policy",
                     })
-                  }
+                  }}
                   className="hover:text-primary-foreground transition-colors text-left"
-                  disabled={!policies?.refundPolicy}
                 >
                   Refund Policy
                 </button>
               </li>
               <li>
                 <button
-                  onClick={() =>
+                  onClick={() => {
+                    console.log("[v0] Shipping Policy clicked")
                     setSelectedPolicy({
                       type: "shippingPolicy",
                       title: "Shipping Policy",
                     })
-                  }
+                  }}
                   className="hover:text-primary-foreground transition-colors text-left"
-                  disabled={!policies?.shippingPolicy}
                 >
                   Shipping Policy
                 </button>
               </li>
               <li>
                 <button
-                  onClick={() =>
+                  onClick={() => {
+                    console.log("[v0] Privacy Policy clicked")
                     setSelectedPolicy({
                       type: "privacyPolicy",
                       title: "Privacy Policy",
                     })
-                  }
+                  }}
                   className="hover:text-primary-foreground transition-colors text-left"
-                  disabled={!policies?.privacyPolicy}
                 >
                   Privacy Policy
                 </button>
               </li>
               <li>
                 <button
-                  onClick={() =>
+                  onClick={() => {
+                    console.log("[v0] Terms of Service clicked")
                     setSelectedPolicy({
                       type: "termsOfService",
                       title: "Terms of Service",
                     })
-                  }
+                  }}
                   className="hover:text-primary-foreground transition-colors text-left"
-                  disabled={!policies?.termsOfService}
                 >
                   Terms of Service
                 </button>
@@ -184,26 +184,26 @@ export function Footer() {
           <p>© 2025 Lagorithreads. All rights reserved.</p>
           <div className="flex gap-8">
             <button
-              onClick={() =>
+              onClick={() => {
+                console.log("[v0] Footer Privacy Policy clicked")
                 setSelectedPolicy({
                   type: "privacyPolicy",
                   title: "Privacy Policy",
                 })
-              }
+              }}
               className="hover:text-primary-foreground/60 transition-colors"
-              disabled={!policies?.privacyPolicy}
             >
               Privacy Policy
             </button>
             <button
-              onClick={() =>
+              onClick={() => {
+                console.log("[v0] Footer Terms of Service clicked")
                 setSelectedPolicy({
                   type: "termsOfService",
                   title: "Terms of Service",
                 })
-              }
+              }}
               className="hover:text-primary-foreground/60 transition-colors"
-              disabled={!policies?.termsOfService}
             >
               Terms of Service
             </button>
@@ -212,7 +212,7 @@ export function Footer() {
       </footer>
 
       <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
-      {selectedPolicy && policyContent && (
+      {selectedPolicy && (
         <PolicyModal
           isOpen={!!selectedPolicy}
           onClose={() => setSelectedPolicy(null)}

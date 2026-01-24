@@ -703,9 +703,13 @@ export async function getPolicies(): Promise<SanityPolicy | null> {
   `
   try {
     const data = await client.fetch<SanityPolicy | null>(query, {}, { cache: "force-cache" })
+    console.log("[v0] Sanity policy query result:", data)
+    if (!data) {
+      console.warn("[v0] No policy document found in Sanity. Please create a 'policy' document in Sanity Studio with the 4 fields: refundPolicy, shippingPolicy, privacyPolicy, termsOfService")
+    }
     return data
   } catch (error) {
-    console.error("Error fetching policies:", error)
+    console.error("[v0] Error fetching policies from Sanity:", error)
     return null
   }
 }
