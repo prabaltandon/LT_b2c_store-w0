@@ -4,36 +4,49 @@ import Image from "next/image"
 import { useState, useEffect } from "react"
 import { ContactModal } from "@/components/contact-modal"
 import { FeaturedProductsScroll } from "@/components/featured-products-scroll"
-import type { SanityProduct } from "@/lib/sanity-queries"
+import type { SanityProduct, SanityBrandSettings } from "@/lib/sanity-queries"
 import { HeroCarousel } from "@/components/hero-carousel"
+import { PortableText } from "@portabletext/react"
 
 export default function ClientHomePage() {
   const [contactOpen, setContactOpen] = useState(false)
   const [featuredProducts, setFeaturedProducts] = useState<SanityProduct[]>([])
+  const [brandSettings, setBrandSettings] = useState<SanityBrandSettings | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    async function fetchFeaturedProducts() {
+    async function fetchData() {
       try {
         const response = await fetch("/api/products?featured=true")
         if (response.ok) {
           const result = await response.json()
-          console.log("[v0] Featured products response:", result)
           const products = result.products || result.data || []
-          console.log("[v0] Extracted products:", products)
           setFeaturedProducts(Array.isArray(products) ? products.slice(0, 8) : [])
-          console.log("[v0] Featured products set to state:", products.slice(0, 8))
-        } else {
-          console.log("[v0] API response not ok:", response.status)
         }
       } catch (error) {
-        console.error("[v0] Error fetching featured products:", error)
+        console.error("Error fetching featured products:", error)
       } finally {
         setLoading(false)
       }
     }
 
-    fetchFeaturedProducts()
+    fetchData()
+  }, [])
+
+  useEffect(() => {
+    async function fetchBrandSettings() {
+      try {
+        const response = await fetch("/api/brand-settings")
+        if (response.ok) {
+          const result = await response.json()
+          setBrandSettings(result)
+        }
+      } catch (error) {
+        console.error("Error fetching brand settings:", error)
+      }
+    }
+
+    fetchBrandSettings()
   }, [])
 
   return (
@@ -42,22 +55,30 @@ export default function ClientHomePage() {
 
       {!loading && <FeaturedProductsScroll products={featuredProducts} />}
 
-      {/* Philosophy Section - Inspired by the provided image/Allbirds */}
+      {/* Philosophy Section */}
       <section className="bg-secondary py-16 md:py-24 overflow-hidden">
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
           <div className="space-y-6 md:space-y-8 order-2 md:order-1">
             <span className="text-xs uppercase tracking-[0.2em] font-medium text-muted-foreground">Our Philosophy</span>
-            <h2 className="text-3xl md:text-6xl font-serif leading-tight">Materials that matter. Design that lasts.</h2>
-            <div className="space-y-4 md:space-y-6 text-base md:text-lg text-muted-foreground">
-              <p>
-                We believe that the clothes we wear should be as kind to the planet as they are to our skin. That&apos;s
-                why we source only the finest natural and recycled materials.
-              </p>
-              <p>
-                From organic cotton to carbon-neutral wool, every fiber is selected for its quality, durability, and
-                environmental impact.
-              </p>
-            </div>
+            {brandSettings?.brandDescription ? (
+              <div className="prose prose-invert max-w-none text-muted-foreground">
+                <PortableText value={brandSettings.brandDescription} />
+              </div>
+            ) : (
+              <>
+                <h2 className="text-3xl md:text-6xl font-serif leading-tight">Materials that matter. Design that lasts.</h2>
+                <div className="space-y-4 md:space-y-6 text-base md:text-lg text-muted-foreground">
+                  <p>
+                    We believe that the clothes we wear should be as kind to the planet as they are to our skin. That&apos;s
+                    why we source only the finest natural and recycled materials.
+                  </p>
+                  <p>
+                    From organic cotton to carbon-neutral wool, every fiber is selected for its quality, durability, and
+                    environmental impact.
+                  </p>
+                </div>
+              </>
+            )}
             <Button
               variant="outline"
               className="w-full sm:w-auto rounded-full px-8 border-primary text-primary hover:bg-primary hover:text-white transition-all bg-transparent"

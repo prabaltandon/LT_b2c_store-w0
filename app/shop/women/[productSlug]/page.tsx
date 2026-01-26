@@ -8,7 +8,6 @@ import { ArrowLeft, ExternalLink } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
 import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
 import { ProductPoliciesSection } from "@/components/product-policies-section"
-import { getPolicies } from "@/lib/sanity-queries" // Assuming getPolicies is a function to fetch policies
 
 interface ProductPageProps {
   params: {
@@ -20,7 +19,6 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
   const { productSlug } = params
 
   const product = await getProductBySlug(productSlug)
-  const policies = await getPolicies() // Fetch policies
 
   if (!product) {
     notFound()
@@ -93,21 +91,6 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                 )}
               </div>
 
-              {/* Materials */}
-              {/* {false && product.materials && product.materials.length > 0 && (
-                <div>
-                  <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Materials</h2>
-                  <ul className="space-y-2">
-                    {product.materials.map((material) => (
-                      <li key={material} className="flex items-start gap-3 text-sm">
-                        <Check className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                        <span>{material}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )} */}
-
               <div className="space-y-4">
                 <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
                 <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
@@ -117,17 +100,11 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                 <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
                 <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
                 <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
-                <ProductPoliciesSection />
               </div>
 
               <ProductShareButtons productName={product.name} productUrl={productUrl} />
 
-              {/* Additional Info */}
-              <div className="pt-6 border-t border-border space-y-3 text-sm text-muted-foreground">
-                <p>Free shipping on orders over ₹5000</p>
-                <p>Easy returns within 30 days</p>
-                <p>Premium sustainable materials</p>
-              </div>
+              <ProductPoliciesSection />
             </div>
           </div>
         </div>

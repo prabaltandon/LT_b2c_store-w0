@@ -20,9 +20,21 @@ export const brandSettingsType = {
     },
     {
       name: "brandDescription",
-      title: "Brand Description",
-      type: "string",
-      description: "Brief description of your brand",
+      title: "Brand Philosophy & Description",
+      type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [
+            { title: "Normal", value: "normal" },
+            { title: "Heading 1", value: "h1" },
+            { title: "Heading 2", value: "h2" },
+            { title: "Heading 3", value: "h3" },
+          ],
+          lists: [{ title: "Bullet", value: "bullet" }],
+        },
+      ],
+      description: "Rich text description of your brand philosophy and values",
     },
   ],
 }
