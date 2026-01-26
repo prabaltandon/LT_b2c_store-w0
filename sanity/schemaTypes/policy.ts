@@ -1,7 +1,7 @@
 import { defineField, defineType } from "sanity"
 
 export const policyType = defineType({
-  name: "policies",
+  name: "policy",
   title: "Policies",
   type: "document",
   fields: [

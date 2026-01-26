@@ -4,7 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ClerkProvider } from "@clerk/nextjs"
 import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import { ClientFooter } from "@/components/client-footer"
 import { getBrandSettings } from "@/lib/sanity-queries"
 import "./globals.css"
 
@@ -53,7 +53,7 @@ async function LayoutContent({ children }: Readonly<{ children: React.ReactNode 
       <body className={`font-sans antialiased overflow-x-hidden`}>
         <Navbar brandLogoUrl={brandLogoUrl} />
         {children}
-        <Footer />
+        <ClientFooter />
         <Analytics />
       </body>
     </html>

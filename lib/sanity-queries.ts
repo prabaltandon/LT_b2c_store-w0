@@ -660,7 +660,7 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
 export async function getPolicies(): Promise<SanityPolicy | null> {
   try {
     // First, try to fetch ALL policy documents to see what exists
-    const allPoliciesQuery = `*[_type == "policies"]`
+    const allPoliciesQuery = `*[_type == "policy"]`
     console.log("[v0] Attempting to fetch all policy documents...")
     const allPolicies = await client.fetch(allPoliciesQuery)
     console.log("[v0] All policy documents found:", allPolicies)
@@ -681,7 +681,7 @@ export async function getPolicies(): Promise<SanityPolicy | null> {
     }
     
     // Now try the slug-based query
-    const query = `*[_type == "policies" && slug.current == "policies"][0] {
+    const query = `*[_type == "policy" && slug.current == "policies"][0] {
       _id,
       title,
       slug,

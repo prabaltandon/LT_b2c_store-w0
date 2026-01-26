@@ -20,37 +20,46 @@ export function Footer() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
+    console.log("[v0] Footer useEffect mounted - starting policy fetch")
+    let isMounted = true
+
     const fetchPolicies = async () => {
       try {
+        console.log("[v0] Footer fetchPolicies called - attempting to fetch data")
         setLoading(true)
         const data = await getPolicies()
-        console.log("[v0] Policies fetched from Sanity:", data)
-        console.log("[v0] Policy data type:", typeof data)
-        console.log("[v0] Policy keys:", data ? Object.keys(data) : "null")
-        setPolicies(data)
-        if (!data) {
-          console.warn("[v0] No policies found in Sanity")
-          setError("No policies found")
-        } else {
-          console.log("[v0] Refund policy content:", data.refundPolicy)
-          console.log("[v0] Shipping policy content:", data.shippingPolicy)
-          console.log("[v0] Privacy policy content:", data.privacyPolicy)
-          console.log("[v0] Terms policy content:", data.termsOfService)
+        
+        if (isMounted) {
+          console.log("[v0] Footer received policy data:", data)
+          setPolicies(data)
+          if (!data) {
+            console.warn("[v0] No policies found in Sanity")
+            setError("No policies found")
+          }
         }
       } catch (err) {
-        console.error("[v0] Error fetching policies:", err)
-        setError(err instanceof Error ? err.message : "Failed to fetch policies")
+        console.error("[v0] Footer Error fetching policies:", err)
+        if (isMounted) {
+          setError(err instanceof Error ? err.message : "Failed to fetch policies")
+        }
       } finally {
-        setLoading(false)
+        if (isMounted) {
+          setLoading(false)
+        }
       }
     }
+
     fetchPolicies()
+
+    return () => {
+      isMounted = false
+    }
   }, [])
 
   const policyContent =
     selectedPolicy && policies ? policies[selectedPolicy.type] : null
 
-  console.log("[v0] Footer rendered - selectedPolicy:", selectedPolicy, "policyContent:", policyContent)
+  console.log("[v0] Footer rendered - policies:", policies, "selectedPolicy:", selectedPolicy)
 
   return (
     <>
