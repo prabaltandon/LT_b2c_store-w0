@@ -649,7 +649,7 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
   `
   try {
     console.log("[v0] getBrandSettings: Querying Sanity...")
-    const data = await client.fetch<SanityBrandSettings | null>(query, {}, { cache: "force-cache" })
+    const data = await client.fetch<SanityBrandSettings | null>(query, {}, { next: { revalidate: 60 } })
     console.log("[v0] getBrandSettings: Data received:", {
       id: data?._id,
       name: data?.brandName,
