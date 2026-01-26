@@ -18,8 +18,16 @@ export function Footer() {
   } | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [mounted, setMounted] = useState(false)
+
+  // Hydration boundary - only fetch on client after mount
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
+    if (!mounted) return
+
     console.log("[v0] Footer useEffect mounted - starting policy fetch")
     let isMounted = true
 
@@ -54,7 +62,7 @@ export function Footer() {
     return () => {
       isMounted = false
     }
-  }, [])
+  }, [mounted])
 
   const policyContent =
     selectedPolicy && policies ? policies[selectedPolicy.type] : null
