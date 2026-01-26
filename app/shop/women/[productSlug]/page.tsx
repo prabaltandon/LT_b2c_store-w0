@@ -7,75 +7,20 @@ import { getProductBySlug } from "@/lib/sanity-queries"
 import { ArrowLeft, ExternalLink } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
 import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
+import { ProductPoliciesSection } from "@/components/product-policies-section"
+import { getPolicies } from "@/lib/sanity-queries" // Assuming getPolicies is a function to fetch policies
 
 interface ProductPageProps {
-  params: Promise<{
+  params: {
     productSlug: string
-  }>
+  }
 }
 
 export default async function WomenProductPage({ params }: ProductPageProps) {
-  const { productSlug } = await params
-
-  console.log("[v0] Starting product fetch for slug:", productSlug)
+  const { productSlug } = params
 
   const product = await getProductBySlug(productSlug)
-
-  if (product) {
-    console.log("\n========== PRODUCT DATA DEBUG ==========")
-    console.log("[v0] Product Name:", product.name)
-    console.log("[v0] Product ID:", product._id)
-
-    console.log("\n--- Product Description ---")
-    console.log("[v0] Type:", typeof product.productDescription)
-    console.log("[v0] Is Array:", Array.isArray(product.productDescription))
-    console.log("[v0] Length:", product.productDescription?.length)
-    console.log("[v0] Raw Content:", JSON.stringify(product.productDescription, null, 2))
-
-    console.log("\n--- Design Description ---")
-    console.log("[v0] Type:", typeof product.designDescription)
-    console.log("[v0] Is Array:", Array.isArray(product.designDescription))
-    console.log("[v0] Length:", product.designDescription?.length)
-    console.log("[v0] Raw Content:", JSON.stringify(product.designDescription, null, 2))
-
-    console.log("\n--- Fabric Quality ---")
-    console.log("[v0] Type:", typeof product.fabricQuality)
-    console.log("[v0] Is Array:", Array.isArray(product.fabricQuality))
-    console.log("[v0] Length:", product.fabricQuality?.length)
-    console.log("[v0] Raw Content:", JSON.stringify(product.fabricQuality, null, 2))
-
-    console.log("\n--- Why You'll Love It ---")
-    console.log("[v0] Type:", typeof product.whyYouWillLoveIt)
-    console.log("[v0] Is Array:", Array.isArray(product.whyYouWillLoveIt))
-    console.log("[v0] Length:", product.whyYouWillLoveIt?.length)
-    console.log("[v0] Raw Content:", JSON.stringify(product.whyYouWillLoveIt, null, 2))
-
-    console.log("\n--- Styling Suggestions ---")
-    console.log("[v0] Type:", typeof product.stylingSuggestions)
-    console.log("[v0] Is Array:", Array.isArray(product.stylingSuggestions))
-    console.log("[v0] Length:", product.stylingSuggestions?.length)
-    console.log("[v0] Raw Content:", JSON.stringify(product.stylingSuggestions, null, 2))
-
-    console.log("\n--- Size Guide ---")
-    console.log("[v0] Type:", typeof product.sizeGuide)
-    console.log("[v0] Is Array:", Array.isArray(product.sizeGuide))
-    console.log("[v0] Length:", product.sizeGuide?.length)
-    console.log("[v0] Raw Content:", JSON.stringify(product.sizeGuide, null, 2))
-
-    console.log("\n--- Wash Care ---")
-    console.log("[v0] Type:", typeof product.washCare)
-    console.log("[v0] Is Array:", Array.isArray(product.washCare))
-    console.log("[v0] Length:", product.washCare?.length)
-    console.log("[v0] Raw Content:", JSON.stringify(product.washCare, null, 2))
-
-    console.log("\n--- Perfect For ---")
-    console.log("[v0] Type:", typeof product.perfectFor)
-    console.log("[v0] Is Array:", Array.isArray(product.perfectFor))
-    console.log("[v0] Length:", product.perfectFor?.length)
-    console.log("[v0] Raw Content:", JSON.stringify(product.perfectFor, null, 2))
-
-    console.log("\n========== END DEBUG ==========\n")
-  }
+  const policies = await getPolicies() // Fetch policies
 
   if (!product) {
     notFound()
@@ -172,6 +117,7 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                 <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
                 <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
                 <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
+                <ProductPoliciesSection />
               </div>
 
               <ProductShareButtons productName={product.name} productUrl={productUrl} />

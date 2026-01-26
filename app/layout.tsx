@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { ClerkProvider } from "@clerk/nextjs"
 import { Navbar } from "@/components/navbar"
 import { ClientFooter } from "@/components/client-footer"
+import { PoliciesProvider } from "@/contexts/policies-context"
 import { getBrandSettings, getPolicies } from "@/lib/sanity-queries"
 import "./globals.css"
 
@@ -48,15 +49,17 @@ async function LayoutContent({ children }: Readonly<{ children: React.ReactNode 
   const brandSettings = await getBrandSettings()
   const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
   
-  // Fetch policies on the server
+  // Fetch policies on the server - once for the entire app
   const policies = await getPolicies()
 
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`font-sans antialiased overflow-x-hidden`}>
-        <Navbar brandLogoUrl={brandLogoUrl} />
-        {children}
-        <ClientFooter policies={policies} />
+        <PoliciesProvider policies={policies}>
+          <Navbar brandLogoUrl={brandLogoUrl} />
+          {children}
+          <ClientFooter policies={policies} />
+        </PoliciesProvider>
         <Analytics />
       </body>
     </html>

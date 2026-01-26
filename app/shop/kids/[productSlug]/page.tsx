@@ -7,6 +7,8 @@ import { getProductBySlug } from "@/lib/sanity-queries"
 import { ArrowLeft, Check, ExternalLink } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
 import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
+import { ProductPoliciesSection } from "@/components/product-policies-section"
+import { getPolicies } from "@/lib/sanity-queries" // Assuming getPolicies is a function to fetch policies
 
 interface ProductPageProps {
   params: Promise<{
@@ -17,6 +19,7 @@ interface ProductPageProps {
 export default async function ProductPage({ params }: ProductPageProps) {
   const { productSlug } = await params
   const product = await getProductBySlug(productSlug)
+  const policies = await getPolicies() // Fetch policies
 
   if (!product) {
     notFound()
@@ -98,6 +101,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
                 <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
                 <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
+                <ProductPoliciesSection />
               </div>
 
               {/* Materials */}

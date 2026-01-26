@@ -19,6 +19,8 @@ const sectionIcons: Record<string, string> = {
   "Size Guide": "📏",
   "Wash Care": "🧼",
   "Perfect For": "✨",
+  "Shipping Policy": "📦",
+  "Refund Policy": "💰",
 }
 
 export function ProductDetailsCollapsible({ title, content }: ProductDetailsCollapsibleProps) {
