@@ -107,10 +107,11 @@ export default function ClientHomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
             {collections.map((collection) => {
               const imageUrl = collection.image?.asset?.url || collection.fallbackImage
+              const slugUrl = collection.slug?.current || collection.slug
               return (
                 <Link
                   key={collection._id}
-                  href={`/shop/collection/${collection.slug}`}
+                  href={`/shop/collection/${slugUrl}`}
                   className="relative aspect-[4/3] sm:aspect-[16/9] group overflow-hidden rounded-2xl cursor-pointer"
                 >
                   {imageUrl && (

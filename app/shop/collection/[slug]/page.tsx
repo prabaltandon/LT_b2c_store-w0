@@ -14,9 +14,12 @@ interface CollectionPageProps {
 
 export default async function CollectionPage({ params }: CollectionPageProps) {
   const { slug } = await params
+  console.log("[v0] Collection page - slug:", slug)
   const collection = await getCollectionBySlug(slug)
+  console.log("[v0] Collection page - collection found:", !!collection, collection?.title)
 
   if (!collection) {
+    console.log("[v0] Collection not found for slug:", slug)
     notFound()
   }
 
