@@ -99,7 +99,6 @@ export default async function MenProductPage({ params }: ProductPageProps) {
                 <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
                 <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
                 <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
-                <ProductPoliciesSection />
               </div>
 
               <ProductShareButtons productName={product.name} productUrl={productUrl} />

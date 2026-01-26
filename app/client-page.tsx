@@ -39,10 +39,14 @@ export default function ClientHomePage() {
         const response = await fetch("/api/brand-settings")
         if (response.ok) {
           const result = await response.json()
+          console.log("[v0] Brand settings fetched:", result)
+          console.log("[v0] Brand description:", result?.brandDescription)
           setBrandSettings(result)
+        } else {
+          console.log("[v0] Brand settings API response not ok:", response.status)
         }
       } catch (error) {
-        console.error("Error fetching brand settings:", error)
+        console.error("[v0] Error fetching brand settings:", error)
       }
     }
 
@@ -60,10 +64,15 @@ export default function ClientHomePage() {
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
           <div className="space-y-6 md:space-y-8 order-2 md:order-1">
             <span className="text-xs uppercase tracking-[0.2em] font-medium text-muted-foreground">Our Philosophy</span>
-            {brandSettings?.brandDescription && (
-              <div className="prose prose-invert max-w-none text-muted-foreground">
-                <PortableText value={brandSettings.brandDescription} />
-              </div>
+            {brandSettings?.brandDescription ? (
+              <>
+                {console.log("[v0] Rendering brand description:", brandSettings.brandDescription)}
+                <div className="prose prose-invert max-w-none text-muted-foreground">
+                  <PortableText value={brandSettings.brandDescription} />
+                </div>
+              </>
+            ) : (
+              <div>{console.log("[v0] No brand description available")}</div>
             )}
           </div>
           <div className="relative aspect-square order-1 md:order-2">

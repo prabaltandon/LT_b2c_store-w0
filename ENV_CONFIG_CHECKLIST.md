@@ -91,7 +91,7 @@ Your application is properly configured with environment-specific variables acro
 3. Default to development if unknown
 
 ### Current Implementation:
-```javascript
+\`\`\`javascript
 // Production Detection
 if (VERCEL_ENV === "production" && !VERCEL_URL.includes("dev.")) {
   // Use production dataset and keys
@@ -106,14 +106,14 @@ if (VERCEL_ENV === "preview" || VERCEL_URL.includes("dev.") || NODE_ENV === "dev
 if (VERCEL_URL.includes("vusercontent.net") || VERCEL_URL.includes("v0.dev")) {
   // Skip network requests, use fallback configuration
 }
-```
+\`\`\`
 
 ## 6. VERCEL DEPLOYMENT SETUP
 
 ### For Production (lagorithreads.co.in):
 Add these in Vercel Project Settings → Environment Variables → **Production** environment:
 
-```
+\`\`\`
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_live_xxxxx
 CLERK_SECRET_KEY=sk_live_xxxxx
 CLERK_WEBHOOK_SECRET=whsec_xxxxx
@@ -123,12 +123,12 @@ SANITY_API_READ_TOKEN=skxxxxx
 SANITY_API_WRITE_TOKEN=skxxxxx
 STRIPE_PUBLISHABLE_KEY=pk_live_xxxxx
 STRIPE_SECRET_KEY=sk_live_xxxxx
-```
+\`\`\`
 
 ### For Development/Preview (dev.lagorithreads.co.in):
 Add these in Vercel Project Settings → Environment Variables → **Preview** environment:
 
-```
+\`\`\`
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_xxxxx
 CLERK_SECRET_KEY=sk_test_xxxxx
 CLERK_WEBHOOK_SECRET=whsec_test_xxxxx
@@ -140,12 +140,12 @@ BASIC_AUTH_USERNAME=admin
 BASIC_AUTH_PASSWORD=lagorithreads123
 STRIPE_PUBLISHABLE_KEY=pk_test_xxxxx
 STRIPE_SECRET_KEY=sk_test_xxxxx
-```
+\`\`\`
 
 ### For Localhost Development:
 Create `.env.local` file in project root:
 
-```
+\`\`\`
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_xxxxx
 CLERK_SECRET_KEY=sk_test_xxxxx
 CLERK_WEBHOOK_SECRET=whsec_test_xxxxx
@@ -155,7 +155,7 @@ SANITY_API_READ_TOKEN=skxxxxx
 SANITY_API_WRITE_TOKEN=skxxxxx
 BASIC_AUTH_USERNAME=admin
 BASIC_AUTH_PASSWORD=lagorithreads123
-```
+\`\`\`
 
 ## 7. CONFIGURATION FILES
 
@@ -171,30 +171,30 @@ BASIC_AUTH_PASSWORD=lagorithreads123
 ### To verify correct configuration in terminal logs:
 
 1. **Check Environment Detection** (from console):
-   ```
+   \`\`\`
    [v0] ===== ENVIRONMENT CONFIGURATION =====
    [v0]   isProduction: true/false
    [v0]   isDevelopment: true/false
    [v0]   isV0Preview: true/false
    [v0] ===== END ENVIRONMENT CONFIGURATION =====
-   ```
+   \`\`\`
 
 2. **Check Clerk Keys** (from console):
-   ```
+   \`\`\`
    [v0] Clerk Configuration:
    [v0]   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: SET
    [v0]   CLERK_SECRET_KEY: SET
    [v0]   CLERK_WEBHOOK_SECRET: SET
-   ```
+   \`\`\`
 
 3. **Check Sanity Configuration** (from console):
-   ```
+   \`\`\`
    [v0] Sanity Configuration:
    [v0]   NEXT_PUBLIC_SANITY_PROJECT_ID: SET
    [v0]   NEXT_PUBLIC_SANITY_DATASET: production/development
    [v0]   SANITY_API_READ_TOKEN: SET
    [v0]   SANITY_API_WRITE_TOKEN: SET
-   ```
+   \`\`\`
 
 ## 9. TROUBLESHOOTING
 
