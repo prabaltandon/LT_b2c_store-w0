@@ -584,7 +584,7 @@ export async function getAllCollections(): Promise<SanityCollection[]> {
     }
   `
   try {
-    const data = await client.fetch<SanityCollection[]>(query, {}, { cache: "force-cache" })
+    const data = await client.fetch<SanityCollection[]>(query, {}, { next: { revalidate: 60 } })
     return data
   } catch (error) {
     console.error("Error fetching collections:", error)
@@ -629,7 +629,7 @@ export async function getCollectionBySlug(slug: string): Promise<SanityCollectio
     }
   `
   try {
-    const data = await client.fetch<SanityCollection | null>(query, { slug }, { cache: "force-cache" })
+    const data = await client.fetch<SanityCollection | null>(query, { slug }, { next: { revalidate: 60 } })
     return data
   } catch (error) {
     console.error(`Error fetching collection with slug ${slug}:`, error)
