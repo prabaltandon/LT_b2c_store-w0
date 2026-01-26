@@ -5,7 +5,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { ClerkProvider } from "@clerk/nextjs"
 import { Navbar } from "@/components/navbar"
 import { ClientFooter } from "@/components/client-footer"
-import { getBrandSettings } from "@/lib/sanity-queries"
+import { getBrandSettings, getPolicies } from "@/lib/sanity-queries"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -47,13 +47,16 @@ export const metadata: Metadata = {
 async function LayoutContent({ children }: Readonly<{ children: React.ReactNode }>) {
   const brandSettings = await getBrandSettings()
   const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
+  
+  // Fetch policies on the server
+  const policies = await getPolicies()
 
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`font-sans antialiased overflow-x-hidden`}>
         <Navbar brandLogoUrl={brandLogoUrl} />
         {children}
-        <ClientFooter />
+        <ClientFooter policies={policies} />
         <Analytics />
       </body>
     </html>

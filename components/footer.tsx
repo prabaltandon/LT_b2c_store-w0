@@ -2,72 +2,22 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { ContactModal } from "@/components/contact-modal"
 import { SocialMediaLinks } from "@/components/social-media-links"
 import { PolicyModal } from "@/components/policy-modal"
-import { getPolicies } from "@/lib/sanity-queries"
 import type { SanityPolicy } from "@/lib/sanity-queries"
 
-export function Footer() {
+export function Footer({ initialPolicies }: { initialPolicies: SanityPolicy | null }) {
   const [contactOpen, setContactOpen] = useState(false)
-  const [policies, setPolicies] = useState<SanityPolicy | null>(null)
+  const [policies] = useState<SanityPolicy | null>(initialPolicies)
   const [selectedPolicy, setSelectedPolicy] = useState<{
     type: "refundPolicy" | "shippingPolicy" | "privacyPolicy" | "termsOfService"
     title: string
   } | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [mounted, setMounted] = useState(false)
-
-  // Hydration boundary - only fetch on client after mount
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (!mounted) return
-
-    console.log("[v0] Footer useEffect mounted - starting policy fetch")
-    let isMounted = true
-
-    const fetchPolicies = async () => {
-      try {
-        console.log("[v0] Footer fetchPolicies called - attempting to fetch data")
-        setLoading(true)
-        const data = await getPolicies()
-        
-        if (isMounted) {
-          console.log("[v0] Footer received policy data:", data)
-          setPolicies(data)
-          if (!data) {
-            console.warn("[v0] No policies found in Sanity")
-            setError("No policies found")
-          }
-        }
-      } catch (err) {
-        console.error("[v0] Footer Error fetching policies:", err)
-        if (isMounted) {
-          setError(err instanceof Error ? err.message : "Failed to fetch policies")
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false)
-        }
-      }
-    }
-
-    fetchPolicies()
-
-    return () => {
-      isMounted = false
-    }
-  }, [mounted])
 
   const policyContent =
     selectedPolicy && policies ? policies[selectedPolicy.type] : null
-
-  console.log("[v0] Footer rendered - policies:", policies, "selectedPolicy:", selectedPolicy)
 
   return (
     <>
