@@ -60,31 +60,11 @@ export default function ClientHomePage() {
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
           <div className="space-y-6 md:space-y-8 order-2 md:order-1">
             <span className="text-xs uppercase tracking-[0.2em] font-medium text-muted-foreground">Our Philosophy</span>
-            {brandSettings?.brandDescription ? (
+            {brandSettings?.brandDescription && (
               <div className="prose prose-invert max-w-none text-muted-foreground">
                 <PortableText value={brandSettings.brandDescription} />
               </div>
-            ) : (
-              <>
-                <h2 className="text-3xl md:text-6xl font-serif leading-tight">Materials that matter. Design that lasts.</h2>
-                <div className="space-y-4 md:space-y-6 text-base md:text-lg text-muted-foreground">
-                  <p>
-                    We believe that the clothes we wear should be as kind to the planet as they are to our skin. That&apos;s
-                    why we source only the finest natural and recycled materials.
-                  </p>
-                  <p>
-                    From organic cotton to carbon-neutral wool, every fiber is selected for its quality, durability, and
-                    environmental impact.
-                  </p>
-                </div>
-              </>
             )}
-            <Button
-              variant="outline"
-              className="w-full sm:w-auto rounded-full px-8 border-primary text-primary hover:bg-primary hover:text-white transition-all bg-transparent"
-            >
-              Our Journey
-            </Button>
           </div>
           <div className="relative aspect-square order-1 md:order-2">
             <Image
