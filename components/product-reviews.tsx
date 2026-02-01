@@ -129,9 +129,9 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
           ) : (
             reviews.map((review, idx) => (
               <div key={idx} className="border rounded-lg p-4 space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col gap-2">
                   <p className="text-xs text-muted-foreground">
-                    {new Date(review.createdAt).toLocaleDateString()}
+                    Reviewed on {new Date(review.createdAt).toLocaleDateString()}
                   </p>
                   {renderStars(review.rating)}
                 </div>
