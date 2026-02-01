@@ -1,8 +1,8 @@
 "use client"
 
 import React from "react"
-
-import { useState } from "react"
+import { useUser, SignInButton } from "@clerk/nextjs"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Star } from "lucide-react"
 
@@ -21,6 +21,7 @@ interface ProductReviewsProps {
 }
 
 export function ProductReviews({ productId, productSlug, existingReviews = [] }: ProductReviewsProps) {
+  const { user, isSignedIn } = useUser()
   const [reviews, setReviews] = useState<Review[]>(existingReviews)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [formData, setFormData] = useState({
@@ -31,6 +32,17 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
   })
   const [successMessage, setSuccessMessage] = useState("")
   const [errorMessage, setErrorMessage] = useState("")
+
+  // Pre-fill form with user data when user logs in
+  useEffect(() => {
+    if (isSignedIn && user) {
+      setFormData((prev) => ({
+        ...prev,
+        customerName: user.fullName || user.firstName || "",
+        email: user.primaryEmailAddress?.emailAddress || "",
+      }))
+    }
+  }, [isSignedIn, user])
 
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -54,8 +66,14 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
 
       const newReview = await response.json()
       setReviews([newReview, ...reviews])
-      setFormData({ rating: 5, comment: "", customerName: "", email: "" })
+      setFormData({
+        rating: 5,
+        comment: "",
+        customerName: user?.fullName || user?.firstName || "",
+        email: user?.primaryEmailAddress?.emailAddress || "",
+      })
       setSuccessMessage("Thank you! Your review has been posted.")
+      setTimeout(() => setSuccessMessage(""), 3000)
     } catch (error) {
       setErrorMessage("Failed to submit review. Please try again.")
       console.error("Error submitting review:", error)
@@ -97,76 +115,85 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
           </div>
         </div>
 
-        {/* Review Form */}
-        <form onSubmit={handleSubmitReview} className="space-y-4 bg-secondary/30 p-6 rounded-lg">
-          <h3 className="font-semibold">Share Your Review</h3>
+        {/* Review Form - Only for signed in users */}
+        {isSignedIn ? (
+          <form onSubmit={handleSubmitReview} className="space-y-4 bg-secondary/30 p-6 rounded-lg">
+            <h3 className="font-semibold">Share Your Review</h3>
 
-          <div className="space-y-2">
-            <label className="text-sm font-medium">Your Name</label>
-            <input
-              type="text"
-              required
-              placeholder="Enter your name"
-              value={formData.customerName}
-              onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
-              className="w-full px-4 py-2 border rounded-md bg-background text-foreground"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-sm font-medium">Email</label>
-            <input
-              type="email"
-              required
-              placeholder="Enter your email"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full px-4 py-2 border rounded-md bg-background text-foreground"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-sm font-medium">Rating</label>
-            <div className="flex gap-2">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <button
-                  key={star}
-                  type="button"
-                  onClick={() => setFormData({ ...formData, rating: star })}
-                  className="transition-transform hover:scale-110"
-                >
-                  <Star
-                    className={`w-6 h-6 cursor-pointer ${
-                      star <= formData.rating
-                        ? "fill-amber-400 text-amber-400"
-                        : "text-muted-foreground"
-                    }`}
-                  />
-                </button>
-              ))}
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Your Name</label>
+              <input
+                type="text"
+                required
+                placeholder="Your name"
+                value={formData.customerName}
+                onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
+                className="w-full px-4 py-2 border rounded-md bg-background text-foreground"
+              />
             </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Email</label>
+              <input
+                type="email"
+                required
+                placeholder="Your email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="w-full px-4 py-2 border rounded-md bg-background text-foreground"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Rating</label>
+              <div className="flex gap-2">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    onClick={() => setFormData({ ...formData, rating: star })}
+                    className="transition-transform hover:scale-110"
+                  >
+                    <Star
+                      className={`w-6 h-6 cursor-pointer ${
+                        star <= formData.rating
+                          ? "fill-amber-400 text-amber-400"
+                          : "text-muted-foreground"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Your Review</label>
+              <textarea
+                required
+                placeholder="Share your thoughts about this product..."
+                value={formData.comment}
+                onChange={(e) => setFormData({ ...formData, comment: e.target.value })}
+                maxLength={500}
+                className="w-full px-4 py-2 border rounded-md bg-background text-foreground h-24 resize-none"
+              />
+              <p className="text-xs text-muted-foreground">{formData.comment.length}/500</p>
+            </div>
+
+            {successMessage && <p className="text-green-600 text-sm">{successMessage}</p>}
+            {errorMessage && <p className="text-red-600 text-sm">{errorMessage}</p>}
+
+            <Button type="submit" disabled={isSubmitting} className="w-full">
+              {isSubmitting ? "Posting..." : "Post Review"}
+            </Button>
+          </form>
+        ) : (
+          <div className="space-y-4 bg-secondary/30 p-6 rounded-lg text-center">
+            <p className="text-muted-foreground">Sign in to share your review and help other customers!</p>
+            <SignInButton mode="modal">
+              <Button>Sign In to Review</Button>
+            </SignInButton>
           </div>
-
-          <div className="space-y-2">
-            <label className="text-sm font-medium">Your Review</label>
-            <textarea
-              required
-              placeholder="Share your thoughts about this product..."
-              value={formData.comment}
-              onChange={(e) => setFormData({ ...formData, comment: e.target.value })}
-              maxLength={500}
-              className="w-full px-4 py-2 border rounded-md bg-background text-foreground h-24 resize-none"
-            />
-            <p className="text-xs text-muted-foreground">{formData.comment.length}/500</p>
-          </div>
-
-          {successMessage && <p className="text-green-600 text-sm">{successMessage}</p>}
-          {errorMessage && <p className="text-red-600 text-sm">{errorMessage}</p>}
-
-          <Button type="submit" disabled={isSubmitting} className="w-full">
-            {isSubmitting ? "Posting..." : "Post Review"}
-          </Button>
-        </form>
+        )}
 
         {/* Reviews List */}
         <div className="space-y-4">
