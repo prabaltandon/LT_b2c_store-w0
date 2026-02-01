@@ -34,6 +34,11 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
   const [successMessage, setSuccessMessage] = useState("")
   const [errorMessage, setErrorMessage] = useState("")
 
+  // Log existing reviews on mount
+  useEffect(() => {
+    console.log("[v0] ProductReviews mounted with existingReviews:", existingReviews)
+  }, [])
+
   // Pre-fill form with user data when user logs in
   useEffect(() => {
     if (isSignedIn && user) {
@@ -66,6 +71,7 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
       }
 
       const newReview = await response.json()
+      console.log("[v0] Review submitted successfully:", newReview)
       setReviews([newReview, ...reviews])
       setFormData({
         rating: 5,
@@ -77,7 +83,7 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
       setTimeout(() => setSuccessMessage(""), 3000)
     } catch (error) {
       setErrorMessage("Failed to submit review. Please try again.")
-      console.error("Error submitting review:", error)
+      console.error("[v0] Error submitting review:", error)
     } finally {
       setIsSubmitting(false)
     }

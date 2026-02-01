@@ -529,13 +529,20 @@ export async function getProductBySlug(slug: string): Promise<SanityProduct | nu
     }
   `
   try {
+    console.log("[v0] getProductBySlug - Fetching product with slug:", slug)
     const data = await client.fetch<SanityProduct | null>(query, {
       type: "product",
       slug,
     })
+    console.log("[v0] getProductBySlug - Product fetched:", {
+      id: data?._id,
+      name: data?.name,
+      reviewsCount: data?.reviews?.length || 0,
+      hasReviews: !!data?.reviews && data.reviews.length > 0,
+    })
     return data
   } catch (error) {
-    console.error(`Error fetching product with slug ${slug}:`, error)
+    console.error(`[v0] Error fetching product with slug ${slug}:`, error)
     return null
   }
 }

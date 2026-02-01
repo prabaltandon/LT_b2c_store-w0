@@ -34,17 +34,22 @@ export async function POST(request: NextRequest) {
     const body: ReviewPayload = await request.json()
     const { productId, rating, comment, customerName, email } = body
 
+    console.log("[v0] POST /api/reviews - Received payload:", { productId, rating, customerName, email, commentLength: comment?.length })
+
     // Validate input
     if (!productId || !rating || !comment || !customerName || !email) {
+      console.log("[v0] POST /api/reviews - Missing required fields")
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
     }
 
     if (rating < 1 || rating > 5) {
+      console.log("[v0] POST /api/reviews - Invalid rating:", rating)
       return NextResponse.json({ error: "Rating must be between 1 and 5" }, { status: 400 })
     }
 
     // Convert plain text comment to Sanity block format
     const commentBlocks = textToBlock(comment)
+    console.log("[v0] POST /api/reviews - Converted comment to blocks:", commentBlocks)
 
     // Create the review object with block-formatted comment
     const newReview = {
@@ -55,7 +60,8 @@ export async function POST(request: NextRequest) {
       createdAt: new Date().toISOString(),
     }
 
-    console.log("[v0] Adding review to product:", productId, newReview)
+    console.log("[v0] POST /api/reviews - Adding review to product:", productId)
+    console.log("[v0] POST /api/reviews - Review object:", JSON.stringify(newReview))
 
     // Update the product with the new review
     const result = await sanityWriteClient
@@ -63,11 +69,11 @@ export async function POST(request: NextRequest) {
       .insert("after", "reviews[-1]", [newReview])
       .commit()
 
-    console.log("[v0] Review mutation result:", result)
+    console.log("[v0] POST /api/reviews - Mutation successful:", result._id)
 
     return NextResponse.json(newReview, { status: 201 })
   } catch (error) {
-    console.error("[v0] Error adding review:", error)
+    console.error("[v0] POST /api/reviews - Error:", error)
     return NextResponse.json({ error: "Failed to add review" }, { status: 500 })
   }
 }
@@ -75,17 +81,22 @@ export async function POST(request: NextRequest) {
 export async function GET(request: NextRequest) {
   try {
     const productId = request.nextUrl.searchParams.get("productId")
+    console.log("[v0] GET /api/reviews - productId:", productId)
 
     if (!productId) {
+      console.log("[v0] GET /api/reviews - Missing productId")
       return NextResponse.json({ error: "Missing productId" }, { status: 400 })
     }
 
     const query = `*[_id == $productId][0] { reviews }`
     const result = await sanityWriteClient.fetch(query, { productId })
+    
+    console.log("[v0] GET /api/reviews - Query result:", result)
+    console.log("[v0] GET /api/reviews - Reviews count:", result?.reviews?.length || 0)
 
     return NextResponse.json(result?.reviews || [], { status: 200 })
   } catch (error) {
-    console.error("[v0] Error fetching reviews:", error)
+    console.error("[v0] GET /api/reviews - Error:", error)
     return NextResponse.json({ error: "Failed to fetch reviews" }, { status: 500 })
   }
 }
