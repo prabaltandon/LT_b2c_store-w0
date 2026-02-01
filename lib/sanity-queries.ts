@@ -1,5 +1,13 @@
 import { client } from "@/sanity/lib/client"
 
+export interface ProductReview {
+  rating: number
+  comment: string
+  customerName: string
+  email: string
+  createdAt: string
+}
+
 export interface SanityProduct {
   _id: string
   name: string
@@ -36,6 +44,7 @@ export interface SanityProduct {
     quantity: number
   }>
   amazonLink?: string
+  reviews?: ProductReview[]
 }
 
 export interface SanityHeroSection {
@@ -509,7 +518,14 @@ export async function getProductBySlug(slug: string): Promise<SanityProduct | nu
       gender,
       featured,
       sizeInventory,
-      amazonLink
+      amazonLink,
+      reviews[] {
+        rating,
+        comment,
+        customerName,
+        email,
+        createdAt
+      }
     }
   `
   try {

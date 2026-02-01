@@ -8,6 +8,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
 import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
 import { ProductPoliciesSection } from "@/components/product-policies-section"
+import { ProductReviews } from "@/components/product-reviews"
 
 interface ProductPageProps {
   params: {
@@ -108,6 +109,9 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
             </div>
           </div>
         </div>
+
+        {/* Reviews Section */}
+        <ProductReviews productId={product._id} productSlug={productSlug} existingReviews={product.reviews || []} />
       </div>
     </div>
   )

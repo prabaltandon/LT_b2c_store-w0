@@ -478,6 +478,49 @@ export const productType = defineType({
         }),
       description: "Direct link to the product on Amazon",
     }),
+    defineField({
+      name: "reviews",
+      title: "Customer Reviews",
+      type: "array",
+      of: [
+        defineType({
+          type: "object",
+          fields: [
+            defineField({
+              name: "rating",
+              title: "Rating",
+              type: "number",
+              validation: (rule) => rule.required().min(1).max(5),
+            }),
+            defineField({
+              name: "comment",
+              title: "Review Comment",
+              type: "text",
+              validation: (rule) => rule.required().max(500),
+            }),
+            defineField({
+              name: "customerName",
+              title: "Customer Name",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "email",
+              title: "Customer Email",
+              type: "string",
+              validation: (rule) => rule.required().email(),
+            }),
+            defineField({
+              name: "createdAt",
+              title: "Created At",
+              type: "datetime",
+              initialValue: () => new Date().toISOString(),
+            }),
+          ],
+        }),
+      ],
+      description: "Customer reviews and ratings for this product",
+    }),
   ],
   preview: {
     select: {
