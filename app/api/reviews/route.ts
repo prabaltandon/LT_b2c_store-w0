@@ -53,7 +53,6 @@ export async function POST(request: NextRequest) {
 
     // Create the review object with block-formatted comment
     const newReview = {
-      _type: "object",
       _key: Math.random().toString(36).substring(2),
       rating,
       comment: commentBlocks,
@@ -72,6 +71,11 @@ export async function POST(request: NextRequest) {
       .commit()
 
     console.log("[v0] POST /api/reviews - Mutation successful:", result._id)
+    
+    // Verify the review was actually saved by fetching the product
+    const verifyQuery = `*[_id == $productId][0] { reviews[] { _key } }`
+    const verifyResult = await sanityWriteClient.fetch(verifyQuery, { productId })
+    console.log("[v0] POST /api/reviews - Verification fetch - Reviews count after append:", verifyResult?.reviews?.length || 0)
 
     return NextResponse.json(newReview, { status: 201 })
   } catch (error) {
