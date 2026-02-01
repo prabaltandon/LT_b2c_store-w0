@@ -483,7 +483,7 @@ export const productType = defineType({
       title: "Customer Reviews",
       type: "array",
       of: [
-        defineType({
+        {
           type: "object",
           fields: [
             defineField({
@@ -517,7 +517,7 @@ export const productType = defineType({
               initialValue: () => new Date().toISOString(),
             }),
           ],
-        }),
+        },
       ],
       description: "Customer reviews and ratings for this product",
     }),
