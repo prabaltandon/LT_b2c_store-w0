@@ -495,8 +495,9 @@ export const productType = defineType({
             defineField({
               name: "comment",
               title: "Review Comment",
-              type: "text",
-              validation: (rule) => rule.required().max(500),
+              type: "array",
+              of: [{ type: "block" }],
+              validation: (rule) => rule.required(),
             }),
             defineField({
               name: "customerName",

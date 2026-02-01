@@ -5,10 +5,11 @@ import { useUser, SignInButton } from "@clerk/nextjs"
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Star } from "lucide-react"
+import { PortableText } from "@portabletext/react"
 
 interface Review {
   rating: number
-  comment: string
+  comment: any[] // Block content array for rich text
   customerName: string
   email: string
   createdAt: string
@@ -191,7 +192,13 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
                   </div>
                   {renderStars(review.rating)}
                 </div>
-                <p className="text-sm text-foreground">{review.comment}</p>
+                <div className="text-sm text-foreground prose prose-invert max-w-none">
+                  {Array.isArray(review.comment) ? (
+                    <PortableText value={review.comment} />
+                  ) : (
+                    <p>{review.comment}</p>
+                  )}
+                </div>
               </div>
             ))
           )}

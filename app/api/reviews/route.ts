@@ -9,6 +9,26 @@ interface ReviewPayload {
   email: string
 }
 
+// Helper function to convert plain text to Sanity block format
+function textToBlock(text: string) {
+  return [
+    {
+      _type: "block",
+      _key: Math.random().toString(36).substring(2),
+      style: "normal",
+      markDefs: [],
+      children: [
+        {
+          _type: "span",
+          _key: Math.random().toString(36).substring(2),
+          marks: [],
+          text: text,
+        },
+      ],
+    },
+  ]
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body: ReviewPayload = await request.json()
@@ -23,10 +43,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Rating must be between 1 and 5" }, { status: 400 })
     }
 
-    // Create the review object
+    // Convert plain text comment to Sanity block format
+    const commentBlocks = textToBlock(comment)
+
+    // Create the review object with block-formatted comment
     const newReview = {
       rating,
-      comment,
+      comment: commentBlocks,
       customerName,
       email,
       createdAt: new Date().toISOString(),

@@ -2,7 +2,7 @@ import { client } from "@/sanity/lib/client"
 
 export interface ProductReview {
   rating: number
-  comment: string
+  comment: any[] // Block content array for rich text
   customerName: string
   email: string
   createdAt: string
