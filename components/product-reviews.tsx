@@ -120,29 +120,9 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
           <form onSubmit={handleSubmitReview} className="space-y-4 bg-secondary/30 p-6 rounded-lg">
             <h3 className="font-semibold">Share Your Review</h3>
 
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Your Name</label>
-              <input
-                type="text"
-                required
-                placeholder="Your name"
-                value={formData.customerName}
-                onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
-                className="w-full px-4 py-2 border rounded-md bg-background text-foreground"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Email</label>
-              <input
-                type="email"
-                required
-                placeholder="Your email"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-4 py-2 border rounded-md bg-background text-foreground"
-              />
-            </div>
+            {/* Hidden fields for user data - sent to backend but not visible to user */}
+            <input type="hidden" value={formData.customerName} readOnly />
+            <input type="hidden" value={formData.email} readOnly />
 
             <div className="space-y-2">
               <label className="text-sm font-medium">Rating</label>
