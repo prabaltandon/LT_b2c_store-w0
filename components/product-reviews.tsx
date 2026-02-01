@@ -122,6 +122,31 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
           </div>
         </div>
 
+        {/* Reviews List */}
+        <div className="space-y-4">
+          {reviews.length === 0 ? (
+            <p className="text-muted-foreground text-center py-8">No reviews yet. Be the first to review!</p>
+          ) : (
+            reviews.map((review, idx) => (
+              <div key={idx} className="border rounded-lg p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <p className="text-xs text-muted-foreground">
+                    {new Date(review.createdAt).toLocaleDateString()}
+                  </p>
+                  {renderStars(review.rating)}
+                </div>
+                <div className="text-sm text-foreground prose prose-invert max-w-none">
+                  {Array.isArray(review.comment) ? (
+                    <PortableText value={review.comment} />
+                  ) : (
+                    <p>{review.comment}</p>
+                  )}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
         {/* Review Form - Only for signed in users */}
         {isSignedIn ? (
           <form onSubmit={handleSubmitReview} className="space-y-4 bg-secondary/30 p-6 rounded-lg">
@@ -181,34 +206,6 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
             </SignInButton>
           </div>
         )}
-
-        {/* Reviews List */}
-        <div className="space-y-4">
-          {reviews.length === 0 ? (
-            <p className="text-muted-foreground text-center py-8">No reviews yet. Be the first to review!</p>
-          ) : (
-            reviews.map((review, idx) => (
-              <div key={idx} className="border rounded-lg p-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="space-y-1">
-                    <p className="font-semibold">{review.customerName}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {new Date(review.createdAt).toLocaleDateString()}
-                    </p>
-                  </div>
-                  {renderStars(review.rating)}
-                </div>
-                <div className="text-sm text-foreground prose prose-invert max-w-none">
-                  {Array.isArray(review.comment) ? (
-                    <PortableText value={review.comment} />
-                  ) : (
-                    <p>{review.comment}</p>
-                  )}
-                </div>
-              </div>
-            ))
-          )}
-        </div>
       </div>
     </section>
   )
