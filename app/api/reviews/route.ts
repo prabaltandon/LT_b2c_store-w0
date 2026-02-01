@@ -64,18 +64,24 @@ export async function POST(request: NextRequest) {
     console.log("[v0] POST /api/reviews - Adding review to product:", productId)
     console.log("[v0] POST /api/reviews - Review object:", JSON.stringify(newReview))
 
-    // Update the product with the new review - use append instead of insert
-    const result = await sanityWriteClient
-      .patch(productId)
-      .append("reviews", [newReview])
+    // Use transaction to ensure the reviews array exists and append the review
+    const result = await sanityWriteClient.transaction()
+      .patch(productId, (patch) => 
+        patch
+          .setIfMissing({ reviews: [] })
+          .append("reviews", [newReview])
+      )
       .commit()
 
-    console.log("[v0] POST /api/reviews - Mutation successful:", result._id)
+    console.log("[v0] POST /api/reviews - Mutation successful:", result[0]._id)
     
     // Verify the review was actually saved by fetching the product
-    const verifyQuery = `*[_id == $productId][0] { reviews[] { _key } }`
+    const verifyQuery = `*[_id == $productId][0] { reviews[] { _key, rating } }`
     const verifyResult = await sanityWriteClient.fetch(verifyQuery, { productId })
     console.log("[v0] POST /api/reviews - Verification fetch - Reviews count after append:", verifyResult?.reviews?.length || 0)
+    if (verifyResult?.reviews?.length > 0) {
+      console.log("[v0] POST /api/reviews - Last review _key:", verifyResult.reviews[verifyResult.reviews.length - 1]._key)
+    }
 
     return NextResponse.json(newReview, { status: 201 })
   } catch (error) {
