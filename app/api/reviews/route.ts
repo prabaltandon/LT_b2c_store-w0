@@ -64,16 +64,14 @@ export async function POST(request: NextRequest) {
     console.log("[v0] POST /api/reviews - Adding review to product:", productId)
     console.log("[v0] POST /api/reviews - Review object:", JSON.stringify(newReview))
 
-    // Use transaction to ensure the reviews array exists and append the review
-    const result = await sanityWriteClient.transaction()
-      .patch(productId, (patch) => 
-        patch
-          .setIfMissing({ reviews: [] })
-          .append("reviews", [newReview])
-      )
+    // Use patch to ensure the reviews array exists and append the review
+    const result = await sanityWriteClient
+      .patch(productId)
+      .setIfMissing({ reviews: [] })
+      .append("reviews", [newReview])
       .commit()
 
-    console.log("[v0] POST /api/reviews - Mutation successful:", result[0]._id)
+    console.log("[v0] POST /api/reviews - Mutation successful, result ID:", result._id)
     
     // Verify the review was actually saved by fetching the product
     const verifyQuery = `*[_id == $productId][0] { reviews[] { _key, rating } }`
