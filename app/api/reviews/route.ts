@@ -53,6 +53,8 @@ export async function POST(request: NextRequest) {
 
     // Create the review object with block-formatted comment
     const newReview = {
+      _type: "object",
+      _key: Math.random().toString(36).substring(2),
       rating,
       comment: commentBlocks,
       customerName,
@@ -63,10 +65,10 @@ export async function POST(request: NextRequest) {
     console.log("[v0] POST /api/reviews - Adding review to product:", productId)
     console.log("[v0] POST /api/reviews - Review object:", JSON.stringify(newReview))
 
-    // Update the product with the new review
+    // Update the product with the new review - use append instead of insert
     const result = await sanityWriteClient
       .patch(productId)
-      .insert("after", "reviews[-1]", [newReview])
+      .append("reviews", [newReview])
       .commit()
 
     console.log("[v0] POST /api/reviews - Mutation successful:", result._id)
