@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { client } from "@/sanity/lib/client"
+import { sanityWriteClient } from "@/lib/sanity-write"
 
 interface ReviewPayload {
   productId: string
@@ -35,17 +35,11 @@ export async function POST(request: NextRequest) {
     console.log("[v0] Adding review to product:", productId, newReview)
 
     // Update the product with the new review
-    const mutation = {
-      patch: {
-        id: productId,
-        insert: {
-          after: "reviews[-1]",
-          items: [newReview],
-        },
-      },
-    }
+    const result = await sanityWriteClient
+      .patch(productId)
+      .insert("after", "reviews[-1]", [newReview])
+      .commit()
 
-    const result = await client.mutate([mutation])
     console.log("[v0] Review mutation result:", result)
 
     return NextResponse.json(newReview, { status: 201 })
@@ -64,7 +58,7 @@ export async function GET(request: NextRequest) {
     }
 
     const query = `*[_id == $productId][0] { reviews }`
-    const result = await client.fetch(query, { productId })
+    const result = await sanityWriteClient.fetch(query, { productId })
 
     return NextResponse.json(result?.reviews || [], { status: 200 })
   } catch (error) {
