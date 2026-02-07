@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </Link>
 
         {/* Product Details */}
-        <div className="grid md:grid-cols-[1fr_1fr] gap-8 md:gap-12">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12">
           {/* Left Column - Product Images */}
           <div className="md:sticky md:top-20 md:h-fit">
             <ProductImageGallery
@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           {/* Right Column - Product Info and Details */}
           <div className="space-y-8">
             {/* Product Header */}
-            <div className="md:sticky md:top-20 md:bg-background md:pb-6 space-y-6">
+            <div className="space-y-6">
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
