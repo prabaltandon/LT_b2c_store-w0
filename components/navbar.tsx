@@ -75,14 +75,14 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
 
       {/* Mobile menu drawer - slides in from left */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-mobile-menu-backdrop lg:hidden">
           {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/50 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
           {/* Slide-in menu from left */}
-          <div className="absolute inset-y-0 left-0 w-64 bg-background border-r border-border shadow-lg z-50 overflow-y-auto">
+          <div className="absolute inset-y-0 left-0 w-64 bg-background border-r border-border shadow-lg z-mobile-menu overflow-y-auto">
             {/* Mobile Menu Branding */}
             <div className="px-4 py-6 border-b border-border">
               <Link
