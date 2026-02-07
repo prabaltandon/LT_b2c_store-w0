@@ -2,7 +2,7 @@
 import Link from "next/link"
 import { ShoppingBag, Search, Menu, X } from "lucide-react"
 import { useState } from "react"
-import { SignInButton, useAuth, useClerk } from "@clerk/nextjs"
+import { SignInButton, useAuth, useClerk, useUser } from "@clerk/nextjs"
 import { BrandLogo } from "./brand-logo"
 import { UserButton } from "./user-button"
 import { Button } from "./ui/button"
@@ -10,6 +10,7 @@ import { Button } from "./ui/button"
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { isSignedIn } = useAuth()
+  const { user } = useUser()
   const { signOut } = useClerk()
 
   return (
@@ -97,6 +98,12 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 <BrandLogo imageUrl={brandLogoUrl} altText="Lagorithreads" />
                 <span className="text-lg font-serif tracking-tighter">Lagorithreads</span>
               </Link>
+              {/* User Name Display */}
+              {isSignedIn && user && (
+                <p className="text-sm text-muted-foreground mt-3">
+                  {user.firstName ? `Welcome, ${user.firstName}` : user.emailAddresses?.[0]?.emailAddress}
+                </p>
+              )}
             </div>
 
             <div className="pt-6 px-4 flex flex-col gap-1">

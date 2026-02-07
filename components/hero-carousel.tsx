@@ -124,7 +124,7 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
         <button
           onClick={goToPrevious}
           disabled={isTransitioning}
-          className="absolute left-4 md:left-8 z-30 p-2 md:p-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors backdrop-blur-sm group disabled:opacity-50"
+          className="absolute left-4 md:left-8 z-20 p-2 md:p-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors backdrop-blur-sm group disabled:opacity-50"
           aria-label="Previous slide"
         >
           <ChevronLeft className="w-6 h-6 md:w-8 md:h-8 text-white group-hover:scale-110 transition-transform" />
@@ -134,7 +134,7 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
         <button
           onClick={goToNext}
           disabled={isTransitioning}
-          className="absolute right-4 md:right-8 z-30 p-2 md:p-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors backdrop-blur-sm group disabled:opacity-50"
+          className="absolute right-4 md:right-8 z-20 p-2 md:p-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors backdrop-blur-sm group disabled:opacity-50"
           aria-label="Next slide"
         >
           <ChevronRight className="w-6 h-6 md:w-8 md:h-8 text-white group-hover:scale-110 transition-transform" />
