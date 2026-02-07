@@ -2,13 +2,15 @@
 import Link from "next/link"
 import { ShoppingBag, Search, Menu, X } from "lucide-react"
 import { useState } from "react"
-import { SignInButton } from "@clerk/nextjs"
+import { SignInButton, useAuth, useClerk } from "@clerk/nextjs"
 import { BrandLogo } from "./brand-logo"
 import { UserButton } from "./user-button"
 import { Button } from "./ui/button"
 
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { isSignedIn } = useAuth()
+  const { signOut } = useClerk()
 
   return (
     <>
@@ -136,13 +138,27 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 </Link>
               </div>
 
-              {/* Sign In Section */}
+              {/* Sign In/Sign Out Section */}
               <div className="border-t border-border mt-6 pt-6">
-                <SignInButton mode="modal">
-                  <Button className="w-full" onClick={() => setMobileMenuOpen(false)}>
-                    Sign In
+                {isSignedIn ? (
+                  <Button
+                    className="w-full bg-transparent"
+                    variant="outline"
+                    onClick={() => {
+                      signOut(() => {
+                        setMobileMenuOpen(false)
+                      })
+                    }}
+                  >
+                    Sign Out
                   </Button>
-                </SignInButton>
+                ) : (
+                  <SignInButton mode="modal">
+                    <Button className="w-full" onClick={() => setMobileMenuOpen(false)}>
+                      Sign In
+                    </Button>
+                  </SignInButton>
+                )}
               </div>
             </div>
           </div>
