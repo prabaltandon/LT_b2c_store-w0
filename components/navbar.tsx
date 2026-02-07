@@ -2,8 +2,10 @@
 import Link from "next/link"
 import { ShoppingBag, Search, Menu, X } from "lucide-react"
 import { useState } from "react"
+import { SignInButton } from "@clerk/nextjs"
 import { BrandLogo } from "./brand-logo"
 import { UserButton } from "./user-button"
+import { Button } from "./ui/button"
 
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -132,6 +134,15 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 >
                   About Us
                 </Link>
+              </div>
+
+              {/* Sign In Section */}
+              <div className="border-t border-border mt-6 pt-6">
+                <SignInButton mode="modal">
+                  <Button className="w-full" onClick={() => setMobileMenuOpen(false)}>
+                    Sign In
+                  </Button>
+                </SignInButton>
               </div>
             </div>
           </div>
