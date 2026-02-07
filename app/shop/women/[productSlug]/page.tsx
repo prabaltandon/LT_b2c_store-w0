@@ -54,7 +54,8 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
         </Link>
 
         {/* Product Details */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
+        <div className="grid md:grid-cols-[1fr_1fr] gap-8 md:gap-12">
+          {/* Left Column - Product Images */}
           <div className="md:sticky md:top-20 md:h-fit">
             <ProductImageGallery
               images={product.images || (product.image ? [product.image] : [])}
@@ -63,9 +64,10 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
             />
           </div>
 
-          {/* Product Info Section */}
-          <div>
-            <div className="md:sticky md:top-20 space-y-8">
+          {/* Right Column - Product Info and Details */}
+          <div className="space-y-8">
+            {/* Product Header */}
+            <div className="md:sticky md:top-20 md:bg-background md:pb-6 space-y-6">
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
@@ -92,26 +94,28 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
                 )}
               </div>
 
-              <div className="space-y-4">
-                <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
-                <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
-                <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
-                <ProductDetailsCollapsible title="Why You'll Love It" content={product.whyYouWillLoveIt} />
-                <ProductDetailsCollapsible title="Styling Suggestions" content={product.stylingSuggestions} />
-                <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
-                <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
-                <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
-              </div>
-
               <ProductShareButtons productName={product.name} productUrl={productUrl} />
-
-              <ProductPoliciesSection />
             </div>
+
+            {/* Product Details Collapsible Sections */}
+            <div className="space-y-4">
+              <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
+              <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
+              <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
+              <ProductDetailsCollapsible title="Why You'll Love It" content={product.whyYouWillLoveIt} />
+              <ProductDetailsCollapsible title="Styling Suggestions" content={product.stylingSuggestions} />
+              <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
+              <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
+              <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
+            </div>
+
+            {/* Shipping & Policies */}
+            <ProductPoliciesSection />
+
+            {/* Customer Reviews */}
+            <ProductReviews productId={product._id} productSlug={productSlug} existingReviews={product.reviews || []} />
           </div>
         </div>
-
-        {/* Reviews Section */}
-        <ProductReviews productId={product._id} productSlug={productSlug} existingReviews={product.reviews || []} />
       </div>
     </div>
   )
