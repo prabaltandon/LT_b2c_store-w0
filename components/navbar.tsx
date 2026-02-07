@@ -83,7 +83,19 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
           />
           {/* Slide-in menu from left */}
           <div className="absolute inset-y-0 left-0 w-64 bg-background border-r border-border shadow-lg z-50 overflow-y-auto">
-            <div className="pt-20 px-4 flex flex-col gap-1">
+            {/* Mobile Menu Branding */}
+            <div className="px-4 py-6 border-b border-border">
+              <Link
+                href="/"
+                className="flex items-center gap-3 hover:opacity-70 transition-opacity"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <BrandLogo imageUrl={brandLogoUrl} altText="Lagorithreads" />
+                <span className="text-lg font-serif tracking-tighter">Lagorithreads</span>
+              </Link>
+            </div>
+
+            <div className="pt-6 px-4 flex flex-col gap-1">
               <Link
                 href="/shop/women"
                 className="text-lg font-medium hover:opacity-60 transition-opacity py-3 px-4 rounded-lg hover:bg-secondary"
@@ -114,14 +126,7 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
               </Link>
               <div className="border-t border-border mt-4 pt-4">
                 <Link
-                  href="/sustainability"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors py-3 px-4 block rounded-lg hover:bg-secondary"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Sustainability
-                </Link>
-                <Link
-                  href="/about"
+                  href="/#our-philosophy"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors py-3 px-4 block rounded-lg hover:bg-secondary"
                   onClick={() => setMobileMenuOpen(false)}
                 >
