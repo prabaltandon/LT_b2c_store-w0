@@ -672,9 +672,19 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
     *[_type == "brandSettings"][0] {
       _id,
       brandName,
-      brandLogo,
+      brandLogo {
+        asset-> {
+          _id,
+          url
+        }
+      },
       brandDescription,
-      philosophyImage
+      philosophyImage {
+        asset-> {
+          _id,
+          url
+        }
+      }
     }
   `
   try {
@@ -686,6 +696,7 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
       hasDescription: !!data?.brandDescription,
       descriptionLength: data?.brandDescription?.length,
       hasPhilosophyImage: !!data?.philosophyImage?.asset?.url,
+      philosophyImageUrl: data?.philosophyImage?.asset?.url,
     })
     return data
   } catch (error) {
