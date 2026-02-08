@@ -77,27 +77,29 @@ export default function ClientHomePage() {
 
       {/* Philosophy Section */}
       <section className="bg-secondary py-16 md:py-24 overflow-hidden">
-        <div className="container mx-auto px-4 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-          <div className="space-y-6 md:space-y-8 order-2 md:order-1">
-            <span className="text-xs uppercase tracking-[0.2em] font-medium text-muted-foreground">Our Philosophy</span>
-            {brandSettings?.brandDescription ? (
-              <>
-                {console.log("[v0] Rendering brand description:", brandSettings.brandDescription)}
-                <div className="prose prose-invert max-w-none text-muted-foreground">
-                  <PortableText value={brandSettings.brandDescription} />
-                </div>
-              </>
-            ) : (
-              <div>{console.log("[v0] No brand description available")}</div>
-            )}
-          </div>
-          <div className="relative aspect-square order-1 md:order-2">
-            <Image
-              src="/sustainable-fashion-workshop.jpg"
-              alt="Process"
-              fill
-              className="object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
-            />
+        <div className="container mx-auto px-4">
+          <h2 className="text-2xl md:text-3xl font-serif mb-12 md:mb-16">Our Philosophy</h2>
+          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+            <div className="space-y-6 md:space-y-8 order-2 md:order-1">
+              {brandSettings?.brandDescription ? (
+                <>
+                  {console.log("[v0] Rendering brand description:", brandSettings.brandDescription)}
+                  <div className="prose prose-invert max-w-none text-muted-foreground">
+                    <PortableText value={brandSettings.brandDescription} />
+                  </div>
+                </>
+              ) : (
+                <div>{console.log("[v0] No brand description available")}</div>
+              )}
+            </div>
+            <div className="relative aspect-square order-1 md:order-2">
+              <Image
+                src="/sustainable-fashion-workshop.jpg"
+                alt="Process"
+                fill
+                className="object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
+              />
+            </div>
           </div>
         </div>
       </section>
