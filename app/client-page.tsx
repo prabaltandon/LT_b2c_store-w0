@@ -76,15 +76,15 @@ export default function ClientHomePage() {
       {!loading && <FeaturedProductsScroll products={featuredProducts} />}
 
       {/* Philosophy Section */}
-      <section className="bg-secondary py-16 md:py-24 overflow-hidden">
+      <section className="bg-secondary py-8 md:py-12 overflow-hidden">
         <div className="container mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-serif mb-12 md:mb-16">Our Philosophy</h2>
-          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-            <div className="space-y-6 md:space-y-8 order-2 md:order-1">
+          <h2 className="text-2xl md:text-3xl font-serif mb-6 md:mb-8">Our Philosophy</h2>
+          <div className="grid md:grid-cols-2 gap-6 md:gap-10 items-start">
+            <div className="space-y-4 md:space-y-6 order-2 md:order-1">
               {brandSettings?.brandDescription ? (
                 <>
                   {console.log("[v0] Rendering brand description:", brandSettings.brandDescription)}
-                  <div className="prose prose-invert max-w-none text-muted-foreground">
+                  <div className="prose prose-invert max-w-none text-sm md:text-base text-muted-foreground">
                     <PortableText value={brandSettings.brandDescription} />
                   </div>
                 </>
@@ -92,7 +92,7 @@ export default function ClientHomePage() {
                 <div>{console.log("[v0] No brand description available")}</div>
               )}
             </div>
-            <div className="relative aspect-square order-1 md:order-2">
+            <div className="relative h-64 md:h-80 w-full order-1 md:order-2">
               <Image
                 src="/sustainable-fashion-workshop.jpg"
                 alt="Process"
