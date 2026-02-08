@@ -93,12 +93,18 @@ export default function ClientHomePage() {
               )}
             </div>
             <div className="relative h-64 md:h-80 w-full order-1 md:order-2">
-              <Image
-                src="/sustainable-fashion-workshop.jpg"
-                alt="Process"
-                fill
-                className="object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
-              />
+              {brandSettings?.philosophyImage?.asset?.url ? (
+                <Image
+                  src={brandSettings.philosophyImage.asset.url || "/placeholder.svg"}
+                  alt="Our Philosophy"
+                  fill
+                  className="object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
+                />
+              ) : (
+                <div className="w-full h-full bg-muted rounded-2xl flex items-center justify-center">
+                  <p className="text-muted-foreground text-sm">Philosophy image not available</p>
+                </div>
+              )}
             </div>
           </div>
         </div>

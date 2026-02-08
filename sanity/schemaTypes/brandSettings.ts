@@ -36,5 +36,14 @@ export const brandSettingsType = {
       ],
       description: "Rich text description of your brand philosophy and values",
     },
+    {
+      name: "philosophyImage",
+      title: "Philosophy Section Image",
+      type: "image",
+      options: {
+        hotspot: true,
+      },
+      description: "Image for the Our Philosophy section on the homepage",
+    },
   ],
 }

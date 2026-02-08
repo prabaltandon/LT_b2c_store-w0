@@ -88,6 +88,12 @@ export interface SanityBrandSettings {
     }
   }
   brandDescription?: any[]
+  philosophyImage?: {
+    asset: {
+      _ref: string
+      url: string
+    }
+  }
 }
 
 export interface SanityPolicy {
@@ -667,7 +673,8 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
       _id,
       brandName,
       brandLogo,
-      brandDescription
+      brandDescription,
+      philosophyImage
     }
   `
   try {
@@ -678,6 +685,7 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
       name: data?.brandName,
       hasDescription: !!data?.brandDescription,
       descriptionLength: data?.brandDescription?.length,
+      hasPhilosophyImage: !!data?.philosophyImage?.asset?.url,
     })
     return data
   } catch (error) {
