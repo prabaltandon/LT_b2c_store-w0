@@ -688,16 +688,7 @@ export async function getBrandSettings(): Promise<SanityBrandSettings | null> {
     }
   `
   try {
-    console.log("[v0] getBrandSettings: Querying Sanity...")
     const data = await client.fetch<SanityBrandSettings | null>(query, {}, { next: { revalidate: 60 } })
-    console.log("[v0] getBrandSettings: Data received:", {
-      id: data?._id,
-      name: data?.brandName,
-      hasDescription: !!data?.brandDescription,
-      descriptionLength: data?.brandDescription?.length,
-      hasPhilosophyImage: !!data?.philosophyImage?.asset?.url,
-      philosophyImageUrl: data?.philosophyImage?.asset?.url,
-    })
     return data
   } catch (error) {
     console.error("[v0] getBrandSettings: Error", error)

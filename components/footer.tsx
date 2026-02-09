@@ -71,7 +71,6 @@ export function Footer({ initialPolicies }: { initialPolicies: SanityPolicy | nu
               <li>
                 <button
                   onClick={() => {
-                    console.log("[v0] Refund Policy clicked")
                     setSelectedPolicy({
                       type: "refundPolicy",
                       title: "Refund Policy",
@@ -85,7 +84,6 @@ export function Footer({ initialPolicies }: { initialPolicies: SanityPolicy | nu
               <li>
                 <button
                   onClick={() => {
-                    console.log("[v0] Shipping Policy clicked")
                     setSelectedPolicy({
                       type: "shippingPolicy",
                       title: "Shipping Policy",
@@ -99,7 +97,6 @@ export function Footer({ initialPolicies }: { initialPolicies: SanityPolicy | nu
               <li>
                 <button
                   onClick={() => {
-                    console.log("[v0] Privacy Policy clicked")
                     setSelectedPolicy({
                       type: "privacyPolicy",
                       title: "Privacy Policy",
@@ -113,7 +110,6 @@ export function Footer({ initialPolicies }: { initialPolicies: SanityPolicy | nu
               <li>
                 <button
                   onClick={() => {
-                    console.log("[v0] Terms of Service clicked")
                     setSelectedPolicy({
                       type: "termsOfService",
                       title: "Terms of Service",
@@ -159,7 +155,6 @@ export function Footer({ initialPolicies }: { initialPolicies: SanityPolicy | nu
           <div className="flex gap-8">
             <button
               onClick={() => {
-                console.log("[v0] Footer Privacy Policy clicked")
                 setSelectedPolicy({
                   type: "privacyPolicy",
                   title: "Privacy Policy",

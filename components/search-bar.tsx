@@ -8,8 +8,10 @@ import { useRouter } from 'next/navigation'
 
 interface SearchResult {
   _id: string
-  title: string
-  description?: string
+  name: string
+  color?: string
+  category?: string
+  price?: number
   image?: {
     asset?: {
       url?: string
@@ -19,7 +21,6 @@ interface SearchResult {
     current: string
   }
   fallbackImage?: string
-  color?: string
 }
 
 export function SearchBar() {
@@ -179,7 +180,7 @@ export function SearchBar() {
                           {result.image?.asset?.url ? (
                             <Image
                               src={result.image.asset.url || "/placeholder.svg"}
-                              alt={result.title}
+                              alt={result.name}
                               fill
                               className="object-cover rounded"
                             />
@@ -193,15 +194,13 @@ export function SearchBar() {
                         {/* Product Info */}
                         <div className="flex-1 min-w-0">
                           <h3 className="text-sm font-medium truncate group-hover:text-primary transition-colors">
-                            {result.title}
+                            {result.name}
                           </h3>
                           {result.color && (
                             <p className="text-xs text-muted-foreground">{result.color}</p>
                           )}
-                          {result.description && (
-                            <p className="text-xs text-muted-foreground truncate">
-                              {result.description.substring(0, 50)}...
-                            </p>
+                          {result.price && (
+                            <p className="text-xs text-muted-foreground">₹{result.price.toLocaleString('en-IN')}</p>
                           )}
                         </div>
                       </Link>

@@ -34,11 +34,6 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
   const [successMessage, setSuccessMessage] = useState("")
   const [errorMessage, setErrorMessage] = useState("")
 
-  // Log existing reviews on mount
-  useEffect(() => {
-    console.log("[v0] ProductReviews mounted with existingReviews:", existingReviews)
-  }, [])
-
   // Pre-fill form with user data when user logs in
   useEffect(() => {
     if (isSignedIn && user) {
@@ -71,7 +66,6 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
       }
 
       const newReview = await response.json()
-      console.log("[v0] Review submitted successfully:", newReview)
       setReviews([newReview, ...reviews])
       setFormData({
         rating: 5,

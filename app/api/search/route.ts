@@ -4,8 +4,10 @@ import { NextRequest, NextResponse } from 'next/server'
 interface SearchResult {
   _id: string
   _type: string
-  title: string
-  description?: string
+  name: string
+  color?: string
+  category?: string
+  price?: number
   image?: {
     asset?: {
       _ref: string
@@ -16,7 +18,6 @@ interface SearchResult {
     current: string
   }
   fallbackImage?: string
-  color?: string
 }
 
 export async function GET(request: NextRequest) {
@@ -30,12 +31,21 @@ export async function GET(request: NextRequest) {
   try {
     console.log('[v0] Search API: Searching for:', query)
 
+    // Create a lowercase query for case-insensitive search
+    const lowerQuery = query.toLowerCase()
+
     const sanityQuery = `
-      *[_type == "product" && (title match $query + "*" || description match $query + "*")] {
+      *[_type == "product" && (
+        lower(name) match $query + "*" || 
+        lower(color) match $query + "*" ||
+        lower(category) match $query + "*"
+      )] | order(_createdAt desc) {
         _id,
         _type,
-        title,
-        description,
+        name,
+        color,
+        category,
+        price,
         image {
           asset-> {
             _id,
@@ -43,14 +53,13 @@ export async function GET(request: NextRequest) {
           }
         },
         slug,
-        fallbackImage,
-        color
-      }[0...10]
+        fallbackImage
+      }[0...20]
     `
 
     const results = await client.fetch<SearchResult[]>(
       sanityQuery,
-      { query },
+      { query: lowerQuery },
       { next: { revalidate: 60 } }
     )
 

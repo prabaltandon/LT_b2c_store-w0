@@ -82,15 +82,10 @@ export default function ClientHomePage() {
           <div className="grid md:grid-cols-2 gap-6 md:gap-10 items-start">
             <div className="space-y-4 md:space-y-6 order-2 md:order-1">
               {brandSettings?.brandDescription ? (
-                <>
-                  {console.log("[v0] Rendering brand description:", brandSettings.brandDescription)}
-                  <div className="prose prose-invert max-w-none text-sm md:text-base text-muted-foreground">
-                    <PortableText value={brandSettings.brandDescription} />
-                  </div>
-                </>
-              ) : (
-                <div>{console.log("[v0] No brand description available")}</div>
-              )}
+                <div className="prose prose-invert max-w-none text-sm md:text-base text-muted-foreground">
+                  <PortableText value={brandSettings.brandDescription} />
+                </div>
+              ) : null}
             </div>
             <div className="relative h-64 md:h-80 w-full order-1 md:order-2">
               {brandSettings?.philosophyImage?.asset?.url ? (

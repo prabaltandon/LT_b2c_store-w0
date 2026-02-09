@@ -10,8 +10,10 @@ import { ChevronLeft } from 'lucide-react'
 
 interface SearchResult {
   _id: string
-  title: string
-  description?: string
+  name: string
+  color?: string
+  category?: string
+  price?: number
   image?: {
     asset?: {
       url?: string
@@ -20,8 +22,7 @@ interface SearchResult {
   slug?: {
     current: string
   }
-  color?: string
-  price?: number
+  fallbackImage?: string
 }
 
 function SearchResultsContent() {
@@ -123,7 +124,7 @@ function SearchResultsContent() {
                   {product.image?.asset?.url ? (
                     <Image
                       src={product.image.asset.url || "/placeholder.svg"}
-                      alt={product.title}
+                      alt={product.name}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
@@ -134,7 +135,7 @@ function SearchResultsContent() {
                   )}
                 </div>
                 <h3 className="font-medium text-foreground group-hover:text-primary transition-colors mb-1 line-clamp-2">
-                  {product.title}
+                  {product.name}
                 </h3>
                 {product.color && (
                   <p className="text-sm text-muted-foreground mb-2">{product.color}</p>

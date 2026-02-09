@@ -3,14 +3,7 @@ import { NextResponse } from "next/server"
 
 export async function GET() {
   try {
-    console.log("[v0] Brand settings API: Fetching from Sanity...")
     const brandSettings = await getBrandSettings()
-    console.log("[v0] Brand settings API: Fetched:", {
-      id: brandSettings?._id,
-      name: brandSettings?.brandName,
-      hasDescription: !!brandSettings?.brandDescription,
-      descriptionBlocks: brandSettings?.brandDescription?.length,
-    })
     return NextResponse.json(brandSettings)
   } catch (error) {
     console.error("[v0] Brand settings API: Error", error)
