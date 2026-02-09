@@ -1,10 +1,11 @@
 "use client"
 import Link from "next/link"
-import { ShoppingBag, Search, Menu, X } from "lucide-react"
+import { ShoppingBag, Menu, X, Search } from "lucide-react"
 import { useState } from "react"
 import { SignInButton, useAuth, useClerk, useUser } from "@clerk/nextjs"
 import { BrandLogo } from "./brand-logo"
 import { UserButton } from "./user-button"
+import { SearchBar } from "./search-bar"
 import { Button } from "./ui/button"
 
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
@@ -20,7 +21,7 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
           {/* Left: Hamburger + Logo */}
           <div className="flex items-center gap-2 md:gap-4">
             <button
-              className="lg:hidden p-2 hover:bg-secondary rounded-full transition-colors"
+              className="p-2 hover:bg-secondary rounded-full transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Menu"
             >
@@ -32,8 +33,8 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
             </Link>
           </div>
 
-          {/* Center: Desktop navigation */}
-          <div className="hidden lg:flex items-center gap-6 text-sm font-medium">
+          {/* Center: Desktop navigation - Visible on md and up */}
+          <div className="hidden md:flex items-center gap-6 text-sm font-medium">
             <Link
               href="/shop/women"
               className="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary h-full flex items-center"
@@ -59,9 +60,7 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
 
           {/* Right: Search, Cart, User */}
           <div className="flex items-center gap-2 md:gap-4">
-            <button className="p-2 hover:bg-secondary rounded-full transition-colors" aria-label="Search">
-              <Search className="w-5 h-5" />
-            </button>
+            <SearchBar />
             <button
               className="p-2 hover:bg-secondary rounded-full transition-colors relative"
               aria-label="Shopping bag"
@@ -80,7 +79,7 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
 
       {/* Mobile menu drawer - slides in from left */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-mobile-menu-backdrop lg:hidden">
+        <div className="fixed inset-0 z-mobile-menu-backdrop">
           {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/50 backdrop-blur-sm"
