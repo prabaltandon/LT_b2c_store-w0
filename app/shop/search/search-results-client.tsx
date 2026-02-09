@@ -13,6 +13,7 @@ interface SearchResult {
   name: string
   color?: string
   category?: string
+  gender?: string
   price?: number
   image?: {
     asset?: {
@@ -117,7 +118,7 @@ function SearchResultsContent() {
             {results.map((product) => (
               <Link
                 key={product._id}
-                href={`/shop/women/${product.slug?.current || product._id}`}
+                href={`/shop/${product.gender || 'women'}/${product.slug?.current || product._id}`}
                 className="group"
               >
                 <div className="relative overflow-hidden rounded-lg bg-muted aspect-square mb-3">

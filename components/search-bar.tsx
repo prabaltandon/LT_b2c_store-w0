@@ -11,6 +11,7 @@ interface SearchResult {
   name: string
   color?: string
   category?: string
+  gender?: string
   price?: number
   image?: {
     asset?: {
@@ -171,7 +172,7 @@ export function SearchBar() {
                     {results.slice(0, 5).map((result) => (
                       <Link
                         key={result._id}
-                        href={`/shop/women/${result.slug?.current || result._id}`}
+                        href={`/shop/${result.gender || 'women'}/${result.slug?.current || result._id}`}
                         onClick={closeSearch}
                         className="flex gap-3 p-3 rounded-lg hover:bg-secondary transition-colors group"
                       >

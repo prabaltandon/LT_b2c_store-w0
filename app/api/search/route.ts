@@ -7,6 +7,7 @@ interface SearchResult {
   name: string
   color?: string
   category?: string
+  gender?: string
   price?: number
   image?: {
     asset?: {
@@ -29,8 +30,6 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    console.log('[v0] Search API: Searching for:', query)
-
     // Create a lowercase query for case-insensitive search
     const lowerQuery = query.toLowerCase()
 
@@ -45,6 +44,7 @@ export async function GET(request: NextRequest) {
         name,
         color,
         category,
+        gender,
         price,
         image {
           asset-> {
@@ -62,8 +62,6 @@ export async function GET(request: NextRequest) {
       { query: lowerQuery },
       { next: { revalidate: 60 } }
     )
-
-    console.log('[v0] Search API: Found', results.length, 'results')
 
     return NextResponse.json({ results })
   } catch (error) {
