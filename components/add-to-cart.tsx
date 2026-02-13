@@ -11,6 +11,7 @@ interface AddToCartProps {
   price: number
   selectedSize: string | null
   productColor: string
+  gender?: string
   image?: {
     asset?: {
       url?: string
@@ -24,6 +25,7 @@ export function AddToCart({
   price,
   selectedSize,
   productColor,
+  gender,
   image,
 }: AddToCartProps) {
   const [quantity, setQuantity] = useState(1)
@@ -44,6 +46,7 @@ export function AddToCart({
       color: productColor,
       size: selectedSize,
       quantity,
+      gender,
       image,
     })
 

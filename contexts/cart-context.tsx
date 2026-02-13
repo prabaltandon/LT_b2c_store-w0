@@ -10,6 +10,7 @@ export interface CartItem {
   color: string
   size: string
   quantity: number
+  gender?: string
   image?: {
     asset?: {
       url?: string
