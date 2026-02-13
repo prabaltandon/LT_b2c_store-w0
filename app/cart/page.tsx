@@ -61,26 +61,32 @@ export default function CartPage() {
                   className="flex gap-4 p-6 border-b border-border last:border-b-0"
                 >
                   {/* Product Image */}
-                  <div className="relative w-20 h-20 flex-shrink-0">
+                  <Link
+                    href={`/shop/${item.gender || 'women'}/${item.productId}`}
+                    className="relative w-20 h-20 flex-shrink-0 rounded overflow-hidden hover:opacity-80 transition-opacity"
+                  >
                     {item.image?.asset?.url ? (
                       <Image
                         src={item.image.asset.url}
                         alt={item.productName}
                         fill
-                        className="object-cover rounded"
+                        className="object-cover"
                       />
                     ) : (
                       <div className="w-full h-full bg-muted rounded flex items-center justify-center">
                         <span className="text-xs text-muted-foreground">No image</span>
                       </div>
                     )}
-                  </div>
+                  </Link>
 
                   {/* Product Details */}
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-medium text-foreground truncate mb-1">
+                    <Link
+                      href={`/shop/${item.gender || 'women'}/${item.productId}`}
+                      className="font-medium text-foreground hover:text-primary truncate mb-1 inline-block transition-colors"
+                    >
                       {item.productName}
-                    </h3>
+                    </Link>
                     <p className="text-sm text-muted-foreground mb-2">
                       Size: <span className="font-medium">{item.size}</span> | Color:{' '}
                       <span className="font-medium">{item.color}</span>
