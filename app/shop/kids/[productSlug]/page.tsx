@@ -88,6 +88,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 price={product.price}
                 productColor={product.color}
                 sizeInventory={product.sizeInventory || []}
+                image={product.image}
               />
 
               <ProductShareButtons productName={product.name} productUrl={productUrl} />

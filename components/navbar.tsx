@@ -7,12 +7,14 @@ import { BrandLogo } from "./brand-logo"
 import { UserButton } from "./user-button"
 import { SearchBar } from "./search-bar"
 import { Button } from "./ui/button"
+import { useCart } from "@/contexts/cart-context"
 
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { isSignedIn } = useAuth()
   const { user } = useUser()
   const { signOut } = useClerk()
+  const { totalItems } = useCart()
 
   return (
     <>
@@ -61,15 +63,18 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
           {/* Right: Search, Cart, User */}
           <div className="flex items-center gap-2 md:gap-4">
             <SearchBar />
-            <button
+            <Link
+              href="/cart"
               className="p-2 hover:bg-secondary rounded-full transition-colors relative"
               aria-label="Shopping bag"
             >
               <ShoppingBag className="w-5 h-5" />
-              <span className="absolute top-1 right-1 w-4 h-4 bg-primary text-primary-foreground text-[10px] flex items-center justify-center rounded-full">
-                0
-              </span>
-            </button>
+              {totalItems > 0 && (
+                <span className="absolute top-1 right-1 w-4 h-4 bg-primary text-primary-foreground text-[10px] flex items-center justify-center rounded-full font-semibold">
+                  {totalItems > 9 ? '9+' : totalItems}
+                </span>
+              )}
+            </Link>
             <div className="flex items-center">
               <UserButton />
             </div>

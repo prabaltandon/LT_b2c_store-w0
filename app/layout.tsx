@@ -6,6 +6,7 @@ import { ClerkProvider } from "@clerk/nextjs"
 import { Navbar } from "@/components/navbar"
 import { ClientFooter } from "@/components/client-footer"
 import { PoliciesProvider } from "@/contexts/policies-context"
+import { CartProvider } from "@/contexts/cart-context"
 import { getBrandSettings, getPolicies } from "@/lib/sanity-queries"
 import "./globals.css"
 
@@ -55,11 +56,13 @@ async function LayoutContent({ children }: Readonly<{ children: React.ReactNode 
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`font-sans antialiased overflow-x-hidden`}>
-        <PoliciesProvider policies={policies}>
-          <Navbar brandLogoUrl={brandLogoUrl} />
-          {children}
-          <ClientFooter policies={policies} />
-        </PoliciesProvider>
+        <CartProvider>
+          <PoliciesProvider policies={policies}>
+            <Navbar brandLogoUrl={brandLogoUrl} />
+            {children}
+            <ClientFooter policies={policies} />
+          </PoliciesProvider>
+        </CartProvider>
         <Analytics />
       </body>
     </html>

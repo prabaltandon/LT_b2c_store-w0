@@ -1,9 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server'
-import Stripe from 'stripe'
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2024-12-15.acacia',
-})
 
 export async function POST(request: NextRequest) {
   try {
@@ -14,29 +9,43 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
-    const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
-      line_items: [
-        {
-          price_data: {
-            currency: 'inr',
-            product_data: {
-              name: productName,
-              description: `Size: ${size} | Color: ${color}`,
-            },
-            unit_amount: Math.round(price * 100),
-          },
-          quantity,
+    const amount = Math.round(price * 100 * (quantity || 1)) // Razorpay expects amount in paise
+
+    // Create order with Razorpay
+    const orderResponse = await fetch('https://api.razorpay.com/v1/orders', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${Buffer.from(`${process.env.RAZORPAY_KEY_ID}:${process.env.RAZORPAY_KEY_SECRET}`).toString('base64')}`,
+      },
+      body: JSON.stringify({
+        amount,
+        currency: 'INR',
+        receipt: `order_${productId}_${Date.now()}`,
+        notes: {
+          productId,
+          productName,
+          size,
+          color,
+          quantity: quantity || 1,
         },
-      ],
-      mode: 'payment',
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/checkout/cancel`,
+      }),
     })
 
-    return NextResponse.json({ url: session.url })
+    if (!orderResponse.ok) {
+      throw new Error('Failed to create Razorpay order')
+    }
+
+    const order = await orderResponse.json()
+
+    return NextResponse.json({
+      orderId: order.id,
+      amount: order.amount,
+      currency: order.currency,
+      keyId: process.env.RAZORPAY_KEY_ID,
+    })
   } catch (error) {
-    console.error('[v0] Checkout error:', error)
+    console.error('[v0] Razorpay checkout error:', error)
     return NextResponse.json({ error: 'Failed to create checkout session' }, { status: 500 })
   }
 }

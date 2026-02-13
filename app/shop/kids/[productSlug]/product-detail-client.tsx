@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { SizeSelection } from '@/components/size-selection'
-import { BuyNowButton } from '@/components/buy-now-button'
+import { AddToCart } from '@/components/add-to-cart'
 
 interface ProductDetailClientProps {
   productId: string
@@ -13,6 +13,11 @@ interface ProductDetailClientProps {
     size: string
     quantity: number
   }>
+  image?: {
+    asset?: {
+      url?: string
+    }
+  }
 }
 
 export function ProductDetailClient({
@@ -21,6 +26,7 @@ export function ProductDetailClient({
   price,
   productColor,
   sizeInventory,
+  image,
 }: ProductDetailClientProps) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null)
 
@@ -31,12 +37,13 @@ export function ProductDetailClient({
         onSizeSelect={setSelectedSize}
         selectedSize={selectedSize}
       />
-      <BuyNowButton
+      <AddToCart
         productId={productId}
         productName={productName}
         price={price}
         selectedSize={selectedSize}
         productColor={productColor}
+        image={image}
       />
     </div>
   )
