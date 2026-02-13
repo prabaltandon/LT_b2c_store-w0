@@ -6,9 +6,11 @@ import { AddToCart } from '@/components/add-to-cart'
 
 interface ProductDetailClientProps {
   productId: string
+  productSlug?: string
   productName: string
   price: number
   productColor: string
+  gender?: string
   sizeInventory: Array<{
     size: string
     quantity: number
@@ -22,9 +24,11 @@ interface ProductDetailClientProps {
 
 export function ProductDetailClient({
   productId,
+  productSlug,
   productName,
   price,
   productColor,
+  gender,
   sizeInventory,
   image,
 }: ProductDetailClientProps) {
@@ -39,10 +43,12 @@ export function ProductDetailClient({
       />
       <AddToCart
         productId={productId}
+        productSlug={productSlug}
         productName={productName}
         price={price}
         selectedSize={selectedSize}
         productColor={productColor}
+        gender={gender}
         image={image}
       />
     </div>

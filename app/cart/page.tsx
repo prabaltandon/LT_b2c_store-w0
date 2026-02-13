@@ -62,7 +62,7 @@ export default function CartPage() {
                 >
                   {/* Product Image */}
                   <Link
-                    href={`/shop/${item.gender || 'women'}/${item.productId}`}
+                    href={`/shop/${item.gender || 'women'}/${item.slug || item.productId}`}
                     className="relative w-20 h-20 flex-shrink-0 rounded overflow-hidden hover:opacity-80 transition-opacity"
                   >
                     {item.image?.asset?.url ? (
@@ -82,7 +82,7 @@ export default function CartPage() {
                   {/* Product Details */}
                   <div className="flex-1 min-w-0">
                     <Link
-                      href={`/shop/${item.gender || 'women'}/${item.productId}`}
+                      href={`/shop/${item.gender || 'women'}/${item.slug || item.productId}`}
                       className="font-medium text-foreground hover:text-primary truncate mb-1 inline-block transition-colors"
                     >
                       {item.productName}

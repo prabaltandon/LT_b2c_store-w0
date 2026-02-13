@@ -84,9 +84,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
               <ProductDetailClient
                 productId={product._id}
+                productSlug={product.slug?.current}
                 productName={product.name}
                 price={product.price}
                 productColor={product.color}
+                gender="kids"
                 sizeInventory={product.sizeInventory || []}
                 image={product.image}
               />

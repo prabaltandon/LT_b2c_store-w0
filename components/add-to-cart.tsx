@@ -7,6 +7,7 @@ import { ShoppingCart, Plus, Minus } from 'lucide-react'
 
 interface AddToCartProps {
   productId: string
+  productSlug?: string
   productName: string
   price: number
   selectedSize: string | null
@@ -21,6 +22,7 @@ interface AddToCartProps {
 
 export function AddToCart({
   productId,
+  productSlug,
   productName,
   price,
   selectedSize,
@@ -41,6 +43,7 @@ export function AddToCart({
     addToCart({
       id: `${productId}-${selectedSize}-${productColor}-${Date.now()}`,
       productId,
+      slug: productSlug,
       productName,
       price,
       color: productColor,
