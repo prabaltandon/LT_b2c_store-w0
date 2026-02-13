@@ -9,6 +9,7 @@ import { ProductShareButtons } from "@/components/product-share-buttons"
 import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
 import { ProductPoliciesSection } from "@/components/product-policies-section"
 import { ProductReviews } from "@/components/product-reviews"
+import { ProductDetailClient } from "./product-detail-client"
 
 interface ProductPageProps {
   params: Promise<{
@@ -78,19 +79,16 @@ export default async function MenProductPage({ params }: ProductPageProps) {
                   />
                   <p className="text-sm text-muted-foreground">Color: {product.color}</p>
                 </div>
-                {product.amazonLink ? (
-                  <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full block mt-4">
-                    <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
-                      Shop on Amazon
-                      <ExternalLink className="w-4 h-4" />
-                    </Button>
-                  </a>
-                ) : (
-                  <Button size="lg" disabled className="w-full h-12 text-base mt-4" title="Amazon link not available">
-                    Shop on Amazon
-                  </Button>
-                )}
+                <p className="text-2xl font-semibold mb-4">₹{product.price?.toLocaleString('en-IN')}</p>
               </div>
+
+              <ProductDetailClient
+                productId={product._id}
+                productName={product.name}
+                price={product.price}
+                productColor={product.color}
+                sizeInventory={product.sizeInventory || []}
+              />
 
               <ProductShareButtons productName={product.name} productUrl={productUrl} />
             </div>
