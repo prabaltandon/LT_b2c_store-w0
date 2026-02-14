@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
-import { client } from '@/sanity/lib/client'
+import { sanityWriteClient } from '@/lib/sanity-write'
 
 interface Address {
   _key: string
@@ -22,9 +22,9 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await client.fetch(
-      `*[_type == "user" && clerkUserId == $userId][0] { addresses }`,
-      { userId }
+    const user = await sanityWriteClient.fetch(
+      `*[_type == "user" && clerkId == $clerkId][0] { addresses }`,
+      { clerkId: userId }
     )
 
     return NextResponse.json({
@@ -53,8 +53,11 @@ export async function POST(request: NextRequest) {
     // Generate unique key for address
     const addressKey = `addr_${Date.now()}`
 
-    const user = await client
-      .patch(`*[_type == "user" && clerkUserId == $userId][0]._id`, { userId })
+    const user = await sanityWriteClient
+      .patch(
+        `*[_type == "user" && clerkId == $clerkId][0]._id`,
+        { clerkId: userId }
+      )
       .setIfMissing({ addresses: [] })
       .append('addresses', [
         {
@@ -93,8 +96,8 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    await client
-      .patch(`*[_type == "user" && clerkUserId == $userId][0]._id`, { userId })
+    await sanityWriteClient
+      .patch(`*[_type == "user" && clerkId == $clerkId][0]._id`, { clerkId: userId })
       .unset([`addresses[_key == "${addressKey}"]`])
       .commit()
 
