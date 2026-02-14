@@ -10,6 +10,7 @@ interface Address {
   state: string
   postalCode: string
   country: string
+  mobileNumber: string
   isDefault: boolean
 }
 
@@ -82,6 +83,7 @@ export async function POST(request: NextRequest) {
           state: body.state,
           postalCode: body.postalCode,
           country: body.country,
+          mobileNumber: body.mobileNumber,
           isDefault: body.isDefault || false,
         },
       ])

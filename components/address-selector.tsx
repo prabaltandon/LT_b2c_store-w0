@@ -12,6 +12,7 @@ interface Address {
   state: string
   postalCode: string
   country: string
+  mobileNumber: string
   isDefault?: boolean
 }
 
@@ -38,11 +39,12 @@ export function AddressSelector({
     state: '',
     postalCode: '',
     country: 'India',
+    mobileNumber: '',
     isDefault: addresses.length === 0,
   })
 
   const handleSubmit = async () => {
-    if (!formData.street || !formData.city || !formData.state || !formData.postalCode) {
+    if (!formData.street || !formData.city || !formData.state || !formData.postalCode || !formData.mobileNumber) {
       alert('Please fill in all fields')
       return
     }
@@ -64,6 +66,7 @@ export function AddressSelector({
           state: '',
           postalCode: '',
           country: 'India',
+          mobileNumber: '',
           isDefault: false,
         })
         setShowForm(false)
@@ -121,6 +124,7 @@ export function AddressSelector({
                     {address.city}, {address.state} {address.postalCode}
                   </p>
                   <p className="text-sm text-muted-foreground">{address.country}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{address.mobileNumber}</p>
                 </div>
                 <button
                   onClick={(e) => {
@@ -220,6 +224,19 @@ export function AddressSelector({
                 className="w-full px-3 py-2 border border-border rounded-md text-sm"
               />
             </div>
+          </div>
+
+          <div>
+            <label className="text-sm font-medium">Mobile Number</label>
+            <input
+              type="tel"
+              value={formData.mobileNumber}
+              onChange={(e) =>
+                setFormData({ ...formData, mobileNumber: e.target.value })
+              }
+              placeholder="+91 98765 43210"
+              className="w-full px-3 py-2 border border-border rounded-md text-sm"
+            />
           </div>
 
           <div className="flex gap-2">

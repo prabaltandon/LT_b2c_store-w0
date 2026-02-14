@@ -57,6 +57,7 @@ export const userType = defineType({
             { name: "state", title: "State", type: "string" },
             { name: "postalCode", title: "Postal Code", type: "string" },
             { name: "country", title: "Country", type: "string" },
+            { name: "mobileNumber", title: "Mobile Number", type: "string" },
             { name: "isDefault", title: "Default Address", type: "boolean" },
           ],
         },
