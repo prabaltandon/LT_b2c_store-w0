@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useCart } from '@/contexts/cart-context'
 import { Button } from '@/components/ui/button'
+import { CheckoutButton } from '@/components/checkout-button'
 import { ArrowLeft, Trash2, Plus, Minus } from 'lucide-react'
 
 export default function CartPage() {
@@ -173,9 +174,7 @@ export default function CartPage() {
               </div>
 
               {/* Checkout Button */}
-              <Button size="lg" className="w-full mb-3" disabled>
-                Checkout (Coming Soon)
-              </Button>
+              <CheckoutButton disabled={items.length === 0} className="mb-3" />
 
               {/* Continue Shopping */}
               <Link href="/shop/women" className="block">
