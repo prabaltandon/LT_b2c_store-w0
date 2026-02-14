@@ -49,9 +49,15 @@ export default function CheckoutPage() {
   useEffect(() => {
     const fetchAddresses = async () => {
       try {
+        // Add a small delay to ensure user sync is complete
+        await new Promise(resolve => setTimeout(resolve, 500))
+        
         const response = await fetch('/api/user/addresses')
+        console.log('[v0] Fetch addresses response:', response.status, response.statusText)
+        
         if (response.ok) {
           const data = await response.json()
+          console.log('[v0] Addresses fetched:', data)
           setAddresses(data.addresses || [])
           // Auto-select default address or first address
           const defaultAddr = data.addresses?.find(
@@ -62,9 +68,12 @@ export default function CheckoutPage() {
           } else if (data.addresses?.length > 0) {
             setSelectedAddress(data.addresses[0])
           }
+        } else {
+          const error = await response.json()
+          console.error('[v0] Failed to fetch addresses:', error)
         }
       } catch (error) {
-        console.error('Error fetching addresses:', error)
+        console.error('[v0] Error fetching addresses:', error)
       } finally {
         setIsLoading(false)
       }

@@ -17,6 +17,7 @@ interface Address {
 export async function GET(request: NextRequest) {
   try {
     const { userId } = await auth()
+    console.log('[v0] GET addresses - userId:', userId)
 
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -26,6 +27,7 @@ export async function GET(request: NextRequest) {
       `*[_type == "user" && clerkId == $clerkId][0] { addresses }`,
       { clerkId: userId }
     )
+    console.log('[v0] GET addresses - user:', user)
 
     return NextResponse.json({
       addresses: user?.addresses || [],
@@ -43,12 +45,14 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const { userId } = await auth()
+    console.log('[v0] POST addresses - userId:', userId)
 
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     const body: Address = await request.json()
+    console.log('[v0] POST addresses - body:', body)
 
     // Generate unique key for address
     const addressKey = `addr_${Date.now()}`
@@ -58,9 +62,11 @@ export async function POST(request: NextRequest) {
       `*[_type == "user" && clerkId == $clerkId][0]._id`,
       { clerkId: userId }
     )
+    console.log('[v0] POST addresses - userDoc:', userDoc)
 
     if (!userDoc) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 })
+      console.error('[v0] User not found for clerkId:', userId)
+      return NextResponse.json({ error: 'User not found. Please sync your profile first.' }, { status: 404 })
     }
 
     // Now patch with the document ID
@@ -81,6 +87,7 @@ export async function POST(request: NextRequest) {
       ])
       .commit()
 
+    console.log('[v0] POST addresses - success:', user)
     return NextResponse.json({
       success: true,
       address: user.addresses?.[user.addresses.length - 1],
@@ -88,7 +95,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('[v0] Add address error:', error)
     return NextResponse.json(
-      { error: 'Failed to add address' },
+      { error: 'Failed to add address', details: String(error) },
       { status: 500 }
     )
   }
