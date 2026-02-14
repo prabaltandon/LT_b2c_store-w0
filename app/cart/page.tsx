@@ -2,12 +2,19 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import { useCart } from '@/contexts/cart-context'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft, Trash2, Plus, Minus } from 'lucide-react'
 
 export default function CartPage() {
+  const router = useRouter()
   const { items, removeFromCart, updateQuantity, totalPrice, clearCart } = useCart()
+
+  const handleClearCart = () => {
+    clearCart()
+    router.push('/')
+  }
 
   if (items.length === 0) {
     return (
@@ -179,7 +186,7 @@ export default function CartPage() {
 
               {/* Clear Cart */}
               <button
-                onClick={clearCart}
+                onClick={handleClearCart}
                 className="w-full text-sm text-destructive hover:text-destructive/80 transition-colors py-2"
               >
                 Clear Cart
