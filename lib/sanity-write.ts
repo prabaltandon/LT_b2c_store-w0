@@ -35,7 +35,7 @@ export async function createOrUpdateUser(userData: {
 
   if (existingUser) {
     // Update existing user
-    return sanityWriteClient
+    await sanityWriteClient
       .patch(existingUser._id)
       .set({
         email,
@@ -47,9 +47,22 @@ export async function createOrUpdateUser(userData: {
         updatedAt: now,
       })
       .commit()
+    
+    // Return the existing user with updated fields
+    return {
+      _id: existingUser._id,
+      clerkId,
+      email,
+      firstName,
+      lastName,
+      fullName,
+      imageUrl,
+      phone,
+      updatedAt: now,
+    }
   } else {
     // Create new user
-    return sanityWriteClient.create({
+    const newUser = await sanityWriteClient.create({
       _type: "user",
       clerkId,
       email,
@@ -61,6 +74,8 @@ export async function createOrUpdateUser(userData: {
       createdAt: now,
       updatedAt: now,
     })
+    
+    return newUser
   }
 }
 

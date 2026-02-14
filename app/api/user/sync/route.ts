@@ -7,11 +7,16 @@ export async function POST(request: NextRequest) {
     const { userId } = await auth()
     const user = await currentUser()
 
+    console.log('[v0] Sync endpoint - userId:', userId)
+    console.log('[v0] Sync endpoint - user:', user?.emailAddresses[0]?.emailAddress)
+
     if (!userId || !user) {
+      console.error('[v0] Sync endpoint - missing userId or user')
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     // Use the createOrUpdateUser function from sanity-write which has proper permissions
+    console.log('[v0] Sync endpoint - calling createOrUpdateUser')
     const result = await createOrUpdateUser({
       clerkId: userId,
       email: user.emailAddresses[0]?.emailAddress || '',
@@ -22,6 +27,8 @@ export async function POST(request: NextRequest) {
       phone: user.phoneNumbers[0]?.phoneNumber || '',
     })
 
+    console.log('[v0] Sync endpoint - result:', result)
+
     return NextResponse.json({
       success: true,
       userId: result._id,
@@ -30,7 +37,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('[v0] Sync user error:', error)
     return NextResponse.json(
-      { error: 'Failed to sync user' },
+      { error: 'Failed to sync user', details: String(error) },
       { status: 500 }
     )
   }

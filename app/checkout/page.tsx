@@ -36,9 +36,15 @@ export default function CheckoutPage() {
     if (isSignedIn && user) {
       const syncUser = async () => {
         try {
-          await fetch('/api/user/sync', { method: 'POST' })
+          const syncResponse = await fetch('/api/user/sync', { method: 'POST' })
+          const syncData = await syncResponse.json()
+          console.log('[v0] User sync response:', syncResponse.status, syncData)
+          
+          if (!syncResponse.ok) {
+            console.error('[v0] User sync failed:', syncData.error)
+          }
         } catch (error) {
-          console.error('Error syncing user:', error)
+          console.error('[v0] Error syncing user:', error)
         }
       }
       syncUser()
