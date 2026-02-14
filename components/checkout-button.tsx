@@ -22,7 +22,11 @@ export function CheckoutButton({ disabled = false, className = '' }: CheckoutBut
 
   if (!isSignedIn) {
     return (
-      <SignInButton mode="modal">
+      <SignInButton 
+        mode="modal"
+        signUpForceRedirectUrl="/checkout"
+        forceRedirectUrl="/checkout"
+      >
         <Button size="lg" className={`w-full h-12 text-base ${className}`}>
           Sign In to Checkout
         </Button>
