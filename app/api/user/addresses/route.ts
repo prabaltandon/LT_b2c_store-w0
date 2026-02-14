@@ -53,11 +53,19 @@ export async function POST(request: NextRequest) {
     // Generate unique key for address
     const addressKey = `addr_${Date.now()}`
 
+    // First, get the user document ID
+    const userDoc = await sanityWriteClient.fetch(
+      `*[_type == "user" && clerkId == $clerkId][0]._id`,
+      { clerkId: userId }
+    )
+
+    if (!userDoc) {
+      return NextResponse.json({ error: 'User not found' }, { status: 404 })
+    }
+
+    // Now patch with the document ID
     const user = await sanityWriteClient
-      .patch(
-        `*[_type == "user" && clerkId == $clerkId][0]._id`,
-        { clerkId: userId }
-      )
+      .patch(userDoc)
       .setIfMissing({ addresses: [] })
       .append('addresses', [
         {
@@ -96,8 +104,19 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    // Get the user document ID
+    const userDoc = await sanityWriteClient.fetch(
+      `*[_type == "user" && clerkId == $clerkId][0]._id`,
+      { clerkId: userId }
+    )
+
+    if (!userDoc) {
+      return NextResponse.json({ error: 'User not found' }, { status: 404 })
+    }
+
+    // Delete the address
     await sanityWriteClient
-      .patch(`*[_type == "user" && clerkId == $clerkId][0]._id`, { clerkId: userId })
+      .patch(userDoc)
       .unset([`addresses[_key == "${addressKey}"]`])
       .commit()
 
