@@ -46,6 +46,15 @@ export async function PUT(request: NextRequest) {
       )
     }
 
+    // Validate phone format: should be +91 followed by 10 digits
+    const phoneRegex = /^\+91\d{10}$/
+    if (!phoneRegex.test(phone)) {
+      return NextResponse.json(
+        { error: 'Invalid phone number format. Expected +91 followed by 10 digits' },
+        { status: 400 }
+      )
+    }
+
     // Get the user document ID
     const userDoc = await sanityWriteClient.fetch(
       `*[_type == "user" && clerkId == $clerkId][0]._id`,

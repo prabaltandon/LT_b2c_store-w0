@@ -1,17 +1,16 @@
-import { NextResponse, type NextRequest } from 'next/server'
+import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
+import { NextResponse } from 'next/server'
 
-const isProtectedRoute = (pathname: string) => {
-  return (
-    pathname.startsWith('/account') ||
-    pathname.startsWith('/orders') ||
-    pathname.startsWith('/wishlist') ||
-    pathname.startsWith('/checkout') ||
-    pathname.startsWith('/api/user') ||
-    pathname.startsWith('/api/checkout')
-  )
-}
+const isProtectedRoute = createRouteMatcher([
+  '/account(.*)',
+  '/orders(.*)',
+  '/wishlist(.*)',
+  '/checkout(.*)',
+  '/api/user(.*)',
+  '/api/checkout(.*)',
+])
 
-const isPublicRoute = (pathname: string) => pathname.startsWith('/api/webhooks')
+const isPublicRoute = createRouteMatcher(['/api/webhooks(.*)'])
 
 const isV0Preview = (host: string | null) => {
   return (
@@ -21,45 +20,22 @@ const isV0Preview = (host: string | null) => {
   )
 }
 
-const clerkEnabled = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
-
-export default async function middleware(request: NextRequest) {
-  const host = request.headers.get('host')
-  const pathname = request.nextUrl.pathname
+export default clerkMiddleware(async (auth, req) => {
+  const host = req.headers.get('host')
 
   // Skip all auth for v0 preview
   if (isV0Preview(host)) {
     return NextResponse.next()
   }
 
-  // Skip auth for public routes
-  if (isPublicRoute(pathname)) {
+  // Skip auth for public routes (webhooks)
+  if (isPublicRoute(req)) {
     return NextResponse.next()
   }
 
-  // If Clerk is enabled, use Clerk middleware
-  if (clerkEnabled) {
-    const { clerkMiddleware, createRouteMatcher } = await import('@clerk/nextjs/server')
-    const isProtected = createRouteMatcher([
-      '/account(.*)',
-      '/orders(.*)',
-      '/wishlist(.*)',
-      '/checkout(.*)',
-      '/api/user(.*)',
-      '/api/checkout(.*)',
-    ])
-
-    return clerkMiddleware(async (auth, req) => {
-      if (isProtected(req)) {
-        await auth.protect()
-      }
-      return NextResponse.next()
-    })(request, {} as any)
-  }
-
-  // Basic auth for dev domain (when Clerk is not available)
+  // Basic auth for dev domain
   if (host?.includes('dev.lagorithreads.co.in')) {
-    const authHeader = request.headers.get('authorization')
+    const authHeader = req.headers.get('authorization')
     const username = process.env.BASIC_AUTH_USERNAME || 'admin'
     const password = process.env.BASIC_AUTH_PASSWORD || 'lagorithreads123'
     const credentials = Buffer.from(`${username}:${password}`).toString('base64')
@@ -74,13 +50,13 @@ export default async function middleware(request: NextRequest) {
     }
   }
 
-  // Redirect protected routes to sign-in when neither Clerk nor basic auth is available
-  if (isProtectedRoute(pathname)) {
-    return NextResponse.redirect(new URL('/', request.url))
+  // Protect routes that require authentication
+  if (isProtectedRoute(req)) {
+    await auth.protect()
   }
 
   return NextResponse.next()
-}
+})
 
 export const config = {
   matcher: [

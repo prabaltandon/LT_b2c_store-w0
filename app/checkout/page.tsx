@@ -116,16 +116,32 @@ export default function CheckoutPage() {
   }
 
   const handlePhoneUpdate = async () => {
+    // Validate phone number: only digits, minimum 10 digits
+    const cleanPhone = phoneNumber.replace(/\D/g, '')
+    
+    if (cleanPhone.length < 10) {
+      alert('Please enter a valid 10-digit mobile number')
+      return
+    }
+
+    if (cleanPhone.length > 10) {
+      alert('Mobile number should not exceed 10 digits')
+      return
+    }
+
     try {
+      // Prepend +91 to the phone number
+      const phoneWithCountryCode = `+91${cleanPhone}`
+      
       const response = await fetch('/api/user/phone', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: phoneNumber }),
+        body: JSON.stringify({ phone: phoneWithCountryCode }),
       })
 
       if (response.ok) {
         setEditingPhone(false)
-        setUserData({ phone: phoneNumber })
+        setUserData({ phone: phoneWithCountryCode })
       } else {
         const error = await response.json()
         alert(error.error || 'Failed to update phone number')
@@ -207,13 +223,26 @@ export default function CheckoutPage() {
 
                 {editingPhone ? (
                   <div className="space-y-3">
-                    <input
-                      type="tel"
-                      value={phoneNumber}
-                      onChange={(e) => setPhoneNumber(e.target.value)}
-                      placeholder="+91 98765 43210"
-                      className="w-full px-3 py-2 border border-border rounded-md text-sm"
-                    />
+                    <div className="flex items-center border border-border rounded-md overflow-hidden">
+                      <span className="bg-secondary px-3 py-2 font-medium text-sm whitespace-nowrap">+91</span>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        value={phoneNumber}
+                        onChange={(e) => {
+                          // Allow only digits
+                          const digits = e.target.value.replace(/\D/g, '')
+                          // Limit to 10 digits
+                          setPhoneNumber(digits.slice(0, 10))
+                        }}
+                        placeholder="98765 43210"
+                        maxLength="10"
+                        className="flex-1 px-3 py-2 text-sm outline-none bg-background"
+                      />
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Enter 10-digit mobile number
+                    </p>
                     <div className="flex gap-2">
                       <Button
                         onClick={handlePhoneUpdate}
@@ -225,7 +254,10 @@ export default function CheckoutPage() {
                       <Button
                         onClick={() => {
                           setEditingPhone(false)
-                          setPhoneNumber(userData?.phone || '')
+                          // Extract just the digits from stored phone number
+                          const stored = userData?.phone || ''
+                          const digits = stored.replace(/\D/g, '')
+                          setPhoneNumber(digits)
                         }}
                         variant="outline"
                         size="sm"
