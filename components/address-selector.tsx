@@ -40,10 +40,13 @@ export function AddressSelector({
     country: 'India',
     isDefault: addresses.length === 0,
   })
+  const [error, setError] = useState<string | null>(null)
 
   const handleSubmit = async () => {
+    setError(null)
+    
     if (!formData.street || !formData.city || !formData.state || !formData.postalCode) {
-      alert('Please fill in all address fields')
+      setError('Please fill in all address fields')
       return
     }
 
@@ -67,10 +70,14 @@ export function AddressSelector({
           isDefault: false,
         })
         setShowForm(false)
+        setError(null)
+      } else {
+        const errorData = await response.json()
+        setError(errorData.error || 'Failed to add address')
       }
     } catch (error) {
-      console.error('Error adding address:', error)
-      alert('Failed to add address')
+      console.error('[v0] Error adding address:', error)
+      setError('Failed to add address. Please try again.')
     }
   }
 
@@ -140,6 +147,13 @@ export function AddressSelector({
       {/* Add Address Form */}
       {showForm ? (
         <div className="p-4 border border-border rounded-lg space-y-3">
+          {/* Error Message */}
+          {error && (
+            <div className="p-3 bg-destructive/10 border border-destructive/30 rounded-md">
+              <p className="text-sm text-destructive">{error}</p>
+            </div>
+          )}
+          
           <div>
             <label className="text-sm font-medium">Label</label>
             <select
