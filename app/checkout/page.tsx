@@ -135,6 +135,8 @@ export default function CheckoutPage() {
       alert('Failed to update phone number')
     }
   }
+
+  if (items.length === 0) {
     return (
       <div className="min-h-screen bg-background">
         <div className="max-w-7xl mx-auto px-4 py-12">
@@ -240,6 +242,8 @@ export default function CheckoutPage() {
                 )}
               </div>
             )}
+
+          </div>
 
           {/* Order Summary Sidebar */}
           <div className="lg:col-span-1">
