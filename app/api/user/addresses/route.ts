@@ -10,7 +10,6 @@ interface Address {
   state: string
   postalCode: string
   country: string
-  mobileNumber: string
   isDefault: boolean
 }
 
@@ -55,6 +54,22 @@ export async function POST(request: NextRequest) {
     const body: Address = await request.json()
     console.log('[v0] POST addresses - body:', body)
 
+    // Validate that Home and Office labels can only have one address each
+    if (body.label === 'Home' || body.label === 'Office') {
+      const existingAddresses = await sanityWriteClient.fetch(
+        `*[_type == "user" && clerkId == $clerkId][0].addresses`,
+        { clerkId: userId }
+      )
+      
+      const hasDuplicateLabel = existingAddresses?.some((addr: Address) => addr.label === body.label)
+      if (hasDuplicateLabel) {
+        return NextResponse.json(
+          { error: `You already have a ${body.label} address. You can only have one ${body.label} address.` },
+          { status: 400 }
+        )
+      }
+    }
+
     // Generate unique key for address
     const addressKey = `addr_${Date.now()}`
 
@@ -83,7 +98,6 @@ export async function POST(request: NextRequest) {
           state: body.state,
           postalCode: body.postalCode,
           country: body.country,
-          mobileNumber: body.mobileNumber,
           isDefault: body.isDefault || false,
         },
       ])

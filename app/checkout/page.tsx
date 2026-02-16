@@ -21,6 +21,14 @@ interface Address {
   isDefault?: boolean
 }
 
+interface User {
+  _id?: string
+  phone?: string
+  email?: string
+  firstName?: string
+  lastName?: string
+}
+
 export default function CheckoutPage() {
   const router = useRouter()
   const { isSignedIn, isLoaded } = useAuth()
@@ -30,6 +38,9 @@ export default function CheckoutPage() {
   const [addresses, setAddresses] = useState<Address[]>([])
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [userData, setUserData] = useState<User | null>(null)
+  const [editingPhone, setEditingPhone] = useState(false)
+  const [phoneNumber, setPhoneNumber] = useState('')
 
   // Sync user to Sanity on first load
   useEffect(() => {
@@ -51,42 +62,45 @@ export default function CheckoutPage() {
     }
   }, [isSignedIn, user])
 
-  // Fetch addresses
+  // Fetch addresses and phone number
   useEffect(() => {
-    const fetchAddresses = async () => {
+    const fetchData = async () => {
       try {
         // Add a small delay to ensure user sync is complete
         await new Promise(resolve => setTimeout(resolve, 500))
         
-        const response = await fetch('/api/user/addresses')
-        console.log('[v0] Fetch addresses response:', response.status, response.statusText)
+        const [addressesRes, phoneRes] = await Promise.all([
+          fetch('/api/user/addresses'),
+          fetch('/api/user/phone'),
+        ])
         
-        if (response.ok) {
-          const data = await response.json()
+        if (addressesRes.ok) {
+          const data = await addressesRes.json()
           console.log('[v0] Addresses fetched:', data)
           setAddresses(data.addresses || [])
-          // Auto-select default address or first address
-          const defaultAddr = data.addresses?.find(
-            (a: Address) => a.isDefault
-          )
+          const defaultAddr = data.addresses?.find((a: Address) => a.isDefault)
           if (defaultAddr) {
             setSelectedAddress(defaultAddr)
           } else if (data.addresses?.length > 0) {
             setSelectedAddress(data.addresses[0])
           }
-        } else {
-          const error = await response.json()
-          console.error('[v0] Failed to fetch addresses:', error)
+        }
+        
+        if (phoneRes.ok) {
+          const data = await phoneRes.json()
+          console.log('[v0] Phone fetched:', data)
+          setUserData({ phone: data.phone })
+          setPhoneNumber(data.phone || '')
         }
       } catch (error) {
-        console.error('[v0] Error fetching addresses:', error)
+        console.error('[v0] Error fetching data:', error)
       } finally {
         setIsLoading(false)
       }
     }
 
     if (isSignedIn && isLoaded) {
-      fetchAddresses()
+      fetchData()
     }
   }, [isSignedIn, isLoaded])
 
@@ -101,7 +115,26 @@ export default function CheckoutPage() {
     return null
   }
 
-  if (items.length === 0) {
+  const handlePhoneUpdate = async () => {
+    try {
+      const response = await fetch('/api/user/phone', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: phoneNumber }),
+      })
+
+      if (response.ok) {
+        setEditingPhone(false)
+        setUserData({ phone: phoneNumber })
+      } else {
+        const error = await response.json()
+        alert(error.error || 'Failed to update phone number')
+      }
+    } catch (error) {
+      console.error('[v0] Error updating phone:', error)
+      alert('Failed to update phone number')
+    }
+  }
     return (
       <div className="min-h-screen bg-background">
         <div className="max-w-7xl mx-auto px-4 py-12">
@@ -154,7 +187,59 @@ export default function CheckoutPage() {
                 }}
               />
             )}
-          </div>
+
+            {/* Mobile Number Section */}
+            {!isLoading && (
+              <div className="mt-8 p-4 border border-border rounded-lg">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-semibold">Contact Number</h3>
+                  {!editingPhone && (
+                    <button
+                      onClick={() => setEditingPhone(true)}
+                      className="text-sm text-primary hover:underline"
+                    >
+                      Edit
+                    </button>
+                  )}
+                </div>
+
+                {editingPhone ? (
+                  <div className="space-y-3">
+                    <input
+                      type="tel"
+                      value={phoneNumber}
+                      onChange={(e) => setPhoneNumber(e.target.value)}
+                      placeholder="+91 98765 43210"
+                      className="w-full px-3 py-2 border border-border rounded-md text-sm"
+                    />
+                    <div className="flex gap-2">
+                      <Button
+                        onClick={handlePhoneUpdate}
+                        size="sm"
+                        className="flex-1"
+                      >
+                        Save
+                      </Button>
+                      <Button
+                        onClick={() => {
+                          setEditingPhone(false)
+                          setPhoneNumber(userData?.phone || '')
+                        }}
+                        variant="outline"
+                        size="sm"
+                        className="flex-1"
+                      >
+                        Cancel
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    {userData?.phone || 'No phone number added yet'}
+                  </p>
+                )}
+              </div>
+            )}
 
           {/* Order Summary Sidebar */}
           <div className="lg:col-span-1">

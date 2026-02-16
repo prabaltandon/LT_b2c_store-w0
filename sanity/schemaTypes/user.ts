@@ -51,13 +51,12 @@ export const userType = defineType({
         {
           type: "object",
           fields: [
-            { name: "label", title: "Label", type: "string" },
+            { name: "label", title: "Label (Home/Office/Other)", type: "string" },
             { name: "street", title: "Street Address", type: "string" },
             { name: "city", title: "City", type: "string" },
             { name: "state", title: "State", type: "string" },
             { name: "postalCode", title: "Postal Code", type: "string" },
             { name: "country", title: "Country", type: "string" },
-            { name: "mobileNumber", title: "Mobile Number", type: "string" },
             { name: "isDefault", title: "Default Address", type: "boolean" },
           ],
         },
