@@ -4,9 +4,10 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ClerkProvider } from "@clerk/nextjs"
 import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { ComingSoonPage } from "@/components/coming-soon-page"
-import { getBrandSettings } from "@/lib/sanity-queries"
+import { ClientFooter } from "@/components/client-footer"
+import { PoliciesProvider } from "@/contexts/policies-context"
+import { CartProvider } from "@/contexts/cart-context"
+import { getBrandSettings, getPolicies } from "@/lib/sanity-queries"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -20,9 +21,6 @@ const clerkSecretKey = process.env.CLERK_SECRET_KEY
 if (!clerkPublishableKey) {
   console.warn("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is not set")
 }
-
-// Set to true to enable coming soon mode and disable the rest of the website
-const COMING_SOON_MODE = true
 
 export const metadata: Metadata = {
   title: "Lagorithreads - Coming Soon",
@@ -51,25 +49,20 @@ export const metadata: Metadata = {
 async function LayoutContent({ children }: Readonly<{ children: React.ReactNode }>) {
   const brandSettings = await getBrandSettings()
   const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
-
-  // If coming soon mode is enabled, show only the coming soon page
-  if (COMING_SOON_MODE) {
-    return (
-      <html lang="en" className="scroll-smooth">
-        <body className={`font-sans antialiased overflow-x-hidden`}>
-          <ComingSoonPage brandLogoUrl={brandLogoUrl} />
-          <Analytics />
-        </body>
-      </html>
-    )
-  }
+  
+  // Fetch policies on the server - once for the entire app
+  const policies = await getPolicies()
 
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`font-sans antialiased overflow-x-hidden`}>
-        <Navbar brandLogoUrl={brandLogoUrl} />
-        {children}
-        <Footer />
+        <CartProvider>
+          <PoliciesProvider policies={policies}>
+            <Navbar brandLogoUrl={brandLogoUrl} />
+            {children}
+            <ClientFooter policies={policies} />
+          </PoliciesProvider>
+        </CartProvider>
         <Analytics />
       </body>
     </html>

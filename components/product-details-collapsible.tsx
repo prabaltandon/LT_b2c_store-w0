@@ -19,6 +19,8 @@ const sectionIcons: Record<string, string> = {
   "Size Guide": "📏",
   "Wash Care": "🧼",
   "Perfect For": "✨",
+  "Shipping Policy": "📦",
+  "Refund Policy": "💰",
 }
 
 export function ProductDetailsCollapsible({ title, content }: ProductDetailsCollapsibleProps) {
@@ -35,14 +37,18 @@ export function ProductDetailsCollapsible({ title, content }: ProductDetailsColl
 
   const hasContent = parsedContent && (Array.isArray(parsedContent) ? parsedContent.length > 0 : Boolean(parsedContent))
 
+  // Hide section if no content
+  if (!hasContent) {
+    return null
+  }
+
   const icon = sectionIcons[title] || "📋"
 
   return (
     <div className={productDetailsStyles.section.container}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`${productDetailsStyles.section.header} ${productDetailsStyles.section.headerDisabled}`}
-        disabled={!hasContent}
+        className={productDetailsStyles.section.header}
       >
         <div className="flex items-center gap-2">
           <span className="text-base">{icon}</span>
@@ -50,19 +56,15 @@ export function ProductDetailsCollapsible({ title, content }: ProductDetailsColl
         </div>
         <ChevronDown
           className={`${productDetailsStyles.section.chevron} ${
-            isOpen && hasContent ? productDetailsStyles.section.chevronOpen : ""
+            isOpen ? productDetailsStyles.section.chevronOpen : ""
           }`}
         />
       </button>
 
-      {isOpen && hasContent && (
+      {isOpen && (
         <div className={productDetailsStyles.content.container}>
           <PortableTextDescription value={parsedContent} />
         </div>
-      )}
-
-      {isOpen && !hasContent && (
-        <div className={productDetailsStyles.content.empty}>No content available for this section.</div>
       )}
     </div>
   )

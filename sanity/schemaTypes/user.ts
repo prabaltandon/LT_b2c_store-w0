@@ -51,7 +51,7 @@ export const userType = defineType({
         {
           type: "object",
           fields: [
-            { name: "label", title: "Label", type: "string" },
+            { name: "label", title: "Label (Home/Office/Other)", type: "string" },
             { name: "street", title: "Street Address", type: "string" },
             { name: "city", title: "City", type: "string" },
             { name: "state", title: "State", type: "string" },

@@ -7,6 +7,9 @@ import { getProductBySlug } from "@/lib/sanity-queries"
 import { ArrowLeft, ExternalLink } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
 import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
+import { ProductPoliciesSection } from "@/components/product-policies-section"
+import { ProductReviews } from "@/components/product-reviews"
+import { ProductDetailClient } from "./product-detail-client"
 
 interface ProductPageProps {
   params: Promise<{
@@ -51,7 +54,8 @@ export default async function MenProductPage({ params }: ProductPageProps) {
         </Link>
 
         {/* Product Details */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+          {/* Left Column - Product Images */}
           <div className="md:sticky md:top-20 md:h-fit">
             <ProductImageGallery
               images={product.images || (product.image ? [product.image] : [])}
@@ -60,9 +64,10 @@ export default async function MenProductPage({ params }: ProductPageProps) {
             />
           </div>
 
-          {/* Product Info Section */}
-          <div>
-            <div className="md:sticky md:top-20 space-y-8">
+          {/* Right Column - Product Info and Details */}
+          <div className="space-y-8">
+            {/* Product Header */}
+            <div className="space-y-6">
               <div>
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{product.category}</p>
                 <h1 className="text-4xl md:text-5xl font-serif mb-4">{product.name}</h1>
@@ -74,56 +79,40 @@ export default async function MenProductPage({ params }: ProductPageProps) {
                   />
                   <p className="text-sm text-muted-foreground">Color: {product.color}</p>
                 </div>
-                {product.amazonLink ? (
-                  <a href={product.amazonLink} target="_blank" rel="noopener noreferrer" className="w-full block mt-4">
-                    <Button size="lg" className="w-full h-12 text-base flex items-center justify-center gap-2">
-                      Shop on Amazon
-                      <ExternalLink className="w-4 h-4" />
-                    </Button>
-                  </a>
-                ) : (
-                  <Button size="lg" disabled className="w-full h-12 text-base mt-4" title="Amazon link not available">
-                    Shop on Amazon
-                  </Button>
-                )}
+                <p className="text-2xl font-semibold mb-4">₹{product.price?.toLocaleString('en-IN')}</p>
               </div>
 
-              {/* Product Details Sections */}
-              <div className="space-y-4">
-                <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
-                <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
-                <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
-                <ProductDetailsCollapsible title="Why You'll Love It" content={product.whyYouWillLoveIt} />
-                <ProductDetailsCollapsible title="Styling Suggestions" content={product.stylingSuggestions} />
-                <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
-                <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
-                <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
-              </div>
-
-              {/* Materials */}
-              {/* {false && product.materials && product.materials.length > 0 && (
-                <div>
-                  <h2 className="text-sm font-medium uppercase tracking-wider mb-3">Materials</h2>
-                  <ul className="space-y-2">
-                    {product.materials.map((material) => (
-                      <li key={material} className="flex items-start gap-3 text-sm">
-                        <Check className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                        <span>{material}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )} */}
+              <ProductDetailClient
+                productId={product._id}
+                productSlug={product.slug?.current}
+                productName={product.name}
+                price={product.price}
+                productColor={product.color}
+                gender="men"
+                sizeInventory={product.sizeInventory || []}
+                image={product.image}
+              />
 
               <ProductShareButtons productName={product.name} productUrl={productUrl} />
-
-              {/* Additional Info */}
-              <div className="pt-6 border-t border-border space-y-3 text-sm text-muted-foreground">
-                <p>Free shipping on orders over ₹5000</p>
-                <p>Easy returns within 30 days</p>
-                <p>Premium sustainable materials</p>
-              </div>
             </div>
+
+            {/* Product Details Sections */}
+            <div className="space-y-4">
+              <ProductDetailsCollapsible title="Product Description" content={product.productDescription} />
+              <ProductDetailsCollapsible title="Design Description" content={product.designDescription} />
+              <ProductDetailsCollapsible title="Fabric & Quality Details" content={product.fabricQuality} />
+              <ProductDetailsCollapsible title="Why You'll Love It" content={product.whyYouWillLoveIt} />
+              <ProductDetailsCollapsible title="Styling Suggestions" content={product.stylingSuggestions} />
+              <ProductDetailsCollapsible title="Size Guide" content={product.sizeGuide} />
+              <ProductDetailsCollapsible title="Wash Care" content={product.washCare} />
+              <ProductDetailsCollapsible title="Perfect For" content={product.perfectFor} />
+            </div>
+
+            {/* Shipping & Policies */}
+            <ProductPoliciesSection />
+
+            {/* Customer Reviews */}
+            <ProductReviews productId={product._id} productSlug={productSlug} existingReviews={product.reviews || []} />
           </div>
         </div>
       </div>
