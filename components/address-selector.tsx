@@ -177,7 +177,7 @@ export function AddressSelector({
               onChange={(e) =>
                 setFormData({ ...formData, street: e.target.value })
               }
-              placeholder="123 Main St"
+              placeholder=""
               className="w-full px-3 py-2 border border-border rounded-md text-sm"
             />
           </div>
@@ -191,7 +191,7 @@ export function AddressSelector({
                 onChange={(e) =>
                   setFormData({ ...formData, city: e.target.value })
                 }
-                placeholder="New York"
+                placeholder=""
                 className="w-full px-3 py-2 border border-border rounded-md text-sm"
               />
             </div>
@@ -203,7 +203,7 @@ export function AddressSelector({
                 onChange={(e) =>
                   setFormData({ ...formData, state: e.target.value })
                 }
-                placeholder="NY"
+                placeholder=""
                 className="w-full px-3 py-2 border border-border rounded-md text-sm"
               />
             </div>
@@ -218,21 +218,15 @@ export function AddressSelector({
                 onChange={(e) =>
                   setFormData({ ...formData, postalCode: e.target.value })
                 }
-                placeholder="10001"
+                placeholder=""
                 className="w-full px-3 py-2 border border-border rounded-md text-sm"
               />
             </div>
             <div>
               <label className="text-sm font-medium">Country</label>
-              <input
-                type="text"
-                value={formData.country}
-                onChange={(e) =>
-                  setFormData({ ...formData, country: e.target.value })
-                }
-                placeholder="India"
-                className="w-full px-3 py-2 border border-border rounded-md text-sm"
-              />
+              <div className="w-full px-3 py-2 border border-border rounded-md text-sm bg-secondary text-foreground flex items-center">
+                India
+              </div>
             </div>
           </div>
 
