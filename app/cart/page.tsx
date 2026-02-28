@@ -7,6 +7,7 @@ import { useCart } from '@/contexts/cart-context'
 import { Button } from '@/components/ui/button'
 import { CheckoutButton } from '@/components/checkout-button'
 import { ArrowLeft, Trash2, Plus, Minus } from 'lucide-react'
+import { getOptimizedImageUrl } from '@/lib/image-utils'
 
 export default function CartPage() {
   const router = useRouter()
@@ -73,9 +74,9 @@ export default function CartPage() {
                     href={`/shop/${item.gender || 'women'}/${item.slug || item.productId}`}
                     className="relative w-20 h-20 flex-shrink-0 rounded overflow-hidden hover:opacity-80 transition-opacity"
                   >
-                    {item.image?.asset?.url ? (
+                    {item.image ? (
                       <Image
-                        src={item.image.asset.url}
+                        src={getOptimizedImageUrl(item.image, undefined, 80, 80)}
                         alt={item.productName}
                         fill
                         className="object-cover"
