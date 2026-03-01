@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SizeSelection } from '@/components/size-selection'
 import { AddToCart } from '@/components/add-to-cart'
+import { AddToWishlist } from '@/components/add-to-wishlist'
 
 interface ProductDetailClientProps {
   productId: string
@@ -33,6 +34,7 @@ export function ProductDetailClient({
   image,
 }: ProductDetailClientProps) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null)
+  const [quantity, setQuantity] = useState(1)
 
   return (
     <div className="space-y-3">
@@ -41,40 +43,42 @@ export function ProductDetailClient({
         onSizeSelect={setSelectedSize}
         selectedSize={selectedSize}
       />
-      {/* Quantity Selector */}
-      <div className="flex items-center justify-between border border-border rounded-lg p-3 bg-secondary">
-        <span className="text-sm font-medium">Quantity:</span>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setSelectedSize(selectedSize)}
-            className="p-1 hover:bg-background rounded transition-colors"
-            aria-label="Quantity controls"
-          >
-            {/* Placeholder - quantity controls shown in AddToCart */}
-          </button>
-        </div>
+      {/* Quantity Selector - Full Width with +/- end to end */}
+      <div className="flex items-center justify-between border border-border rounded-lg bg-secondary">
+        <button
+          onClick={() => setQuantity(Math.max(1, quantity - 1))}
+          className="flex-1 py-3 hover:bg-background/50 transition-colors text-center font-medium"
+          aria-label="Decrease quantity"
+        >
+          −
+        </button>
+        <span className="flex-1 text-center font-semibold py-3 border-x border-border">{quantity}</span>
+        <button
+          onClick={() => setQuantity(quantity + 1)}
+          className="flex-1 py-3 hover:bg-background/50 transition-colors text-center font-medium"
+          aria-label="Increase quantity"
+        >
+          +
+        </button>
       </div>
-      {/* Add to Cart and Wishlist Buttons Grid */}
+      {/* Add to Cart and Wishlist Buttons - Same Line */}
       <div className="grid grid-cols-2 gap-3">
-        <div>
-          <AddToCart
-            productId={productId}
-            productSlug={productSlug}
-            productName={productName}
-            price={price}
-            selectedSize={selectedSize}
-            productColor={productColor}
-            gender={gender}
-            image={image}
-          />
-        </div>
-        <div>
-          <AddToWishlist
-            productId={productId}
-            productName={productName}
-            variant="default"
-          />
-        </div>
+        <AddToCart
+          productId={productId}
+          productSlug={productSlug}
+          productName={productName}
+          price={price}
+          selectedSize={selectedSize}
+          productColor={productColor}
+          gender={gender}
+          image={image}
+          quantity={quantity}
+        />
+        <AddToWishlist
+          productId={productId}
+          productName={productName}
+          variant="default"
+        />
       </div>
     </div>
   )
