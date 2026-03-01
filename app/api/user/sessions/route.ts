@@ -1,4 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
+import { clerkClient } from '@clerk/nextjs/server'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function GET(request: NextRequest) {
@@ -9,41 +10,32 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    // Fetch sessions from Clerk Backend API
-    const clerkApiUrl = 'https://api.clerk.com/v1'
-    const clerkSecretKey = process.env.CLERK_SECRET_KEY
+    console.log('[v0] Fetching sessions for userId:', userId)
 
-    if (!clerkSecretKey) {
-      throw new Error('CLERK_SECRET_KEY is not set')
+    // Use Clerk's backend SDK to get user sessions
+    const user = await clerkClient.users.getUser(userId)
+    
+    if (!user) {
+      return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
-    // Fetch all sessions for the user
-    const response = await fetch(`${clerkApiUrl}/users/${userId}/sessions`, {
-      headers: {
-        'Authorization': `Bearer ${clerkSecretKey}`,
-        'Content-Type': 'application/json',
-      },
+    // Get all sessions for the user using the backend SDK
+    const sessions = await clerkClient.sessions.getSessionList({
+      userId: userId,
     })
 
-    if (!response.ok) {
-      console.error('[v0] Clerk API error:', response.status, response.statusText)
-      throw new Error(`Failed to fetch sessions from Clerk: ${response.statusText}`)
-    }
+    console.log('[v0] Sessions retrieved:', sessions)
 
-    const sessionsData = await response.json()
-    console.log('[v0] Fetched sessions from Clerk:', sessionsData)
-
-    // Filter active sessions
-    const activeSessions = (Array.isArray(sessionsData) ? sessionsData : [])
-      .filter((session: any) => session.status === 'active')
+    // Map sessions to our format
+    const activeSessions = (Array.isArray(sessions) ? sessions : [])
       .map((session: any) => ({
         id: session.id,
-        userId: session.user_id,
-        deviceName: session.client_id || 'Active Session',
-        lastActiveAt: session.last_active_at || new Date(),
-        status: session.status,
-        ipAddress: session.ip_address,
-        userAgent: session.user_agent,
+        userId: session.userId,
+        deviceName: `Active Session`,
+        lastActiveAt: session.lastActiveAt || new Date(),
+        status: session.status || 'active',
+        ipAddress: session.ipAddress,
+        userAgent: session.userAgent,
       }))
 
     return NextResponse.json({
