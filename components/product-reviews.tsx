@@ -6,6 +6,7 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Star } from "lucide-react"
 import { PortableText } from "@portabletext/react"
+import { sanitizeHtml } from "@/lib/sanitize-html"
 
 interface Review {
   rating: number
@@ -131,7 +132,20 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
                 </div>
                 <div className="text-sm text-foreground prose prose-invert max-w-none">
                   {Array.isArray(review.comment) ? (
-                    <PortableText value={review.comment} />
+                    <PortableText 
+                      value={review.comment.map(block => {
+                        if (typeof block === 'object' && block.children) {
+                          return {
+                            ...block,
+                            children: block.children.map((child: any) => ({
+                              ...child,
+                              text: child.text ? sanitizeHtml(child.text) : child.text,
+                            })),
+                          }
+                        }
+                        return block
+                      })}
+                    />
                   ) : (
                     <p>{review.comment}</p>
                   )}

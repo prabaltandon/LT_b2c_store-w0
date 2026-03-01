@@ -55,6 +55,18 @@ export function AddressSelector({
       return
     }
 
+    // Validate postal code: must be exactly 6 digits (100000-999999)
+    if (!/^\d{6}$/.test(formData.postalCode)) {
+      setError('Postal code must be a valid 6-digit PIN code')
+      return
+    }
+
+    const postalCodeNum = parseInt(formData.postalCode, 10)
+    if (postalCodeNum < 100000 || postalCodeNum > 999999) {
+      setError('Postal code must be between 100000 and 999999')
+      return
+    }
+
     try {
       const response = await fetch('/api/user/addresses', {
         method: 'POST',
@@ -259,13 +271,28 @@ export function AddressSelector({
               <label className="text-sm font-medium">Postal Code</label>
               <input
                 type="text"
+                inputMode="numeric"
                 value={formData.postalCode}
-                onChange={(e) =>
-                  setFormData({ ...formData, postalCode: e.target.value })
-                }
+                onChange={(e) => {
+                  // Allow only digits
+                  const digits = e.target.value.replace(/\D/g, '')
+                  // Limit to 6 digits (valid PIN code length)
+                  setFormData({ ...formData, postalCode: digits.slice(0, 6) })
+                }}
+                maxLength="6"
                 placeholder=""
                 className="w-full px-3 py-2 border border-border rounded-md text-sm"
               />
+              {formData.postalCode && formData.postalCode.length === 6 && (
+                <p className="text-xs text-muted-foreground mt-1">
+                  Valid PIN code
+                </p>
+              )}
+              {formData.postalCode && formData.postalCode.length < 6 && formData.postalCode.length > 0 && (
+                <p className="text-xs text-muted-foreground mt-1">
+                  {6 - formData.postalCode.length} more digit(s) needed
+                </p>
+              )}
             </div>
             <div>
               <label className="text-sm font-medium">Country</label>
