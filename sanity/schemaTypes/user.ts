@@ -63,6 +63,13 @@ export const userType = defineType({
       ],
     }),
     defineField({
+      name: "wishlist",
+      title: "Wishlist",
+      type: "array",
+      of: [{ type: "string" }],
+      description: "Array of product IDs in the user's wishlist",
+    }),
+    defineField({
       name: "createdAt",
       title: "Created At",
       type: "datetime",
