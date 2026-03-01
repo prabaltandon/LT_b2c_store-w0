@@ -79,6 +79,20 @@ export async function createOrUpdateUser(userData: {
   }
 }
 
+// Get user from Sanity by Clerk ID
+export async function getUserByClerkId(clerkId: string) {
+  try {
+    const user = await sanityWriteClient.fetch(
+      `*[_type == "user" && clerkId == $clerkId][0]`,
+      { clerkId }
+    )
+    return user
+  } catch (error) {
+    console.error('[v0] Error fetching user from Sanity:', error)
+    return null
+  }
+}
+
 export async function deleteUser(clerkId: string) {
   const existingUser = await sanityWriteClient.fetch(`*[_type == "user" && clerkId == $clerkId][0]`, { clerkId })
 

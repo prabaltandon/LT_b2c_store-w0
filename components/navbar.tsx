@@ -104,9 +104,13 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
               </Link>
               {/* User Name Display */}
               {isSignedIn && user && (
-                <p className="text-sm text-muted-foreground mt-3">
+                <Link
+                  href="/account"
+                  className="text-sm text-muted-foreground mt-3 hover:text-foreground transition-colors cursor-pointer"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
                   {user.firstName ? `Welcome, ${user.firstName}` : user.emailAddresses?.[0]?.emailAddress}
-                </p>
+                </Link>
               )}
             </div>
 
