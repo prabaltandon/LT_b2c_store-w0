@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react'
 import { useUser } from '@clerk/nextjs'
 import { Button } from '@/components/ui/button'
+import { PhoneNumberInput } from '@/components/phone-number-input'
 import { ArrowLeft, Camera, X } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -179,6 +180,26 @@ export default function AccountSettingsPage() {
     })
   }
 
+  const handlePhoneUpdate = async (phoneNumber: string) => {
+    try {
+      const response = await fetch('/api/user/phone', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: phoneNumber }),
+      })
+
+      if (!response.ok) {
+        const error = await response.json()
+        throw new Error(error.error || 'Failed to update phone number')
+      }
+
+      setSuccess('Phone number updated successfully!')
+      setTimeout(() => setSuccess(null), 3000)
+    } catch (err) {
+      throw err instanceof Error ? err : new Error('Failed to update phone number')
+    }
+  }
+
   return (
     <main className="min-h-screen pt-24 pb-16">
       <div className="container mx-auto px-4 max-w-2xl">
@@ -311,8 +332,18 @@ export default function AccountSettingsPage() {
             </div>
           </div>
 
+          {/* Phone Number Section */}
+          <div className="mt-6">
+            <PhoneNumberInput
+              value={user.phoneNumbers?.[0]?.phoneNumber || ''}
+              label="Mobile Number"
+              onSave={handlePhoneUpdate}
+              isLoading={isSaving}
+            />
+          </div>
+
           {/* Action Buttons */}
-          <div className="flex gap-3 pt-4 border-t">
+          <div className="flex gap-3 pt-4 border-t mt-6">
             {isEditing ? (
               <>
                 <Button

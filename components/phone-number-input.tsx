@@ -1,0 +1,134 @@
+'use client'
+
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+
+interface PhoneNumberInputProps {
+  value: string
+  label?: string
+  onSave: (phoneNumber: string) => Promise<void>
+  isLoading?: boolean
+}
+
+export function PhoneNumberInput({
+  value,
+  label = 'Contact Number',
+  onSave,
+  isLoading = false,
+}: PhoneNumberInputProps) {
+  const [editing, setEditing] = useState(false)
+  const [phoneNumber, setPhoneNumber] = useState(value.replace(/\D/g, '').slice(-10) || '')
+  const [error, setError] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+
+  const handleSave = async () => {
+    setError(null)
+
+    // Validate phone number: only digits, minimum 10 digits
+    const cleanPhone = phoneNumber.replace(/\D/g, '')
+
+    if (cleanPhone.length < 10) {
+      setError('Please enter a valid 10-digit mobile number')
+      return
+    }
+
+    if (cleanPhone.length > 10) {
+      setError('Mobile number should not exceed 10 digits')
+      return
+    }
+
+    try {
+      setSaving(true)
+      const phoneWithCountryCode = `+91${cleanPhone}`
+      await onSave(phoneWithCountryCode)
+      setEditing(false)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to update phone number')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const handleCancel = () => {
+    setEditing(false)
+    setError(null)
+    setPhoneNumber(value.replace(/\D/g, '').slice(-10) || '')
+  }
+
+  if (isLoading) {
+    return null
+  }
+
+  return (
+    <div className="p-4 border border-border rounded-lg">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="font-semibold">{label}</h3>
+        {!editing && (
+          <button
+            onClick={() => setEditing(true)}
+            className="text-sm text-primary hover:underline transition-colors"
+          >
+            Edit
+          </button>
+        )}
+      </div>
+
+      {error && (
+        <div className="p-3 mb-3 bg-destructive/10 border border-destructive/30 rounded-md">
+          <p className="text-sm text-destructive">{error}</p>
+        </div>
+      )}
+
+      {editing ? (
+        <div className="space-y-3">
+          <div className="flex items-center border border-border rounded-md overflow-hidden">
+            <span className="bg-secondary px-3 py-2 font-medium text-sm whitespace-nowrap">
+              +91
+            </span>
+            <input
+              type="text"
+              inputMode="numeric"
+              value={phoneNumber}
+              onChange={(e) => {
+                // Allow only digits
+                const digits = e.target.value.replace(/\D/g, '')
+                // Limit to 10 digits
+                setPhoneNumber(digits.slice(0, 10))
+              }}
+              placeholder="98765 43210"
+              maxLength="10"
+              className="flex-1 px-3 py-2 text-sm outline-none bg-background"
+              disabled={saving}
+            />
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Enter 10-digit mobile number
+          </p>
+          <div className="flex gap-2">
+            <Button
+              onClick={handleSave}
+              size="sm"
+              className="flex-1"
+              disabled={saving}
+            >
+              {saving ? 'Saving...' : 'Save'}
+            </Button>
+            <Button
+              onClick={handleCancel}
+              variant="outline"
+              size="sm"
+              className="flex-1"
+              disabled={saving}
+            >
+              Cancel
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          {value || 'No phone number added yet'}
+        </p>
+      )}
+    </div>
+  )
+}
