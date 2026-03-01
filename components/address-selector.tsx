@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Plus, Trash2, MapPin } from 'lucide-react'
+import { Plus, Trash2, MapPin, Check } from 'lucide-react'
+import { filterStates, INDIAN_STATES } from '@/lib/indian-states'
 
 interface Address {
   _key?: string
@@ -41,9 +42,13 @@ export function AddressSelector({
     isDefault: addresses.length === 0,
   })
   const [error, setError] = useState<string | null>(null)
+  const [stateSearch, setStateSearch] = useState('')
+  const [showStateSuggestions, setShowStateSuggestions] = useState(false)
+  const [stateSuggestions, setStateSuggestions] = useState<string[]>([])
 
   const handleSubmit = async () => {
     setError(null)
+    setShowStateSuggestions(false)
     
     if (!formData.street || !formData.city || !formData.state || !formData.postalCode) {
       setError('Please fill in all address fields')
@@ -195,17 +200,57 @@ export function AddressSelector({
                 className="w-full px-3 py-2 border border-border rounded-md text-sm"
               />
             </div>
-            <div>
+            <div className="relative">
               <label className="text-sm font-medium">State</label>
               <input
                 type="text"
                 value={formData.state}
-                onChange={(e) =>
-                  setFormData({ ...formData, state: e.target.value })
-                }
+                onChange={(e) => {
+                  const value = e.target.value
+                  setFormData({ ...formData, state: value })
+                  setStateSearch(value)
+                  
+                  if (value.length >= 3) {
+                    const suggestions = filterStates(value)
+                    setStateSuggestions(suggestions)
+                    setShowStateSuggestions(suggestions.length > 0)
+                  } else {
+                    setShowStateSuggestions(false)
+                    setStateSuggestions([])
+                  }
+                }}
+                onFocus={() => {
+                  if (formData.state.length >= 3) {
+                    const suggestions = filterStates(formData.state)
+                    setStateSuggestions(suggestions)
+                    setShowStateSuggestions(suggestions.length > 0)
+                  }
+                }}
                 placeholder=""
                 className="w-full px-3 py-2 border border-border rounded-md text-sm"
               />
+              
+              {/* State Suggestions Dropdown */}
+              {showStateSuggestions && stateSuggestions.length > 0 && (
+                <div className="absolute top-full left-0 right-0 mt-1 bg-background border border-border rounded-md shadow-lg z-10 max-h-48 overflow-y-auto">
+                  {stateSuggestions.map((state) => (
+                    <button
+                      key={state}
+                      onClick={() => {
+                        setFormData({ ...formData, state })
+                        setShowStateSuggestions(false)
+                        setStateSearch('')
+                      }}
+                      className="w-full px-3 py-2 text-left text-sm hover:bg-secondary flex items-center justify-between transition-colors"
+                    >
+                      {state}
+                      {formData.state === state && (
+                        <Check className="w-4 h-4 text-primary" />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
