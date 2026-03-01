@@ -25,13 +25,20 @@ export function WishlistClient() {
       })
 
       if (!wishlistResponse.ok) {
+        console.error('[v0] Wishlist API response not OK:', wishlistResponse.status)
         throw new Error('Failed to fetch wishlist')
       }
 
-      const { wishlist } = await wishlistResponse.json()
+      const wishlistData = await wishlistResponse.json()
+      console.log('[v0] Wishlist API response:', wishlistData)
+      
+      const { wishlist } = wishlistData
       console.log('[v0] Wishlist product IDs:', wishlist)
+      console.log('[v0] Wishlist type:', typeof wishlist)
+      console.log('[v0] Wishlist is array:', Array.isArray(wishlist))
 
       if (!wishlist || wishlist.length === 0) {
+        console.log('[v0] Wishlist is empty')
         setProducts([])
         return
       }
@@ -41,7 +48,9 @@ export function WishlistClient() {
         *[_type == "product" && _id in $productIds] {
           _id,
           name,
-          slug,
+          slug {
+            current
+          },
           price,
           color,
           category,
@@ -52,12 +61,20 @@ export function WishlistClient() {
             }
           },
           gender,
-          featured
+          featured,
+          sizeInventory[] {
+            size,
+            quantity
+          }
         }
       `
 
+      console.log('[v0] Fetching products with IDs:', wishlist)
       const productsData = await client.fetch(query, { productIds: wishlist })
       console.log('[v0] Fetched wishlist products:', productsData)
+      console.log('[v0] Products count:', productsData?.length || 0)
+      console.log('[v0] Products count:', productsData?.length || 0)
+      
       setProducts(productsData || [])
     } catch (err) {
       console.error('[v0] Error fetching wishlist products:', err)
@@ -106,6 +123,8 @@ export function WishlistClient() {
 
   // Determine gender for ProductGrid - use the first product's gender or default
   const gender = (products[0]?.gender?.toLowerCase() as 'men' | 'women' | 'kids') || 'women'
+
+  console.log('[v0] Rendering ProductGrid with', products.length, 'products and gender:', gender)
 
   return <ProductGrid products={products} gender={gender} />
 }

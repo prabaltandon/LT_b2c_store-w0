@@ -11,19 +11,53 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    console.log('[v0] Fetching wishlist for user:', userId)
+
     const user = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0] { wishlist }`,
+      `*[_type == "user" && clerkId == $clerkId][0] { _id, clerkId, wishlist }`,
       { clerkId: userId }
     )
 
-    return NextResponse.json({
-      success: true,
-      wishlist: user?.wishlist || [],
-    })
+    console.log('[v0] User found:', !!user)
+    console.log('[v0] User document:', user)
+    console.log('[v0] User wishlist:', user?.wishlist)
+    console.log('[v0] Wishlist is array:', Array.isArray(user?.wishlist))
+
+    // If user document doesn't exist, return empty wishlist
+    if (!user) {
+      console.log('[v0] User document not found')
+      return NextResponse.json(
+        {
+          success: true,
+          wishlist: [],
+        },
+        {
+          headers: {
+            'Cache-Control': 'private, no-cache, no-store, must-revalidate',
+          },
+        }
+      )
+    }
+
+    // Return wishlist (even if undefined/null, convert to array)
+    const wishlist = Array.isArray(user.wishlist) ? user.wishlist : []
+    console.log('[v0] Returning wishlist:', wishlist)
+
+    return NextResponse.json(
+      {
+        success: true,
+        wishlist: wishlist,
+      },
+      {
+        headers: {
+          'Cache-Control': 'private, no-cache, no-store, must-revalidate',
+        },
+      }
+    )
   } catch (error) {
     console.error('[v0] Error fetching wishlist:', error)
     return NextResponse.json(
-      { error: 'Failed to fetch wishlist' },
+      { error: 'Failed to fetch wishlist', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
     )
   }
@@ -44,13 +78,18 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Product ID is required' }, { status: 400 })
     }
 
+    console.log('[v0] Adding product to wishlist:', productId, 'for user:', userId)
+
     // Get user document
     const userDoc = await sanityWriteClient.fetch(
       `*[_type == "user" && clerkId == $clerkId][0]._id`,
       { clerkId: userId }
     )
 
+    console.log('[v0] User document ID:', userDoc)
+
     if (!userDoc) {
+      console.error('[v0] User not found')
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
@@ -60,8 +99,11 @@ export async function POST(request: NextRequest) {
       { clerkId: userId }
     )
 
-    const wishlist = user?.wishlist || []
+    console.log('[v0] Current user wishlist before add:', user?.wishlist)
+
+    const wishlist = Array.isArray(user?.wishlist) ? user.wishlist : []
     if (wishlist.includes(productId)) {
+      console.log('[v0] Product already in wishlist')
       return NextResponse.json(
         { error: 'Product already in wishlist' },
         { status: 400 }
@@ -69,20 +111,25 @@ export async function POST(request: NextRequest) {
     }
 
     // Add product to wishlist
+    const updatedWishlist = [...wishlist, productId]
+    console.log('[v0] Updated wishlist:', updatedWishlist)
+
     await sanityWriteClient
       .patch(userDoc)
-      .set({ wishlist: [...wishlist, productId] })
+      .set({ wishlist: updatedWishlist })
       .commit()
+
+    console.log('[v0] Product added to wishlist successfully')
 
     return NextResponse.json({
       success: true,
       message: 'Product added to wishlist',
-      wishlist: [...wishlist, productId],
+      wishlist: updatedWishlist,
     })
   } catch (error) {
     console.error('[v0] Error adding to wishlist:', error)
     return NextResponse.json(
-      { error: 'Failed to add to wishlist' },
+      { error: 'Failed to add to wishlist', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
     )
   }
@@ -103,6 +150,8 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Product ID is required' }, { status: 400 })
     }
 
+    console.log('[v0] Removing product from wishlist:', productId, 'for user:', userId)
+
     // Get user document
     const userDoc = await sanityWriteClient.fetch(
       `*[_type == "user" && clerkId == $clerkId][0]._id`,
@@ -110,6 +159,7 @@ export async function DELETE(request: NextRequest) {
     )
 
     if (!userDoc) {
+      console.error('[v0] User not found')
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
@@ -119,14 +169,20 @@ export async function DELETE(request: NextRequest) {
       { clerkId: userId }
     )
 
-    const wishlist = user?.wishlist || []
+    console.log('[v0] Current wishlist before remove:', user?.wishlist)
+
+    const wishlist = Array.isArray(user?.wishlist) ? user.wishlist : []
     const updatedWishlist = wishlist.filter((id: string) => id !== productId)
+
+    console.log('[v0] Updated wishlist after remove:', updatedWishlist)
 
     // Update wishlist
     await sanityWriteClient
       .patch(userDoc)
       .set({ wishlist: updatedWishlist })
       .commit()
+
+    console.log('[v0] Product removed from wishlist successfully')
 
     return NextResponse.json({
       success: true,
@@ -136,7 +192,7 @@ export async function DELETE(request: NextRequest) {
   } catch (error) {
     console.error('[v0] Error removing from wishlist:', error)
     return NextResponse.json(
-      { error: 'Failed to remove from wishlist' },
+      { error: 'Failed to remove from wishlist', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
     )
   }
