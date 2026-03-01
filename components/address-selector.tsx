@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Plus, Trash2, MapPin, Check } from 'lucide-react'
+import { Plus, Trash2, MapPin, Check, X } from 'lucide-react'
 import { filterStates, INDIAN_STATES } from '@/lib/indian-states'
 
 interface Address {
@@ -168,6 +168,18 @@ export function AddressSelector({
       {/* Add Address Form */}
       {showForm ? (
         <div className="p-4 border border-border rounded-lg space-y-3">
+          {/* Form Header with Close Button */}
+          <div className="flex justify-between items-center mb-2">
+            <h3 className="font-semibold text-sm">Add New Address</h3>
+            <button
+              onClick={() => setShowForm(false)}
+              className="p-1 hover:bg-secondary rounded transition-colors"
+              aria-label="Close form"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
           {/* Error Message */}
           {error && (
             <div className="p-3 bg-destructive/10 border border-destructive/30 rounded-md">
