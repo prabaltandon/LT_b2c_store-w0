@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { SizeSelection } from '@/components/size-selection'
 import { AddToCart } from '@/components/add-to-cart'
+import { AddToWishlist } from '@/components/add-to-wishlist'
 
 interface ProductDetailClientProps {
   productId: string
@@ -41,16 +42,23 @@ export function ProductDetailClient({
         onSizeSelect={setSelectedSize}
         selectedSize={selectedSize}
       />
-      <AddToCart
-        productId={productId}
-        productSlug={productSlug}
-        productName={productName}
-        price={price}
-        selectedSize={selectedSize}
-        productColor={productColor}
-        gender={gender}
-        image={image}
-      />
+      <div className="flex gap-4">
+        <AddToCart
+          productId={productId}
+          productSlug={productSlug}
+          productName={productName}
+          price={price}
+          selectedSize={selectedSize}
+          productColor={productColor}
+          gender={gender}
+          image={image}
+        />
+        <AddToWishlist
+          productId={productId}
+          productName={productName}
+          variant="default"
+        />
+      </div>
     </div>
   )
 }
