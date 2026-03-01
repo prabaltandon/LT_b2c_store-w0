@@ -3,11 +3,19 @@
 import { useSessionList } from '@clerk/nextjs'
 import { Button } from '@/components/ui/button'
 import { Smartphone, Laptop, Globe, LogOut, Calendar, MapPin } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export function SecuritySessions() {
-  const { data: sessions, isLoading, error } = useSessionList({ status: 'active' })
+  const { data: sessions, isLoading, error } = useSessionList()
   const [revokedSessions, setRevokedSessions] = useState<Set<string>>(new Set())
+  const [debugInfo, setDebugInfo] = useState<string>('')
+
+  useEffect(() => {
+    if (sessions) {
+      console.log('[v0] Sessions data:', sessions)
+      setDebugInfo(`Total sessions: ${sessions.length}, Active: ${sessions.filter(s => s.status === 'active').length}`)
+    }
+  }, [sessions])
 
   const handleRevokeSession = async (sessionId: string) => {
     try {
@@ -55,14 +63,16 @@ export function SecuritySessions() {
   }
 
   if (error) {
+    console.error('[v0] Session list error:', error)
     return (
       <div className="p-4 bg-destructive/10 border border-destructive/30 rounded-md">
         <p className="text-sm text-destructive">Failed to load active sessions</p>
+        <p className="text-xs text-muted-foreground mt-2">{String(error)}</p>
       </div>
     )
   }
 
-  const activeSessions = sessions?.filter(s => !revokedSessions.has(s.id)) || []
+  const activeSessions = (sessions || []).filter(s => s.status === 'active' && !revokedSessions.has(s.id))
 
   return (
     <div className="space-y-4">
@@ -74,6 +84,7 @@ export function SecuritySessions() {
       {activeSessions.length === 0 ? (
         <div className="p-4 border border-border rounded-lg text-center">
           <p className="text-sm text-muted-foreground">No active sessions</p>
+          {debugInfo && <p className="text-xs text-muted-foreground mt-2">{debugInfo}</p>}
         </div>
       ) : (
         <div className="space-y-3">
