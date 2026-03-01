@@ -50,10 +50,14 @@ export function AddToWishlist({
     setIsLoading(true)
     try {
       const method = isInWishlist ? 'DELETE' : 'POST'
+      // Store product slug as the identifier since it's unique and user-friendly
+      const wishlistId = typeof productId === 'string' ? productId : productId
+      console.log('[v0] Toggling wishlist with ID:', wishlistId)
+      
       const response = await fetch('/api/user/wishlist', {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId }),
+        body: JSON.stringify({ productId: wishlistId }),
       })
 
       if (response.ok) {

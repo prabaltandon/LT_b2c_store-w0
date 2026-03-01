@@ -44,9 +44,11 @@ export function WishlistClient() {
       }
 
       // Fetch product details for all product IDs in wishlist
+      // The wishlist can contain Sanity _id, product id field, or slug
       const query = `
-        *[_type == "product" && _id in $productIds] {
+        *[_type == "product" && (_id in $productIds || id in $productIds || slug.current in $productIds)] {
           _id,
+          id,
           name,
           slug {
             current
@@ -72,7 +74,6 @@ export function WishlistClient() {
       console.log('[v0] Fetching products with IDs:', wishlist)
       const productsData = await client.fetch(query, { productIds: wishlist })
       console.log('[v0] Fetched wishlist products:', productsData)
-      console.log('[v0] Products count:', productsData?.length || 0)
       console.log('[v0] Products count:', productsData?.length || 0)
       
       setProducts(productsData || [])

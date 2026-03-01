@@ -10,6 +10,7 @@ export interface ProductReview {
 
 export interface SanityProduct {
   _id: string
+  id?: string
   name: string
   slug: string
   price: number

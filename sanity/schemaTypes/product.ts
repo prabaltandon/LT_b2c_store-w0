@@ -12,6 +12,12 @@ export const productType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "id",
+      title: "Product ID",
+      type: "string",
+      description: "Unique external product identifier (UUID format)",
+    }),
+    defineField({
       name: "slug",
       title: "Slug",
       type: "slug",
