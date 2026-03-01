@@ -43,9 +43,9 @@ export function ProductDetailClient({
         onSizeSelect={setSelectedSize}
         selectedSize={selectedSize}
       />
-      {/* Quantity Selector - Right Aligned with Label */}
-      <div className="flex items-center justify-between border border-border rounded-lg bg-secondary p-3">
-        <span className="text-sm font-medium">Quantity:</span>
+      {/* Quantity Selector - Right Aligned with Label, Matching Add to Cart Button Styling */}
+      <div className="flex items-center justify-between border border-border rounded-lg bg-secondary h-12 px-4">
+        <span className="text-base font-medium">Quantity:</span>
         <div className="flex items-center gap-3">
           <button
             onClick={() => selectedSize && setQuantity(Math.max(0, quantity - 1))}
