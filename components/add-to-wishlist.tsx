@@ -1,6 +1,7 @@
 'use client'
 
 import { Heart } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { useState, useEffect } from 'react'
 import { useAuth } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
@@ -89,21 +90,15 @@ export function AddToWishlist({
   }
 
   return (
-    <button
+    <Button
       onClick={handleWishlistToggle}
       disabled={isLoading}
-      className={`w-full py-2 px-4 rounded-md text-sm font-medium transition-colors ${
-        isInWishlist
-          ? 'bg-red-500 text-white hover:bg-red-600'
-          : 'bg-secondary text-foreground hover:bg-secondary/80'
-      } disabled:opacity-50`}
+      className="w-full h-12 text-base flex items-center justify-center gap-2"
+      size="lg"
+      variant={isInWishlist ? 'default' : 'outline'}
     >
-      <div className="flex items-center justify-center gap-2">
-        <Heart
-          className={`w-4 h-4 ${isInWishlist ? 'fill-current' : ''}`}
-        />
-        {isInWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}
-      </div>
-    </button>
+      <Heart className={`w-5 h-5 ${isInWishlist ? 'fill-current' : ''}`} />
+      {isInWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}
+    </Button>
   )
 }
