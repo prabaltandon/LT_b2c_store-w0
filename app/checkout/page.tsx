@@ -203,6 +203,7 @@ export default function CheckoutPage() {
                     setSelectedAddress(newAddresses[0] || null)
                   }
                 }}
+                canDelete={false}
               />
             )}
 

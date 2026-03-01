@@ -22,6 +22,7 @@ interface AddressSelectorProps {
   onSelectAddress: (address: Address) => void
   onAddAddress: (address: Address) => void
   onDeleteAddress: (addressKey: string) => void
+  canDelete?: boolean
 }
 
 export function AddressSelector({
@@ -30,6 +31,7 @@ export function AddressSelector({
   onSelectAddress,
   onAddAddress,
   onDeleteAddress,
+  canDelete = true,
 }: AddressSelectorProps) {
   const [showForm, setShowForm] = useState(addresses.length === 0)
   const [formData, setFormData] = useState<Address>({
@@ -146,15 +148,17 @@ export function AddressSelector({
                   </p>
                   <p className="text-sm text-muted-foreground">{address.country}</p>
                 </div>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    handleDelete(address._key!)
-                  }}
-                  className="p-2 hover:bg-destructive/10 rounded text-destructive transition-colors"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                {canDelete && (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      handleDelete(address._key!)
+                    }}
+                    className="p-2 hover:bg-destructive/10 rounded text-destructive transition-colors"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </div>
           ))}
