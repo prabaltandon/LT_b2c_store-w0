@@ -100,7 +100,3 @@ export async function deleteUser(clerkId: string) {
     return sanityWriteClient.delete(existingUser._id)
   }
 }
-
-export async function getUserByClerkId(clerkId: string) {
-  return sanityWriteClient.fetch(`*[_type == "user" && clerkId == $clerkId][0]`, { clerkId })
-}
