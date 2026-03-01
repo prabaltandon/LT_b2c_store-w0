@@ -23,9 +23,12 @@ export async function GET(request: NextRequest) {
     const featured = searchParams.get("featured")
 
     let products = []
+    let cacheControl = "public, s-maxage=300, stale-while-revalidate=600" // 5 min cache for general products
 
     if (featured === "true") {
       products = await getFeaturedProducts()
+      // Featured products cache longer since they change infrequently
+      cacheControl = "public, s-maxage=3600, stale-while-revalidate=7200"
     } else if (gender) {
       products = await getProductsByGender(gender)
     } else {
@@ -38,7 +41,7 @@ export async function GET(request: NextRequest) {
       { products, filterOptions },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120",
+          "Cache-Control": cacheControl,
         },
       },
     )

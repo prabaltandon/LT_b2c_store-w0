@@ -18,56 +18,41 @@ export default function ClientHomePage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    async function fetchData() {
+    async function fetchAllData() {
       try {
-        const response = await fetch("/api/products?featured=true")
-        if (response.ok) {
-          const result = await response.json()
+        // Parallel fetch all required data
+        const [productsRes, brandRes, collectionsRes] = await Promise.all([
+          fetch("/api/products?featured=true"),
+          fetch("/api/brand-settings"),
+          fetch("/api/collections"),
+        ])
+
+        // Process featured products
+        if (productsRes.ok) {
+          const result = await productsRes.json()
           const products = result.products || result.data || []
           setFeaturedProducts(Array.isArray(products) ? products.slice(0, 8) : [])
         }
+
+        // Process brand settings
+        if (brandRes.ok) {
+          const result = await brandRes.json()
+          setBrandSettings(result)
+        }
+
+        // Process collections
+        if (collectionsRes.ok) {
+          const result = await collectionsRes.json()
+          setCollections(Array.isArray(result) ? result : [])
+        }
       } catch (error) {
-        console.error("Error fetching featured products:", error)
+        console.error("[v0] Error fetching homepage data:", error)
       } finally {
         setLoading(false)
       }
     }
 
-    fetchData()
-  }, [])
-
-  useEffect(() => {
-    async function fetchBrandSettings() {
-      try {
-        const response = await fetch("/api/brand-settings")
-        if (response.ok) {
-          const result = await response.json()
-          setBrandSettings(result)
-        }
-      } catch (error) {
-        console.error("Error fetching brand settings:", error)
-      }
-    }
-
-    fetchBrandSettings()
-  }, [])
-
-  useEffect(() => {
-    async function fetchCollections() {
-      try {
-        console.log("[v0] Fetching collections...")
-        const response = await fetch("/api/collections")
-        if (response.ok) {
-          const result = await response.json()
-          console.log("[v0] Collections fetched:", result)
-          setCollections(Array.isArray(result) ? result : [])
-        }
-      } catch (error) {
-        console.error("[v0] Error fetching collections:", error)
-      }
-    }
-
-    fetchCollections()
+    fetchAllData()
   }, [])
 
   return (
