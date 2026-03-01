@@ -4,6 +4,7 @@ import { useState, useRef } from 'react'
 import { useUser } from '@clerk/nextjs'
 import { Button } from '@/components/ui/button'
 import { PhoneNumberInput } from '@/components/phone-number-input'
+import { SecuritySessions } from '@/components/security-sessions'
 import { ArrowLeft, Camera, X } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -340,6 +341,11 @@ export default function AccountSettingsPage() {
               onSave={handlePhoneUpdate}
               isLoading={isSaving}
             />
+          </div>
+
+          {/* Security Section */}
+          <div className="mt-8 pt-6 border-t">
+            <SecuritySessions />
           </div>
 
           {/* Action Buttons */}
