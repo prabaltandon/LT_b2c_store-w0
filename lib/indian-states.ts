@@ -13,6 +13,7 @@ export const INDIAN_STATES = [
   'Gujarat',
   'Haryana',
   'Himachal Pradesh',
+  'Jammu & Kashmir',
   'Jharkhand',
   'Karnataka',
   'Kerala',
