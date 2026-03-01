@@ -36,8 +36,9 @@ export function AddToCart({
   const [isAdded, setIsAdded] = useState(false)
   const { addToCart } = useCart()
 
-  // Use external quantity if provided, otherwise use internal state
-  const quantity = externalQuantity ?? internalQuantity
+  // Use external quantity if provided (even if 0), otherwise use internal state
+  const hasExternalQuantity = externalQuantity !== undefined
+  const quantity = hasExternalQuantity ? externalQuantity : internalQuantity
 
   const handleAddToCart = () => {
     if (!selectedSize) {
@@ -65,7 +66,7 @@ export function AddToCart({
   return (
     <div className="space-y-0">
       {/* Only show quantity selector if no external quantity provided */}
-      {!externalQuantity && (
+      {!hasExternalQuantity && (
         <div className="flex items-center justify-between border border-border rounded-lg p-3 bg-secondary mb-3">
           <span className="text-sm font-medium">Quantity:</span>
           <div className="flex items-center gap-2">
