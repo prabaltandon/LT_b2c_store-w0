@@ -34,7 +34,7 @@ export function ProductDetailClient({
   image,
 }: ProductDetailClientProps) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null)
-  const [quantity, setQuantity] = useState(1)
+  const [quantity, setQuantity] = useState(0)
 
   return (
     <div className="space-y-3">
@@ -43,23 +43,23 @@ export function ProductDetailClient({
         onSizeSelect={setSelectedSize}
         selectedSize={selectedSize}
       />
-      {/* Quantity Selector - With Label and Disabled State */}
-      <div className="flex items-center gap-3 border border-border rounded-lg bg-secondary p-3">
-        <span className="text-sm font-medium whitespace-nowrap">Quantity:</span>
-        <div className="flex items-center flex-1 justify-between gap-2">
+      {/* Quantity Selector - Right Aligned with Label */}
+      <div className="flex items-center justify-between border border-border rounded-lg bg-secondary p-3">
+        <span className="text-sm font-medium">Quantity:</span>
+        <div className="flex items-center gap-3">
           <button
-            onClick={() => setQuantity(Math.max(1, quantity - 1))}
+            onClick={() => selectedSize && setQuantity(Math.max(0, quantity - 1))}
             disabled={!selectedSize}
-            className="flex-1 py-2 hover:bg-background/50 transition-colors text-center font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-3 py-2 hover:bg-background/50 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
             aria-label="Decrease quantity"
           >
             −
           </button>
-          <span className="flex-1 text-center font-semibold py-2 border-x border-border">{quantity}</span>
+          <span className="w-8 text-center font-semibold">{quantity}</span>
           <button
             onClick={() => selectedSize && setQuantity(quantity + 1)}
             disabled={!selectedSize}
-            className="flex-1 py-2 hover:bg-background/50 transition-colors text-center font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-3 py-2 hover:bg-background/50 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
             aria-label="Increase quantity"
           >
             +
