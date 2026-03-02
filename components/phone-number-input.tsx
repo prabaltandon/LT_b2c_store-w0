@@ -23,17 +23,24 @@ export function PhoneNumberInput({
   const [displayValue, setDisplayValue] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
-  const initialValueRef = useRef(value)
+  // Keep track of the last valid saved value to prevent accidental deletes
+  const savedValueRef = useRef('')
 
-  // Initialize component with value on first mount and when value changes
+  // Only initialize and update component with non-empty values
   useEffect(() => {
-    // Only update if we have a real value (not empty)
     if (value && value.trim() !== '') {
-      console.log('[v0] Setting initial phone value:', value)
+      console.log('[v0] PhoneNumberInput - Setting value from prop:', value)
       const cleanedPhone = value.replace(/\D/g, '').slice(-10)
       setPhoneNumber(cleanedPhone)
       setDisplayValue(value)
-      initialValueRef.current = value
+      // Store as the saved value - this is our safety reference
+      savedValueRef.current = value
+    } else {
+      console.log('[v0] PhoneNumberInput - Received empty value, preserving saved value:', savedValueRef.current)
+      // If we receive an empty value but we have a saved value, restore it
+      if (savedValueRef.current && savedValueRef.current.trim() !== '') {
+        setDisplayValue(savedValueRef.current)
+      }
     }
   }, [value])
 
@@ -64,6 +71,8 @@ export function PhoneNumberInput({
       console.log('[v0] Saving phone:', phoneWithCountryCode)
       await onSave(phoneWithCountryCode)
       console.log('[v0] Phone saved successfully')
+      // Update the saved value ref after successful save
+      savedValueRef.current = phoneWithCountryCode
       setDisplayValue(phoneWithCountryCode)
       setEditing(false)
       onSaveComplete?.()
@@ -78,9 +87,11 @@ export function PhoneNumberInput({
   const handleCancel = () => {
     setEditing(false)
     setError(null)
-    // Reset to the initial value, not the current prop which might be empty
-    const cleanedPhone = initialValueRef.current.replace(/\D/g, '').slice(-10) || ''
-    setPhoneNumber(cleanedPhone)
+    // Restore the last valid saved value
+    if (savedValueRef.current && savedValueRef.current.trim() !== '') {
+      const cleanedPhone = savedValueRef.current.replace(/\D/g, '').slice(-10) || ''
+      setPhoneNumber(cleanedPhone)
+    }
   }
 
   if (isLoading) {

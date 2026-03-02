@@ -13,7 +13,7 @@ export default function AccountSettingsPage() {
   const { user, isLoaded: userLoaded } = useUser()
   const [isLoading, setIsLoading] = useState(true)
   const [success, setSuccess] = useState<string | null>(null)
-  const [phoneNumber, setPhoneNumber] = useState('')
+  const [phoneNumber, setPhoneNumber] = useState<string | null>(null)
 
   useEffect(() => {
     if (isLoaded && userLoaded) {
@@ -145,11 +145,13 @@ export default function AccountSettingsPage() {
           />
 
           {/* Phone Number Card */}
-          <PhoneNumberInput
-            value={phoneNumber}
-            onSave={handlePhoneUpdate}
-            isLoading={isLoading}
-          />
+          {phoneNumber !== null && (
+            <PhoneNumberInput
+              value={phoneNumber}
+              onSave={handlePhoneUpdate}
+              isLoading={isLoading}
+            />
+          )}
 
           {/* Security Section */}
           <div className="border-t pt-6 mt-6">
