@@ -12,7 +12,7 @@ interface PhoneNumberInputProps {
 
 export function PhoneNumberInput({
   value,
-  label = 'Contact Number',
+  label = 'Mobile Number',
   onSave,
   isLoading = false,
 }: PhoneNumberInputProps) {

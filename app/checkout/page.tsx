@@ -193,7 +193,6 @@ export default function CheckoutPage() {
             {!isLoading && (
               <PhoneNumberInput
                 value={userData?.phone || ''}
-                label="Contact Number"
                 onSave={handlePhoneUpdate}
                 isLoading={isLoading}
               />

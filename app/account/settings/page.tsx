@@ -116,7 +116,6 @@ export default function AccountSettingsPage() {
           {/* Phone Number Card */}
           <PhoneNumberInput
             value={user.phoneNumbers?.[0]?.phoneNumber || ''}
-            label="Mobile Number"
             onSave={handlePhoneUpdate}
             isLoading={isLoading}
           />
