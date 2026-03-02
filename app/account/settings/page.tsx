@@ -55,9 +55,13 @@ export default function AccountSettingsPage() {
         throw new Error(error.error || 'Failed to update phone number')
       }
 
+      const data = await response.json()
+      console.log('[v0] Phone updated successfully:', data)
+      
       setSuccess('Phone number updated successfully!')
       setTimeout(() => setSuccess(null), 3000)
     } catch (err) {
+      console.error('[v0] Phone update error:', err)
       throw err instanceof Error ? err : new Error('Failed to update phone number')
     }
   }

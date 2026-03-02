@@ -37,12 +37,15 @@ export function PhoneNumberInput({
       return
     }
 
+    setSaving(true)
     try {
-      setSaving(true)
       const phoneWithCountryCode = `+91${cleanPhone}`
+      console.log('[v0] Saving phone:', phoneWithCountryCode)
       await onSave(phoneWithCountryCode)
+      console.log('[v0] Phone saved successfully')
       setEditing(false)
     } catch (err) {
+      console.error('[v0] Phone save error:', err)
       setError(err instanceof Error ? err.message : 'Failed to update phone number')
     } finally {
       setSaving(false)
