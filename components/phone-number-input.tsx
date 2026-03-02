@@ -36,6 +36,11 @@ export function PhoneNumberInput({
     // Validate phone number: only digits, minimum 10 digits
     const cleanPhone = phoneNumber.replace(/\D/g, '')
 
+    if (cleanPhone.length === 0) {
+      setError('Please enter a mobile number')
+      return
+    }
+
     if (cleanPhone.length < 10) {
       setError('Please enter a valid 10-digit mobile number')
       return

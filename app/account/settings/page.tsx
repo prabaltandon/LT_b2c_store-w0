@@ -57,6 +57,12 @@ export default function AccountSettingsPage() {
   }
 
   const handlePhoneUpdate = async (phoneNumber: string) => {
+    // Guard: Don't save empty phone numbers
+    if (!phoneNumber || phoneNumber.trim() === '') {
+      console.log('[v0] Skipping phone update with empty value')
+      throw new Error('Phone number cannot be empty')
+    }
+
     try {
       const response = await fetch('/api/user/phone', {
         method: 'PUT',

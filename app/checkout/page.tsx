@@ -137,6 +137,12 @@ export default function CheckoutPage() {
   }
 
   const handlePhoneUpdate = async (phoneWithCountryCode: string) => {
+    // Guard: Don't save empty phone numbers
+    if (!phoneWithCountryCode || phoneWithCountryCode.trim() === '') {
+      console.log('[v0] Skipping phone update in checkout with empty value')
+      throw new Error('Phone number cannot be empty')
+    }
+
     try {
       const response = await fetch('/api/user/phone', {
         method: 'PUT',
