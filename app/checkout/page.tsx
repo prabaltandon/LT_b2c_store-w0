@@ -40,6 +40,7 @@ export default function CheckoutPage() {
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [userData, setUserData] = useState<User | null>(null)
+  const [phoneNumber, setPhoneNumber] = useState('')
 
   // Sync user to Sanity on first load
   useEffect(() => {
@@ -114,24 +115,8 @@ export default function CheckoutPage() {
     return null
   }
 
-  const handlePhoneUpdate = async () => {
-    // Validate phone number: only digits, minimum 10 digits
-    const cleanPhone = phoneNumber.replace(/\D/g, '')
-    
-    if (cleanPhone.length < 10) {
-      alert('Please enter a valid 10-digit mobile number')
-      return
-    }
-
-    if (cleanPhone.length > 10) {
-      alert('Mobile number should not exceed 10 digits')
-      return
-    }
-
+  const handlePhoneUpdate = async (phoneWithCountryCode: string) => {
     try {
-      // Prepend +91 to the phone number
-      const phoneWithCountryCode = `+91${cleanPhone}`
-      
       const response = await fetch('/api/user/phone', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -139,15 +124,13 @@ export default function CheckoutPage() {
       })
 
       if (response.ok) {
-        setEditingPhone(false)
         setUserData({ phone: phoneWithCountryCode })
       } else {
         const error = await response.json()
-        alert(error.error || 'Failed to update phone number')
+        throw new Error(error.error || 'Failed to update phone number')
       }
     } catch (error) {
-      console.error('[v0] Error updating phone:', error)
-      alert('Failed to update phone number')
+      throw error instanceof Error ? error : new Error('Failed to update phone number')
     }
   }
 
