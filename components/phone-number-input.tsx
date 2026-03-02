@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 
 interface PhoneNumberInputProps {
@@ -8,6 +8,7 @@ interface PhoneNumberInputProps {
   label?: string
   onSave: (phoneNumber: string) => Promise<void>
   isLoading?: boolean
+  onSaveComplete?: () => void
 }
 
 export function PhoneNumberInput({
@@ -15,11 +16,19 @@ export function PhoneNumberInput({
   label = 'Mobile Number',
   onSave,
   isLoading = false,
+  onSaveComplete,
 }: PhoneNumberInputProps) {
   const [editing, setEditing] = useState(false)
   const [phoneNumber, setPhoneNumber] = useState(value.replace(/\D/g, '').slice(-10) || '')
+  const [displayValue, setDisplayValue] = useState(value)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+
+  // Update component when value prop changes (after successful save)
+  useEffect(() => {
+    setPhoneNumber(value.replace(/\D/g, '').slice(-10) || '')
+    setDisplayValue(value)
+  }, [value])
 
   const handleSave = async () => {
     setError(null)
@@ -43,7 +52,9 @@ export function PhoneNumberInput({
       console.log('[v0] Saving phone:', phoneWithCountryCode)
       await onSave(phoneWithCountryCode)
       console.log('[v0] Phone saved successfully')
+      setDisplayValue(phoneWithCountryCode)
       setEditing(false)
+      onSaveComplete?.()
     } catch (err) {
       console.error('[v0] Phone save error:', err)
       setError(err instanceof Error ? err.message : 'Failed to update phone number')
@@ -129,7 +140,7 @@ export function PhoneNumberInput({
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          {value || 'No phone number added yet'}
+          {displayValue || 'No phone number added yet'}
         </p>
       )}
     </div>

@@ -13,10 +13,24 @@ export default function AccountSettingsPage() {
   const { user, isLoaded: userLoaded } = useUser()
   const [isLoading, setIsLoading] = useState(true)
   const [success, setSuccess] = useState<string | null>(null)
+  const [phoneNumber, setPhoneNumber] = useState('')
 
   useEffect(() => {
     if (isLoaded && userLoaded) {
       setIsLoading(false)
+      // Fetch phone number from Sanity API
+      const fetchPhone = async () => {
+        try {
+          const res = await fetch('/api/user/phone')
+          if (res.ok) {
+            const data = await res.json()
+            setPhoneNumber(data.phone || '')
+          }
+        } catch (err) {
+          console.error('[v0] Error fetching phone:', err)
+        }
+      }
+      fetchPhone()
     }
   }, [isLoaded, userLoaded])
 
@@ -57,6 +71,9 @@ export default function AccountSettingsPage() {
 
       const data = await response.json()
       console.log('[v0] Phone updated successfully:', data)
+      
+      // Update local state with the saved phone
+      setPhoneNumber(data.phone)
       
       setSuccess('Phone number updated successfully!')
       setTimeout(() => setSuccess(null), 3000)
@@ -119,7 +136,7 @@ export default function AccountSettingsPage() {
 
           {/* Phone Number Card */}
           <PhoneNumberInput
-            value={user.phoneNumbers?.[0]?.phoneNumber || ''}
+            value={phoneNumber}
             onSave={handlePhoneUpdate}
             isLoading={isLoading}
           />
