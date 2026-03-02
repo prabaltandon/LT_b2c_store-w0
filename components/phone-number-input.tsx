@@ -24,11 +24,15 @@ export function PhoneNumberInput({
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
 
-  // Update component when value prop changes (after successful save)
+  // Update component when value prop changes, but only if not editing
+  // Only update if the new value is different from current display to avoid overwriting with empty values
   useEffect(() => {
-    setPhoneNumber(value.replace(/\D/g, '').slice(-10) || '')
-    setDisplayValue(value)
-  }, [value])
+    if (!editing && value && value !== displayValue) {
+      console.log('[v0] Updating phone from prop:', value)
+      setPhoneNumber(value.replace(/\D/g, '').slice(-10) || '')
+      setDisplayValue(value)
+    }
+  }, [value, editing, displayValue])
 
   const handleSave = async () => {
     setError(null)

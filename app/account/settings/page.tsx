@@ -24,6 +24,7 @@ export default function AccountSettingsPage() {
           const res = await fetch('/api/user/phone')
           if (res.ok) {
             const data = await res.json()
+            console.log('[v0] Fetched phone from API:', data.phone)
             setPhoneNumber(data.phone || '')
           }
         } catch (err) {

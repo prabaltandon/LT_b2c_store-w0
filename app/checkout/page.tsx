@@ -104,27 +104,6 @@ export default function CheckoutPage() {
     }
   }, [isSignedIn, isLoaded])
 
-  // Refetch data when page comes into focus (user returns from account settings)
-  useEffect(() => {
-    const handleFocus = async () => {
-      console.log('[v0] Checkout page focused, refetching data...')
-      try {
-        const phoneRes = await fetch('/api/user/phone')
-        if (phoneRes.ok) {
-          const data = await phoneRes.json()
-          console.log('[v0] Fresh phone data on focus:', data)
-          setUserData({ phone: data.phone })
-          setPhoneNumber(data.phone || '')
-        }
-      } catch (error) {
-        console.error('[v0] Error refetching phone on focus:', error)
-      }
-    }
-
-    window.addEventListener('focus', handleFocus)
-    return () => window.removeEventListener('focus', handleFocus)
-  }, [])
-
   // Redirect if not signed in
   useEffect(() => {
     if (isLoaded && !isSignedIn) {
