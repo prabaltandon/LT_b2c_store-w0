@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { client } from '@/sanity/lib/client'
 import { ProductGrid } from '@/components/ProductFilters/ProductGrid'
 import type { SanityProduct } from '@/lib/sanity-queries'
 
@@ -34,8 +33,6 @@ export function WishlistClient() {
       
       const { wishlist } = wishlistData
       console.log('[v0] Wishlist product IDs:', wishlist)
-      console.log('[v0] Wishlist type:', typeof wishlist)
-      console.log('[v0] Wishlist is array:', Array.isArray(wishlist))
 
       if (!wishlist || wishlist.length === 0) {
         console.log('[v0] Wishlist is empty')
@@ -43,40 +40,24 @@ export function WishlistClient() {
         return
       }
 
-      // Fetch product details for all product IDs in wishlist
-      // The wishlist can contain Sanity _id, product id field, or slug
-      const query = `
-        *[_type == "product" && (_id in $productIds || id in $productIds || slug.current in $productIds)] {
-          _id,
-          id,
-          name,
-          slug {
-            current
-          },
-          price,
-          color,
-          category,
-          image {
-            asset-> {
-              _id,
-              url
-            }
-          },
-          gender,
-          featured,
-          sizeInventory[] {
-            size,
-            quantity
-          }
-        }
-      `
-
-      console.log('[v0] Fetching products with IDs:', wishlist)
-      const productsData = await client.fetch(query, { productIds: wishlist })
-      console.log('[v0] Fetched wishlist products:', productsData)
-      console.log('[v0] Products count:', productsData?.length || 0)
+      // Fetch product details via the products API endpoint
+      const productIds = wishlist.join(',')
+      console.log('[v0] Calling products API with IDs:', productIds)
       
-      setProducts(productsData || [])
+      const productsResponse = await fetch(`/api/products/wishlist?ids=${encodeURIComponent(productIds)}`, {
+        method: 'GET',
+      })
+
+      if (!productsResponse.ok) {
+        console.error('[v0] Products API response not OK:', productsResponse.status)
+        throw new Error('Failed to fetch products')
+      }
+
+      const productsData = await productsResponse.json()
+      console.log('[v0] Fetched products from API:', productsData.products)
+      console.log('[v0] Products count:', productsData.products?.length || 0)
+      
+      setProducts(productsData.products || [])
     } catch (err) {
       console.error('[v0] Error fetching wishlist products:', err)
       setError(err instanceof Error ? err.message : 'Failed to load wishlist')
