@@ -25,7 +25,10 @@ export default function AccountSettingsPage() {
           if (res.ok) {
             const data = await res.json()
             console.log('[v0] Fetched phone from API:', data.phone)
-            setPhoneNumber(data.phone || '')
+            // Only set if not empty
+            if (data.phone && data.phone.trim() !== '') {
+              setPhoneNumber(data.phone)
+            }
           }
         } catch (err) {
           console.error('[v0] Error fetching phone:', err)

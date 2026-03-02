@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 
 interface PhoneNumberInputProps {
@@ -19,20 +19,23 @@ export function PhoneNumberInput({
   onSaveComplete,
 }: PhoneNumberInputProps) {
   const [editing, setEditing] = useState(false)
-  const [phoneNumber, setPhoneNumber] = useState(value.replace(/\D/g, '').slice(-10) || '')
-  const [displayValue, setDisplayValue] = useState(value)
+  const [phoneNumber, setPhoneNumber] = useState('')
+  const [displayValue, setDisplayValue] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  const initialValueRef = useRef(value)
 
-  // Update component when value prop changes, but only if not editing
-  // Only update if the new value is different from current display to avoid overwriting with empty values
+  // Initialize component with value on first mount and when value changes
   useEffect(() => {
-    if (!editing && value && value !== displayValue) {
-      console.log('[v0] Updating phone from prop:', value)
-      setPhoneNumber(value.replace(/\D/g, '').slice(-10) || '')
+    // Only update if we have a real value (not empty)
+    if (value && value.trim() !== '') {
+      console.log('[v0] Setting initial phone value:', value)
+      const cleanedPhone = value.replace(/\D/g, '').slice(-10)
+      setPhoneNumber(cleanedPhone)
       setDisplayValue(value)
+      initialValueRef.current = value
     }
-  }, [value, editing, displayValue])
+  }, [value])
 
   const handleSave = async () => {
     setError(null)
@@ -75,7 +78,9 @@ export function PhoneNumberInput({
   const handleCancel = () => {
     setEditing(false)
     setError(null)
-    setPhoneNumber(value.replace(/\D/g, '').slice(-10) || '')
+    // Reset to the initial value, not the current prop which might be empty
+    const cleanedPhone = initialValueRef.current.replace(/\D/g, '').slice(-10) || ''
+    setPhoneNumber(cleanedPhone)
   }
 
   if (isLoading) {
