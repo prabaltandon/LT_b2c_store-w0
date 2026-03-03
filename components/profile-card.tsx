@@ -9,12 +9,14 @@ import { Camera, X } from 'lucide-react'
 interface ProfileCardProps {
   onSave: (firstName: string, lastName: string, imageUrl: string | null) => Promise<void>
   isLoading?: boolean
+  phoneNumber?: string | null
+  onPhoneUpdate?: (phone: string) => Promise<void>
 }
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 // 10 MB
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
-export function ProfileCard({ onSave, isLoading = false }: ProfileCardProps) {
+export function ProfileCard({ onSave, isLoading = false, phoneNumber, onPhoneUpdate }: ProfileCardProps) {
   const { user } = useUser()
   const [editing, setEditing] = useState(false)
   const [firstName, setFirstName] = useState(user?.firstName || '')
