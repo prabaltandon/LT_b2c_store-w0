@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
-import { SanityClient } from 'next-sanity'
 import { client as sanityClient } from '@/sanity/lib/client'
 
 // Cashfree API configuration
