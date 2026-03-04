@@ -90,17 +90,18 @@ export default function OrdersPage() {
   }
 
   return (
-    <main className="min-h-screen pt-24 pb-16">
+    <main className="min-h-screen bg-background pt-24 pb-16">
       <div className="container mx-auto px-4 max-w-4xl">
+        {/* Back Link */}
+        <Link href="/account" className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-6 transition-colors">
+          <ArrowLeft className="w-4 h-4" />
+          Back to Account
+        </Link>
+
         {/* Header */}
-        <div className="flex items-center gap-4 mb-8">
-          <Link href="/account" className="p-2 hover:bg-secondary rounded-full transition-colors">
-            <ArrowLeft className="w-5 h-5" />
-          </Link>
-          <div>
-            <h1 className="text-2xl font-bold">Order History</h1>
-            <p className="text-sm text-muted-foreground">View and manage your orders</p>
-          </div>
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold mb-2">Order History</h1>
+          <p className="text-sm text-muted-foreground">View and manage your orders</p>
         </div>
 
         {/* Error State */}
@@ -172,13 +173,6 @@ export default function OrdersPage() {
             </Link>
           </div>
         )}
-
-        {/* Back to Account */}
-        <div className="mt-8">
-          <Link href="/account" className="text-sm text-primary hover:underline">
-            ← Back to Account
-          </Link>
-        </div>
       </div>
     </main>
   )
