@@ -144,13 +144,16 @@ export default function AccountSettingsPage() {
             isLoading={isLoading}
           />
 
-          {/* Phone Number Card */}
+          {/* Mobile Number Section - Standalone */}
           {phoneNumber !== null && (
-            <PhoneNumberInput
-              value={phoneNumber}
-              onSave={handlePhoneUpdate}
-              isLoading={isLoading}
-            />
+            <div className="border border-border rounded-lg p-6 bg-card">
+              <h3 className="font-semibold mb-4">Contact Information</h3>
+              <PhoneNumberInput
+                value={phoneNumber}
+                onSave={handlePhoneUpdate}
+                isLoading={isLoading}
+              />
+            </div>
           )}
 
           {/* Security Section */}
