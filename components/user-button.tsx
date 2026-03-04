@@ -1,6 +1,7 @@
 "use client"
 
-import { UserButton as ClerkUserButton, SignInButton, SignedIn, SignedOut } from "@clerk/nextjs"
+import { UserButton as ClerkUserButton, SignInButton } from "@clerk/nextjs"
+import { SignedIn, SignedOut } from "@clerk/react"
 import { User } from "lucide-react"
 
 // Check if Clerk is properly configured via environment variables
