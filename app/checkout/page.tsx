@@ -89,8 +89,17 @@ export default function CheckoutPage() {
         if (phoneRes.ok) {
           const data = await phoneRes.json()
           console.log('[v0] Phone fetched:', data)
-          setUserData({ phone: data.phone })
-          setPhoneNumber(data.phone || '')
+          // Only set phone if it's not empty to prevent overwriting with empty value
+          if (data.phone && data.phone.trim() !== '') {
+            setUserData({ phone: data.phone })
+            setPhoneNumber(data.phone)
+          } else {
+            // Initialize with empty state but don't overwrite if phoneNumber already has a value
+            setUserData({ phone: '' })
+            if (!phoneNumber) {
+              setPhoneNumber('')
+            }
+          }
         }
       } catch (error) {
         console.error('[v0] Error fetching data:', error)
@@ -102,7 +111,7 @@ export default function CheckoutPage() {
     if (isSignedIn && isLoaded) {
       fetchData()
     }
-  }, [isSignedIn, isLoaded])
+  }, [isSignedIn, isLoaded, phoneNumber])
 
   // Redirect if not signed in
   useEffect(() => {
@@ -209,7 +218,7 @@ export default function CheckoutPage() {
             {/* Mobile Number Section */}
             {!isLoading && (
               <PhoneNumberInput
-                value={userData?.phone || ''}
+                value={phoneNumber}
                 onSave={handlePhoneUpdate}
                 isLoading={isLoading}
               />
