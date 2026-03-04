@@ -25,13 +25,14 @@ export default function AccountSettingsPage() {
           if (res.ok) {
             const data = await res.json()
             console.log('[v0] Fetched phone from API:', data.phone)
-            // Only set if not empty
-            if (data.phone && data.phone.trim() !== '') {
-              setPhoneNumber(data.phone)
-            }
+            // Set phone number regardless of whether it's empty or not
+            // This allows the component to render for adding a new phone number
+            setPhoneNumber(data.phone || '')
           }
         } catch (err) {
           console.error('[v0] Error fetching phone:', err)
+          // Set empty string so component still renders
+          setPhoneNumber('')
         }
       }
       fetchPhone()
