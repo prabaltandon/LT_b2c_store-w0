@@ -1,0 +1,2531 @@
+<testsuites id="" name="" tests="90" failures="75" skipped="0" errors="0" time="47.518199">
+<testsuite name="tests/account.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="chromium" tests="9" failures="9" skipped="0" time="1.699" errors="0">
+<testcase name="Account and Orders Tests › should display account page with user information" classname="tests/account.spec.ts" time="0.198">
+<failure message="account.spec.ts:13:3 should display account page with user information" type="FAILURE">
+<![CDATA[  [chromium] › tests/account.spec.ts:13:3 › Account and Orders Tests › should display account page with user information 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--c0395--page-with-user-information-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--c0395--page-with-user-information-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--c0395--page-with-user-information-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--c0395--page-with-user-information-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate to settings page" classname="tests/account.spec.ts" time="0.2">
+<failure message="account.spec.ts:19:3 should navigate to settings page" type="FAILURE">
+<![CDATA[  [chromium] › tests/account.spec.ts:19:3 › Account and Orders Tests › should navigate to settings page 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--037f0-d-navigate-to-settings-page-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--037f0-d-navigate-to-settings-page-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--037f0-d-navigate-to-settings-page-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--037f0-d-navigate-to-settings-page-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should display mobile number in account settings" classname="tests/account.spec.ts" time="0.24">
+<failure message="account.spec.ts:29:3 should display mobile number in account settings" type="FAILURE">
+<![CDATA[  [chromium] › tests/account.spec.ts:29:3 › Account and Orders Tests › should display mobile number in account settings 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--d314e--number-in-account-settings-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--d314e--number-in-account-settings-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--d314e--number-in-account-settings-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--d314e--number-in-account-settings-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should allow editing mobile number" classname="tests/account.spec.ts" time="0.201">
+<failure message="account.spec.ts:39:3 should allow editing mobile number" type="FAILURE">
+<![CDATA[  [chromium] › tests/account.spec.ts:39:3 › Account and Orders Tests › should allow editing mobile number 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--28d68-allow-editing-mobile-number-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--28d68-allow-editing-mobile-number-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--28d68-allow-editing-mobile-number-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--28d68-allow-editing-mobile-number-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate to orders page" classname="tests/account.spec.ts" time="0.126">
+<failure message="account.spec.ts:66:3 should navigate to orders page" type="FAILURE">
+<![CDATA[  [chromium] › tests/account.spec.ts:66:3 › Account and Orders Tests › should navigate to orders page 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--adc07-uld-navigate-to-orders-page-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--adc07-uld-navigate-to-orders-page-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--adc07-uld-navigate-to-orders-page-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--adc07-uld-navigate-to-orders-page-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should display order history list" classname="tests/account.spec.ts" time="0.159">
+<failure message="account.spec.ts:77:3 should display order history list" type="FAILURE">
+<![CDATA[  [chromium] › tests/account.spec.ts:77:3 › Account and Orders Tests › should display order history list 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--1a0a6--display-order-history-list-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--1a0a6--display-order-history-list-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--1a0a6--display-order-history-list-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--1a0a6--display-order-history-list-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should display order details including status and total" classname="tests/account.spec.ts" time="0.154">
+<failure message="account.spec.ts:99:3 should display order details including status and total" type="FAILURE">
+<![CDATA[  [chromium] › tests/account.spec.ts:99:3 › Account and Orders Tests › should display order details including status and total 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--15654--including-status-and-total-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--15654--including-status-and-total-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--15654--including-status-and-total-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--15654--including-status-and-total-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate back to account from settings" classname="tests/account.spec.ts" time="0.177">
+<failure message="account.spec.ts:122:3 should navigate back to account from settings" type="FAILURE">
+<![CDATA[  [chromium] › tests/account.spec.ts:122:3 › Account and Orders Tests › should navigate back to account from settings 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--d5252-ck-to-account-from-settings-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--d5252-ck-to-account-from-settings-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--d5252-ck-to-account-from-settings-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--d5252-ck-to-account-from-settings-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate back to account from orders" classname="tests/account.spec.ts" time="0.244">
+<failure message="account.spec.ts:138:3 should navigate back to account from orders" type="FAILURE">
+<![CDATA[  [chromium] › tests/account.spec.ts:138:3 › Account and Orders Tests › should navigate back to account from orders 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--7e52f-back-to-account-from-orders-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--7e52f-back-to-account-from-orders-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--7e52f-back-to-account-from-orders-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--7e52f-back-to-account-from-orders-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/auth.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="chromium" tests="5" failures="2" skipped="0" time="55.945" errors="0">
+<testcase name="Authentication Tests › should display sign in button for unauthenticated users" classname="tests/auth.spec.ts" time="7.372">
+<failure message="auth.spec.ts:10:3 should display sign in button for unauthenticated users" type="FAILURE">
+<![CDATA[  [chromium] › tests/auth.spec.ts:10:3 › Authentication Tests › should display sign in button for unauthenticated users 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="user-button"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="user-button"]')
+
+
+      10 |   test('should display sign in button for unauthenticated users', async ({ page }) => {
+      11 |     const userButton = page.locator(testData.selectors.userButton)
+    > 12 |     await expect(userButton).toBeVisible()
+         |                              ^
+      13 |   })
+      14 |
+      15 |   test('should redirect to sign in page when accessing protected routes', async ({ page }) => {
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/auth.spec.ts:12:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--649c8-n-for-unauthenticated-users-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--649c8-n-for-unauthenticated-users-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/tests-auth-Authentication--649c8-n-for-unauthenticated-users-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-auth-Authentication--649c8-n-for-unauthenticated-users-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-auth-Authentication--649c8-n-for-unauthenticated-users-chromium/video.webm]]
+
+[[ATTACHMENT|tests-auth-Authentication--649c8-n-for-unauthenticated-users-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication Tests › should redirect to sign in page when accessing protected routes" classname="tests/auth.spec.ts" time="8.442">
+</testcase>
+<testcase name="Authentication Tests › should navigate to account page after successful authentication" classname="tests/auth.spec.ts" time="30.529">
+<failure message="auth.spec.ts:23:3 should navigate to account page after successful authentication" type="FAILURE">
+<![CDATA[  [chromium] › tests/auth.spec.ts:23:3 › Authentication Tests › should navigate to account page after successful authentication 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForLoadState: Test timeout of 30000ms exceeded.
+
+      26 |     
+      27 |     await page.goto('/account')
+    > 28 |     await page.waitForLoadState('networkidle')
+         |                ^
+      29 |     
+      30 |     // Verify account page loaded
+      31 |     const pageTitle = page.locator('h1')
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/auth.spec.ts:28:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--3b7de-r-successful-authentication-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--3b7de-r-successful-authentication-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/tests-auth-Authentication--3b7de-r-successful-authentication-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-auth-Authentication--3b7de-r-successful-authentication-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-auth-Authentication--3b7de-r-successful-authentication-chromium/video.webm]]
+
+[[ATTACHMENT|tests-auth-Authentication--3b7de-r-successful-authentication-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication Tests › should display user profile information when authenticated" classname="tests/auth.spec.ts" time="4.599">
+</testcase>
+<testcase name="Authentication Tests › should handle session expiration" classname="tests/auth.spec.ts" time="5.003">
+</testcase>
+</testsuite>
+<testsuite name="tests/checkout.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="chromium" tests="8" failures="8" skipped="0" time="1.329" errors="0">
+<testcase name="Checkout Flow Tests › should display checkout form with required fields" classname="tests/checkout.spec.ts" time="0.164">
+<failure message="checkout.spec.ts:13:3 should display checkout form with required fields" type="FAILURE">
+<![CDATA[  [chromium] › tests/checkout.spec.ts:13:3 › Checkout Flow Tests › should display checkout form with required fields 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should allow entering mobile number in checkout" classname="tests/checkout.spec.ts" time="0.163">
+<failure message="checkout.spec.ts:26:3 should allow entering mobile number in checkout" type="FAILURE">
+<![CDATA[  [chromium] › tests/checkout.spec.ts:26:3 › Checkout Flow Tests › should allow entering mobile number in checkout 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should validate mobile number format" classname="tests/checkout.spec.ts" time="0.178">
+<failure message="checkout.spec.ts:40:3 should validate mobile number format" type="FAILURE">
+<![CDATA[  [chromium] › tests/checkout.spec.ts:40:3 › Checkout Flow Tests › should validate mobile number format 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-2b5b5-lidate-mobile-number-format-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-2b5b5-lidate-mobile-number-format-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-2b5b5-lidate-mobile-number-format-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-2b5b5-lidate-mobile-number-format-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should allow selecting delivery address" classname="tests/checkout.spec.ts" time="0.179">
+<failure message="checkout.spec.ts:64:3 should allow selecting delivery address" type="FAILURE">
+<![CDATA[  [chromium] › tests/checkout.spec.ts:64:3 › Checkout Flow Tests › should allow selecting delivery address 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-95b9d--selecting-delivery-address-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-95b9d--selecting-delivery-address-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-95b9d--selecting-delivery-address-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-95b9d--selecting-delivery-address-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should display order summary" classname="tests/checkout.spec.ts" time="0.175">
+<failure message="checkout.spec.ts:80:3 should display order summary" type="FAILURE">
+<![CDATA[  [chromium] › tests/checkout.spec.ts:80:3 › Checkout Flow Tests › should display order summary ────
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-7d5cb-hould-display-order-summary-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-7d5cb-hould-display-order-summary-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-7d5cb-hould-display-order-summary-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-7d5cb-hould-display-order-summary-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should display payment method selector" classname="tests/checkout.spec.ts" time="0.153">
+<failure message="checkout.spec.ts:88:3 should display payment method selector" type="FAILURE">
+<![CDATA[  [chromium] › tests/checkout.spec.ts:88:3 › Checkout Flow Tests › should display payment method selector 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should enable place order button when all fields valid" classname="tests/checkout.spec.ts" time="0.184">
+<failure message="checkout.spec.ts:96:3 should enable place order button when all fields valid" type="FAILURE">
+<![CDATA[  [chromium] › tests/checkout.spec.ts:96:3 › Checkout Flow Tests › should enable place order button when all fields valid 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should handle checkout errors gracefully" classname="tests/checkout.spec.ts" time="0.133">
+<failure message="checkout.spec.ts:114:3 should handle checkout errors gracefully" type="FAILURE">
+<![CDATA[  [chromium] › tests/checkout.spec.ts:114:3 › Checkout Flow Tests › should handle checkout errors gracefully 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-7e114--checkout-errors-gracefully-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-7e114--checkout-errors-gracefully-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-7e114--checkout-errors-gracefully-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-7e114--checkout-errors-gracefully-chromium/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/products.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="chromium" tests="8" failures="4" skipped="0" time="90.917" errors="0">
+<testcase name="Product Catalog Tests › should display product list on shop page" classname="tests/products.spec.ts" time="8.849">
+<failure message="products.spec.ts:11:3 should display product list on shop page" type="FAILURE">
+<![CDATA[  [chromium] › tests/products.spec.ts:11:3 › Product Catalog Tests › should display product list on shop page 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="product-card"]').first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="product-card"]').first()
+
+
+      11 |   test('should display product list on shop page', async ({ page }) => {
+      12 |     const products = page.locator(testData.selectors.productCard)
+    > 13 |     await expect(products.first()).toBeVisible()
+         |                                    ^
+      14 |   })
+      15 |
+      16 |   test('should show product details including price and name', async ({ page }) => {
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:13:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-27eda-y-product-list-on-shop-page-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-27eda-y-product-list-on-shop-page-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/tests-products-Product-Cat-27eda-y-product-list-on-shop-page-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-27eda-y-product-list-on-shop-page-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-27eda-y-product-list-on-shop-page-chromium/video.webm]]
+
+[[ATTACHMENT|tests-products-Product-Cat-27eda-y-product-list-on-shop-page-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should show product details including price and name" classname="tests/products.spec.ts" time="8.407">
+<failure message="products.spec.ts:16:3 should show product details including price and name" type="FAILURE">
+<![CDATA[  [chromium] › tests/products.spec.ts:16:3 › Product Catalog Tests › should show product details including price and name 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="product-card"]').first().locator('[data-testid="product-title"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="product-card"]').first().locator('[data-testid="product-title"]')
+
+
+      20 |     const price = productCard.locator(testData.selectors.priceTag)
+      21 |     
+    > 22 |     await expect(title).toBeVisible()
+         |                         ^
+      23 |     await expect(price).toBeVisible()
+      24 |   })
+      25 |
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:22:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-e1264-ls-including-price-and-name-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-e1264-ls-including-price-and-name-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/tests-products-Product-Cat-e1264-ls-including-price-and-name-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-e1264-ls-including-price-and-name-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-e1264-ls-including-price-and-name-chromium/video.webm]]
+
+[[ATTACHMENT|tests-products-Product-Cat-e1264-ls-including-price-and-name-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should filter products by collection" classname="tests/products.spec.ts" time="3.16">
+</testcase>
+<testcase name="Product Catalog Tests › should sort products by price" classname="tests/products.spec.ts" time="3.178">
+</testcase>
+<testcase name="Product Catalog Tests › should navigate to product detail page on click" classname="tests/products.spec.ts" time="30.673">
+<failure message="products.spec.ts:51:3 should navigate to product detail page on click" type="FAILURE">
+<![CDATA[  [chromium] › tests/products.spec.ts:51:3 › Product Catalog Tests › should navigate to product detail page on click 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="product-card"]').first()
+
+
+      51 |   test('should navigate to product detail page on click', async ({ page }) => {
+      52 |     const productCard = page.locator(testData.selectors.productCard).first()
+    > 53 |     await productCard.click()
+         |                       ^
+      54 |     
+      55 |     await page.waitForLoadState('networkidle')
+      56 |     
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:53:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-chromium/video.webm]]
+
+[[ATTACHMENT|tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should display product reviews and ratings" classname="tests/products.spec.ts" time="30.647">
+<failure message="products.spec.ts:62:3 should display product reviews and ratings" type="FAILURE">
+<![CDATA[  [chromium] › tests/products.spec.ts:62:3 › Product Catalog Tests › should display product reviews and ratings 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="product-card"]').first()
+
+
+      62 |   test('should display product reviews and ratings', async ({ page }) => {
+      63 |     const productCard = page.locator(testData.selectors.productCard).first()
+    > 64 |     await productCard.click()
+         |                       ^
+      65 |     
+      66 |     await page.waitForLoadState('networkidle')
+      67 |     
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:64:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-5c125-product-reviews-and-ratings-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-5c125-product-reviews-and-ratings-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/tests-products-Product-Cat-5c125-product-reviews-and-ratings-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-5c125-product-reviews-and-ratings-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-5c125-product-reviews-and-ratings-chromium/video.webm]]
+
+[[ATTACHMENT|tests-products-Product-Cat-5c125-product-reviews-and-ratings-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should show out of stock indicator for unavailable products" classname="tests/products.spec.ts" time="2.908">
+</testcase>
+<testcase name="Product Catalog Tests › should add product to cart from product list" classname="tests/products.spec.ts" time="3.095">
+</testcase>
+</testsuite>
+<testsuite name="tests/account.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="firefox" tests="9" failures="9" skipped="0" time="4.624" errors="0">
+<testcase name="Account and Orders Tests › should display account page with user information" classname="tests/account.spec.ts" time="0.556">
+<failure message="account.spec.ts:13:3 should display account page with user information" type="FAILURE">
+<![CDATA[  [firefox] › tests/account.spec.ts:13:3 › Account and Orders Tests › should display account page with user information 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--c0395--page-with-user-information-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--c0395--page-with-user-information-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--c0395--page-with-user-information-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--c0395--page-with-user-information-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate to settings page" classname="tests/account.spec.ts" time="0.511">
+<failure message="account.spec.ts:19:3 should navigate to settings page" type="FAILURE">
+<![CDATA[  [firefox] › tests/account.spec.ts:19:3 › Account and Orders Tests › should navigate to settings page 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--037f0-d-navigate-to-settings-page-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--037f0-d-navigate-to-settings-page-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--037f0-d-navigate-to-settings-page-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--037f0-d-navigate-to-settings-page-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should display mobile number in account settings" classname="tests/account.spec.ts" time="0.49">
+<failure message="account.spec.ts:29:3 should display mobile number in account settings" type="FAILURE">
+<![CDATA[  [firefox] › tests/account.spec.ts:29:3 › Account and Orders Tests › should display mobile number in account settings 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--d314e--number-in-account-settings-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--d314e--number-in-account-settings-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--d314e--number-in-account-settings-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--d314e--number-in-account-settings-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should allow editing mobile number" classname="tests/account.spec.ts" time="0.508">
+<failure message="account.spec.ts:39:3 should allow editing mobile number" type="FAILURE">
+<![CDATA[  [firefox] › tests/account.spec.ts:39:3 › Account and Orders Tests › should allow editing mobile number 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--28d68-allow-editing-mobile-number-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--28d68-allow-editing-mobile-number-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--28d68-allow-editing-mobile-number-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--28d68-allow-editing-mobile-number-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate to orders page" classname="tests/account.spec.ts" time="0.533">
+<failure message="account.spec.ts:66:3 should navigate to orders page" type="FAILURE">
+<![CDATA[  [firefox] › tests/account.spec.ts:66:3 › Account and Orders Tests › should navigate to orders page 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--adc07-uld-navigate-to-orders-page-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--adc07-uld-navigate-to-orders-page-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--adc07-uld-navigate-to-orders-page-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--adc07-uld-navigate-to-orders-page-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should display order history list" classname="tests/account.spec.ts" time="0.473">
+<failure message="account.spec.ts:77:3 should display order history list" type="FAILURE">
+<![CDATA[  [firefox] › tests/account.spec.ts:77:3 › Account and Orders Tests › should display order history list 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--1a0a6--display-order-history-list-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--1a0a6--display-order-history-list-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--1a0a6--display-order-history-list-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--1a0a6--display-order-history-list-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should display order details including status and total" classname="tests/account.spec.ts" time="0.512">
+<failure message="account.spec.ts:99:3 should display order details including status and total" type="FAILURE">
+<![CDATA[  [firefox] › tests/account.spec.ts:99:3 › Account and Orders Tests › should display order details including status and total 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--15654--including-status-and-total-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--15654--including-status-and-total-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--15654--including-status-and-total-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--15654--including-status-and-total-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate back to account from settings" classname="tests/account.spec.ts" time="0.526">
+<failure message="account.spec.ts:122:3 should navigate back to account from settings" type="FAILURE">
+<![CDATA[  [firefox] › tests/account.spec.ts:122:3 › Account and Orders Tests › should navigate back to account from settings 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--d5252-ck-to-account-from-settings-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--d5252-ck-to-account-from-settings-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--d5252-ck-to-account-from-settings-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--d5252-ck-to-account-from-settings-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate back to account from orders" classname="tests/account.spec.ts" time="0.515">
+<failure message="account.spec.ts:138:3 should navigate back to account from orders" type="FAILURE">
+<![CDATA[  [firefox] › tests/account.spec.ts:138:3 › Account and Orders Tests › should navigate back to account from orders 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--7e52f-back-to-account-from-orders-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--7e52f-back-to-account-from-orders-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--7e52f-back-to-account-from-orders-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--7e52f-back-to-account-from-orders-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/auth.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="firefox" tests="5" failures="1" skipped="0" time="27.779" errors="0">
+<testcase name="Authentication Tests › should display sign in button for unauthenticated users" classname="tests/auth.spec.ts" time="6.458">
+<failure message="auth.spec.ts:10:3 should display sign in button for unauthenticated users" type="FAILURE">
+<![CDATA[  [firefox] › tests/auth.spec.ts:10:3 › Authentication Tests › should display sign in button for unauthenticated users 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="user-button"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="user-button"]')
+
+
+      10 |   test('should display sign in button for unauthenticated users', async ({ page }) => {
+      11 |     const userButton = page.locator(testData.selectors.userButton)
+    > 12 |     await expect(userButton).toBeVisible()
+         |                              ^
+      13 |   })
+      14 |
+      15 |   test('should redirect to sign in page when accessing protected routes', async ({ page }) => {
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/auth.spec.ts:12:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--649c8-n-for-unauthenticated-users-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--649c8-n-for-unauthenticated-users-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/tests-auth-Authentication--649c8-n-for-unauthenticated-users-firefox/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-auth-Authentication--649c8-n-for-unauthenticated-users-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-auth-Authentication--649c8-n-for-unauthenticated-users-firefox/video.webm]]
+
+[[ATTACHMENT|tests-auth-Authentication--649c8-n-for-unauthenticated-users-firefox/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication Tests › should redirect to sign in page when accessing protected routes" classname="tests/auth.spec.ts" time="6.812">
+</testcase>
+<testcase name="Authentication Tests › should navigate to account page after successful authentication" classname="tests/auth.spec.ts" time="8.42">
+</testcase>
+<testcase name="Authentication Tests › should display user profile information when authenticated" classname="tests/auth.spec.ts" time="2.836">
+</testcase>
+<testcase name="Authentication Tests › should handle session expiration" classname="tests/auth.spec.ts" time="3.253">
+</testcase>
+</testsuite>
+<testsuite name="tests/checkout.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="firefox" tests="8" failures="8" skipped="0" time="4.913" errors="0">
+<testcase name="Checkout Flow Tests › should display checkout form with required fields" classname="tests/checkout.spec.ts" time="0.623">
+<failure message="checkout.spec.ts:13:3 should display checkout form with required fields" type="FAILURE">
+<![CDATA[  [firefox] › tests/checkout.spec.ts:13:3 › Checkout Flow Tests › should display checkout form with required fields 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should allow entering mobile number in checkout" classname="tests/checkout.spec.ts" time="0.618">
+<failure message="checkout.spec.ts:26:3 should allow entering mobile number in checkout" type="FAILURE">
+<![CDATA[  [firefox] › tests/checkout.spec.ts:26:3 › Checkout Flow Tests › should allow entering mobile number in checkout 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should validate mobile number format" classname="tests/checkout.spec.ts" time="0.652">
+<failure message="checkout.spec.ts:40:3 should validate mobile number format" type="FAILURE">
+<![CDATA[  [firefox] › tests/checkout.spec.ts:40:3 › Checkout Flow Tests › should validate mobile number format 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-2b5b5-lidate-mobile-number-format-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-2b5b5-lidate-mobile-number-format-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-2b5b5-lidate-mobile-number-format-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-2b5b5-lidate-mobile-number-format-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should allow selecting delivery address" classname="tests/checkout.spec.ts" time="0.623">
+<failure message="checkout.spec.ts:64:3 should allow selecting delivery address" type="FAILURE">
+<![CDATA[  [firefox] › tests/checkout.spec.ts:64:3 › Checkout Flow Tests › should allow selecting delivery address 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-95b9d--selecting-delivery-address-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-95b9d--selecting-delivery-address-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-95b9d--selecting-delivery-address-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-95b9d--selecting-delivery-address-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should display order summary" classname="tests/checkout.spec.ts" time="0.592">
+<failure message="checkout.spec.ts:80:3 should display order summary" type="FAILURE">
+<![CDATA[  [firefox] › tests/checkout.spec.ts:80:3 › Checkout Flow Tests › should display order summary ─────
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-7d5cb-hould-display-order-summary-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-7d5cb-hould-display-order-summary-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-7d5cb-hould-display-order-summary-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-7d5cb-hould-display-order-summary-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should display payment method selector" classname="tests/checkout.spec.ts" time="0.565">
+<failure message="checkout.spec.ts:88:3 should display payment method selector" type="FAILURE">
+<![CDATA[  [firefox] › tests/checkout.spec.ts:88:3 › Checkout Flow Tests › should display payment method selector 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should enable place order button when all fields valid" classname="tests/checkout.spec.ts" time="0.634">
+<failure message="checkout.spec.ts:96:3 should enable place order button when all fields valid" type="FAILURE">
+<![CDATA[  [firefox] › tests/checkout.spec.ts:96:3 › Checkout Flow Tests › should enable place order button when all fields valid 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should handle checkout errors gracefully" classname="tests/checkout.spec.ts" time="0.606">
+<failure message="checkout.spec.ts:114:3 should handle checkout errors gracefully" type="FAILURE">
+<![CDATA[  [firefox] › tests/checkout.spec.ts:114:3 › Checkout Flow Tests › should handle checkout errors gracefully 
+
+    Error: page.evaluate: The operation is insecure.
+    @debugger eval code line 290 > eval:5:7
+    evaluate@debugger eval code:292:16
+    @debugger eval code:1:44
+
+        at @debugger eval code line 290 > eval:5:7
+        at evaluate@debugger eval code:292:16
+        at @debugger eval code:1:44
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-7e114--checkout-errors-gracefully-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-7e114--checkout-errors-gracefully-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-7e114--checkout-errors-gracefully-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-7e114--checkout-errors-gracefully-firefox/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/products.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="firefox" tests="8" failures="4" skipped="0" time="83.424" errors="0">
+<testcase name="Product Catalog Tests › should display product list on shop page" classname="tests/products.spec.ts" time="7.305">
+<failure message="products.spec.ts:11:3 should display product list on shop page" type="FAILURE">
+<![CDATA[  [firefox] › tests/products.spec.ts:11:3 › Product Catalog Tests › should display product list on shop page 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="product-card"]').first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="product-card"]').first()
+
+
+      11 |   test('should display product list on shop page', async ({ page }) => {
+      12 |     const products = page.locator(testData.selectors.productCard)
+    > 13 |     await expect(products.first()).toBeVisible()
+         |                                    ^
+      14 |   })
+      15 |
+      16 |   test('should show product details including price and name', async ({ page }) => {
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:13:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-27eda-y-product-list-on-shop-page-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-27eda-y-product-list-on-shop-page-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/tests-products-Product-Cat-27eda-y-product-list-on-shop-page-firefox/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-27eda-y-product-list-on-shop-page-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-27eda-y-product-list-on-shop-page-firefox/video.webm]]
+
+[[ATTACHMENT|tests-products-Product-Cat-27eda-y-product-list-on-shop-page-firefox/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should show product details including price and name" classname="tests/products.spec.ts" time="7.392">
+<failure message="products.spec.ts:16:3 should show product details including price and name" type="FAILURE">
+<![CDATA[  [firefox] › tests/products.spec.ts:16:3 › Product Catalog Tests › should show product details including price and name 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="product-card"]').first().locator('[data-testid="product-title"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="product-card"]').first().locator('[data-testid="product-title"]')
+
+
+      20 |     const price = productCard.locator(testData.selectors.priceTag)
+      21 |     
+    > 22 |     await expect(title).toBeVisible()
+         |                         ^
+      23 |     await expect(price).toBeVisible()
+      24 |   })
+      25 |
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:22:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-e1264-ls-including-price-and-name-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-e1264-ls-including-price-and-name-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/tests-products-Product-Cat-e1264-ls-including-price-and-name-firefox/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-e1264-ls-including-price-and-name-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-e1264-ls-including-price-and-name-firefox/video.webm]]
+
+[[ATTACHMENT|tests-products-Product-Cat-e1264-ls-including-price-and-name-firefox/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should filter products by collection" classname="tests/products.spec.ts" time="2.105">
+</testcase>
+<testcase name="Product Catalog Tests › should sort products by price" classname="tests/products.spec.ts" time="2.242">
+</testcase>
+<testcase name="Product Catalog Tests › should navigate to product detail page on click" classname="tests/products.spec.ts" time="30.106">
+<failure message="products.spec.ts:51:3 should navigate to product detail page on click" type="FAILURE">
+<![CDATA[  [firefox] › tests/products.spec.ts:51:3 › Product Catalog Tests › should navigate to product detail page on click 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="product-card"]').first()
+
+
+      51 |   test('should navigate to product detail page on click', async ({ page }) => {
+      52 |     const productCard = page.locator(testData.selectors.productCard).first()
+    > 53 |     await productCard.click()
+         |                       ^
+      54 |     
+      55 |     await page.waitForLoadState('networkidle')
+      56 |     
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:53:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-firefox/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-firefox/video.webm]]
+
+[[ATTACHMENT|tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-firefox/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should display product reviews and ratings" classname="tests/products.spec.ts" time="30.063">
+<failure message="products.spec.ts:62:3 should display product reviews and ratings" type="FAILURE">
+<![CDATA[  [firefox] › tests/products.spec.ts:62:3 › Product Catalog Tests › should display product reviews and ratings 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="product-card"]').first()
+
+
+      62 |   test('should display product reviews and ratings', async ({ page }) => {
+      63 |     const productCard = page.locator(testData.selectors.productCard).first()
+    > 64 |     await productCard.click()
+         |                       ^
+      65 |     
+      66 |     await page.waitForLoadState('networkidle')
+      67 |     
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:64:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-5c125-product-reviews-and-ratings-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-5c125-product-reviews-and-ratings-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/tests-products-Product-Cat-5c125-product-reviews-and-ratings-firefox/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-5c125-product-reviews-and-ratings-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-5c125-product-reviews-and-ratings-firefox/video.webm]]
+
+[[ATTACHMENT|tests-products-Product-Cat-5c125-product-reviews-and-ratings-firefox/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should show out of stock indicator for unavailable products" classname="tests/products.spec.ts" time="1.899">
+</testcase>
+<testcase name="Product Catalog Tests › should add product to cart from product list" classname="tests/products.spec.ts" time="2.312">
+</testcase>
+</testsuite>
+<testsuite name="tests/account.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="webkit" tests="9" failures="9" skipped="0" time="2.273" errors="0">
+<testcase name="Account and Orders Tests › should display account page with user information" classname="tests/account.spec.ts" time="0.275">
+<failure message="account.spec.ts:13:3 should display account page with user information" type="FAILURE">
+<![CDATA[  [webkit] › tests/account.spec.ts:13:3 › Account and Orders Tests › should display account page with user information 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--c0395--page-with-user-information-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--c0395--page-with-user-information-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate to settings page" classname="tests/account.spec.ts" time="0.264">
+<failure message="account.spec.ts:19:3 should navigate to settings page" type="FAILURE">
+<![CDATA[  [webkit] › tests/account.spec.ts:19:3 › Account and Orders Tests › should navigate to settings page 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--037f0-d-navigate-to-settings-page-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--037f0-d-navigate-to-settings-page-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should display mobile number in account settings" classname="tests/account.spec.ts" time="0.242">
+<failure message="account.spec.ts:29:3 should display mobile number in account settings" type="FAILURE">
+<![CDATA[  [webkit] › tests/account.spec.ts:29:3 › Account and Orders Tests › should display mobile number in account settings 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--d314e--number-in-account-settings-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--d314e--number-in-account-settings-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should allow editing mobile number" classname="tests/account.spec.ts" time="0.258">
+<failure message="account.spec.ts:39:3 should allow editing mobile number" type="FAILURE">
+<![CDATA[  [webkit] › tests/account.spec.ts:39:3 › Account and Orders Tests › should allow editing mobile number 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--28d68-allow-editing-mobile-number-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--28d68-allow-editing-mobile-number-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate to orders page" classname="tests/account.spec.ts" time="0.236">
+<failure message="account.spec.ts:66:3 should navigate to orders page" type="FAILURE">
+<![CDATA[  [webkit] › tests/account.spec.ts:66:3 › Account and Orders Tests › should navigate to orders page 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--adc07-uld-navigate-to-orders-page-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--adc07-uld-navigate-to-orders-page-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should display order history list" classname="tests/account.spec.ts" time="0.293">
+<failure message="account.spec.ts:77:3 should display order history list" type="FAILURE">
+<![CDATA[  [webkit] › tests/account.spec.ts:77:3 › Account and Orders Tests › should display order history list 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--1a0a6--display-order-history-list-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--1a0a6--display-order-history-list-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--1a0a6--display-order-history-list-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-account-Account-and--1a0a6--display-order-history-list-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should display order details including status and total" classname="tests/account.spec.ts" time="0.233">
+<failure message="account.spec.ts:99:3 should display order details including status and total" type="FAILURE">
+<![CDATA[  [webkit] › tests/account.spec.ts:99:3 › Account and Orders Tests › should display order details including status and total 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--15654--including-status-and-total-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--15654--including-status-and-total-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate back to account from settings" classname="tests/account.spec.ts" time="0.247">
+<failure message="account.spec.ts:122:3 should navigate back to account from settings" type="FAILURE">
+<![CDATA[  [webkit] › tests/account.spec.ts:122:3 › Account and Orders Tests › should navigate back to account from settings 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--d5252-ck-to-account-from-settings-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--d5252-ck-to-account-from-settings-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Account and Orders Tests › should navigate back to account from orders" classname="tests/account.spec.ts" time="0.225">
+<failure message="account.spec.ts:138:3 should navigate back to account from orders" type="FAILURE">
+<![CDATA[  [webkit] › tests/account.spec.ts:138:3 › Account and Orders Tests › should navigate back to account from orders 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/account.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-account-Account-and--7e52f-back-to-account-from-orders-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-account-Account-and--7e52f-back-to-account-from-orders-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/auth.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="webkit" tests="5" failures="5" skipped="0" time="1.739" errors="0">
+<testcase name="Authentication Tests › should display sign in button for unauthenticated users" classname="tests/auth.spec.ts" time="0.277">
+<failure message="auth.spec.ts:10:3 should display sign in button for unauthenticated users" type="FAILURE">
+<![CDATA[  [webkit] › tests/auth.spec.ts:10:3 › Authentication Tests › should display sign in button for unauthenticated users 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/", waiting until "load"
+
+
+       5 | test.describe('Authentication Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/')
+         |                ^
+       8 |   })
+       9 |
+      10 |   test('should display sign in button for unauthenticated users', async ({ page }) => {
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/auth.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--649c8-n-for-unauthenticated-users-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-auth-Authentication--649c8-n-for-unauthenticated-users-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication Tests › should redirect to sign in page when accessing protected routes" classname="tests/auth.spec.ts" time="0.354">
+<failure message="auth.spec.ts:15:3 should redirect to sign in page when accessing protected routes" type="FAILURE">
+<![CDATA[  [webkit] › tests/auth.spec.ts:15:3 › Authentication Tests › should redirect to sign in page when accessing protected routes 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/", waiting until "load"
+
+
+       5 | test.describe('Authentication Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/')
+         |                ^
+       8 |   })
+       9 |
+      10 |   test('should display sign in button for unauthenticated users', async ({ page }) => {
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/auth.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--95e70--accessing-protected-routes-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--95e70--accessing-protected-routes-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-auth-Authentication--95e70--accessing-protected-routes-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-auth-Authentication--95e70--accessing-protected-routes-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication Tests › should navigate to account page after successful authentication" classname="tests/auth.spec.ts" time="0.381">
+<failure message="auth.spec.ts:23:3 should navigate to account page after successful authentication" type="FAILURE">
+<![CDATA[  [webkit] › tests/auth.spec.ts:23:3 › Authentication Tests › should navigate to account page after successful authentication 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/", waiting until "load"
+
+
+       5 | test.describe('Authentication Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/')
+         |                ^
+       8 |   })
+       9 |
+      10 |   test('should display sign in button for unauthenticated users', async ({ page }) => {
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/auth.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--3b7de-r-successful-authentication-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--3b7de-r-successful-authentication-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-auth-Authentication--3b7de-r-successful-authentication-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-auth-Authentication--3b7de-r-successful-authentication-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication Tests › should display user profile information when authenticated" classname="tests/auth.spec.ts" time="0.372">
+<failure message="auth.spec.ts:37:3 should display user profile information when authenticated" type="FAILURE">
+<![CDATA[  [webkit] › tests/auth.spec.ts:37:3 › Authentication Tests › should display user profile information when authenticated 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/", waiting until "load"
+
+
+       5 | test.describe('Authentication Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/')
+         |                ^
+       8 |   })
+       9 |
+      10 |   test('should display sign in button for unauthenticated users', async ({ page }) => {
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/auth.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--2a9a8-ormation-when-authenticated-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--2a9a8-ormation-when-authenticated-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-auth-Authentication--2a9a8-ormation-when-authenticated-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-auth-Authentication--2a9a8-ormation-when-authenticated-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication Tests › should handle session expiration" classname="tests/auth.spec.ts" time="0.355">
+<failure message="auth.spec.ts:48:3 should handle session expiration" type="FAILURE">
+<![CDATA[  [webkit] › tests/auth.spec.ts:48:3 › Authentication Tests › should handle session expiration ─────
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/", waiting until "load"
+
+
+       5 | test.describe('Authentication Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/')
+         |                ^
+       8 |   })
+       9 |
+      10 |   test('should display sign in button for unauthenticated users', async ({ page }) => {
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/auth.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--4d75f-d-handle-session-expiration-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-auth-Authentication--4d75f-d-handle-session-expiration-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-auth-Authentication--4d75f-d-handle-session-expiration-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-auth-Authentication--4d75f-d-handle-session-expiration-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/checkout.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="webkit" tests="8" failures="8" skipped="0" time="2.382" errors="0">
+<testcase name="Checkout Flow Tests › should display checkout form with required fields" classname="tests/checkout.spec.ts" time="0.35">
+<failure message="checkout.spec.ts:13:3 should display checkout form with required fields" type="FAILURE">
+<![CDATA[  [webkit] › tests/checkout.spec.ts:13:3 › Checkout Flow Tests › should display checkout form with required fields 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-c5816-t-form-with-required-fields-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should allow entering mobile number in checkout" classname="tests/checkout.spec.ts" time="0.321">
+<failure message="checkout.spec.ts:26:3 should allow entering mobile number in checkout" type="FAILURE">
+<![CDATA[  [webkit] › tests/checkout.spec.ts:26:3 › Checkout Flow Tests › should allow entering mobile number in checkout 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-755f5-g-mobile-number-in-checkout-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should validate mobile number format" classname="tests/checkout.spec.ts" time="0.267">
+<failure message="checkout.spec.ts:40:3 should validate mobile number format" type="FAILURE">
+<![CDATA[  [webkit] › tests/checkout.spec.ts:40:3 › Checkout Flow Tests › should validate mobile number format 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-2b5b5-lidate-mobile-number-format-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-2b5b5-lidate-mobile-number-format-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should allow selecting delivery address" classname="tests/checkout.spec.ts" time="0.296">
+<failure message="checkout.spec.ts:64:3 should allow selecting delivery address" type="FAILURE">
+<![CDATA[  [webkit] › tests/checkout.spec.ts:64:3 › Checkout Flow Tests › should allow selecting delivery address 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-95b9d--selecting-delivery-address-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-95b9d--selecting-delivery-address-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should display order summary" classname="tests/checkout.spec.ts" time="0.258">
+<failure message="checkout.spec.ts:80:3 should display order summary" type="FAILURE">
+<![CDATA[  [webkit] › tests/checkout.spec.ts:80:3 › Checkout Flow Tests › should display order summary ──────
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-7d5cb-hould-display-order-summary-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-7d5cb-hould-display-order-summary-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should display payment method selector" classname="tests/checkout.spec.ts" time="0.329">
+<failure message="checkout.spec.ts:88:3 should display payment method selector" type="FAILURE">
+<![CDATA[  [webkit] › tests/checkout.spec.ts:88:3 › Checkout Flow Tests › should display payment method selector 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-22da0-lay-payment-method-selector-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should enable place order button when all fields valid" classname="tests/checkout.spec.ts" time="0.308">
+<failure message="checkout.spec.ts:96:3 should enable place order button when all fields valid" type="FAILURE">
+<![CDATA[  [webkit] › tests/checkout.spec.ts:96:3 › Checkout Flow Tests › should enable place order button when all fields valid 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-checkout-Checkout-Fl-74156-utton-when-all-fields-valid-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Checkout Flow Tests › should handle checkout errors gracefully" classname="tests/checkout.spec.ts" time="0.253">
+<failure message="checkout.spec.ts:114:3 should handle checkout errors gracefully" type="FAILURE">
+<![CDATA[  [webkit] › tests/checkout.spec.ts:114:3 › Checkout Flow Tests › should handle checkout errors gracefully 
+
+    Error: page.evaluate: SecurityError: The operation is insecure.
+
+       at utils/test-utils.ts:6
+
+      4 |   // Authentication utilities
+      5 |   static async mockAuthUser(page: Page, userId: string, email: string) {
+    > 6 |     await page.evaluate(
+        |                ^
+      7 |       ({ uid, userEmail }) => {
+      8 |         localStorage.setItem(
+      9 |           '__clerk_db_jwt',
+        at Function.mockAuthUser (/home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/utils/test-utils.ts:6:16)
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/checkout.spec.ts:8:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-checkout-Checkout-Fl-7e114--checkout-errors-gracefully-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-checkout-Checkout-Fl-7e114--checkout-errors-gracefully-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests/products.spec.ts" timestamp="2026-03-07T17:15:01.462Z" hostname="webkit" tests="8" failures="8" skipped="0" time="2.767" errors="0">
+<testcase name="Product Catalog Tests › should display product list on shop page" classname="tests/products.spec.ts" time="0.364">
+<failure message="products.spec.ts:11:3 should display product list on shop page" type="FAILURE">
+<![CDATA[  [webkit] › tests/products.spec.ts:11:3 › Product Catalog Tests › should display product list on shop page 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/shop", waiting until "load"
+
+
+       5 | test.describe('Product Catalog Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/shop')
+         |                ^
+       8 |     await page.waitForLoadState('networkidle')
+       9 |   })
+      10 |
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-27eda-y-product-list-on-shop-page-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-27eda-y-product-list-on-shop-page-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-27eda-y-product-list-on-shop-page-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-27eda-y-product-list-on-shop-page-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should show product details including price and name" classname="tests/products.spec.ts" time="0.311">
+<failure message="products.spec.ts:16:3 should show product details including price and name" type="FAILURE">
+<![CDATA[  [webkit] › tests/products.spec.ts:16:3 › Product Catalog Tests › should show product details including price and name 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/shop", waiting until "load"
+
+
+       5 | test.describe('Product Catalog Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/shop')
+         |                ^
+       8 |     await page.waitForLoadState('networkidle')
+       9 |   })
+      10 |
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-e1264-ls-including-price-and-name-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-e1264-ls-including-price-and-name-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should filter products by collection" classname="tests/products.spec.ts" time="0.38">
+<failure message="products.spec.ts:26:3 should filter products by collection" type="FAILURE">
+<![CDATA[  [webkit] › tests/products.spec.ts:26:3 › Product Catalog Tests › should filter products by collection 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/shop", waiting until "load"
+
+
+       5 | test.describe('Product Catalog Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/shop')
+         |                ^
+       8 |     await page.waitForLoadState('networkidle')
+       9 |   })
+      10 |
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-35bdb-lter-products-by-collection-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-35bdb-lter-products-by-collection-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-35bdb-lter-products-by-collection-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-35bdb-lter-products-by-collection-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should sort products by price" classname="tests/products.spec.ts" time="0.359">
+<failure message="products.spec.ts:39:3 should sort products by price" type="FAILURE">
+<![CDATA[  [webkit] › tests/products.spec.ts:39:3 › Product Catalog Tests › should sort products by price ───
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/shop", waiting until "load"
+
+
+       5 | test.describe('Product Catalog Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/shop')
+         |                ^
+       8 |     await page.waitForLoadState('networkidle')
+       9 |   })
+      10 |
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-04730-ould-sort-products-by-price-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-04730-ould-sort-products-by-price-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-04730-ould-sort-products-by-price-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-04730-ould-sort-products-by-price-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should navigate to product detail page on click" classname="tests/products.spec.ts" time="0.278">
+<failure message="products.spec.ts:51:3 should navigate to product detail page on click" type="FAILURE">
+<![CDATA[  [webkit] › tests/products.spec.ts:51:3 › Product Catalog Tests › should navigate to product detail page on click 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/shop", waiting until "load"
+
+
+       5 | test.describe('Product Catalog Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/shop')
+         |                ^
+       8 |     await page.waitForLoadState('networkidle')
+       9 |   })
+      10 |
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-cc21e-roduct-detail-page-on-click-webkit/test-failed-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should display product reviews and ratings" classname="tests/products.spec.ts" time="0.366">
+<failure message="products.spec.ts:62:3 should display product reviews and ratings" type="FAILURE">
+<![CDATA[  [webkit] › tests/products.spec.ts:62:3 › Product Catalog Tests › should display product reviews and ratings 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/shop", waiting until "load"
+
+
+       5 | test.describe('Product Catalog Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/shop')
+         |                ^
+       8 |     await page.waitForLoadState('networkidle')
+       9 |   })
+      10 |
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-5c125-product-reviews-and-ratings-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-5c125-product-reviews-and-ratings-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-5c125-product-reviews-and-ratings-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-5c125-product-reviews-and-ratings-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should show out of stock indicator for unavailable products" classname="tests/products.spec.ts" time="0.363">
+<failure message="products.spec.ts:74:3 should show out of stock indicator for unavailable products" type="FAILURE">
+<![CDATA[  [webkit] › tests/products.spec.ts:74:3 › Product Catalog Tests › should show out of stock indicator for unavailable products 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/shop", waiting until "load"
+
+
+       5 | test.describe('Product Catalog Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/shop')
+         |                ^
+       8 |     await page.waitForLoadState('networkidle')
+       9 |   })
+      10 |
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-ff82a-or-for-unavailable-products-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-ff82a-or-for-unavailable-products-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-ff82a-or-for-unavailable-products-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-ff82a-or-for-unavailable-products-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product Catalog Tests › should add product to cart from product list" classname="tests/products.spec.ts" time="0.346">
+<failure message="products.spec.ts:84:3 should add product to cart from product list" type="FAILURE">
+<![CDATA[  [webkit] › tests/products.spec.ts:84:3 › Product Catalog Tests › should add product to cart from product list 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:3001/shop", waiting until "load"
+
+
+       5 | test.describe('Product Catalog Tests', () => {
+       6 |   test.beforeEach(async ({ page }) => {
+    >  7 |     await page.goto('/shop')
+         |                ^
+       8 |     await page.waitForLoadState('networkidle')
+       9 |   })
+      10 |
+        at /home/prabal/projects/gitProjects/LT_b2c_store-w0/e2e/tests/products.spec.ts:7:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-c3edb-t-to-cart-from-product-list-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/tests-products-Product-Cat-c3edb-t-to-cart-from-product-list-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|tests-products-Product-Cat-c3edb-t-to-cart-from-product-list-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|tests-products-Product-Cat-c3edb-t-to-cart-from-product-list-webkit/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

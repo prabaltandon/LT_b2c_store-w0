@@ -1,0 +1,220 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - button "Menu" [ref=e5]:
+          - img [ref=e6]
+        - link "Lagorithreads" [ref=e7] [cursor=pointer]:
+          - /url: /
+          - img [ref=e8]:
+            - generic [ref=e10]: LR
+          - generic [ref=e11]: Lagorithreads
+      - generic [ref=e12]:
+        - link "Women" [ref=e13] [cursor=pointer]:
+          - /url: /shop/women
+        - link "Men" [ref=e14] [cursor=pointer]:
+          - /url: /shop/men
+        - link "Kids" [ref=e15] [cursor=pointer]:
+          - /url: /shop/kids
+        - link "New Arrivals" [ref=e16] [cursor=pointer]:
+          - /url: /shop/new
+      - generic [ref=e17]:
+        - button "Search" [ref=e18]:
+          - img [ref=e19]
+        - link "Shopping bag" [ref=e22] [cursor=pointer]:
+          - /url: /cart
+          - img [ref=e23]
+        - button "Sign in" [ref=e27]:
+          - img [ref=e28]
+  - generic [ref=e31]:
+    - generic [ref=e32]:
+      - generic [ref=e33]:
+        - img "Product 1" [ref=e35]
+        - img "Product 2" [ref=e38]
+        - img "Product 3" [ref=e41]
+        - img "Product 4" [ref=e44]
+        - img "Product 5" [ref=e47]
+        - img "Product 6" [ref=e50]
+        - button "Previous slide" [ref=e52]:
+          - img [ref=e53]
+        - button "Next slide" [ref=e55]:
+          - img [ref=e56]
+        - generic [ref=e58]: 1 / 6
+      - generic [ref=e59]:
+        - button "Go to slide 1" [ref=e60] [cursor=pointer]
+        - button "Go to slide 2" [ref=e61] [cursor=pointer]
+        - button "Go to slide 3" [ref=e62] [cursor=pointer]
+        - button "Go to slide 4" [ref=e63] [cursor=pointer]
+        - button "Go to slide 5" [ref=e64] [cursor=pointer]
+        - button "Go to slide 6" [ref=e65] [cursor=pointer]
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - generic [ref=e68]:
+          - heading "Featured Products" [level=2] [ref=e69]
+          - paragraph [ref=e70]: Handpicked selections from our collections.
+        - generic [ref=e71]:
+          - link "View All" [ref=e72] [cursor=pointer]:
+            - /url: /shop/featured
+            - button "View All" [ref=e73]
+          - generic [ref=e74]:
+            - button "Scroll left" [disabled] [ref=e75]:
+              - img [ref=e76]
+            - button "Scroll right" [ref=e78]:
+              - img [ref=e79]
+      - generic [ref=e81]:
+        - link "Archery - Precision Over Power Quick View t-shirts Archery - Precision Over Power" [ref=e83] [cursor=pointer]:
+          - /url: /shop/men/archery-precision-over-power
+          - generic [ref=e84]:
+            - generic [ref=e85]:
+              - img "Archery - Precision Over Power" [ref=e86]
+              - button "Quick View" [ref=e88]
+            - generic [ref=e89]:
+              - paragraph [ref=e90]: t-shirts
+              - heading "Archery - Precision Over Power" [level=3] [ref=e91]
+        - link "Lagori Quick View t-shirts Lagori" [ref=e93] [cursor=pointer]:
+          - /url: /shop/men/sevenstones
+          - generic [ref=e94]:
+            - generic [ref=e95]:
+              - img "Lagori" [ref=e96]
+              - button "Quick View" [ref=e98]
+            - generic [ref=e99]:
+              - paragraph [ref=e100]: t-shirts
+              - heading "Lagori" [level=3] [ref=e101]
+        - link "Minimalist Crop Top - Women Quick View tops Minimalist Crop Top - Women" [ref=e103] [cursor=pointer]:
+          - /url: /shop/women/minimalist-crop-top-women
+          - generic [ref=e104]:
+            - generic [ref=e105]:
+              - img "Minimalist Crop Top - Women" [ref=e106]
+              - button "Quick View" [ref=e108]
+            - generic [ref=e109]:
+              - paragraph [ref=e110]: tops
+              - heading "Minimalist Crop Top - Women" [level=3] [ref=e111]
+        - link "Kho Kho Quick View t-shirts Kho Kho" [ref=e113] [cursor=pointer]:
+          - /url: /shop/men/kho-kho
+          - generic [ref=e114]:
+            - generic [ref=e115]:
+              - img "Kho Kho" [ref=e116]
+              - button "Quick View" [ref=e118]
+            - generic [ref=e119]:
+              - paragraph [ref=e120]: t-shirts
+              - heading "Kho Kho" [level=3] [ref=e121]
+        - link "Kites Quick View t-shirts Kites" [ref=e123] [cursor=pointer]:
+          - /url: /shop/men/kites
+          - generic [ref=e124]:
+            - generic [ref=e125]:
+              - img "Kites" [ref=e126]
+              - button "Quick View" [ref=e128]
+            - generic [ref=e129]:
+              - paragraph [ref=e130]: t-shirts
+              - heading "Kites" [level=3] [ref=e131]
+        - link "Cricket - Hit Different Quick View t-shirts Cricket - Hit Different" [ref=e133] [cursor=pointer]:
+          - /url: /shop/men/cricket-hit-different
+          - generic [ref=e134]:
+            - generic [ref=e135]:
+              - img "Cricket - Hit Different" [ref=e136]
+              - button "Quick View" [ref=e138]
+            - generic [ref=e139]:
+              - paragraph [ref=e140]: t-shirts
+              - heading "Cricket - Hit Different" [level=3] [ref=e141]
+        - link "Marbles - Tiny Spheres Quick View t-shirts Marbles - Tiny Spheres" [ref=e143] [cursor=pointer]:
+          - /url: /shop/men/marbles-tiny-spheres
+          - generic [ref=e144]:
+            - generic [ref=e145]:
+              - img "Marbles - Tiny Spheres" [ref=e146]
+              - button "Quick View" [ref=e148]
+            - generic [ref=e149]:
+              - paragraph [ref=e150]: t-shirts
+              - heading "Marbles - Tiny Spheres" [level=3] [ref=e151]
+    - generic [ref=e153]:
+      - heading "Our Philosophy" [level=2] [ref=e154]
+      - generic [ref=e155]:
+        - generic [ref=e157]:
+          - heading "Wear Your Story." [level=1] [ref=e158]:
+            - strong [ref=e159]: Wear Your Story.
+          - paragraph [ref=e160]: Your clothes say a lot about where you’re going, but do they say anything about where you’re coming from?
+          - heading "Lagori Threads is a brand that is Rooted in Culture, Designed for Today" [level=2] [ref=e161]:
+            - strong [ref=e162]: Lagori Threads
+            - text: is a brand that is
+            - strong [ref=e163]: Rooted in Culture, Designed for Today
+          - paragraph [ref=e164]: Lagori Threads celebrates the joy of Indian childhood, culture, and connection — reimagined for today’s generation.
+          - paragraph [ref=e165]: We blend the retro charm of the Indian 90s with modern streetwear fits because the best stories aren't found in a feed—they're found in the memories we carry.
+          - paragraph [ref=e166]: Wrap yourself in the comfort of the past. Let your tee do the talking.
+        - paragraph [ref=e169]: Philosophy image not available
+    - generic [ref=e171]:
+      - link "Motivational Shop Now" [ref=e172] [cursor=pointer]:
+        - /url: /shop/collection/motivational
+        - generic [ref=e174]:
+          - heading "Motivational" [level=3] [ref=e175]
+          - button "Shop Now" [ref=e176]
+      - link "90s Shop Now" [ref=e177] [cursor=pointer]:
+        - /url: /shop/collection/90s
+        - generic [ref=e179]:
+          - heading "90s" [level=3] [ref=e180]
+          - button "Shop Now" [ref=e181]
+  - contentinfo [ref=e182]:
+    - generic [ref=e183]:
+      - generic [ref=e184]:
+        - heading "Lagorithreads" [level=3] [ref=e185]
+        - paragraph [ref=e186]: Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
+        - generic [ref=e187]:
+          - link "Follow us on Facebook" [ref=e188] [cursor=pointer]:
+            - /url: https://facebook.com/lagorithreads
+            - img [ref=e189]
+          - link "Follow us on Instagram" [ref=e191] [cursor=pointer]:
+            - /url: https://instagram.com/lagorithreads
+            - img [ref=e192]
+      - generic [ref=e195]:
+        - heading "Sitemap" [level=4] [ref=e196]
+        - list [ref=e197]:
+          - listitem [ref=e198]:
+            - link "Home" [ref=e199] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e200]:
+            - link "New Arrivals" [ref=e201] [cursor=pointer]:
+              - /url: /shop/new
+          - listitem [ref=e202]:
+            - link "Women" [ref=e203] [cursor=pointer]:
+              - /url: /shop/women
+          - listitem [ref=e204]:
+            - link "Men" [ref=e205] [cursor=pointer]:
+              - /url: /shop/men
+          - listitem [ref=e206]:
+            - link "Kids" [ref=e207] [cursor=pointer]:
+              - /url: /shop/kids
+          - listitem [ref=e208]:
+            - link "Featured" [ref=e209] [cursor=pointer]:
+              - /url: /shop/featured
+      - generic [ref=e210]:
+        - heading "Help" [level=4] [ref=e211]
+        - list [ref=e212]:
+          - listitem [ref=e213]:
+            - button "Refund Policy" [ref=e214]
+          - listitem [ref=e215]:
+            - button "Shipping Policy" [ref=e216]
+          - listitem [ref=e217]:
+            - button "Privacy Policy" [ref=e218]
+          - listitem [ref=e219]:
+            - button "Terms of Service" [ref=e220]
+          - listitem [ref=e221]:
+            - link "Size Guide" [ref=e222] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e223]:
+            - button "Contact Us" [ref=e224]
+      - generic [ref=e225]:
+        - heading "Join Us" [level=4] [ref=e226]
+        - paragraph [ref=e227]: Subscribe for early access and sustainability updates.
+        - generic [ref=e228]:
+          - textbox "Email address" [ref=e229]
+          - button "Sign Up" [ref=e230]
+    - generic [ref=e231]:
+      - paragraph [ref=e232]: © 2025 Lagorithreads. All rights reserved.
+      - generic [ref=e233]:
+        - button "Privacy Policy" [ref=e234]
+        - button "Terms of Service" [ref=e235]
+  - button "Open Next.js Dev Tools" [ref=e241] [cursor=pointer]:
+    - img [ref=e242]
+  - alert [ref=e245]
+```
