@@ -106,6 +106,7 @@ export function PhoneNumberInput({
           <button
             onClick={() => setEditing(true)}
             className="text-sm text-primary hover:underline transition-colors"
+            data-testid="phone-edit-button"
           >
             Edit
           </button>
@@ -113,7 +114,7 @@ export function PhoneNumberInput({
       </div>
 
       {error && (
-        <div className="p-3 mb-3 bg-destructive/10 border border-destructive/30 rounded-md">
+        <div className="p-3 mb-3 bg-destructive/10 border border-destructive/30 rounded-md" role="alert">
           <p className="text-sm text-destructive">{error}</p>
         </div>
       )}
@@ -138,6 +139,7 @@ export function PhoneNumberInput({
               maxLength="10"
               className="flex-1 px-3 py-2 text-sm outline-none bg-background"
               disabled={saving}
+              data-testid="phone-input"
             />
           </div>
           <p className="text-xs text-muted-foreground">
@@ -149,6 +151,7 @@ export function PhoneNumberInput({
               size="sm"
               className="flex-1"
               disabled={saving}
+              data-testid="phone-save-button"
             >
               {saving ? 'Saving...' : 'Save'}
             </Button>
@@ -158,6 +161,7 @@ export function PhoneNumberInput({
               size="sm"
               className="flex-1"
               disabled={saving}
+              data-testid="phone-cancel-button"
             >
               Cancel
             </Button>

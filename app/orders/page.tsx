@@ -126,6 +126,7 @@ export default function OrdersPage() {
                 key={order._id}
                 href={`/orders/${order._id}`}
                 className="block border border-border rounded-lg p-6 hover:bg-secondary/30 transition-colors"
+                data-testid="order-item"
               >
                 <div className="flex items-center justify-between gap-4">
                   {/* Order Info */}
@@ -133,7 +134,7 @@ export default function OrdersPage() {
                     <div className="flex items-center gap-3 mb-2">
                       <Package className="w-5 h-5 text-muted-foreground" />
                       <h3 className="font-semibold">{order.orderNumber}</h3>
-                      <span className={`text-sm font-medium ${getStatusColor(order.status)}`}>
+                      <span className={`text-sm font-medium ${getStatusColor(order.status)}`} data-testid="order-status">
                         {getStatusLabel(order.status)}
                       </span>
                     </div>

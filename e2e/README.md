@@ -7,70 +7,70 @@ Comprehensive end-to-end testing setup for the B2C Clothing Website using Playwr
 ### Installation
 
 1. Install dependencies:
-```bash
+\`\`\`bash
 npm install
-```
+\`\`\`
 
 Playwright is already included in package.json dependencies.
 
 2. Install Playwright browsers:
-```bash
+\`\`\`bash
 npx playwright install
-```
+\`\`\`
 
 ## Running Tests
 
 ### Local Development
 
 **Run all tests in headless mode:**
-```bash
+\`\`\`bash
 npm test
-```
+\`\`\`
 
 **Run tests with browser visible (headed mode):**
-```bash
+\`\`\`bash
 npm run test:headed
-```
+\`\`\`
 
 **Run tests in debug mode (interactive):**
-```bash
+\`\`\`bash
 npm run test:debug
-```
+\`\`\`
 
 **Run tests in UI mode (with visual test editor):**
-```bash
+\`\`\`bash
 npm run test:ui
-```
+\`\`\`
 
 ### Browser-Specific Testing
 
 **Run tests only on Chromium:**
-```bash
+\`\`\`bash
 npm run test:chrome
-```
+\`\`\`
 
 **Run tests only on Firefox:**
-```bash
+\`\`\`bash
 npm run test:firefox
-```
+\`\`\`
 
 **Run tests only on WebKit:**
-```bash
+\`\`\`bash
 npm run test:webkit
-```
+\`\`\`
 
 ### View Test Reports
 
 After running tests, view the HTML report:
-```bash
+\`\`\`bash
 npm run test:report
-```
+\`\`\`
 
 This opens an interactive HTML report showing test results, videos, and traces.
 
 ## Test Structure
 
-```
+\`\`\`
 e2e/
 ├── fixtures/
 │   ├── auth.fixture.ts          # Authentication setup
@@ -82,7 +82,7 @@ e2e/
     ├── products.spec.ts           # Product catalog tests
     ├── checkout.spec.ts           # Checkout flow tests
     └── account.spec.ts            # Account and orders tests
-```
+\`\`\`
 
 ## Test Coverage
 
@@ -187,24 +187,24 @@ Add these secrets to your GitHub repository settings:
 ## Debugging
 
 ### View test execution:
-```bash
+\`\`\`bash
 npm run test:headed
-```
+\`\`\`
 
 ### Debug specific test:
-```bash
+\`\`\`bash
 npx playwright test e2e/tests/auth.spec.ts --debug
-```
+\`\`\`
 
 ### Generate trace for debugging:
-```bash
+\`\`\`bash
 npx playwright test --trace on
-```
+\`\`\`
 
 View traces in trace viewer:
-```bash
+\`\`\`bash
 npx playwright show-trace trace/file.zip
-```
+\`\`\`
 
 ## Performance Tips
 

@@ -30,6 +30,7 @@ export function UserButton() {
       <button
         className="p-2 hover:bg-secondary rounded-full transition-colors"
         aria-label="Sign in"
+        data-testid="user-button"
       >
         <User className="w-5 h-5" />
       </button>

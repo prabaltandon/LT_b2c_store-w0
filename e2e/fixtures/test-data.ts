@@ -88,11 +88,11 @@ export const testData = {
     // Navigation
     navbar: '[data-testid="navbar"]',
     userButton: '[data-testid="user-button"]',
-    accountLink: 'text=Account',
-    settingsLink: 'text=Settings',
-    ordersLink: 'text=Orders',
+    cartIcon: 'a[href="/cart"]',
+    searchBar: '[data-testid="search-bar"]',
 
-    // Auth
+    // Auth - Clerk
+    signInModal: '[data-clerk-modal]',
     emailInput: 'input[type="email"]',
     passwordInput: 'input[type="password"]',
     signInButton: 'button:has-text("Sign In")',
@@ -101,24 +101,54 @@ export const testData = {
     // Product
     productCard: '[data-testid="product-card"]',
     productTitle: '[data-testid="product-title"]',
+    productPrice: '[data-testid="product-price"]',
+    quickViewButton: 'button:has-text("Quick View")',
     addToCartButton: 'button:has-text("Add to Cart")',
-    priceTag: '[data-testid="product-price"]',
+
+    // Cart
+    cartBadge: '.absolute.top-1.right-1',
+    emptyCartMessage: 'text=Your cart is empty',
+    cartItemRow: '[data-testid="cart-item"]',
+    removeItemButton: 'button:has-text("Remove")',
+    quantityInput: 'input[type="number"]',
+    checkoutButton: 'button:has-text("Proceed to Checkout")',
 
     // Checkout
-    checkoutButton: 'button:has-text("Checkout")',
-    phoneInput: 'input[placeholder*="Phone"]',
-    addressSelect: '[data-testid="address-selector"]',
+    phoneInput: 'input[type="tel"], input[placeholder*="Phone"], input[placeholder*="phone"]',
+    addressSelector: '[data-testid="address-selector"]',
+    addressOption: '[role="radio"]',
+    addNewAddressButton: 'button:has-text("Add New Address")',
+    orderSummary: '[data-testid="order-summary"]',
     paymentMethod: '[data-testid="payment-method"]',
     placeOrderButton: 'button:has-text("Place Order")',
+    errorMessage: '[role="alert"]',
+
+    // Account
+    accountPage: 'text=Account Settings',
+    settingsLink: 'a:has-text("Settings")',
+    ordersLink: 'a:has-text("Orders")',
+    profileSection: '[data-testid="profile-card"]',
+    mobileNumberDisplay: 'text=Mobile Number',
+    editButton: 'button:has-text("Edit")',
+    saveButton: 'button:has-text("Save")',
+    backButton: 'button:has-text("Back")',
 
     // Orders
     orderItem: '[data-testid="order-item"]',
     orderStatus: '[data-testid="order-status"]',
+    orderTotal: 'text=₹',
     trackingNumber: '[data-testid="tracking-number"]',
+    emptyOrdersMessage: 'text=No orders yet',
 
-    // Account
-    profileCard: '[data-testid="profile-card"]',
-    editButton: 'button:has-text("Edit")',
-    saveButton: 'button:has-text("Save")',
+    // Address Management
+    addressForm: 'form',
+    fullNameInput: 'input[placeholder*="Full Name"]',
+    streetInput: 'input[placeholder*="Street"]',
+    cityInput: 'input[placeholder*="City"]',
+    stateInput: 'input[placeholder*="State"]',
+    zipCodeInput: 'input[placeholder*="Zip"], input[placeholder*="PIN"]',
+    countryInput: 'input[placeholder*="Country"]',
+    setDefaultCheckbox: 'input[type="checkbox"]',
+    deleteAddressButton: 'button:has-text("Delete")',
   },
 }

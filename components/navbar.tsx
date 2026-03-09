@@ -18,7 +18,7 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-navbar bg-background/80 backdrop-blur-md border-b border-border/50">
+      <nav className="fixed top-0 left-0 right-0 z-navbar bg-background/80 backdrop-blur-md border-b border-border/50" data-testid="navbar">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           {/* Left: Hamburger + Logo */}
           <div className="flex items-center gap-2 md:gap-4">

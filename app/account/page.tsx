@@ -43,6 +43,7 @@ export default async function AccountPage() {
             <Link
               href="/orders"
               className="flex items-center gap-4 p-4 border rounded-lg hover:bg-secondary/30 transition-colors"
+              data-testid="orders-link"
             >
               <Package className="w-5 h-5" />
               <div>
@@ -76,6 +77,7 @@ export default async function AccountPage() {
             <Link
               href="/account/settings"
               className="flex items-center gap-4 p-4 border rounded-lg hover:bg-secondary/30 transition-colors"
+              data-testid="settings-link"
             >
               <Settings className="w-5 h-5" />
               <div>

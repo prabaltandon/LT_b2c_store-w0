@@ -102,13 +102,14 @@ export function ProfileCard({ onSave, isLoading = false, phoneNumber, onPhoneUpd
   }
 
   return (
-    <div className="p-4 border border-border rounded-lg">
+    <div className="p-4 border border-border rounded-lg" data-testid="profile-card">
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-semibold">Profile</h3>
         {!editing && (
           <button
             onClick={() => setEditing(true)}
             className="text-sm text-primary hover:underline transition-colors"
+            data-testid="profile-edit-button"
           >
             Edit
           </button>

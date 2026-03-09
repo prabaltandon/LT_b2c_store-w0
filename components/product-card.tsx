@@ -23,7 +23,7 @@ export function ProductCard({ product, gender = "kids" }: ProductCardProps) {
   return (
     <>
       <Link href={productLink}>
-        <div className="group cursor-pointer">
+        <div className="group cursor-pointer" data-testid="product-card">
           <div className="relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg mb-3">
             <Image
               src={imageUrl || "/placeholder.svg"}
@@ -47,7 +47,8 @@ export function ProductCard({ product, gender = "kids" }: ProductCardProps) {
           </div>
           <div className="space-y-0.5 md:space-y-1 px-1">
             <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest">{product.category}</p>
-            <h3 className="text-sm md:text-lg font-serif leading-tight">{product.name}</h3>
+            <h3 className="text-sm md:text-lg font-serif leading-tight" data-testid="product-title">{product.name}</h3>
+            <p className="text-sm md:text-base font-semibold mt-2" data-testid="product-price">₹{product.price?.toLocaleString('en-IN') || 'N/A'}</p>
           </div>
         </div>
       </Link>

@@ -123,7 +123,7 @@ export function AddressSelector({
 
       {/* Saved Addresses */}
       {addresses.length > 0 && (
-        <div className="space-y-3">
+        <div className="space-y-3" data-testid="address-selector">
           {addresses.map((address) => (
             <div
               key={address._key}

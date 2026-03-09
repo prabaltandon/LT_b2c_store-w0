@@ -226,9 +226,9 @@ export default function CheckoutPage() {
 
           </div>
 
-          {/* Order Summary Sidebar */}
-          <div className="lg:col-span-1">
-            <div className="bg-secondary rounded-lg p-6 sticky top-4">
+              {/* Order Summary Sidebar */}
+              <div className="lg:col-span-1">
+            <div className="bg-secondary rounded-lg p-6 sticky top-4" data-testid="order-summary">
               <h2 className="text-lg font-semibold mb-4">Order Summary</h2>
 
               {/* Items */}
@@ -268,6 +268,7 @@ export default function CheckoutPage() {
                 disabled={!selectedAddress}
                 className="w-full h-12"
                 size="lg"
+                data-testid="place-order-button"
               >
                 {selectedAddress ? 'Proceed to Payment' : 'Select Address to Continue'}
               </Button>
