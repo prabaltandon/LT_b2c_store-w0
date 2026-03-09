@@ -1,0 +1,94 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - button "Menu" [ref=e5]:
+          - img [ref=e6]
+        - link "Lagorithreads" [ref=e10] [cursor=pointer]:
+          - /url: /
+          - img [ref=e11]: LR
+          - generic [ref=e13]: Lagorithreads
+      - generic [ref=e14]:
+        - link "Women" [ref=e15] [cursor=pointer]:
+          - /url: /shop/women
+        - link "Men" [ref=e16] [cursor=pointer]:
+          - /url: /shop/men
+        - link "Kids" [ref=e17] [cursor=pointer]:
+          - /url: /shop/kids
+        - link "New Arrivals" [ref=e18] [cursor=pointer]:
+          - /url: /shop/new
+      - generic [ref=e19]:
+        - button "Search" [ref=e20]:
+          - img [ref=e21]
+        - link "Shopping bag" [ref=e24] [cursor=pointer]:
+          - /url: /cart
+          - img [ref=e25]
+        - button "Sign in" [ref=e30]:
+          - img [ref=e31]
+  - contentinfo [ref=e35]:
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - heading "Lagorithreads" [level=3] [ref=e38]
+        - paragraph [ref=e39]: Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
+        - generic [ref=e40]:
+          - link "Follow us on Facebook" [ref=e41] [cursor=pointer]:
+            - /url: https://facebook.com/lagorithreads
+            - img [ref=e42]
+          - link "Follow us on Instagram" [ref=e44] [cursor=pointer]:
+            - /url: https://instagram.com/lagorithreads
+            - img [ref=e45]
+      - generic [ref=e49]:
+        - heading "Sitemap" [level=4] [ref=e50]
+        - list [ref=e51]:
+          - listitem [ref=e52]:
+            - link "Home" [ref=e53] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e54]:
+            - link "New Arrivals" [ref=e55] [cursor=pointer]:
+              - /url: /shop/new
+          - listitem [ref=e56]:
+            - link "Women" [ref=e57] [cursor=pointer]:
+              - /url: /shop/women
+          - listitem [ref=e58]:
+            - link "Men" [ref=e59] [cursor=pointer]:
+              - /url: /shop/men
+          - listitem [ref=e60]:
+            - link "Kids" [ref=e61] [cursor=pointer]:
+              - /url: /shop/kids
+          - listitem [ref=e62]:
+            - link "Featured" [ref=e63] [cursor=pointer]:
+              - /url: /shop/featured
+      - generic [ref=e64]:
+        - heading "Help" [level=4] [ref=e65]
+        - list [ref=e66]:
+          - listitem [ref=e67]:
+            - button "Refund Policy" [ref=e68]
+          - listitem [ref=e69]:
+            - button "Shipping Policy" [ref=e70]
+          - listitem [ref=e71]:
+            - button "Privacy Policy" [ref=e72]
+          - listitem [ref=e73]:
+            - button "Terms of Service" [ref=e74]
+          - listitem [ref=e75]:
+            - link "Size Guide" [ref=e76] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e77]:
+            - button "Contact Us" [ref=e78]
+      - generic [ref=e79]:
+        - heading "Join Us" [level=4] [ref=e80]
+        - paragraph [ref=e81]: Subscribe for early access and sustainability updates.
+        - generic [ref=e82]:
+          - textbox "Email address" [ref=e83]
+          - button "Sign Up" [ref=e84]
+    - generic [ref=e85]:
+      - paragraph [ref=e86]: © 2025 Lagorithreads. All rights reserved.
+      - generic [ref=e87]:
+        - button "Privacy Policy" [ref=e88]
+        - button "Terms of Service" [ref=e89]
+  - button "Open Next.js Dev Tools" [ref=e95] [cursor=pointer]:
+    - img [ref=e96]
+  - alert [ref=e100]
+```
