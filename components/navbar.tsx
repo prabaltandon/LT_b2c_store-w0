@@ -3,45 +3,14 @@
 import Link from "next/link"
 import { ShoppingBag, Menu, X, Search } from "lucide-react"
 import { useState } from "react"
-import { SignInButton, useAuth, useClerk, useUser } from "@clerk/nextjs"
 import { BrandLogo } from "./brand-logo"
-import { UserButton } from "./user-button"
 import { SearchBar } from "./search-bar"
-import { Button } from "./ui/button"
 import { useCart } from "@/contexts/cart-context"
+import { MobileUserMenu } from "./mobile-user-menu"
 
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [isSigningOut, setIsSigningOut] = useState(false)
-  const { isSignedIn } = useAuth()
-  const { user } = useUser()
-  const { signOut } = useClerk()
-  const { totalItems, syncCartToSanity } = useCart()
-
-  const handleSignOut = async () => {
-    try {
-      setIsSigningOut(true)
-      console.log('[v0] Starting sign out process, syncing cart...')
-      
-      // Sync cart to Sanity before signing out
-      await syncCartToSanity()
-      
-      console.log('[v0] Cart synced, proceeding with sign out')
-      
-      // Then sign out
-      await signOut(() => {
-        setMobileMenuOpen(false)
-      })
-    } catch (error) {
-      console.error('[v0] Error during sign out process:', error)
-      // Still proceed with sign out even if cart sync fails
-      await signOut(() => {
-        setMobileMenuOpen(false)
-      })
-    } finally {
-      setIsSigningOut(false)
-    }
-  }
+  const { totalItems } = useCart()
 
   return (
     <>
@@ -87,7 +56,7 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
             </Link>
           </div>
 
-          {/* Right: Search, Cart, User */}
+          {/* Right: Search, Cart */}
           <div className="flex items-center gap-2 md:gap-4">
             <SearchBar />
             <Link
@@ -102,9 +71,6 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 </span>
               )}
             </Link>
-            <div className="flex items-center">
-              <UserButton />
-            </div>
           </div>
         </div>
       </nav>
@@ -129,16 +95,6 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 <BrandLogo imageUrl={brandLogoUrl} altText="Lagorithreads" />
                 <span className="text-lg font-serif tracking-tighter">Lagorithreads</span>
               </Link>
-              {/* User Name Display */}
-              {isSignedIn && user && (
-                <Link
-                  href="/account"
-                  className="text-sm text-muted-foreground mt-3 hover:text-foreground transition-colors cursor-pointer"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {user.firstName ? `Welcome, ${user.firstName}` : user.emailAddresses?.[0]?.emailAddress}
-                </Link>
-              )}
             </div>
 
             <div className="pt-6 px-4 flex flex-col gap-1">
@@ -180,25 +136,8 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 </Link>
               </div>
 
-              {/* Sign In/Sign Out Section */}
-              <div className="border-t border-border mt-6 pt-6">
-                {isSignedIn ? (
-                  <Button
-                    className="w-full bg-transparent"
-                    variant="outline"
-                    onClick={handleSignOut}
-                    disabled={isSigningOut}
-                  >
-                    {isSigningOut ? 'Signing out...' : 'Sign Out'}
-                  </Button>
-                ) : (
-                  <SignInButton mode="modal">
-                    <Button className="w-full" onClick={() => setMobileMenuOpen(false)}>
-                      Sign In
-                    </Button>
-                  </SignInButton>
-                )}
-              </div>
+              {/* User Menu */}
+              <MobileUserMenu />
             </div>
           </div>
         </div>
