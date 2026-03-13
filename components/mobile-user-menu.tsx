@@ -7,7 +7,12 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { SignInButton } from '@clerk/nextjs'
 
-export function MobileUserMenu() {
+interface MobileUserMenuProps {
+  displaySignOut?: boolean
+  onMenuItemClick?: () => void
+}
+
+export function MobileUserMenu({ displaySignOut = false, onMenuItemClick }: MobileUserMenuProps) {
   const { isSignedIn, user } = useUser()
   const { signOut } = useClerk()
   const { syncCartToSanity, clearCart } = useCart()
@@ -38,57 +43,42 @@ export function MobileUserMenu() {
     }
   }
 
-  if (!isSignedIn) {
+  // Display mode: User info with clickable username (appears under brand name)
+  if (!displaySignOut && isSignedIn) {
     return (
-      <div className="border-t border-border mt-6 pt-6">
-        <SignInButton mode="modal">
-          <Button className="w-full">Sign In</Button>
-        </SignInButton>
-      </div>
+      <Link
+        href="/account"
+        onClick={onMenuItemClick}
+        className="block hover:opacity-80 transition-opacity"
+      >
+        <p className="text-sm font-medium text-foreground">
+          {user?.firstName ? `Welcome, ${user.firstName}` : user?.emailAddresses?.[0]?.emailAddress}
+        </p>
+        <p className="text-xs text-muted-foreground">{user?.emailAddresses?.[0]?.emailAddress}</p>
+      </Link>
     )
   }
 
-  return (
-    <div className="border-t border-border mt-6 pt-6">
-      {/* User Name Display */}
-      {user && (
-        <div className="px-4 py-2 mb-4">
-          <p className="text-sm font-medium text-foreground">
-            {user.firstName ? `Welcome, ${user.firstName}` : user.emailAddresses?.[0]?.emailAddress}
-          </p>
-          <p className="text-xs text-muted-foreground">{user.emailAddresses?.[0]?.emailAddress}</p>
-        </div>
-      )}
+  // Display mode: Sign in button (when not signed in and displaySignOut is false)
+  if (!displaySignOut && !isSignedIn) {
+    return (
+      <SignInButton mode="modal">
+        <Button className="w-full">Sign In</Button>
+      </SignInButton>
+    )
+  }
 
-      {/* Account Links */}
-      <div className="space-y-2 mb-4">
-        <Link
-          href="/account"
-          className="block text-sm font-medium py-2 px-4 rounded-lg hover:bg-secondary transition-colors"
-        >
-          My Account
-        </Link>
-        <Link
-          href="/account/profile"
-          className="block text-sm font-medium py-2 px-4 rounded-lg hover:bg-secondary transition-colors"
-        >
-          Profile
-        </Link>
-        <Link
-          href="/account/addresses"
-          className="block text-sm font-medium py-2 px-4 rounded-lg hover:bg-secondary transition-colors"
-        >
-          Addresses
-        </Link>
-        <Link
-          href="/account/settings"
-          className="block text-sm font-medium py-2 px-4 rounded-lg hover:bg-secondary transition-colors"
-        >
-          Settings
-        </Link>
-      </div>
+  // Display mode: Sign out button (appears at bottom of menu)
+  if (displaySignOut) {
+    if (!isSignedIn) {
+      return (
+        <SignInButton mode="modal">
+          <Button className="w-full">Sign In</Button>
+        </SignInButton>
+      )
+    }
 
-      {/* Sign Out Button */}
+    return (
       <Button
         className="w-full bg-transparent"
         variant="outline"
@@ -97,6 +87,8 @@ export function MobileUserMenu() {
       >
         {isSigningOut ? 'Signing out...' : 'Sign Out'}
       </Button>
-    </div>
-  )
+    )
+  }
+
+  return null
 }

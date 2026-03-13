@@ -97,6 +97,11 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
               </Link>
             </div>
 
+            {/* User Info - Imported from MobileUserMenu */}
+            <div className="px-4 py-3 border-b border-border">
+              <MobileUserMenu onMenuItemClick={() => setMobileMenuOpen(false)} />
+            </div>
+
             <div className="pt-6 px-4 flex flex-col gap-1">
               <Link
                 href="/shop/women"
@@ -136,8 +141,10 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 </Link>
               </div>
 
-              {/* User Menu */}
-              <MobileUserMenu />
+              {/* Sign Out Button */}
+              <div className="border-t border-border mt-4 pt-4">
+                <MobileUserMenu displaySignOut={true} onMenuItemClick={() => setMobileMenuOpen(false)} />
+              </div>
             </div>
           </div>
         </div>
