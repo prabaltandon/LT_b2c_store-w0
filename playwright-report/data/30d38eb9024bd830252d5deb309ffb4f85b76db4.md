@@ -1,6 +1,6 @@
 # Page snapshot
 
-```yaml
+\`\`\`yaml
 - generic [ref=e1]:
   - navigation [ref=e2]:
     - generic [ref=e3]:
@@ -230,4 +230,4 @@
   - button "Open Next.js Dev Tools" [ref=e262] [cursor=pointer]:
     - img [ref=e263]
   - alert [ref=e267]
-```
+\`\`\`

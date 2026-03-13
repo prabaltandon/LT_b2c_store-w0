@@ -1,6 +1,6 @@
 # Page snapshot
 
-```yaml
+\`\`\`yaml
 - generic [active] [ref=e1]:
   - navigation [ref=e2]:
     - generic [ref=e3]:
@@ -106,4 +106,4 @@
       - button "Collapse issues badge" [ref=e106]:
         - img [ref=e107]
   - alert [ref=e109]
-```
+\`\`\`
