@@ -195,21 +195,32 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       console.log('[v0] Clearing saved cart from Sanity')
 
+      const controller = new AbortController()
+      const timeoutId = setTimeout(() => controller.abort(), 5000)
+
       const response = await fetch('/api/user/cart', {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
         },
+        signal: controller.signal,
       })
 
+      clearTimeout(timeoutId)
+
       if (!response.ok) {
-        throw new Error('Failed to clear saved cart')
+        console.warn('[v0] Clear cart API returned status', response.status)
+        return
       }
 
       console.log('[v0] Saved cart cleared successfully')
     } catch (error) {
-      console.error('[v0] Error clearing saved cart:', error)
-      throw error
+      // Non-critical error - don't throw
+      if (error instanceof Error && error.name === 'AbortError') {
+        console.warn('[v0] Clear cart timeout')
+      } else {
+        console.warn('[v0] Error clearing saved cart (non-critical):', error instanceof Error ? error.message : 'Unknown error')
+      }
     }
   }
 
