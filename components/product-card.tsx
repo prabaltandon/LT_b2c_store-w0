@@ -35,7 +35,7 @@ export function ProductCard({ product, gender = "kids" }: ProductCardProps) {
             <Button
               variant="secondary"
               size="sm"
-              className="absolute bottom-3 left-3 right-3 md:bottom-4 md:left-4 md:right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 md:translate-y-4 transition-all duration-300 h-10 md:h-11 text-sm"
+              className="absolute bottom-3 left-3 right-3 md:bottom-4 md:left-4 md:right-4 translate-y-2 opacity-100 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 transition-all duration-300 h-10 md:h-11 text-sm"
               onClick={(e) => {
                 e.preventDefault()
                 e.stopPropagation()
