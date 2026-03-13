@@ -15,9 +15,15 @@ export function CartRestoration() {
     // Only restore cart once when user first signs in
     if (isSignedIn && !hasRestored) {
       console.log('[v0] User signed in, loading cart from Sanity')
-      loadCartFromSanity().then(() => {
-        setHasRestored(true)
-      })
+      loadCartFromSanity()
+        .then(() => {
+          console.log('[v0] Cart restoration completed')
+          setHasRestored(true)
+        })
+        .catch((error) => {
+          console.error('[v0] Cart restoration failed, continuing without error:', error)
+          setHasRestored(true)
+        })
     }
 
     // Reset restoration flag when user signs out

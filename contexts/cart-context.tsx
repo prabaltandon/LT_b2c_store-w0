@@ -147,15 +147,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       console.log('[v0] Loading cart from Sanity')
 
+      const controller = new AbortController()
+      const timeoutId = setTimeout(() => controller.abort(), 5000) // 5 second timeout
+
       const response = await fetch('/api/user/cart', {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
         },
+        signal: controller.signal,
       })
 
+      clearTimeout(timeoutId)
+
       if (!response.ok) {
-        throw new Error('Failed to load cart from Sanity')
+        console.warn('[v0] Cart API returned status', response.status)
+        return
       }
 
       const data = await response.json()
@@ -166,10 +173,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         // Override local cart with saved cart if it exists in Sanity
         setItems(savedCart)
         localStorage.setItem('cart', JSON.stringify(savedCart))
+      } else {
+        console.log('[v0] No saved cart found in Sanity')
       }
     } catch (error) {
-      console.error('[v0] Error loading cart from Sanity:', error)
-      // Don't throw - allow app to continue with local cart
+      // Silently handle errors - network issues or timeouts shouldn't break the app
+      if (error instanceof Error && error.name === 'AbortError') {
+        console.warn('[v0] Cart load timeout')
+      } else {
+        console.warn('[v0] Non-critical error loading cart from Sanity:', error instanceof Error ? error.message : 'Unknown error')
+      }
     }
   }
 
