@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { ShoppingBag, Menu, X, Search } from "lucide-react"
 import { useState } from "react"
+import { useUser } from "@clerk/nextjs"
 import { BrandLogo } from "./brand-logo"
 import { SearchBar } from "./search-bar"
 import { useCart } from "@/contexts/cart-context"
@@ -10,6 +11,7 @@ import { MobileUserMenu } from "./mobile-user-menu"
 
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { isSignedIn } = useUser()
   const { totalItems } = useCart()
 
   return (
@@ -97,10 +99,12 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
               </Link>
             </div>
 
-            {/* User Info - Imported from MobileUserMenu */}
-            <div className="px-4 py-3 border-b border-border">
-              <MobileUserMenu onMenuItemClick={() => setMobileMenuOpen(false)} />
-            </div>
+            {/* User Info - Only show when signed in */}
+            {isSignedIn && (
+              <div className="px-4 py-3 border-b border-border">
+                <MobileUserMenu onMenuItemClick={() => setMobileMenuOpen(false)} />
+              </div>
+            )}
 
             <div className="pt-6 px-4 flex flex-col gap-1">
               <Link
