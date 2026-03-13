@@ -70,6 +70,43 @@ export const userType = defineType({
       description: "Array of product IDs in the user's wishlist",
     }),
     defineField({
+      name: "savedCart",
+      title: "Saved Cart",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "id", title: "Item ID", type: "string" },
+            { name: "productId", title: "Product ID", type: "string" },
+            { name: "productName", title: "Product Name", type: "string" },
+            { name: "price", title: "Price", type: "number" },
+            { name: "quantity", title: "Quantity", type: "number" },
+            { name: "size", title: "Size", type: "string" },
+            { name: "color", title: "Color", type: "string" },
+            { name: "gender", title: "Gender", type: "string" },
+            { name: "slug", title: "Product Slug", type: "string" },
+            {
+              name: "image",
+              title: "Product Image",
+              type: "object",
+              fields: [
+                {
+                  name: "asset",
+                  title: "Asset",
+                  type: "object",
+                  fields: [
+                    { name: "url", title: "Image URL", type: "string" },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      description: "Array of cart items saved when user signs out",
+    }),
+    defineField({
       name: "createdAt",
       title: "Created At",
       type: "datetime",

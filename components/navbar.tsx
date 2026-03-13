@@ -1,4 +1,5 @@
 "use client"
+
 import Link from "next/link"
 import { ShoppingBag, Menu, X, Search } from "lucide-react"
 import { useState } from "react"
@@ -11,10 +12,36 @@ import { useCart } from "@/contexts/cart-context"
 
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isSigningOut, setIsSigningOut] = useState(false)
   const { isSignedIn } = useAuth()
   const { user } = useUser()
   const { signOut } = useClerk()
-  const { totalItems } = useCart()
+  const { totalItems, syncCartToSanity } = useCart()
+
+  const handleSignOut = async () => {
+    try {
+      setIsSigningOut(true)
+      console.log('[v0] Starting sign out process, syncing cart...')
+      
+      // Sync cart to Sanity before signing out
+      await syncCartToSanity()
+      
+      console.log('[v0] Cart synced, proceeding with sign out')
+      
+      // Then sign out
+      await signOut(() => {
+        setMobileMenuOpen(false)
+      })
+    } catch (error) {
+      console.error('[v0] Error during sign out process:', error)
+      // Still proceed with sign out even if cart sync fails
+      await signOut(() => {
+        setMobileMenuOpen(false)
+      })
+    } finally {
+      setIsSigningOut(false)
+    }
+  }
 
   return (
     <>
@@ -159,13 +186,10 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                   <Button
                     className="w-full bg-transparent"
                     variant="outline"
-                    onClick={() => {
-                      signOut(() => {
-                        setMobileMenuOpen(false)
-                      })
-                    }}
+                    onClick={handleSignOut}
+                    disabled={isSigningOut}
                   >
-                    Sign Out
+                    {isSigningOut ? 'Signing out...' : 'Sign Out'}
                   </Button>
                 ) : (
                   <SignInButton mode="modal">

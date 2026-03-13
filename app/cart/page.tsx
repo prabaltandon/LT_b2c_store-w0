@@ -11,9 +11,17 @@ import { getOptimizedImageUrl } from '@/lib/image-utils'
 
 export default function CartPage() {
   const router = useRouter()
-  const { items, removeFromCart, updateQuantity, totalPrice, clearCart } = useCart()
+  const { items, removeFromCart, updateQuantity, totalPrice, clearCart, clearSavedCart } = useCart()
 
-  const handleClearCart = () => {
+  const handleClearCart = async () => {
+    try {
+      // Clear saved cart from Sanity
+      await clearSavedCart()
+    } catch (error) {
+      console.error('[v0] Error clearing saved cart:', error)
+    }
+    
+    // Clear local cart
     clearCart()
     router.push('/')
   }

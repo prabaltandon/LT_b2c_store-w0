@@ -1,6 +1,7 @@
 'use client'
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
+import { useUser } from '@clerk/nextjs'
 
 export interface CartItem {
   id: string
@@ -27,6 +28,9 @@ interface CartContextType {
   clearCart: () => void
   totalItems: number
   totalPrice: number
+  syncCartToSanity: () => Promise<void>
+  loadCartFromSanity: () => Promise<void>
+  clearSavedCart: () => Promise<void>
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined)
@@ -34,6 +38,8 @@ const CartContext = createContext<CartContextType | undefined>(undefined)
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([])
   const [isLoaded, setIsLoaded] = useState(false)
+  const [isSyncing, setIsSyncing] = useState(false)
+  const { isSignedIn } = useUser()
 
   // Load cart from localStorage on mount
   useEffect(() => {
@@ -95,12 +101,122 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems([])
   }
 
+  const syncCartToSanity = async () => {
+    if (!isSignedIn) {
+      console.log('[v0] User not signed in, skipping cart sync')
+      return
+    }
+
+    if (isSyncing) {
+      console.log('[v0] Cart sync already in progress')
+      return
+    }
+
+    try {
+      setIsSyncing(true)
+      console.log('[v0] Syncing cart to Sanity with', items.length, 'items')
+
+      const response = await fetch('/api/user/cart', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ cart: items }),
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to sync cart to Sanity')
+      }
+
+      const data = await response.json()
+      console.log('[v0] Cart synced successfully:', data)
+    } catch (error) {
+      console.error('[v0] Error syncing cart to Sanity:', error)
+      throw error
+    } finally {
+      setIsSyncing(false)
+    }
+  }
+
+  const loadCartFromSanity = async () => {
+    if (!isSignedIn) {
+      console.log('[v0] User not signed in, skipping cart load')
+      return
+    }
+
+    try {
+      console.log('[v0] Loading cart from Sanity')
+
+      const response = await fetch('/api/user/cart', {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to load cart from Sanity')
+      }
+
+      const data = await response.json()
+      const savedCart = data.cart || []
+
+      if (savedCart.length > 0) {
+        console.log('[v0] Loaded', savedCart.length, 'items from Sanity')
+        // Override local cart with saved cart if it exists in Sanity
+        setItems(savedCart)
+        localStorage.setItem('cart', JSON.stringify(savedCart))
+      }
+    } catch (error) {
+      console.error('[v0] Error loading cart from Sanity:', error)
+      // Don't throw - allow app to continue with local cart
+    }
+  }
+
+  const clearSavedCart = async () => {
+    if (!isSignedIn) {
+      console.log('[v0] User not signed in, skipping clear saved cart')
+      return
+    }
+
+    try {
+      console.log('[v0] Clearing saved cart from Sanity')
+
+      const response = await fetch('/api/user/cart', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to clear saved cart')
+      }
+
+      console.log('[v0] Saved cart cleared successfully')
+    } catch (error) {
+      console.error('[v0] Error clearing saved cart:', error)
+      throw error
+    }
+  }
+
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0)
   const totalPrice = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
   return (
     <CartContext.Provider
-      value={{ items, addToCart, removeFromCart, updateQuantity, clearCart, totalItems, totalPrice }}
+      value={{ 
+        items, 
+        addToCart, 
+        removeFromCart, 
+        updateQuantity, 
+        clearCart, 
+        totalItems, 
+        totalPrice,
+        syncCartToSanity,
+        loadCartFromSanity,
+        clearSavedCart,
+      }}
     >
       {children}
     </CartContext.Provider>

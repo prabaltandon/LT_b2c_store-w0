@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { ClerkProvider } from "@clerk/nextjs"
 import { Navbar } from "@/components/navbar"
 import { ClientFooter } from "@/components/client-footer"
+import { CartRestoration } from "@/components/cart-restoration"
 import { PoliciesProvider } from "@/contexts/policies-context"
 import { CartProvider } from "@/contexts/cart-context"
 import { getBrandSettings, getPolicies } from "@/lib/sanity-queries"
@@ -57,6 +58,7 @@ async function LayoutContent({ children }: Readonly<{ children: React.ReactNode 
     <html lang="en" className="scroll-smooth">
       <body className={`font-sans antialiased overflow-x-hidden`}>
         <CartProvider>
+          <CartRestoration />
           <PoliciesProvider policies={policies}>
             <Navbar brandLogoUrl={brandLogoUrl} />
             {children}
