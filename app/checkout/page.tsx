@@ -241,6 +241,8 @@ export default function CheckoutPage() {
       setSessionId(paymentData.sessionId)
       setOrderId(paymentData.orderId)
       setRedirectUrl(paymentData.redirectUrl)
+      // Reset processing state so CashfreePayment component can be interacted with
+      setIsProcessingPayment(false)
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Failed to process payment'
       setPaymentError(errorMessage)
