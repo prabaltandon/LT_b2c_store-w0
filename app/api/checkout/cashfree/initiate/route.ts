@@ -94,10 +94,17 @@ export async function POST(request: NextRequest) {
     }
 
     console.log('[v0] Cashfree payload prepared:', cashfreePayload)
+    console.log('[v0] Using Cashfree credentials - App ID:', CASHFREE_APP_ID?.substring(0, 10) + '...')
 
-    // Call Cashfree v3 API to create session
+    // Call Cashfree v3 API to create session - using test endpoint for test credentials
+    const cashfreeApiUrl = CASHFREE_APP_ID?.startsWith('TEST') 
+      ? 'https://sandbox.cashfree.com/pg/orders'
+      : 'https://api.cashfree.com/pg/orders'
+
+    console.log('[v0] Cashfree API URL:', cashfreeApiUrl)
+
     const cashfreeResponse = await fetch(
-      'https://api.cashfree.com/pg/orders',
+      cashfreeApiUrl,
       {
         method: 'POST',
         headers: {
@@ -120,7 +127,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    console.log('[v0] Cashfree session created successfully')
+    console.log('[v0] Cashfree session created successfully:', cashfreeData)
 
     // Return session details for payment redirect
     return NextResponse.json({
