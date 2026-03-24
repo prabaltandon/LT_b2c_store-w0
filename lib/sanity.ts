@@ -1,5 +1,5 @@
 import { createClient } from "next-sanity"
-import { projectId, dataset, apiVersion, readToken } from "../sanity/env"
+import { projectId, dataset, apiVersion, readToken, writeToken } from "../sanity/env"
 
 if (!projectId || !dataset) {
   throw new Error("Missing required Sanity environment variables: projectId and dataset")
@@ -11,6 +11,15 @@ export const sanityClient = createClient({
   apiVersion,
   useCdn: true,
   token: readToken,
+})
+
+// Write client for server-side operations (creating/updating documents)
+export const sanityWriteClient = createClient({
+  projectId,
+  dataset,
+  apiVersion,
+  useCdn: false,
+  token: writeToken,
 })
 
 // Helper function to fetch data from Sanity

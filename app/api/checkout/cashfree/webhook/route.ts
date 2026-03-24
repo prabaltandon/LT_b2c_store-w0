@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { client } from '@/lib/sanity-client'
+import { sanityWriteClient } from '@/lib/sanity'
 import crypto from 'crypto'
 
 interface CashfreeWebhookPayload {
@@ -45,10 +45,10 @@ export async function POST(request: NextRequest) {
 
       // Find order in Sanity by orderNumber (which matches order_id)
       const query = `*[_type == "order" && orderNumber == $orderId][0]`
-      const existingOrder = await client.fetch(query, { orderId: body.order_id })
+      const existingOrder = await sanityWriteClient.fetch(query, { orderId: body.order_id })
 
       if (existingOrder) {
-        await client
+        await sanityWriteClient
           .patch(existingOrder._id)
           .set({
             'status': 'payment_confirmed',
@@ -77,10 +77,10 @@ export async function POST(request: NextRequest) {
 
       // Find and update the order in Sanity
       const query = `*[_type == "order" && orderNumber == $orderId][0]`
-      const existingOrder = await client.fetch(query, { orderId: body.order_id })
+      const existingOrder = await sanityWriteClient.fetch(query, { orderId: body.order_id })
 
       if (existingOrder) {
-        await client
+        await sanityWriteClient
           .patch(existingOrder._id)
           .set({
             'status': 'failed',
