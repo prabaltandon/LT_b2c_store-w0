@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { useCart } from '@/contexts/cart-context'
 import { AddressSelector } from '@/components/address-selector'
 import { PhoneNumberInput } from '@/components/phone-number-input'
+import { CashfreePayment } from '@/components/cashfree-payment'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft } from 'lucide-react'
 
@@ -34,13 +35,18 @@ export default function CheckoutPage() {
   const router = useRouter()
   const { isSignedIn, isLoaded } = useAuth()
   const { user } = useUser()
-  const { items, totalPrice } = useCart()
+  const { items, totalPrice, clearCart, clearSavedCart } = useCart()
 
   const [addresses, setAddresses] = useState<Address[]>([])
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [userData, setUserData] = useState<User | null>(null)
   const [phoneNumber, setPhoneNumber] = useState('')
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false)
+  const [paymentError, setPaymentError] = useState<string | null>(null)
+  const [sessionId, setSessionId] = useState<string | null>(null)
+  const [orderId, setOrderId] = useState<string | null>(null)
+  const [redirectUrl, setRedirectUrl] = useState<string | null>(null)
 
   // Sync user to Sanity on first load
   useEffect(() => {
@@ -160,6 +166,89 @@ export default function CheckoutPage() {
     }
   }
 
+  const handleProceedToPayment = async () => {
+    if (!selectedAddress) {
+      setPaymentError('Please select a delivery address')
+      return
+    }
+
+    if (!phoneNumber) {
+      setPaymentError('Please provide a phone number')
+      return
+    }
+
+    try {
+      setIsProcessingPayment(true)
+      setPaymentError(null)
+
+      console.log('[v0] Initiating Cashfree payment...')
+
+      // Create order in Sanity first
+      const orderResponse = await fetch('/api/checkout/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items,
+          totalAmount: totalPrice,
+          shippingAddress: {
+            fullName: selectedAddress.label,
+            phone: phoneNumber,
+            street: selectedAddress.street,
+            city: selectedAddress.city,
+            state: selectedAddress.state,
+            postalCode: selectedAddress.postalCode,
+            country: selectedAddress.country,
+          },
+        }),
+      })
+
+      if (!orderResponse.ok) {
+        const error = await orderResponse.json()
+        throw new Error(error.error || 'Failed to create order')
+      }
+
+      const orderData = await orderResponse.json()
+      console.log('[v0] Order created:', orderData)
+
+      // Initiate Cashfree payment
+      const paymentResponse = await fetch('/api/checkout/cashfree/initiate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items,
+          totalAmount: totalPrice,
+          shippingAddress: {
+            fullName: selectedAddress.label,
+            phone: phoneNumber,
+            street: selectedAddress.street,
+            city: selectedAddress.city,
+            state: selectedAddress.state,
+            postalCode: selectedAddress.postalCode,
+            country: selectedAddress.country,
+          },
+        }),
+      })
+
+      if (!paymentResponse.ok) {
+        const error = await paymentResponse.json()
+        throw new Error(error.error || 'Failed to initiate payment')
+      }
+
+      const paymentData = await paymentResponse.json()
+      console.log('[v0] Payment session created:', paymentData)
+
+      // Set payment details for rendering the payment component
+      setSessionId(paymentData.sessionId)
+      setOrderId(paymentData.orderId)
+      setRedirectUrl(paymentData.redirectUrl)
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Failed to process payment'
+      setPaymentError(errorMessage)
+      console.error('[v0] Payment error:', error)
+      setIsProcessingPayment(false)
+    }
+  }
+
   if (items.length === 0) {
     return (
       <div className="min-h-screen bg-background">
@@ -264,14 +353,42 @@ export default function CheckoutPage() {
               </div>
 
               {/* Checkout Button */}
-              <Button
-                disabled={!selectedAddress}
-                className="w-full h-12"
-                size="lg"
-                data-testid="place-order-button"
-              >
-                {selectedAddress ? 'Proceed to Payment' : 'Select Address to Continue'}
-              </Button>
+              {sessionId && orderId && redirectUrl ? (
+                <CashfreePayment
+                  orderId={orderId}
+                  sessionId={sessionId}
+                  redirectUrl={redirectUrl}
+                  onSuccess={async () => {
+                    console.log('[v0] Payment successful')
+                    await clearCart()
+                    await clearSavedCart()
+                    router.push('/payment/success')
+                  }}
+                  onError={(error) => {
+                    setPaymentError(error)
+                    setSessionId(null)
+                    setOrderId(null)
+                    setRedirectUrl(null)
+                  }}
+                />
+              ) : (
+                <>
+                  <Button
+                    disabled={!selectedAddress || isProcessingPayment}
+                    className="w-full h-12"
+                    size="lg"
+                    onClick={handleProceedToPayment}
+                  >
+                    {isProcessingPayment ? 'Processing...' : 'Proceed to Payment'}
+                  </Button>
+
+                  {paymentError && (
+                    <div className="mt-4 p-3 bg-destructive/10 text-destructive text-sm rounded-lg">
+                      {paymentError}
+                    </div>
+                  )}
+                </>
+              )}
 
               <p className="text-xs text-muted-foreground text-center mt-4">
                 By placing an order, you agree to our Terms & Conditions
