@@ -2,5 +2,11 @@
 export { sanityClient as client } from './sanity'
 export { sanityFetch } from './sanity'
 
-// Import the write client for server-side operations that need write permissions
-export { sanityWriteClient } from './sanity'
+// Export the function to get the write client for server-side operations
+export { getSanityWriteClient } from './sanity'
+
+// For convenience, provide a named export as well
+export function getWriteClient() {
+  const { getSanityWriteClient } = require('./sanity')
+  return getSanityWriteClient()
+}

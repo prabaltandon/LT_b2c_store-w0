@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
-import { sanityWriteClient } from '@/lib/sanity'
+import { getSanityWriteClient } from '@/lib/sanity'
 
 interface OrderItem {
   productId: string
@@ -68,7 +68,8 @@ export async function POST(request: NextRequest) {
 
     console.log('[v0] Creating order:', orderNumber)
 
-    // Create order in Sanity
+    // Get the write client and create order in Sanity
+    const sanityWriteClient = getSanityWriteClient()
     const order = await sanityWriteClient.create({
       _type: 'order',
       orderNumber: orderNumber,

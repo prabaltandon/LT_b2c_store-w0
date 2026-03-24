@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { sanityWriteClient } from '@/lib/sanity'
+import { getSanityWriteClient } from '@/lib/sanity'
 import crypto from 'crypto'
 
 interface CashfreeWebhookPayload {
@@ -38,6 +38,9 @@ export async function POST(request: NextRequest) {
         { status: 500 }
       )
     }
+
+    // Get the write client
+    const sanityWriteClient = getSanityWriteClient()
 
     // Update order status in Sanity based on payment status
     if (body.order_status === 'PAID' || body.order_status === 'paid') {
