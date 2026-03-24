@@ -82,8 +82,9 @@ export async function POST(request: NextRequest) {
       order_amount: orderData.totalAmount,
       order_currency: 'INR',
       customer_details: {
+        customer_id: userId,
         customer_name: orderData.shippingAddress.fullName,
-        customer_email: userId, // Using userId as placeholder
+        customer_email: userId, // Using userId as email placeholder
         customer_phone: orderData.shippingAddress.phone,
       },
       order_meta: {
