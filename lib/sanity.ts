@@ -20,6 +20,11 @@ let sanityWriteClientInstance: ReturnType<typeof createClient> | null = null
 export function getSanityWriteClient() {
   if (!sanityWriteClientInstance) {
     const { writeToken } = require("../sanity/env")
+    
+    if (!writeToken) {
+      throw new Error("SANITY_API_WRITE_TOKEN environment variable is required for write operations")
+    }
+    
     sanityWriteClientInstance = createClient({
       projectId,
       dataset,

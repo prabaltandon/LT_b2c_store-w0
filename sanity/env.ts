@@ -13,10 +13,8 @@ export const projectId = assertValue(
 
 export const readToken = process.env.SANITY_API_READ_TOKEN || process.env.SANITY_API_WRITE_TOKEN
 
-export const writeToken = assertValue(
-  process.env.SANITY_API_WRITE_TOKEN,
-  "Missing environment variable: SANITY_API_WRITE_TOKEN (required for creating/updating orders)",
-)
+// Write token is optional at initialization - only required when actually writing to Sanity
+export const writeToken = process.env.SANITY_API_WRITE_TOKEN
 
 function assertValue<T>(v: T | undefined, errorMessage: string): T {
   if (v === undefined) {
