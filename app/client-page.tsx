@@ -20,29 +20,29 @@ export default function ClientHomePage() {
   useEffect(() => {
     async function fetchAllData() {
       try {
-        // Parallel fetch all required data
-        const [productsRes, brandRes, collectionsRes] = await Promise.all([
+        // Parallel fetch all required data with error handling
+        const results = await Promise.allSettled([
           fetch("/api/products?featured=true"),
           fetch("/api/brand-settings"),
           fetch("/api/collections"),
         ])
 
         // Process featured products
-        if (productsRes.ok) {
-          const result = await productsRes.json()
+        if (results[0].status === 'fulfilled' && results[0].value.ok) {
+          const result = await results[0].value.json()
           const products = result.products || result.data || []
           setFeaturedProducts(Array.isArray(products) ? products.slice(0, 8) : [])
         }
 
         // Process brand settings
-        if (brandRes.ok) {
-          const result = await brandRes.json()
+        if (results[1].status === 'fulfilled' && results[1].value.ok) {
+          const result = await results[1].value.json()
           setBrandSettings(result)
         }
 
         // Process collections
-        if (collectionsRes.ok) {
-          const result = await collectionsRes.json()
+        if (results[2].status === 'fulfilled' && results[2].value.ok) {
+          const result = await results[2].value.json()
           setCollections(Array.isArray(result) ? result : [])
         }
       } catch (error) {
