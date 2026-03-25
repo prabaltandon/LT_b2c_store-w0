@@ -16,7 +16,7 @@ declare global {
   interface Window {
     Cashfree?: {
       new (config: Record<string, unknown>): {
-        redirect: () => Promise<void>
+        checkout: () => Promise<void>
       }
     }
   }
@@ -79,15 +79,15 @@ export function CashfreePayment({
       // The session ID is obtained from the backend /api/checkout/cashfree/initiate endpoint
       const cashfree = new window.Cashfree({
         mode: 'sandbox', // Use sandbox for TEST credentials
-        sessionToken: sessionId, // Pass the session token from backend
+        sessionToken: sessionId, // Pass the exact session token from backend
       })
 
-      console.log('[v0] Cashfree instance created with session, initiating payment')
+      console.log('[v0] Cashfree instance created with session token, opening payment modal')
 
-      // Trigger the Cashfree payment modal
-      await cashfree.redirect()
+      // Open the Cashfree payment modal
+      await cashfree.checkout()
 
-      console.log('[v0] Redirected to Cashfree payment')
+      console.log('[v0] Payment modal opened')
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Payment initialization failed'
       setError(errorMessage)
@@ -126,7 +126,7 @@ export function CashfreePayment({
       {isProcessing ? (
         <div className="flex items-center gap-2">
           <Spinner className="w-4 h-4" />
-          Redirecting to Payment...
+          Opening Payment Modal...
         </div>
       ) : !sdkLoaded ? (
         <div className="flex items-center gap-2">
