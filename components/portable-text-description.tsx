@@ -1,7 +1,7 @@
 "use client"
 
 import { PortableText, type PortableTextComponents } from "@portabletext/react"
-import { sanitizeHtml } from "@/lib/sanitize-html"
+import { sanitizeHtml, sanitizePortableText } from "@/lib/sanitize-html"
 
 // Custom components for rendering block content
 const components: PortableTextComponents = {
@@ -64,18 +64,7 @@ export function PortableTextDescription({ value }: PortableTextDescriptionProps)
   }
 
   // Sanitize portable text content
-  const sanitizedValue = value.map((block) => {
-    if (typeof block === 'object' && block.children) {
-      return {
-        ...block,
-        children: block.children.map((child: any) => ({
-          ...child,
-          text: child.text ? sanitizeHtml(child.text) : child.text,
-        })),
-      }
-    }
-    return block
-  })
+  const sanitizedValue = sanitizePortableText(value)
 
   return <PortableText value={sanitizedValue} components={components} />
 }

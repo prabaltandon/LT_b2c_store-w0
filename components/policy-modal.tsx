@@ -3,7 +3,7 @@
 import { X } from "lucide-react"
 import { PortableText } from "next-sanity"
 import React from "react"
-import { sanitizeHtml } from "@/lib/sanitize-html"
+import { sanitizePortableText } from "@/lib/sanitize-html"
 
 interface PolicyModalProps {
   isOpen: boolean
@@ -97,19 +97,7 @@ export function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProp
             <div className="p-6 text-foreground prose prose-sm dark:prose-invert max-w-none">
               {content ? (
                 <PortableText 
-                  value={Array.isArray(content) ? content.map(block => {
-                    // Sanitize text content in each block
-                    if (typeof block === 'object' && block.children) {
-                      return {
-                        ...block,
-                        children: block.children.map((child: any) => ({
-                          ...child,
-                          text: child.text ? sanitizeHtml(child.text) : child.text,
-                        })),
-                      }
-                    }
-                    return block
-                  }) : content}
+                  value={sanitizePortableText(Array.isArray(content) ? content : [])}
                   components={portableTextComponents}
                 />
               ) : (

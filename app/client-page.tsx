@@ -7,7 +7,7 @@ import { FeaturedProductsScroll } from "@/components/featured-products-scroll"
 import type { SanityProduct, SanityBrandSettings, SanityCollection } from "@/lib/sanity-queries"
 import { HeroCarousel } from "@/components/hero-carousel"
 import { PortableText } from "@portabletext/react"
-import { sanitizeHtml } from "@/lib/sanitize-html"
+import { sanitizePortableText } from "@/lib/sanitize-html"
 import Link from "next/link"
 
 export default function ClientHomePage() {
@@ -88,18 +88,7 @@ export default function ClientHomePage() {
               {brandSettings?.brandDescription ? (
                 <div className="prose prose-invert max-w-none text-sm md:text-base text-muted-foreground">
                   <PortableText 
-                    value={Array.isArray(brandSettings.brandDescription) ? brandSettings.brandDescription.map(block => {
-                      if (typeof block === 'object' && block.children) {
-                        return {
-                          ...block,
-                          children: block.children.map((child: any) => ({
-                            ...child,
-                            text: child.text ? sanitizeHtml(child.text) : child.text,
-                          })),
-                        }
-                      }
-                      return block
-                    }) : brandSettings.brandDescription}
+                    value={sanitizePortableText(Array.isArray(brandSettings.brandDescription) ? brandSettings.brandDescription : [])}
                   />
                 </div>
               ) : null}
