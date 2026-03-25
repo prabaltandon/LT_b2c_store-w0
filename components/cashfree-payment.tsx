@@ -15,9 +15,8 @@ interface CashfreePaymentProps {
 declare global {
   interface Window {
     Cashfree?: {
-      new (config: Record<string, string>): {
-        redirect: () => void
-        close: () => void
+      new (config: Record<string, unknown>): {
+        redirect: () => Promise<void>
       }
     }
   }
@@ -38,15 +37,17 @@ export function CashfreePayment({
   useEffect(() => {
     if (sdkLoaded) return
 
+    console.log('[v0] Loading Cashfree SDK...')
     const script = document.createElement('script')
     script.src = 'https://sdk.cashfree.com/js/cashfree.js'
     script.async = true
     script.onload = () => {
       console.log('[v0] Cashfree SDK loaded successfully')
-      setSdkLoaded(true)
+      // Small delay to ensure SDK is fully initialized
+      setTimeout(() => setSdkLoaded(true), 100)
     }
     script.onerror = () => {
-      console.error('[v0] Failed to load Cashfree SDK')
+      console.error('[v0] Failed to load Cashfree SDK from:', script.src)
       setError('Failed to load payment gateway. Please refresh and try again.')
       onError?.('Failed to load payment gateway')
     }
@@ -74,15 +75,19 @@ export function CashfreePayment({
         throw new Error('Payment gateway not ready. Please refresh and try again.')
       }
 
-      // Initialize Cashfree with sandbox mode for test credentials
+      // Initialize Cashfree with session ID for v3 API
+      // The session ID is obtained from the backend /api/checkout/cashfree/initiate endpoint
       const cashfree = new window.Cashfree({
         mode: 'sandbox', // Use sandbox for TEST credentials
+        sessionToken: sessionId, // Pass the session token from backend
       })
 
-      console.log('[v0] Cashfree instance created, redirecting to payment page')
+      console.log('[v0] Cashfree instance created with session, initiating payment')
 
-      // Redirect to Cashfree payment page
-      cashfree.redirect()
+      // Trigger the Cashfree payment modal
+      await cashfree.redirect()
+
+      console.log('[v0] Redirected to Cashfree payment')
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Payment initialization failed'
       setError(errorMessage)
