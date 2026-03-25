@@ -40,7 +40,7 @@ This document outlines the Cashfree payment gateway integration for the Lagorith
 
 ## Payment Flow
 
-```
+\`\`\`
 1. User adds items to cart
 2. User proceeds to checkout
 3. User fills address and phone number
@@ -66,17 +66,17 @@ This document outlines the Cashfree payment gateway integration for the Lagorith
     ↓
 11. User redirected to /payment/success page
 12. Cart is cleared (local and saved cart)
-```
+\`\`\`
 
 ## Environment Variables
 
 Required environment variables (set in Vercel):
 
-```
+\`\`\`
 CASHFREE_APP_ID=TEST11008444f6c4bbddd17fc663cb4144480011
 CASHFREE_SECRET_KEY=cfsk_ma_test_bed54e624bf43e3710226ee52004fab5_453d272e
 NEXT_PUBLIC_APP_URL=https://your-domain.com
-```
+\`\`\`
 
 ## API Endpoints
 
@@ -85,7 +85,7 @@ NEXT_PUBLIC_APP_URL=https://your-domain.com
 **POST** `/api/checkout/create-order`
 
 Request:
-```json
+\`\`\`json
 {
   "items": [
     {
@@ -108,45 +108,45 @@ Request:
     "country": "India"
   }
 }
-```
+\`\`\`
 
 Response:
-```json
+\`\`\`json
 {
   "orderId": "sanity-document-id",
   "orderNumber": "ORD1703001234567ABC",
   "status": "created"
 }
-```
+\`\`\`
 
 ### 2. Initiate Payment
 
 **POST** `/api/checkout/cashfree/initiate`
 
 Request:
-```json
+\`\`\`json
 {
   "items": [...],
   "totalAmount": 999,
   "shippingAddress": {...}
 }
-```
+\`\`\`
 
 Response:
-```json
+\`\`\`json
 {
   "sessionId": "cftoken-123456",
   "orderId": "ORD1703001234567ABC",
   "redirectUrl": "https://test.cashfree.com/pg/checkout/post/submit"
 }
-```
+\`\`\`
 
 ### 3. Webhook Verification
 
 **POST** `/api/checkout/cashfree/webhook`
 
 Webhook payload from Cashfree:
-```json
+\`\`\`json
 {
   "order_id": "ORD1703001234567ABC",
   "order_amount": 999,
@@ -156,13 +156,13 @@ Webhook payload from Cashfree:
   "cf_order_id": "cashfree-order-id",
   "created_at": "2024-01-01T00:00:00Z"
 }
-```
+\`\`\`
 
 ## Order Schema
 
 Orders are stored in Sanity with the following structure:
 
-```javascript
+\`\`\`javascript
 {
   _type: "order",
   orderNumber: "ORD1703001234567ABC",
@@ -206,7 +206,7 @@ Orders are stored in Sanity with the following structure:
   createdAt: "2024-01-01T00:00:00Z",
   updatedAt: "2024-01-01T00:00:00Z"
 }
-```
+\`\`\`
 
 ## Cart Clearing
 

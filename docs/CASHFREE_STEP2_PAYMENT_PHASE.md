@@ -14,7 +14,7 @@ Step 2 handles the user payment interaction with the Cashfree payment gateway. T
 - **Error Handling**: Graceful error messages if SDK fails to load
 
 **Component Props:**
-```typescript
+\`\`\`typescript
 interface CashfreePaymentProps {
   orderId: string           // Sanity order ID (e.g., ORD1234567890ABC)
   sessionId: string         // Cashfree payment session ID
@@ -22,7 +22,7 @@ interface CashfreePaymentProps {
   onSuccess?: () => void    // Called when payment succeeds
   onError?: (error: string) => void  // Called on payment error
 }
-```
+\`\`\`
 
 ### 2. User Payment Flow
 
@@ -41,12 +41,12 @@ interface CashfreePaymentProps {
 
 The `return_url` is set in the Cashfree initiate API (`/app/api/checkout/cashfree/initiate/route.ts`):
 
-```javascript
+\`\`\`javascript
 order_meta: {
   return_url: `${APP_URL}/payment/success?orderId=${orderId}`,
   notify_url: `${APP_URL}/api/checkout/cashfree/webhook`,
 }
-```
+\`\`\`
 
 After successful payment:
 - Cashfree automatically redirects to `/payment/success?orderId=ORD_123`
@@ -55,12 +55,12 @@ After successful payment:
 
 ### 4. SDK Configuration
 
-```javascript
+\`\`\`javascript
 const cashfree = new window.Cashfree({
   mode: 'sandbox', // Use for TEST credentials
 })
 cashfree.redirect() // Opens payment modal
-```
+\`\`\`
 
 **Mode Options:**
 - `sandbox` - For testing with TEST credentials

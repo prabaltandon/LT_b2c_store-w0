@@ -11,14 +11,14 @@ After successful payment verification (`verify-payment` returns `status: 'succes
 - **Saved Cart**: Removed from Sanity via `clearSavedCart()` API call
 - Both operations happen automatically without user intervention
 
-```typescript
+\`\`\`typescript
 // Automatic cleanup after verification
 if (result.verified && result.status === 'success') {
   await clearCart()           // Clear localStorage
   await clearSavedCart()      // Clear Sanity document
   setShowConfetti(true)       // Trigger celebration
 }
-```
+\`\`\`
 
 ### 2. Celebration UI
 
@@ -40,7 +40,7 @@ if (result.verified && result.status === 'success') {
 
 ### 3. Order Confirmation Display
 
-```
+\`\`\`
 ┌─────────────────────────────────────┐
 │  ✓ Thank You!                       │
 │  Payment Successfully Processed     │
@@ -51,11 +51,11 @@ if (result.verified && result.status === 'success') {
 │  ✉ Confirmation email sent          │
 │  Check inbox for details & tracking │
 └─────────────────────────────────────┘
-```
+\`\`\`
 
 ### 4. Data Flow
 
-```
+\`\`\`
 Payment Verified ✓
     ↓
 Clear localStorage (cart)
@@ -67,7 +67,7 @@ Trigger Confetti Animation
 Display Order Confirmation
     ↓
 Show "Thank You" Message
-```
+\`\`\`
 
 ## User Experience
 
@@ -97,13 +97,13 @@ Show "Thank You" Message
 6. Check order appears in /account/orders
 
 **Cart State Verification**:
-```javascript
+\`\`\`javascript
 // Before payment
 localStorage.getItem('cart') // { items: [...] }
 
 // After payment success
 localStorage.getItem('cart') // null or empty
-```
+\`\`\`
 
 ## Files Modified
 

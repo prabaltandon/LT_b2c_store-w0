@@ -7,7 +7,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useCart } from '@/contexts/cart-context'
 import { AddressSelector } from '@/components/address-selector'
-import { PhoneNumberInput } from '@/components/phone-number-input'
+import { CheckoutPhoneDisplay } from '@/components/checkout-phone-display'
 import { CashfreePayment } from '@/components/cashfree-payment'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft } from 'lucide-react'
@@ -130,41 +130,7 @@ export default function CheckoutPage() {
     return null
   }
 
-  const handlePhoneUpdate = async (phoneWithCountryCode: string) => {
-    // Guard: Don't save empty phone numbers
-    if (!phoneWithCountryCode || phoneWithCountryCode.trim() === '') {
-      console.log('[v0] Skipping phone update in checkout with empty value')
-      throw new Error('Phone number cannot be empty')
-    }
 
-    try {
-      const response = await fetch('/api/user/phone', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: phoneWithCountryCode }),
-      })
-
-      if (response.ok) {
-        // Update local state and refetch from server to ensure data is fresh
-        setUserData({ phone: phoneWithCountryCode })
-        setPhoneNumber(phoneWithCountryCode)
-        
-        // Optionally refetch to ensure server state is synced
-        const phoneRes = await fetch('/api/user/phone')
-        if (phoneRes.ok) {
-          const data = await phoneRes.json()
-          console.log('[v0] Phone updated and verified:', data)
-          setUserData({ phone: data.phone })
-          setPhoneNumber(data.phone || '')
-        }
-      } else {
-        const error = await response.json()
-        throw new Error(error.error || 'Failed to update phone number')
-      }
-    } catch (error) {
-      throw error instanceof Error ? error : new Error('Failed to update phone number')
-    }
-  }
 
   const handleProceedToPayment = async () => {
     if (!selectedAddress) {
@@ -173,7 +139,7 @@ export default function CheckoutPage() {
     }
 
     if (!phoneNumber) {
-      setPaymentError('Please provide a phone number')
+      setPaymentError('Please add a phone number in your account settings before proceeding')
       return
     }
 
@@ -311,9 +277,8 @@ export default function CheckoutPage() {
 
             {/* Mobile Number Section */}
             {!isLoading && (
-              <PhoneNumberInput
+              <CheckoutPhoneDisplay
                 value={phoneNumber}
-                onSave={handlePhoneUpdate}
                 isLoading={isLoading}
               />
             )}

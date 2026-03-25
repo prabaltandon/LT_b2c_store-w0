@@ -19,7 +19,7 @@ This document provides a step-by-step testing checklist for the complete Cashfre
   - All items saved in order
 
 **Verify in Sanity**:
-```
+\`\`\`
 Go to Sanity Studio → Orders
 Check latest order:
 - ✓ orderNumber populated
@@ -28,7 +28,7 @@ Check latest order:
 - ✓ shippingAddress filled correctly
 - ✓ totalAmount correct
 - ✓ payment.status = "pending"
-```
+\`\`\`
 
 **Test Case 1.2: Initiate Cashfree Session**
 - [ ] After order created, checkout shows loading spinner
@@ -93,14 +93,14 @@ Check latest order:
   - ✓ "View My Orders" and "Continue Shopping" buttons
 
 **Verify in Sanity**:
-```
+\`\`\`
 Order status should be: "payment_confirmed"
 payment object should have:
 - status: "success"
 - paymentId: [Cashfree cf_payment_id]
 - paidAt: [current timestamp]
 - transactionId: [populated]
-```
+\`\`\`
 
 ---
 
@@ -138,12 +138,12 @@ payment object should have:
 - [ ] Invalid signatures rejected with 401
 
 **Verify in Sanity**:
-```
+\`\`\`
 Order created via webhook should have:
 - status: "payment_confirmed"
 - updatedAt: [webhook timestamp]
 - payment fields populated
-```
+\`\`\`
 
 **Test Case 5.2: Webhook Order Updates**
 - [ ] If payment successful: Order status → "payment_confirmed"

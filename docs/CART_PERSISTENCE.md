@@ -37,7 +37,7 @@ When an order is successfully placed:
 Fetch the user's saved cart from Sanity.
 
 **Response:**
-```json
+\`\`\`json
 {
   "success": true,
   "cart": [
@@ -53,13 +53,13 @@ Fetch the user's saved cart from Sanity.
     }
   ]
 }
-```
+\`\`\`
 
 ### POST /api/user/cart
 Save the current cart to Sanity.
 
 **Request Body:**
-```json
+\`\`\`json
 {
   "cart": [
     {
@@ -74,38 +74,38 @@ Save the current cart to Sanity.
     }
   ]
 }
-```
+\`\`\`
 
 **Response:**
-```json
+\`\`\`json
 {
   "success": true,
   "message": "Cart saved successfully",
   "cartItemCount": 1
 }
-```
+\`\`\`
 
 ### DELETE /api/user/cart
 Clear the saved cart in Sanity.
 
 **Response:**
-```json
+\`\`\`json
 {
   "success": true,
   "message": "Saved cart cleared successfully"
 }
-```
+\`\`\`
 
 ### DELETE /api/user/cart/clear
 Clear the saved cart after successful order placement.
 
 **Response:**
-```json
+\`\`\`json
 {
   "success": true,
   "message": "Saved cart cleared successfully after order"
 }
-```
+\`\`\`
 
 ## Component Reference
 
@@ -115,7 +115,7 @@ Clear the saved cart after successful order placement.
 This client component runs in the layout and automatically restores the cart when a user signs in.
 
 **Usage:**
-```tsx
+\`\`\`tsx
 import { CartRestoration } from '@/components/cart-restoration'
 
 export default function RootLayout({ children }) {
@@ -126,13 +126,13 @@ export default function RootLayout({ children }) {
     </CartProvider>
   )
 }
-```
+\`\`\`
 
 ## Context Functions
 
 ### useCart() Hook
 
-```tsx
+\`\`\`tsx
 const {
   items,
   addToCart,
@@ -145,40 +145,40 @@ const {
   loadCartFromSanity,    // New: Load cart from Sanity
   clearSavedCart,        // New: Clear saved cart in Sanity
 } = useCart()
-```
+\`\`\`
 
 #### syncCartToSanity()
 Saves the current cart to Sanity. Called automatically before sign out.
 
-```tsx
+\`\`\`tsx
 try {
   await syncCartToSanity()
 } catch (error) {
   console.error('Failed to sync cart:', error)
 }
-```
+\`\`\`
 
 #### loadCartFromSanity()
 Loads the saved cart from Sanity and restores it. Called automatically after sign in.
 
-```tsx
+\`\`\`tsx
 try {
   await loadCartFromSanity()
 } catch (error) {
   console.error('Failed to load cart:', error)
 }
-```
+\`\`\`
 
 #### clearSavedCart()
 Clears the saved cart from Sanity. Called when user manually clears cart or after successful order.
 
-```tsx
+\`\`\`tsx
 try {
   await clearSavedCart()
 } catch (error) {
   console.error('Failed to clear saved cart:', error)
 }
-```
+\`\`\`
 
 ## Database Schema
 
@@ -186,7 +186,7 @@ try {
 
 Added field to user schema:
 
-```typescript
+\`\`\`typescript
 {
   name: "savedCart",
   title: "Saved Cart",
@@ -213,7 +213,7 @@ Added field to user schema:
   }],
   description: "Array of cart items saved when user signs out"
 }
-```
+\`\`\`
 
 ## Implementation Details
 
@@ -280,14 +280,14 @@ All cart operations include error handling:
 
 Enable debug logs in browser console to track cart operations:
 
-```
+\`\`\`
 [v0] User signed in, loading cart from Sanity
 [v0] Loading cart from Sanity
 [v0] Loaded 2 items from Sanity
 [v0] Starting sign out process, syncing cart...
 [v0] Syncing cart to Sanity with 3 items
 [v0] Cart synced successfully
-```
+\`\`\`
 
 ## Future Enhancements
 

@@ -52,7 +52,7 @@
 ## 🔄 Data Flow
 
 ### Sign Out Flow:
-```
+\`\`\`
 User clicks "Sign Out"
   ↓
 handleSignOut() triggered
@@ -66,10 +66,10 @@ Cart saved to user.savedCart in Sanity
 Clerk sign out proceeds
   ↓
 localStorage cart cleared
-```
+\`\`\`
 
 ### Sign In Flow:
-```
+\`\`\`
 User signs in (same or different device)
   ↓
 CartRestoration component detects isSignedIn = true
@@ -81,10 +81,10 @@ GET /api/user/cart fetches saved items
 Items loaded into cart context
   ↓
 User sees their previous cart
-```
+\`\`\`
 
 ### Manual Clear Flow:
-```
+\`\`\`
 User clicks "Clear Cart" button
   ↓
 handleClearCart() triggered
@@ -96,7 +96,7 @@ clearCart() clears local state
 localStorage cleared
   ↓
 Both local and Sanity carts empty
-```
+\`\`\`
 
 ## 🔐 Security
 
@@ -108,7 +108,7 @@ Both local and Sanity carts empty
 ## 📊 Database Changes
 
 User document now includes:
-```json
+\`\`\`json
 {
   "savedCart": [
     {
@@ -125,7 +125,7 @@ User document now includes:
     }
   ]
 }
-```
+\`\`\`
 
 ## 📝 Files Modified
 
@@ -151,7 +151,7 @@ User document now includes:
 4. Or manually click "Clear Cart" to clear both local and saved cart
 
 ### For Developers:
-```tsx
+\`\`\`tsx
 // In any component with useCart:
 const { syncCartToSanity, loadCartFromSanity, clearSavedCart } = useCart()
 
@@ -166,7 +166,7 @@ await clearSavedCart()
 
 // Clear cart after successful order
 await fetch('/api/user/cart/clear', { method: 'DELETE' })
-```
+\`\`\`
 
 ## ✨ Key Features
 
