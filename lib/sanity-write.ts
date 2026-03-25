@@ -34,6 +34,10 @@ export async function createOrUpdateUser(userData: {
   const now = new Date().toISOString()
 
   if (existingUser) {
+    // Preserve existing phone if the incoming phone is empty (from Clerk sync)
+    // This prevents overwriting user-added phone numbers with empty values from Clerk
+    const phoneToSet = phone && phone.trim() !== '' ? phone : existingUser.phone || phone
+    
     // Update existing user
     await sanityWriteClient
       .patch(existingUser._id)
@@ -43,7 +47,7 @@ export async function createOrUpdateUser(userData: {
         lastName,
         fullName,
         imageUrl,
-        phone,
+        phone: phoneToSet,
         updatedAt: now,
       })
       .commit()
@@ -57,7 +61,7 @@ export async function createOrUpdateUser(userData: {
       lastName,
       fullName,
       imageUrl,
-      phone,
+      phone: phoneToSet,
       updatedAt: now,
     }
   } else {
