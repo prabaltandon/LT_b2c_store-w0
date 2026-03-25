@@ -5,21 +5,26 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
-import { CheckCircle2, AlertCircle, Clock } from 'lucide-react'
+import { Confetti } from '@/components/confetti'
+import { useCart } from '@/contexts/cart-context'
+import { CheckCircle2, AlertCircle, Clock, Mail } from 'lucide-react'
 
 interface VerificationResult {
   verified: boolean
   status: 'success' | 'pending' | 'failed'
   message: string
+  orderNumber?: string
 }
 
 export default function PaymentSuccessPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const orderId = searchParams.get('orderId')
+  const { clearCart, clearSavedCart } = useCart()
   const [verificationResult, setVerificationResult] = useState<VerificationResult | null>(null)
   const [isVerifying, setIsVerifying] = useState(true)
   const [verificationError, setVerificationError] = useState<string | null>(null)
+  const [showConfetti, setShowConfetti] = useState(false)
 
   useEffect(() => {
     async function verifyPayment() {
@@ -43,6 +48,19 @@ export default function PaymentSuccessPage() {
 
         setVerificationResult(result)
 
+        // If payment is verified as successful, clear the cart
+        if (result.verified && result.status === 'success') {
+          console.log('[v0] Payment verified successfully, clearing cart')
+          try {
+            await clearCart()
+            await clearSavedCart()
+            console.log('[v0] Cart cleared')
+            setShowConfetti(true)
+          } catch (error) {
+            console.error('[v0] Error clearing cart:', error)
+          }
+        }
+
         if (!response.ok && result.status === 'failed') {
           setVerificationError(result.message || 'Payment verification failed')
         }
@@ -57,7 +75,7 @@ export default function PaymentSuccessPage() {
     }
 
     verifyPayment()
-  }, [orderId])
+  }, [orderId, clearCart, clearSavedCart])
 
   // Show loading state while verifying
   if (isVerifying) {
@@ -144,37 +162,68 @@ export default function PaymentSuccessPage() {
 
   // Show success state (default case)
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
-      <div className="max-w-md w-full text-center">
-        <div className="mb-6 flex justify-center">
-          <CheckCircle2 className="w-16 h-16 text-green-600" />
+    <div className="min-h-screen bg-gradient-to-b from-background to-secondary/20 flex items-center justify-center px-4">
+      {showConfetti && <Confetti />}
+      
+      <div className="max-w-md w-full">
+        {/* Success Icon Animation */}
+        <div className="mb-8 flex justify-center">
+          <div className="relative">
+            <div className="absolute inset-0 bg-green-600/20 rounded-full animate-pulse" style={{ animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite' }} />
+            <CheckCircle2 className="w-20 h-20 text-green-600 relative" />
+          </div>
         </div>
 
-        <h1 className="text-3xl font-semibold mb-2">Payment Successful!</h1>
-        <p className="text-muted-foreground mb-6">
-          Thank you for your purchase. Your payment has been verified and confirmed.
-        </p>
+        {/* Main Message */}
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold mb-3 text-foreground">Thank You!</h1>
+          <p className="text-lg text-muted-foreground mb-2">
+            Your payment has been successfully processed
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Your order is being prepared for shipment
+          </p>
+        </div>
 
+        {/* Order Confirmation */}
         {orderId && (
-          <div className="bg-secondary p-4 rounded-lg mb-6">
-            <p className="text-sm text-muted-foreground">Order ID</p>
-            <p className="font-mono font-semibold text-sm break-all">{orderId}</p>
+          <div className="bg-gradient-to-r from-green-600/10 to-green-600/5 border border-green-600/20 rounded-lg p-6 mb-8">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Order Confirmation Number</p>
+            <p className="font-mono font-bold text-xl text-foreground break-all mb-3">{orderId}</p>
+            <p className="text-xs text-muted-foreground">
+              Keep this number for your records and tracking
+            </p>
           </div>
         )}
 
-        <p className="text-sm text-muted-foreground mb-8">
-          You will receive an email confirmation shortly with tracking information.
-        </p>
+        {/* Email Confirmation */}
+        <div className="bg-secondary/50 rounded-lg p-4 mb-8 flex items-start gap-3">
+          <Mail className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+          <div>
+            <p className="font-semibold text-sm mb-1">Confirmation Email Sent</p>
+            <p className="text-xs text-muted-foreground">
+              Check your inbox for order details, tracking information, and shipping updates
+            </p>
+          </div>
+        </div>
 
+        {/* Action Buttons */}
         <div className="space-y-3">
           <Link href="/account/orders" className="block">
-            <Button className="w-full">View My Orders</Button>
+            <Button className="w-full h-11 text-base">View My Orders</Button>
           </Link>
           <Link href="/" className="block">
-            <Button variant="outline" className="w-full">
+            <Button variant="outline" className="w-full h-11 text-base">
               Continue Shopping
             </Button>
           </Link>
+        </div>
+
+        {/* Support Info */}
+        <div className="mt-8 pt-6 border-t border-border/40 text-center">
+          <p className="text-xs text-muted-foreground">
+            Questions? Contact our <Link href="/contact" className="underline hover:text-foreground">support team</Link>
+          </p>
         </div>
       </div>
     </div>
