@@ -210,11 +210,12 @@ export default function CheckoutPage() {
       const orderData = await orderResponse.json()
       console.log('[v0] Order created:', orderData)
 
-      // Initiate Cashfree payment
+      // Initiate Cashfree payment with the Sanity order number
       const paymentResponse = await fetch('/api/checkout/cashfree/initiate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          orderNumber: orderData.orderNumber, // Pass the Sanity order number
           items,
           totalAmount: totalPrice,
           shippingAddress: {

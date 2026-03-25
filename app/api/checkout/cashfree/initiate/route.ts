@@ -3,6 +3,7 @@ import { auth } from '@clerk/nextjs/server'
 import crypto from 'crypto'
 
 interface OrderData {
+  orderNumber: string // Sanity order number
   items: Array<{
     productId: string
     productName: string
@@ -35,6 +36,13 @@ export async function POST(request: NextRequest) {
     }
 
     const orderData: OrderData = await request.json()
+
+    if (!orderData.orderNumber) {
+      return NextResponse.json(
+        { error: 'Order number is required' },
+        { status: 400 }
+      )
+    }
 
     if (!orderData.items || orderData.items.length === 0) {
       return NextResponse.json(
@@ -69,12 +77,10 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Generate unique order ID
-    const timestamp = Date.now()
-    const randomString = Math.random().toString(36).substring(2, 8).toUpperCase()
-    const orderId = `ORD${timestamp}${randomString}`
+    // Use the Sanity order number as Cashfree order ID
+    const orderId = orderData.orderNumber
 
-    console.log('[v0] Creating Cashfree payment session for order:', orderId)
+    console.log('[v0] Creating Cashfree payment session for Sanity order:', orderId)
 
     // Prepare Cashfree API payload for v3 API
     const cashfreePayload = {
