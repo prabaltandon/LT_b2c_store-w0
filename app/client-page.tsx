@@ -28,22 +28,40 @@ export default function ClientHomePage() {
         ])
 
         // Process featured products
-        if (results[0].status === 'fulfilled' && results[0].value.ok) {
-          const result = await results[0].value.json()
-          const products = result.products || result.data || []
-          setFeaturedProducts(Array.isArray(products) ? products.slice(0, 8) : [])
+        if (results[0].status === 'fulfilled') {
+          try {
+            if (results[0].value.ok) {
+              const result = await results[0].value.json()
+              const products = result.products || result.data || []
+              setFeaturedProducts(Array.isArray(products) ? products.slice(0, 8) : [])
+            }
+          } catch (error) {
+            console.error("[v0] Error processing featured products:", error)
+          }
         }
 
         // Process brand settings
-        if (results[1].status === 'fulfilled' && results[1].value.ok) {
-          const result = await results[1].value.json()
-          setBrandSettings(result)
+        if (results[1].status === 'fulfilled') {
+          try {
+            if (results[1].value.ok) {
+              const result = await results[1].value.json()
+              setBrandSettings(result)
+            }
+          } catch (error) {
+            console.error("[v0] Error processing brand settings:", error)
+          }
         }
 
         // Process collections
-        if (results[2].status === 'fulfilled' && results[2].value.ok) {
-          const result = await results[2].value.json()
-          setCollections(Array.isArray(result) ? result : [])
+        if (results[2].status === 'fulfilled') {
+          try {
+            if (results[2].value.ok) {
+              const result = await results[2].value.json()
+              setCollections(Array.isArray(result) ? result : [])
+            }
+          } catch (error) {
+            console.error("[v0] Error processing collections:", error)
+          }
         }
       } catch (error) {
         console.error("[v0] Error fetching homepage data:", error)
