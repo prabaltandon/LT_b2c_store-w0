@@ -4,6 +4,8 @@ import crypto from 'crypto'
 
 interface OrderData {
   orderNumber: string // Sanity order number
+  userEmail?: string // Actual user email
+  userName?: string // Actual user name
   items: Array<{
     productId: string
     productName: string
@@ -89,8 +91,8 @@ export async function POST(request: NextRequest) {
       order_currency: 'INR',
       customer_details: {
         customer_id: userId,
-        customer_name: orderData.shippingAddress.fullName,
-        customer_email: userId, // Using userId as email placeholder
+        customer_name: orderData.userName || orderData.shippingAddress.fullName, // Use actual user name if available
+        customer_email: orderData.userEmail || userId, // Use actual user email if available
         customer_phone: orderData.shippingAddress.phone,
       },
       order_meta: {

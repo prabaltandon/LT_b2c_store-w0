@@ -216,6 +216,8 @@ export default function CheckoutPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           orderNumber: orderData.orderNumber, // Pass the Sanity order number
+          userEmail: user?.emailAddresses?.[0]?.emailAddress, // Pass actual user email
+          userName: user?.fullName || `${user?.firstName || ''} ${user?.lastName || ''}`.trim(), // Pass actual user name
           items,
           totalAmount: totalPrice,
           shippingAddress: {
