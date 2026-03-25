@@ -12,6 +12,17 @@ interface CashfreePaymentProps {
   onError?: (error: string) => void
 }
 
+declare global {
+  interface Window {
+    Cashfree?: {
+      new (config: Record<string, string>): {
+        redirect: () => void
+        close: () => void
+      }
+    }
+  }
+}
+
 export function CashfreePayment({
   orderId,
   sessionId,
@@ -21,6 +32,32 @@ export function CashfreePayment({
 }: CashfreePaymentProps) {
   const [isProcessing, setIsProcessing] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [sdkLoaded, setSdkLoaded] = useState(false)
+
+  // Load Cashfree SDK dynamically
+  useEffect(() => {
+    if (sdkLoaded) return
+
+    const script = document.createElement('script')
+    script.src = 'https://sdk.cashfree.com/js/cashfree.js'
+    script.async = true
+    script.onload = () => {
+      console.log('[v0] Cashfree SDK loaded successfully')
+      setSdkLoaded(true)
+    }
+    script.onerror = () => {
+      console.error('[v0] Failed to load Cashfree SDK')
+      setError('Failed to load payment gateway. Please refresh and try again.')
+      onError?.('Failed to load payment gateway')
+    }
+    document.body.appendChild(script)
+
+    return () => {
+      if (script.parentNode) {
+        script.parentNode.removeChild(script)
+      }
+    }
+  }, [sdkLoaded, onError])
 
   const handlePayment = async () => {
     try {
@@ -29,18 +66,23 @@ export function CashfreePayment({
 
       console.log('[v0] Initiating Cashfree payment with sessionId:', sessionId)
 
-      // For Cashfree v3 API, redirect directly to the payment page
-      if (!redirectUrl || !sessionId) {
-        throw new Error('Missing payment session details')
+      if (!sessionId) {
+        throw new Error('Session ID is missing')
       }
 
-      // Construct the redirect URL with session ID
-      const paymentUrl = `${redirectUrl}?session_id=${sessionId}`
-      
-      console.log('[v0] Redirecting to Cashfree payment page:', paymentUrl)
-      
+      if (!window.Cashfree) {
+        throw new Error('Payment gateway not ready. Please refresh and try again.')
+      }
+
+      // Initialize Cashfree with sandbox mode for test credentials
+      const cashfree = new window.Cashfree({
+        mode: 'sandbox', // Use sandbox for TEST credentials
+      })
+
+      console.log('[v0] Cashfree instance created, redirecting to payment page')
+
       // Redirect to Cashfree payment page
-      window.location.href = paymentUrl
+      cashfree.redirect()
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Payment initialization failed'
       setError(errorMessage)
@@ -72,7 +114,7 @@ export function CashfreePayment({
   return (
     <Button
       onClick={handlePayment}
-      disabled={isProcessing}
+      disabled={isProcessing || !sdkLoaded}
       className="w-full h-12"
       size="lg"
     >
@@ -80,6 +122,11 @@ export function CashfreePayment({
         <div className="flex items-center gap-2">
           <Spinner className="w-4 h-4" />
           Redirecting to Payment...
+        </div>
+      ) : !sdkLoaded ? (
+        <div className="flex items-center gap-2">
+          <Spinner className="w-4 h-4" />
+          Loading Payment Gateway...
         </div>
       ) : (
         'Proceed to Payment'

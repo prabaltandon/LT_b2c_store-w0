@@ -365,7 +365,7 @@ export default function CheckoutPage() {
                     console.log('[v0] Payment successful')
                     await clearCart()
                     await clearSavedCart()
-                    router.push('/payment/success')
+                    router.push(`/payment/success?orderId=${orderId}`)
                   }}
                   onError={(error) => {
                     setPaymentError(error)
