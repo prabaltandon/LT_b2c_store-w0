@@ -16,6 +16,11 @@ export const sanityWriteClient = createClient({
   token,
 })
 
+// Helper function to check if a value is empty
+function isEmpty(value: string | undefined): boolean {
+  return !value || value.trim() === ''
+}
+
 // User operations for Clerk sync
 export async function createOrUpdateUser(userData: {
   clerkId: string
@@ -34,35 +39,29 @@ export async function createOrUpdateUser(userData: {
   const now = new Date().toISOString()
 
   if (existingUser) {
-    // Preserve existing phone if the incoming phone is empty (from Clerk sync)
-    // This prevents overwriting user-added phone numbers with empty values from Clerk
-    const phoneToSet = phone && phone.trim() !== '' ? phone : existingUser.phone || phone
+    // Preserve existing data if incoming data is empty (from Clerk sync)
+    // This prevents overwriting user-provided data with empty values from Clerk
+    const updateData = {
+      email,
+      firstName: isEmpty(firstName) ? existingUser.firstName : firstName,
+      lastName: isEmpty(lastName) ? existingUser.lastName : lastName,
+      fullName: isEmpty(fullName) ? existingUser.fullName : fullName,
+      imageUrl: isEmpty(imageUrl) ? existingUser.imageUrl : imageUrl,
+      phone: isEmpty(phone) ? existingUser.phone : phone,
+      updatedAt: now,
+    }
     
     // Update existing user
     await sanityWriteClient
       .patch(existingUser._id)
-      .set({
-        email,
-        firstName,
-        lastName,
-        fullName,
-        imageUrl,
-        phone: phoneToSet,
-        updatedAt: now,
-      })
+      .set(updateData)
       .commit()
     
     // Return the existing user with updated fields
     return {
       _id: existingUser._id,
       clerkId,
-      email,
-      firstName,
-      lastName,
-      fullName,
-      imageUrl,
-      phone: phoneToSet,
-      updatedAt: now,
+      ...updateData,
     }
   } else {
     // Create new user
