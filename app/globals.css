@@ -180,7 +180,7 @@
   [id*="cashfree"],
   iframe[src*="cashfree"],
   iframe[src*="pay.cashfree.com"] {
-    @apply z-9999 !important;
+    z-index: 9999 !important;
   }
 
   /* Add carousel slide animations */
