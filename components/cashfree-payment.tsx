@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { Button } from './ui/button'
 import { Spinner } from './ui/spinner'
 
@@ -32,24 +32,6 @@ export function CashfreePayment({
   const [isProcessing, setIsProcessing] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [sdkLoaded, setSdkLoaded] = useState(false)
-  const paymentInitiatedRef = useRef(false)
-
-  // Auto-trigger payment when SDK loads and we have session
-  useEffect(() => {
-    if (sdkLoaded && sessionId && !isProcessing && !paymentInitiatedRef.current && !error) {
-      console.log('[v0] Auto-triggering payment modal since SDK is ready')
-      paymentInitiatedRef.current = true
-      // Trigger payment automatically
-      const timer = setTimeout(() => {
-        const button = document.querySelector('[data-cashfree-button]') as HTMLButtonElement
-        if (button) {
-          console.log('[v0] Clicking payment button automatically')
-          button.click()
-        }
-      }, 100)
-      return () => clearTimeout(timer)
-    }
-  }, [sdkLoaded, sessionId, isProcessing, error])
 
   // Load Cashfree SDK dynamically
   useEffect(() => {
