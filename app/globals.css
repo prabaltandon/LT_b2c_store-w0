@@ -171,6 +171,18 @@
     @apply z-100;
   }
 
+  /* Cashfree Payment Modal - Ensure it appears above all other elements */
+  /* The Cashfree SDK creates modals and overlays that need to be visible */
+  .cashfree-modal,
+  .cashfree-overlay,
+  .cashfree-container,
+  [class*="cashfree"],
+  [id*="cashfree"],
+  iframe[src*="cashfree"],
+  iframe[src*="pay.cashfree.com"] {
+    @apply z-9999 !important;
+  }
+
   /* Add carousel slide animations */
   /* Remove opacity from animations to prevent repaints and flicker */
   @keyframes slideInFromRight {

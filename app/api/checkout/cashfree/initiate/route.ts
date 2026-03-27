@@ -138,9 +138,10 @@ export async function POST(request: NextRequest) {
 
     console.log('[v0] Cashfree session created successfully:', cashfreeData)
 
-    // Return session details for payment redirect
+    // IMPORTANT: Cashfree API returns snake_case, but the frontend SDK requires camelCase
+    // Convert payment_session_id to paymentSessionId for the frontend
     return NextResponse.json({
-      sessionId: cashfreeData.payment_session_id,
+      paymentSessionId: cashfreeData.payment_session_id, // Convert to camelCase for SDK
       orderId: orderId,
       redirectUrl: cashfreeData.payment_link || cashfreeData.url,
     })

@@ -128,10 +128,24 @@ export function CashfreePayment({
 
       console.log('[v0] Cashfree instance created, opening checkout modal')
 
-      // Open the Cashfree payment modal
-      await cashfree.checkout()
+      // Open the Cashfree payment modal and capture the response
+      // IMPORTANT: The Cashfree SDK does NOT throw errors on failure - it returns an error object
+      const result = await cashfree.checkout()
 
-      console.log('[v0] Payment checkout completed')
+      console.log('[v0] Cashfree checkout result:', result)
+
+      // Check for silent errors in the response object
+      if (result && result.error) {
+        console.error('[v0] Cashfree returned an error:', result.error)
+        throw new Error(`Payment gateway error: ${result.error.message || result.error}`)
+      }
+
+      if (result && result.status === 'error') {
+        console.error('[v0] Cashfree checkout failed with status:', result.status, result)
+        throw new Error(`Payment failed: ${result.message || 'Unknown error'}`)
+      }
+
+      console.log('[v0] Payment checkout completed successfully')
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Payment initialization failed'
       console.error('[v0] Payment error:', err)

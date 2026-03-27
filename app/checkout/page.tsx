@@ -207,7 +207,8 @@ export default function CheckoutPage() {
       console.log('[v0] Payment session created:', paymentData)
 
       // Set payment details for rendering the payment component
-      setSessionId(paymentData.sessionId)
+      // NOTE: Backend returns paymentSessionId in camelCase (required by Cashfree SDK)
+      setSessionId(paymentData.paymentSessionId)
       setOrderId(paymentData.orderId)
       setRedirectUrl(paymentData.redirectUrl)
       // Reset processing state so CashfreePayment component can be interacted with
