@@ -6,7 +6,7 @@ import { Spinner } from './ui/spinner'
 
 interface CashfreePaymentProps {
   orderId: string
-  sessionId: string
+  paymentSessionId: string
   redirectUrl: string
   onSuccess?: () => void
   onError?: (error: string) => void
@@ -24,7 +24,7 @@ declare global {
 
 export function CashfreePayment({
   orderId,
-  sessionId,
+  paymentSessionId,
   redirectUrl,
   onSuccess,
   onError,
@@ -35,7 +35,7 @@ export function CashfreePayment({
 
   // Load Cashfree SDK
   useEffect(() => {
-    console.log('[v0] CashfreePayment component mounted with sessionId:', sessionId)
+    console.log('[v0] CashfreePayment component mounted with paymentSessionId:', paymentSessionId)
     
     // Don't load if already loading or loaded
     if (sdkLoaded || typeof window === 'undefined') return
@@ -98,9 +98,8 @@ export function CashfreePayment({
   const handlePayment = async () => {
     try {
       console.log('[v0] ===== PAYMENT BUTTON CLICKED =====')
-      console.log('[v0] Payment button clicked')
       console.log('[v0] SDK Loaded:', sdkLoaded)
-      console.log('[v0] Session ID:', sessionId)
+      console.log('[v0] Payment Session ID:', paymentSessionId)
       console.log('[v0] Order ID:', orderId)
       console.log('[v0] Window.Cashfree:', !!window.Cashfree)
 
@@ -108,7 +107,7 @@ export function CashfreePayment({
       setError(null)
 
       // Validations
-      if (!sessionId) {
+      if (!paymentSessionId) {
         throw new Error('Session ID is missing. Please try again.')
       }
 
@@ -122,10 +121,10 @@ export function CashfreePayment({
 
       console.log('[v0] All validations passed, creating Cashfree instance')
 
-      // Create Cashfree instance
+      // Create Cashfree instance with paymentSessionId (camelCase)
       const cashfree = new window.Cashfree({
         mode: 'sandbox', // Change to 'production' for live payments
-        sessionToken: sessionId,
+        sessionToken: paymentSessionId,
       })
 
       console.log('[v0] Cashfree instance created, calling checkout()')

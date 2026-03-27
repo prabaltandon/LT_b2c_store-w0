@@ -44,7 +44,7 @@ export default function CheckoutPage() {
   const [phoneNumber, setPhoneNumber] = useState('')
   const [isProcessingPayment, setIsProcessingPayment] = useState(false)
   const [paymentError, setPaymentError] = useState<string | null>(null)
-  const [sessionId, setSessionId] = useState<string | null>(null)
+  const [paymentSessionId, setPaymentSessionId] = useState<string | null>(null)
   const [orderId, setOrderId] = useState<string | null>(null)
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null)
 
@@ -208,7 +208,7 @@ export default function CheckoutPage() {
 
       // Set payment details for rendering the payment component
       // NOTE: Backend returns paymentSessionId in camelCase (required by Cashfree SDK)
-      setSessionId(paymentData.paymentSessionId)
+      setPaymentSessionId(paymentData.paymentSessionId)
       setOrderId(paymentData.orderId)
       setRedirectUrl(paymentData.redirectUrl)
       // Reset processing state so CashfreePayment component can be interacted with
@@ -324,10 +324,10 @@ export default function CheckoutPage() {
               </div>
 
               {/* Checkout Button */}
-              {sessionId && orderId && redirectUrl ? (
+              {paymentSessionId && orderId && redirectUrl ? (
                 <CashfreePayment
                   orderId={orderId}
-                  sessionId={sessionId}
+                  paymentSessionId={paymentSessionId}
                   redirectUrl={redirectUrl}
                   onSuccess={async () => {
                     console.log('[v0] Payment successful')
