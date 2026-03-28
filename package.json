@@ -33,6 +33,7 @@
     "test:webkit": "playwright test --project=webkit"
   },
   "dependencies": {
+    "@aws-sdk/client-ses": "3.1019.0",
     "@cashfreepayments/cashfree-js": "^1.0.6",
     "@clerk/nextjs": "6.36.8",
     "@clerk/react": "6.0.1",

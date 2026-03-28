@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSanityWriteClient } from '@/lib/sanity'
+import { sendEmail, generateOrderConfirmationEmailHTML, generateOrderConfirmationEmailText } from '@/lib/email-service'
 
 interface CashfreePaymentOrder {
   order_id: string
@@ -118,6 +119,38 @@ export async function GET(request: NextRequest) {
           .commit()
 
         console.log('[v0] Order updated in Sanity')
+
+        // Send order confirmation email
+        try {
+          console.log('[v0] Sending order confirmation email to:', sanityOrder.customerEmail)
+          
+          const emailContent = {
+            orderId: orderId,
+            orderNumber: sanityOrder.orderNumber || orderId,
+            customerName: sanityOrder.customerName || 'Valued Customer',
+            customerEmail: sanityOrder.customerEmail,
+            totalAmount: sanityOrder.totalAmount || orderData.order_amount || 0,
+            currency: 'INR',
+            items: sanityOrder.items || [],
+            shippingAddress: sanityOrder.shippingAddress || {},
+          }
+
+          const htmlBody = generateOrderConfirmationEmailHTML(emailContent)
+          const textBody = generateOrderConfirmationEmailText(emailContent)
+
+          await sendEmail({
+            to: sanityOrder.customerEmail,
+            subject: `Order Confirmation - ${sanityOrder.orderNumber || orderId}`,
+            htmlBody,
+            textBody,
+          })
+
+          console.log('[v0] Order confirmation email sent successfully')
+        } catch (emailError) {
+          console.error('[v0] Failed to send order confirmation email:', emailError)
+          // Don't throw error - order is already confirmed even if email fails
+          // The user can still see their order in the success page
+        }
       }
 
       return NextResponse.json({
