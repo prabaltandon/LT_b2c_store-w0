@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSanityWriteClient } from '@/lib/sanity'
-import { sendEmail, generateOrderConfirmationEmailHTML, generateOrderConfirmationEmailText } from '@/lib/email-service'
+import { sendEmail, generateOrderConfirmationEmailHTML, generateOrderConfirmationEmailText, generateInvoiceEmailHTML, generateInvoiceEmailText } from '@/lib/email-service'
+import { createOrGetZohoCustomer, createZohoInvoice, getZohoInvoicePDF } from '@/lib/zoho-service'
 
 interface CashfreePaymentOrder {
   order_id: string
@@ -145,10 +146,115 @@ export async function GET(request: NextRequest) {
             textBody,
           })
 
-          console.log('[v0] Order confirmation email sent successfully')
-        } catch (emailError) {
-          console.error('[v0] Failed to send order confirmation email:', emailError)
-          // Don't throw error - order is already confirmed even if email fails
+        console.log('[v0] Order confirmation email sent successfully')
+
+        // Create invoice in Zoho
+        try {
+          console.log('[v0] Creating Zoho invoice for order:', orderId)
+
+          // Create or get customer in Zoho
+          const zohoCustomer = await createOrGetZohoCustomer({
+            customer_name: sanityOrder.customerName || 'Customer',
+            email: sanityOrder.customerEmail,
+            phone: sanityOrder.phone || '',
+            billing_address: {
+              address: sanityOrder.shippingAddress?.address || '',
+              city: sanityOrder.shippingAddress?.city || '',
+              state: sanityOrder.shippingAddress?.state || '',
+              zip: sanityOrder.shippingAddress?.postalCode || '',
+              country: sanityOrder.shippingAddress?.country || 'India',
+            },
+          })
+
+          console.log('[v0] Zoho customer created/retrieved:', zohoCustomer.customer_id)
+
+          // Transform order items to Zoho format
+          const lineItems = (sanityOrder.items || []).map((item: any) => ({
+            item_name: item.productName || item.name || 'Product',
+            quantity: item.quantity || 1,
+            unit_price: (item.price || 0) / 100, // Convert from paise to rupees
+            description: item.productSku || undefined,
+          }))
+
+          // Create invoice
+          const invoice = await createZohoInvoice({
+            customer_id: zohoCustomer.customer_id,
+            customer_name: sanityOrder.customerName || 'Customer',
+            customer_email: sanityOrder.customerEmail,
+            line_items: lineItems,
+            reference_number: sanityOrder.orderNumber || orderId,
+            notes: `Order placed via Lagorithreads\nOrder ID: ${orderId}\nPayment Method: Cashfree`,
+            tax_total: sanityOrder.taxAmount || undefined,
+            shipping_charge: sanityOrder.shippingCharge || undefined,
+            total: (sanityOrder.totalAmount || 0) / 100,
+            date: new Date().toISOString().split('T')[0],
+            due_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+          })
+
+          console.log('[v0] Zoho invoice created:', invoice.invoice_id)
+
+          // Get invoice PDF
+          const invoicePDF = await getZohoInvoicePDF(invoice.invoice_id)
+          console.log('[v0] Zoho invoice PDF retrieved:', invoicePDF.length, 'bytes')
+
+          // Send invoice email with PDF attachment
+          const invoiceEmailContent = {
+            invoiceNumber: invoice.invoice_number,
+            customerName: sanityOrder.customerName || 'Valued Customer',
+            totalAmount: sanityOrder.totalAmount || 0,
+            currency: 'INR',
+            invoiceDate: new Date().toISOString().split('T')[0],
+            dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            items: (sanityOrder.items || []).map((item: any) => ({
+              name: item.productName || item.name || 'Product',
+              quantity: item.quantity || 1,
+              price: item.price || 0,
+              amount: (item.price || 0) * (item.quantity || 1),
+            })),
+            shippingAddress: {
+              name: sanityOrder.customerName || 'Customer',
+              address: sanityOrder.shippingAddress?.address || '',
+              city: sanityOrder.shippingAddress?.city || '',
+              state: sanityOrder.shippingAddress?.state || '',
+              postalCode: sanityOrder.shippingAddress?.postalCode || '',
+            },
+            taxTotal: sanityOrder.taxAmount || undefined,
+            shippingCharge: sanityOrder.shippingCharge || undefined,
+          }
+
+          const invoiceHtmlBody = generateInvoiceEmailHTML(invoiceEmailContent)
+          const invoiceTextBody = generateInvoiceEmailText(invoiceEmailContent)
+
+          await sendEmail({
+            to: sanityOrder.customerEmail,
+            subject: `Invoice - ${invoice.invoice_number}`,
+            htmlBody: invoiceHtmlBody,
+            textBody: invoiceTextBody,
+            attachments: [
+              {
+                filename: `Invoice_${invoice.invoice_number}.pdf`,
+                content: invoicePDF,
+                contentType: 'application/pdf',
+              },
+            ],
+          })
+
+          console.log('[v0] Invoice email sent successfully with PDF attachment')
+
+          // Update order with Zoho invoice ID
+          await sanityWriteClient
+            .patch(sanityOrder._id)
+            .set({
+              'zohoInvoiceId': invoice.invoice_id,
+              'zohoInvoiceNumber': invoice.invoice_number,
+              'zohoInvoiceUrl': invoice.invoice_url,
+            })
+            .commit()
+
+          console.log('[v0] Order updated with Zoho invoice details')
+        } catch (zohoError) {
+          console.error('[v0] Failed to create Zoho invoice:', zohoError)
+          // Don't throw error - order is already confirmed even if invoice creation fails
           // The user can still see their order in the success page
         }
       }
