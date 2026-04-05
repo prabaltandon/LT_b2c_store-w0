@@ -1,15 +1,10 @@
-import { SESClient, SendEmailCommand, SendRawEmailCommand } from '@aws-sdk/client-ses'
+import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses'
 
 interface SendEmailParams {
   to: string
   subject: string
   htmlBody: string
   textBody: string
-  attachments?: Array<{
-    filename: string
-    content: Buffer
-    contentType: string
-  }>
 }
 
 /**
@@ -36,53 +31,14 @@ function getSESClient() {
 /**
  * Send email using AWS SES
  */
-export async function sendEmail({ to, subject, htmlBody, textBody, attachments }: SendEmailParams) {
+export async function sendEmail({ to, subject, htmlBody, textBody }: SendEmailParams) {
   try {
     const sesClient = getSESClient()
     const fromEmail = process.env.AWS_SES_FROM_EMAIL || 'noreply@lagorithreads.co.in'
 
-    console.log('[v0] Sending email via AWS SES to:', to, attachments ? `with ${attachments.length} attachment(s)` : '')
+    console.log('[v0] Sending email via AWS SES to:', to)
 
-    // If we have attachments, we need to use raw email format
-    if (attachments && attachments.length > 0) {
-      const { createMimeMessage } = await import('mimetext')
-      
-      const msg = createMimeMessage()
-      msg.setSender({ name: 'Lagorithreads', addr: fromEmail })
-      msg.setRecipient(to)
-      msg.setSubject(subject)
-      msg.addMessage({
-        contentType: 'text/plain',
-        data: textBody,
-      })
-      msg.addMessage({
-        contentType: 'text/html',
-        data: htmlBody,
-      })
-
-      // Add attachments
-      for (const attachment of attachments) {
-        msg.addAttachment({
-          filename: attachment.filename,
-          contentType: attachment.contentType,
-          data: attachment.content,
-        })
-      }
-
-      const rawMessage = msg.asString()
-
-      const command = new SendRawEmailCommand({
-        RawMessage: {
-          Data: rawMessage,
-        },
-      })
-
-      const response = await sesClient.send(command)
-      console.log('[v0] Email with attachment sent successfully. Message ID:', response.MessageId)
-      return response.MessageId
-    }
-
-    // Standard email without attachments
+    // Send email using standard format
     const command = new SendEmailCommand({
       Source: fromEmail,
       Destination: {

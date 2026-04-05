@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSanityWriteClient } from '@/lib/sanity'
 import { sendEmail, generateOrderConfirmationEmailHTML, generateOrderConfirmationEmailText, generateInvoiceEmailHTML, generateInvoiceEmailText } from '@/lib/email-service'
-import { createOrGetZohoCustomer, createZohoInvoice, getZohoInvoicePDF } from '@/lib/zoho-service'
+import { createOrGetZohoCustomer, createZohoInvoice } from '@/lib/zoho-service'
 
 interface CashfreePaymentOrder {
   order_id: string
@@ -193,11 +193,7 @@ export async function GET(request: NextRequest) {
 
           console.log('[v0] Zoho invoice created:', invoice.invoice_id)
 
-          // Get invoice PDF
-          const invoicePDF = await getZohoInvoicePDF(invoice.invoice_id)
-          console.log('[v0] Zoho invoice PDF retrieved:', invoicePDF.length, 'bytes')
-
-          // Send invoice email with PDF attachment
+          // Send invoice email
           const invoiceEmailContent = {
             invoiceNumber: invoice.invoice_number,
             customerName: sanityOrder.customerName || 'Valued Customer',
@@ -230,13 +226,6 @@ export async function GET(request: NextRequest) {
             subject: `Invoice - ${invoice.invoice_number}`,
             htmlBody: invoiceHtmlBody,
             textBody: invoiceTextBody,
-            attachments: [
-              {
-                filename: `Invoice_${invoice.invoice_number}.pdf`,
-                content: invoicePDF,
-                contentType: 'application/pdf',
-              },
-            ],
           })
 
           console.log('[v0] Invoice email sent successfully with PDF attachment')
