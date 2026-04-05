@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSanityWriteClient } from '@/lib/sanity'
-import { sendEmail, generateOrderConfirmationEmailHTML, generateOrderConfirmationEmailText, generateInvoiceEmailHTML, generateInvoiceEmailText } from '@/lib/email-service'
 import { createOrGetZohoCustomer, createZohoInvoice } from '@/lib/zoho-service'
 
 interface CashfreePaymentOrder {
@@ -121,21 +120,6 @@ export async function GET(request: NextRequest) {
 
         console.log('[v0] Order updated in Sanity')
 
-        // Send order confirmation email
-        try {
-          console.log('[v0] Sending order confirmation email to:', sanityOrder.customerEmail)
-          
-          const emailContent = {
-            orderId: orderId,
-            orderNumber: sanityOrder.orderNumber || orderId,
-            customerName: sanityOrder.customerName || 'Valued Customer',
-            customerEmail: sanityOrder.customerEmail,
-            totalAmount: sanityOrder.totalAmount || orderData.order_amount || 0,
-            currency: 'INR',
-            items: sanityOrder.items || [],
-            shippingAddress: sanityOrder.shippingAddress || {},
-          }
-
           const htmlBody = generateOrderConfirmationEmailHTML(emailContent)
           const textBody = generateOrderConfirmationEmailText(emailContent)
 
@@ -192,43 +176,6 @@ export async function GET(request: NextRequest) {
           })
 
           console.log('[v0] Zoho invoice created:', invoice.invoice_id)
-
-          // Send invoice email
-          const invoiceEmailContent = {
-            invoiceNumber: invoice.invoice_number,
-            customerName: sanityOrder.customerName || 'Valued Customer',
-            totalAmount: sanityOrder.totalAmount || 0,
-            currency: 'INR',
-            invoiceDate: new Date().toISOString().split('T')[0],
-            dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-            items: (sanityOrder.items || []).map((item: any) => ({
-              name: item.productName || item.name || 'Product',
-              quantity: item.quantity || 1,
-              price: item.price || 0,
-              amount: (item.price || 0) * (item.quantity || 1),
-            })),
-            shippingAddress: {
-              name: sanityOrder.customerName || 'Customer',
-              address: sanityOrder.shippingAddress?.address || '',
-              city: sanityOrder.shippingAddress?.city || '',
-              state: sanityOrder.shippingAddress?.state || '',
-              postalCode: sanityOrder.shippingAddress?.postalCode || '',
-            },
-            taxTotal: sanityOrder.taxAmount || undefined,
-            shippingCharge: sanityOrder.shippingCharge || undefined,
-          }
-
-          const invoiceHtmlBody = generateInvoiceEmailHTML(invoiceEmailContent)
-          const invoiceTextBody = generateInvoiceEmailText(invoiceEmailContent)
-
-          await sendEmail({
-            to: sanityOrder.customerEmail,
-            subject: `Invoice - ${invoice.invoice_number}`,
-            htmlBody: invoiceHtmlBody,
-            textBody: invoiceTextBody,
-          })
-
-          console.log('[v0] Invoice email sent successfully with PDF attachment')
 
           // Update order with Zoho invoice ID
           await sanityWriteClient
