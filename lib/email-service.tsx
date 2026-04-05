@@ -1,4 +1,4 @@
-import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses'
+import { SESClient, SendEmailCommand, SendRawEmailCommand } from '@aws-sdk/client-ses'
 
 interface SendEmailParams {
   to: string
@@ -71,7 +71,7 @@ export async function sendEmail({ to, subject, htmlBody, textBody, attachments }
 
       const rawMessage = msg.asString()
 
-      const command = new (await import('@aws-sdk/client-ses')).SendRawEmailCommand({
+      const command = new SendRawEmailCommand({
         RawMessage: {
           Data: rawMessage,
         },
@@ -83,7 +83,7 @@ export async function sendEmail({ to, subject, htmlBody, textBody, attachments }
     }
 
     // Standard email without attachments
-    const command = new (await import('@aws-sdk/client-ses')).SendEmailCommand({
+    const command = new SendEmailCommand({
       Source: fromEmail,
       Destination: {
         ToAddresses: [to],
