@@ -33,12 +33,12 @@ This application now sends order confirmation emails via AWS SES (Simple Email S
 
 Add the following variables to your project settings:
 
-```
+\`\`\`
 AWS_ACCESS_KEY_ID=your_aws_access_key_id
 AWS_SECRET_ACCESS_KEY=your_aws_secret_access_key
 AWS_REGION=us-east-1 (or your preferred region)
 AWS_SES_FROM_EMAIL=noreply@lagorithreads.co.in
-```
+\`\`\`
 
 ### 3. Production Mode (Sandbox Exit)
 By default, AWS SES operates in **Sandbox Mode** which has restrictions:

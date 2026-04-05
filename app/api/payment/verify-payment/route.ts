@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSanityWriteClient } from '@/lib/sanity'
-import { createOrGetZohoCustomer, createZohoInvoice } from '@/lib/zoho-service'
+import { createOrGetZohoCustomer, createZohoInvoice, generateZohoInvoiceShareLink } from '@/lib/zoho-service'
+import { generateOrderConfirmationEmailHTML, generateOrderConfirmationEmailText } from '@/lib/email-templates'
+import { sendEmailViaSES } from '@/lib/ses-service'
 
 interface CashfreePaymentOrder {
   order_id: string
@@ -120,19 +122,8 @@ export async function GET(request: NextRequest) {
 
         console.log('[v0] Order updated in Sanity')
 
-          const htmlBody = generateOrderConfirmationEmailHTML(emailContent)
-          const textBody = generateOrderConfirmationEmailText(emailContent)
-
-          await sendEmail({
-            to: sanityOrder.customerEmail,
-            subject: `Order Confirmation - ${sanityOrder.orderNumber || orderId}`,
-            htmlBody,
-            textBody,
-          })
-
-        console.log('[v0] Order confirmation email sent successfully')
-
         // Create invoice in Zoho
+        let invoiceShareLink = ''
         try {
           console.log('[v0] Creating Zoho invoice for order:', orderId)
 
@@ -177,21 +168,74 @@ export async function GET(request: NextRequest) {
 
           console.log('[v0] Zoho invoice created:', invoice.invoice_id)
 
-          // Update order with Zoho invoice ID
+          // Generate invoice share link
+          try {
+            invoiceShareLink = await generateZohoInvoiceShareLink(invoice.invoice_id)
+            console.log('[v0] Invoice share link generated:', invoiceShareLink)
+          } catch (linkError) {
+            console.error('[v0] Error generating invoice share link, using fallback:', linkError)
+            invoiceShareLink = `https://books.zoho.com/portal/lagorithreads/invoices/${invoice.invoice_id}`
+          }
+
+          // Update order with Zoho invoice details
           await sanityWriteClient
             .patch(sanityOrder._id)
             .set({
               'zohoInvoiceId': invoice.invoice_id,
               'zohoInvoiceNumber': invoice.invoice_number,
               'zohoInvoiceUrl': invoice.invoice_url,
+              'invoiceShareLink': invoiceShareLink,
             })
             .commit()
 
-          console.log('[v0] Order updated with Zoho invoice details')
+          console.log('[v0] Order updated with Zoho invoice details and share link')
         } catch (zohoError) {
           console.error('[v0] Failed to create Zoho invoice:', zohoError)
           // Don't throw error - order is already confirmed even if invoice creation fails
-          // The user can still see their order in the success page
+        }
+
+        // Send order confirmation email with invoice link
+        try {
+          console.log('[v0] Preparing order confirmation email for:', sanityOrder.customerEmail)
+
+          const emailContent = {
+            orderNumber: sanityOrder.orderNumber || orderId,
+            customerName: sanityOrder.customerName || 'Valued Customer',
+            orderDate: sanityOrder.createdAt || new Date().toISOString(),
+            items: (sanityOrder.items || []).map((item: any) => ({
+              productName: item.productName || item.name || 'Product',
+              quantity: item.quantity || 1,
+              price: (item.price || 0) / 100, // Convert from paise to rupees
+            })),
+            subtotal: ((sanityOrder.totalAmount || 0) - (sanityOrder.taxAmount || 0) - (sanityOrder.shippingCharge || 0)) / 100,
+            taxAmount: (sanityOrder.taxAmount || 0) / 100,
+            shippingCharge: (sanityOrder.shippingCharge || 0) / 100,
+            totalAmount: (sanityOrder.totalAmount || 0) / 100,
+            shippingAddress: {
+              name: sanityOrder.customerName,
+              address: sanityOrder.shippingAddress?.address,
+              city: sanityOrder.shippingAddress?.city,
+              state: sanityOrder.shippingAddress?.state,
+              postalCode: sanityOrder.shippingAddress?.postalCode,
+              country: sanityOrder.shippingAddress?.country || 'India',
+            },
+            invoiceDownloadLink: invoiceShareLink || '#',
+          }
+
+          const htmlBody = generateOrderConfirmationEmailHTML(emailContent)
+          const textBody = generateOrderConfirmationEmailText(emailContent)
+
+          await sendEmailViaSES({
+            to: sanityOrder.customerEmail,
+            subject: `Order Confirmation - ${sanityOrder.orderNumber || orderId}`,
+            htmlBody,
+            textBody,
+          })
+
+          console.log('[v0] Order confirmation email sent successfully to:', sanityOrder.customerEmail)
+        } catch (emailError) {
+          console.error('[v0] Error sending order confirmation email:', emailError)
+          // Don't fail the payment verification if email fails
         }
       }
 

@@ -231,3 +231,34 @@ export async function getZohoInvoicePDF(invoiceId: string): Promise<Buffer> {
     throw error
   }
 }
+
+/**
+ * Generate invoice share link from Zoho
+ */
+export async function generateZohoInvoiceShareLink(invoiceId: string): Promise<string> {
+  try {
+    console.log('[v0] Generating Zoho invoice share link for:', invoiceId)
+
+    const client = getZohoClient()
+    const organizationId = process.env.ZOHO_ORGANIZATION_ID
+
+    const params = new URLSearchParams({
+      organization_id: organizationId,
+    })
+
+    const response = await client.post(`/invoices/${invoiceId}/pdf/generate`, params.toString())
+
+    // Extract the share link from response
+    // Zoho returns the invoice with a share_url or we construct one
+    const invoice = response.data.invoice || response.data
+    const shareLink = invoice.invoice_url || invoice.share_url || `https://books.zoho.com/portal/lagorithreads/invoices/${invoiceId}`
+
+    console.log('[v0] Zoho invoice share link generated successfully')
+    return shareLink
+  } catch (error) {
+    console.error('[v0] Error generating Zoho invoice share link:', error)
+    // Fallback to direct URL if generation fails
+    const invoiceId_str = invoiceId
+    return `https://books.zoho.com/portal/lagorithreads/invoices/${invoiceId_str}`
+  }
+}
