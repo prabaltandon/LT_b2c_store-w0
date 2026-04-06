@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getSanityWriteClient } from '@/lib/sanity'
+import { cms } from '@/lib/cms'
 import { createOrGetZohoCustomer, createZohoInvoice, generateZohoInvoiceShareLink } from '@/lib/zoho-service'
 import { generateOrderConfirmationEmailHTML, generateOrderConfirmationEmailText } from '@/lib/email-templates'
 import { sendEmailViaSES } from '@/lib/ses-service'
@@ -72,12 +72,8 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    // Get the write client
-    const sanityWriteClient = getSanityWriteClient()
-
-    // Find order in Sanity
-    const query = `*[_type == "order" && orderNumber == $orderId][0]`
-    const sanityOrder = await sanityWriteClient.fetch(query, { orderId: orderId })
+    // Find order in CMS using the new facade
+    const sanityOrder = await cms.orders.getByOrderNumber(orderId)
 
     if (!sanityOrder) {
       console.error('[v0] Order not found in Sanity:', orderId)
@@ -102,25 +98,24 @@ export async function GET(request: NextRequest) {
     })
 
     if (isPaymentConfirmed) {
-      // Update order status in Sanity only if not already confirmed
+      // Update order status in CMS only if not already confirmed
       if (sanityOrder.status !== 'payment_confirmed') {
         console.log('[v0] Updating order status to payment_confirmed')
 
-        await sanityWriteClient
-          .patch(sanityOrder._id)
-          .set({
-            'status': 'payment_confirmed',
-            'payment.status': 'success',
-            'payment.paymentId': orderData.cf_payment_id,
-            'payment.orderId': orderData.cf_order_id,
-            'payment.transactionId': orderData.cf_payment_id,
-            'payment.paidAt': new Date().toISOString(),
-            'payment.verifiedAt': new Date().toISOString(),
-            'updatedAt': new Date().toISOString(),
-          })
-          .commit()
+        // Update order using CMS service
+        await cms.orders.updateStatus(sanityOrder._id, 'payment_confirmed')
 
-        console.log('[v0] Order updated in Sanity')
+        // Update payment info
+        await cms.orders.updatePaymentInfo(sanityOrder._id, {
+          status: 'success',
+          paymentId: orderData.cf_payment_id,
+          orderId: orderData.cf_order_id,
+          transactionId: orderData.cf_payment_id,
+          paidAt: new Date().toISOString(),
+          verifiedAt: new Date().toISOString(),
+        })
+
+        console.log('[v0] Order updated in CMS')
 
         // Create invoice in Zoho
         let invoiceShareLink = ''
@@ -177,16 +172,13 @@ export async function GET(request: NextRequest) {
             invoiceShareLink = `https://books.zoho.com/portal/lagorithreads/invoices/${invoice.invoice_id}`
           }
 
-          // Update order with Zoho invoice details
-          await sanityWriteClient
-            .patch(sanityOrder._id)
-            .set({
-              'zohoInvoiceId': invoice.invoice_id,
-              'zohoInvoiceNumber': invoice.invoice_number,
-              'zohoInvoiceUrl': invoice.invoice_url,
-              'invoiceShareLink': invoiceShareLink,
-            })
-            .commit()
+          // Update order with Zoho invoice details using CMS service
+          await cms.orders.updateInvoiceDetails(sanityOrder._id, {
+            zohoInvoiceId: invoice.invoice_id,
+            zohoInvoiceNumber: invoice.invoice_number,
+            zohoInvoiceUrl: invoice.invoice_url,
+            invoiceShareLink: invoiceShareLink,
+          })
 
           console.log('[v0] Order updated with Zoho invoice details and share link')
         } catch (zohoError) {
@@ -251,18 +243,14 @@ export async function GET(request: NextRequest) {
       orderData.order_status === 'CANCELLED' ||
       orderData.order_status === 'cancelled'
     ) {
-      // Update order to failed status
+      // Update order to failed status using CMS service
       console.log('[v0] Updating order status to failed')
 
-      await sanityWriteClient
-        .patch(sanityOrder._id)
-        .set({
-          'status': 'payment_failed',
-          'payment.status': 'failed',
-          'payment.transactionId': orderData.cf_payment_id,
-          'updatedAt': new Date().toISOString(),
-        })
-        .commit()
+      await cms.orders.updateStatus(sanityOrder._id, 'cancelled')
+      await cms.orders.updatePaymentInfo(sanityOrder._id, {
+        status: 'failed',
+        transactionId: orderData.cf_payment_id,
+      })
 
       return NextResponse.json(
         {
