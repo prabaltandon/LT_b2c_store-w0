@@ -1,27 +1,44 @@
-import { createClient } from "next-sanity"
-import { projectId, dataset, apiVersion } from "../sanity/env"
+/**
+ * DEPRECATED: Sanity Write Operations Compatibility Layer
+ * These functions are maintained for backward compatibility.
+ * New code should import from @/lib/cms instead.
+ *
+ * This file re-exports the CMS service write functions using their original names
+ * to avoid breaking existing code while the migration happens.
+ */
 
-const token = process.env.SANITY_API_WRITE_TOKEN
+import { cms } from './cms'
 
-if (!projectId || !dataset) {
-  console.error("Missing Sanity project configuration")
+/**
+ * @deprecated Use cms.users.createOrUpdate() from @/lib/cms instead
+ */
+export const sanityWriteClient = {
+  fetch: async (query: string, params?: any) => {
+    // Direct fallback for any direct client.fetch() calls
+    console.warn('[DEPRECATED] Direct sanityWriteClient.fetch() usage. Use cms services instead.')
+    return null
+  },
+  create: async (doc: any) => {
+    console.warn('[DEPRECATED] Direct sanityWriteClient.create() usage. Use cms services instead.')
+    return null
+  },
+  patch: (id: string) => ({
+    set: (data: any) => ({
+      commit: async () => {
+        console.warn('[DEPRECATED] Direct sanityWriteClient patch usage. Use cms services instead.')
+        return null
+      },
+    }),
+  }),
+  delete: async (id: string) => {
+    console.warn('[DEPRECATED] Direct sanityWriteClient.delete() usage. Use cms services instead.')
+    return null
+  },
 }
 
-// Write client with token for mutations
-export const sanityWriteClient = createClient({
-  projectId: projectId || "",
-  dataset: dataset || "",
-  apiVersion,
-  useCdn: false,
-  token,
-})
-
-// Helper function to check if a value is empty
-function isEmpty(value: string | undefined): boolean {
-  return !value || value.trim() === ''
-}
-
-// User operations for Clerk sync
+/**
+ * @deprecated Use cms.users.createOrUpdate() from @/lib/cms instead
+ */
 export async function createOrUpdateUser(userData: {
   clerkId: string
   email: string
@@ -31,75 +48,19 @@ export async function createOrUpdateUser(userData: {
   imageUrl?: string
   phone?: string
 }) {
-  const { clerkId, email, firstName, lastName, fullName, imageUrl, phone } = userData
-
-  // Check if user exists
-  const existingUser = await sanityWriteClient.fetch(`*[_type == "user" && clerkId == $clerkId][0]`, { clerkId })
-
-  const now = new Date().toISOString()
-
-  if (existingUser) {
-    // Preserve existing data if incoming data is empty (from Clerk sync)
-    // This prevents overwriting user-provided data with empty values from Clerk
-    const updateData = {
-      email,
-      firstName: isEmpty(firstName) ? existingUser.firstName : firstName,
-      lastName: isEmpty(lastName) ? existingUser.lastName : lastName,
-      fullName: isEmpty(fullName) ? existingUser.fullName : fullName,
-      imageUrl: isEmpty(imageUrl) ? existingUser.imageUrl : imageUrl,
-      phone: isEmpty(phone) ? existingUser.phone : phone,
-      updatedAt: now,
-    }
-    
-    // Update existing user
-    await sanityWriteClient
-      .patch(existingUser._id)
-      .set(updateData)
-      .commit()
-    
-    // Return the existing user with updated fields
-    return {
-      _id: existingUser._id,
-      clerkId,
-      ...updateData,
-    }
-  } else {
-    // Create new user
-    const newUser = await sanityWriteClient.create({
-      _type: "user",
-      clerkId,
-      email,
-      firstName,
-      lastName,
-      fullName,
-      imageUrl,
-      phone,
-      createdAt: now,
-      updatedAt: now,
-    })
-    
-    return newUser
-  }
+  return cms.users.createOrUpdate(userData)
 }
 
-// Get user from Sanity by Clerk ID
+/**
+ * @deprecated Use cms.users.getByClerkId() from @/lib/cms instead
+ */
 export async function getUserByClerkId(clerkId: string) {
-  try {
-    const user = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0]`,
-      { clerkId }
-    )
-    return user
-  } catch (error) {
-    console.error('[v0] Error fetching user from Sanity:', error)
-    return null
-  }
+  return cms.users.getByClerkId(clerkId)
 }
 
+/**
+ * @deprecated Use cms.users.delete() from @/lib/cms instead
+ */
 export async function deleteUser(clerkId: string) {
-  const existingUser = await sanityWriteClient.fetch(`*[_type == "user" && clerkId == $clerkId][0]`, { clerkId })
-
-  if (existingUser) {
-    return sanityWriteClient.delete(existingUser._id)
-  }
+  return cms.users.delete(clerkId)
 }

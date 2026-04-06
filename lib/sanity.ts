@@ -1,8 +1,24 @@
-import { createClient } from "next-sanity"
-import { projectId, dataset, apiVersion, readToken } from "../sanity/env"
+/**
+ * DEPRECATED: Sanity Compatibility Layer
+ * These functions are maintained for backward compatibility.
+ * New code should import from @/lib/cms instead.
+ *
+ * This file acts as a bridge to the new CMS abstraction layer
+ * to avoid breaking existing code while the migration happens.
+ */
 
-if (!projectId || !dataset) {
-  throw new Error("Missing required Sanity environment variables: projectId and dataset")
+import { cmsReadClient, getCmsWriteClient } from './cms/config/client'
+
+/**
+ * @deprecated Use cms.products, cms.orders, cms.users from @/lib/cms instead
+ */
+export const sanityClient = cmsReadClient
+
+/**
+ * @deprecated Use getCmsWriteClient from @/lib/cms/config/client instead
+ */
+export function getSanityWriteClient() {
+  return getCmsWriteClient()
 }
 
 export const sanityClient = createClient({

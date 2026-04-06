@@ -1,14 +1,23 @@
 /**
  * CMS Client Configuration
  * Centralized Sanity client setup for read and write operations
+ * Uses environment variables from remote Sanity repository
  * This is the only place where Sanity clients are instantiated
  */
 
 import { createClient } from 'next-sanity'
-import { projectId, dataset, apiVersion, readToken } from '../../../sanity/env'
+
+// Get environment variables
+const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
+const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET
+const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || '2024-01-01'
+const readToken = process.env.SANITY_API_READ_TOKEN
+const writeToken = process.env.SANITY_API_WRITE_TOKEN
 
 if (!projectId || !dataset) {
-  throw new Error('Missing required CMS environment variables: projectId and dataset')
+  throw new Error(
+    'Missing required CMS environment variables: NEXT_PUBLIC_SANITY_PROJECT_ID and NEXT_PUBLIC_SANITY_DATASET'
+  )
 }
 
 // Read client for public data fetching
@@ -25,10 +34,8 @@ let cmsWriteClientInstance: ReturnType<typeof createClient> | null = null
 
 export function getCmsWriteClient() {
   if (!cmsWriteClientInstance) {
-    const { writeToken } = require('../../../sanity/env')
-
     if (!writeToken) {
-      throw new Error('CMS_WRITE_TOKEN environment variable is required for write operations')
+      throw new Error('SANITY_API_WRITE_TOKEN environment variable is required for write operations')
     }
 
     cmsWriteClientInstance = createClient({
