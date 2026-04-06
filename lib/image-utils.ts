@@ -1,5 +1,8 @@
-import { urlFor } from "@/sanity/lib/image"
-import type { SanityImageSource } from "@sanity/image-url/lib/types/types"
+import imageUrlBuilder from '@sanity/image-url'
+import type { SanityImageSource } from '@sanity/image-url/lib/types/types'
+import { cmsReadClient } from './cms/config/client'
+
+const imageBuilder = imageUrlBuilder(cmsReadClient)
 
 /**
  * Get optimized image URL with fallback to public images
@@ -18,7 +21,7 @@ export function getOptimizedImageUrl(
   try {
     // If we have a Sanity image, use it with optimization
     if (sanityImage) {
-      let imageUrl = urlFor(sanityImage).auto("format").fit("max")
+      let imageUrl = imageBuilder.image(sanityImage).auto('format').fit('max')
 
       if (width && height) {
         imageUrl = imageUrl.width(width).height(height)
@@ -31,7 +34,7 @@ export function getOptimizedImageUrl(
       return imageUrl.url()
     }
   } catch (error) {
-    console.warn("Error processing Sanity image, using fallback:", error)
+    console.warn('[Image Utils] Error processing Sanity image, using fallback:', error)
   }
 
   // Fall back to public image path
@@ -40,5 +43,5 @@ export function getOptimizedImageUrl(
   }
 
   // Ultimate fallback to placeholder
-  return "/diverse-products-still-life.png"
+  return '/diverse-products-still-life.png'
 }

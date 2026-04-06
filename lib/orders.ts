@@ -1,4 +1,4 @@
-import { client as sanityClient } from '@/sanity/lib/client'
+import { cmsReadClient, getCmsWriteClient } from './cms/config/client'
 
 export interface OrderItemInput {
   productId: string
@@ -42,6 +42,7 @@ export function generateOrderNumber(): string {
 export async function createOrder(payload: CreateOrderPayload) {
   try {
     const orderNumber = generateOrderNumber()
+    const sanityClient = getCmsWriteClient()
 
     const order = {
       _type: 'order',
@@ -102,6 +103,7 @@ export async function updateOrderStatus(
   status: string
 ) {
   try {
+    const sanityClient = getCmsWriteClient()
     const updatedOrder = await sanityClient
       .patch(orderId)
       .set({
@@ -132,6 +134,7 @@ export async function updateOrderShipping(
   }
 ) {
   try {
+    const sanityClient = getCmsWriteClient()
     const updatePayload: any = {
       'shipping.shiprocketOrderId': shippingData.shiprocketOrderId,
       'shipping.shiprocketShipmentId': shippingData.shiprocketShipmentId,
@@ -181,7 +184,7 @@ export async function fetchUserOrders(clerkId: string) {
       }
     `
 
-    const orders = await sanityClient.fetch(query, { clerkId })
+    const orders = await cmsReadClient.fetch(query, { clerkId })
     return orders
   } catch (error) {
     console.error('[v0] Failed to fetch orders:', error)
@@ -192,7 +195,7 @@ export async function fetchUserOrders(clerkId: string) {
 // Fetch single order
 export async function fetchOrder(orderId: string) {
   try {
-    const order = await sanityClient.fetch(
+    const order = await cmsReadClient.fetch(
       `*[_type == "order" && _id == $orderId][0]`,
       { orderId }
     )

@@ -1,4 +1,4 @@
-import { client } from '@/sanity/lib/client'
+import { cmsReadClient } from '@/lib/cms/config/client'
 import { NextRequest, NextResponse } from 'next/server'
 
 interface SearchResult {
@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
       }[0...20]
     `
 
-    const results = await client.fetch<SearchResult[]>(
+    const results = await cmsReadClient.fetch<SearchResult[]>(
       sanityQuery,
       { query: lowerQuery },
       { next: { revalidate: 60 } }

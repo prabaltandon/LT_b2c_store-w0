@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
-import { client as sanityClient } from '@/sanity/lib/client'
+import { cmsReadClient } from '@/lib/cms/config/client'
 
 const CASHFREE_CLIENT_SECRET = process.env.CASHFREE_CLIENT_SECRET
 

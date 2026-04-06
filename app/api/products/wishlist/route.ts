@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { client } from '@/sanity/lib/client'
+import { cmsReadClient } from '@/lib/cms/config/client'
 
 export async function GET(request: NextRequest) {
   try {
@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
       }
     `
 
-    const products = await client.fetch(query, { productIds: ids })
+    const products = await cmsReadClient.fetch(query, { productIds: ids })
     console.log('[v0] Fetched', products.length, 'wishlist products')
 
     return NextResponse.json(
