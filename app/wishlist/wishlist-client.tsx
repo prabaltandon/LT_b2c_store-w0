@@ -10,6 +10,7 @@ export function WishlistClient() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
+    console.log('[v0] Wishlist component mounted, starting fetch')
     fetchWishlistProducts()
   }, [])
 
@@ -17,56 +18,93 @@ export function WishlistClient() {
     try {
       setIsLoading(true)
       setError(null)
+      console.log('[v0] [WISHLIST] Starting wishlist fetch')
 
       // Fetch user's wishlist (array of product IDs)
+      console.log('[v0] [WISHLIST] Step 1: Calling /api/user/wishlist')
       const wishlistResponse = await fetch('/api/user/wishlist', {
         method: 'GET',
       })
 
+      console.log('[v0] [WISHLIST] Step 1 Response Status:', wishlistResponse.status)
       if (!wishlistResponse.ok) {
-        console.error('[v0] Wishlist API response not OK:', wishlistResponse.status)
-        throw new Error('Failed to fetch wishlist')
+        console.error('[v0] [WISHLIST] ERROR: Wishlist API response not OK:', wishlistResponse.status)
+        throw new Error(`Failed to fetch wishlist: ${wishlistResponse.status}`)
       }
 
       const wishlistData = await wishlistResponse.json()
-      console.log('[v0] Wishlist API response:', wishlistData)
+      console.log('[v0] [WISHLIST] Step 1 Response Data:', JSON.stringify(wishlistData, null, 2))
       
       const { wishlist } = wishlistData
-      console.log('[v0] Wishlist product IDs:', wishlist)
+      console.log('[v0] [WISHLIST] Extracted wishlist array:', wishlist)
+      console.log('[v0] [WISHLIST] Wishlist type:', typeof wishlist)
+      console.log('[v0] [WISHLIST] Is array:', Array.isArray(wishlist))
+      console.log('[v0] [WISHLIST] Wishlist length:', wishlist?.length || 0)
 
       if (!wishlist || wishlist.length === 0) {
-        console.log('[v0] Wishlist is empty')
+        console.log('[v0] [WISHLIST] Wishlist is empty, setting empty products')
         setProducts([])
+        setIsLoading(false)
         return
       }
 
+      // Log each product ID in wishlist
+      console.log('[v0] [WISHLIST] Wishlist product IDs:')
+      wishlist.forEach((id: string, index: number) => {
+        console.log(`  [${index}]: ${id}`)
+      })
+
       // Fetch product details via the products API endpoint
       const productIds = wishlist.join(',')
-      console.log('[v0] Calling products API with IDs:', productIds)
+      const encodedIds = encodeURIComponent(productIds)
+      const productsUrl = `/api/products/wishlist?ids=${encodedIds}`
       
-      const productsResponse = await fetch(`/api/products/wishlist?ids=${encodeURIComponent(productIds)}`, {
+      console.log('[v0] [WISHLIST] Step 2: Calling products API')
+      console.log('[v0] [WISHLIST] Products URL:', productsUrl)
+      console.log('[v0] [WISHLIST] Product IDs being fetched:', productIds)
+      
+      const productsResponse = await fetch(productsUrl, {
         method: 'GET',
       })
 
+      console.log('[v0] [WISHLIST] Step 2 Response Status:', productsResponse.status)
       if (!productsResponse.ok) {
-        console.error('[v0] Products API response not OK:', productsResponse.status)
-        throw new Error('Failed to fetch products')
+        console.error('[v0] [WISHLIST] ERROR: Products API response not OK:', productsResponse.status)
+        throw new Error(`Failed to fetch products: ${productsResponse.status}`)
       }
 
       const productsData = await productsResponse.json()
-      console.log('[v0] Fetched products from API:', productsData.products)
-      console.log('[v0] Products count:', productsData.products?.length || 0)
+      console.log('[v0] [WISHLIST] Step 2 Response Data:', JSON.stringify(productsData, null, 2))
+      console.log('[v0] [WISHLIST] Fetched products from API:', productsData.products)
+      console.log('[v0] [WISHLIST] Products type:', typeof productsData.products)
+      console.log('[v0] [WISHLIST] Is products array:', Array.isArray(productsData.products))
+      console.log('[v0] [WISHLIST] Products count:', productsData.products?.length || 0)
       
-      setProducts(productsData.products || [])
+      if (productsData.products && productsData.products.length > 0) {
+        console.log('[v0] [WISHLIST] First product structure:')
+        console.log(JSON.stringify(productsData.products[0], null, 2))
+      }
+
+      const finalProducts = productsData.products || []
+      console.log('[v0] [WISHLIST] Setting products state with', finalProducts.length, 'items')
+      setProducts(finalProducts)
+      console.log('[v0] [WISHLIST] Products state set successfully')
+
     } catch (err) {
-      console.error('[v0] Error fetching wishlist products:', err)
-      setError(err instanceof Error ? err.message : 'Failed to load wishlist')
+      const errorMsg = err instanceof Error ? err.message : String(err)
+      console.error('[v0] [WISHLIST] ERROR:', errorMsg)
+      console.error('[v0] [WISHLIST] Full error:', err)
+      setError(errorMsg)
     } finally {
+      console.log('[v0] [WISHLIST] Fetch complete, setting isLoading to false')
       setIsLoading(false)
     }
   }
 
+  console.log('[v0] [WISHLIST] Rendering - isLoading:', isLoading, 'error:', error, 'products count:', products.length)
+
   if (isLoading) {
+    console.log('[v0] [WISHLIST] Rendering loading state')
     return (
       <div className="space-y-4">
         <div className="animate-pulse">
@@ -85,14 +123,17 @@ export function WishlistClient() {
   }
 
   if (error) {
+    console.log('[v0] [WISHLIST] Rendering error state:', error)
     return (
       <div className="p-8 bg-destructive/10 border border-destructive/30 rounded-lg">
         <p className="text-destructive">Failed to load wishlist: {error}</p>
+        <p className="text-xs text-muted-foreground mt-2">Check console logs for more details</p>
       </div>
     )
   }
 
   if (products.length === 0) {
+    console.log('[v0] [WISHLIST] Rendering empty state')
     return (
       <div className="py-16 text-center">
         <p className="text-lg text-muted-foreground mb-6">Your wishlist is empty</p>
@@ -104,8 +145,13 @@ export function WishlistClient() {
   }
 
   // Render ProductGrid with fetched products
-  // ProductGrid will use each product's own gender value or default to fallback
-  console.log('[v0] Rendering ProductGrid with', products.length, 'wishlist products')
+  console.log('[v0] [WISHLIST] Rendering ProductGrid with', products.length, 'products')
+  console.log('[v0] [WISHLIST] Products being passed to grid:', products.map(p => ({ 
+    _id: p._id, 
+    name: p.name, 
+    price: p.price,
+    gender: p.gender 
+  })))
 
   return <ProductGrid products={products} />
 }
