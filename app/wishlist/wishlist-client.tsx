@@ -27,21 +27,42 @@ export function WishlistClient() {
       })
 
       console.log('[v0] [WISHLIST] Step 1 Response Status:', wishlistResponse.status)
+      console.log('[v0] [WISHLIST] Step 1 Response Headers:', Object.fromEntries(wishlistResponse.headers.entries()))
+      
       if (!wishlistResponse.ok) {
         console.error('[v0] [WISHLIST] ERROR: Wishlist API response not OK:', wishlistResponse.status)
+        const errorData = await wishlistResponse.json()
+        console.error('[v0] [WISHLIST] Error response data:', errorData)
         throw new Error(`Failed to fetch wishlist: ${wishlistResponse.status}`)
       }
 
       const wishlistData = await wishlistResponse.json()
-      console.log('[v0] [WISHLIST] Step 1 Response Data:', JSON.stringify(wishlistData, null, 2))
+      console.log('[v0] [WISHLIST] Step 1 Full Response Data:', JSON.stringify(wishlistData, null, 2))
+      console.log('[v0] [WISHLIST] Step 1 Response success field:', wishlistData.success)
+      console.log('[v0] [WISHLIST] Step 1 Response error field:', wishlistData.error)
       
       const { wishlist } = wishlistData
-      console.log('[v0] [WISHLIST] Extracted wishlist array:', wishlist)
+      console.log('[v0] [WISHLIST] Extracted wishlist array from response:', wishlist)
       console.log('[v0] [WISHLIST] Wishlist type:', typeof wishlist)
       console.log('[v0] [WISHLIST] Is array:', Array.isArray(wishlist))
       console.log('[v0] [WISHLIST] Wishlist length:', wishlist?.length || 0)
+      console.log('[v0] [WISHLIST] Wishlist value:', wishlist)
 
-      if (!wishlist || wishlist.length === 0) {
+      if (!wishlist) {
+        console.log('[v0] [WISHLIST] Wishlist field is null/undefined')
+        setProducts([])
+        setIsLoading(false)
+        return
+      }
+
+      if (!Array.isArray(wishlist)) {
+        console.log('[v0] [WISHLIST] ERROR: Wishlist is not an array, type is:', typeof wishlist)
+        setProducts([])
+        setIsLoading(false)
+        return
+      }
+
+      if (wishlist.length === 0) {
         console.log('[v0] [WISHLIST] Wishlist is empty, setting empty products')
         setProducts([])
         setIsLoading(false)
@@ -51,7 +72,7 @@ export function WishlistClient() {
       // Log each product ID in wishlist
       console.log('[v0] [WISHLIST] Wishlist product IDs:')
       wishlist.forEach((id: string, index: number) => {
-        console.log(`  [${index}]: ${id}`)
+        console.log(`  [${index}]: ${id} (type: ${typeof id}, length: ${String(id).length})`)
       })
 
       // Fetch product details via the products API endpoint
@@ -62,6 +83,7 @@ export function WishlistClient() {
       console.log('[v0] [WISHLIST] Step 2: Calling products API')
       console.log('[v0] [WISHLIST] Products URL:', productsUrl)
       console.log('[v0] [WISHLIST] Product IDs being fetched:', productIds)
+      console.log('[v0] [WISHLIST] Product IDs count:', wishlist.length)
       
       const productsResponse = await fetch(productsUrl, {
         method: 'GET',
@@ -70,11 +92,13 @@ export function WishlistClient() {
       console.log('[v0] [WISHLIST] Step 2 Response Status:', productsResponse.status)
       if (!productsResponse.ok) {
         console.error('[v0] [WISHLIST] ERROR: Products API response not OK:', productsResponse.status)
+        const errorData = await productsResponse.json()
+        console.error('[v0] [WISHLIST] Error response data:', errorData)
         throw new Error(`Failed to fetch products: ${productsResponse.status}`)
       }
 
       const productsData = await productsResponse.json()
-      console.log('[v0] [WISHLIST] Step 2 Response Data:', JSON.stringify(productsData, null, 2))
+      console.log('[v0] [WISHLIST] Step 2 Full Response Data:', JSON.stringify(productsData, null, 2))
       console.log('[v0] [WISHLIST] Fetched products from API:', productsData.products)
       console.log('[v0] [WISHLIST] Products type:', typeof productsData.products)
       console.log('[v0] [WISHLIST] Is products array:', Array.isArray(productsData.products))
@@ -87,6 +111,13 @@ export function WishlistClient() {
 
       const finalProducts = productsData.products || []
       console.log('[v0] [WISHLIST] Setting products state with', finalProducts.length, 'items')
+      console.log('[v0] [WISHLIST] Final products to set:', finalProducts.map(p => ({ 
+        _id: p._id, 
+        name: p.name,
+        price: p.price,
+        gender: p.gender
+      })))
+      
       setProducts(finalProducts)
       console.log('[v0] [WISHLIST] Products state set successfully')
 

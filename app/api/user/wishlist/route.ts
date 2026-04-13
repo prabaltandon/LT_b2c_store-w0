@@ -7,25 +7,41 @@ export async function GET(request: NextRequest) {
   try {
     const { userId } = await auth()
 
+    console.log('[v0] [USER-WISHLIST-API] GET /api/user/wishlist called')
+    console.log('[v0] [USER-WISHLIST-API] Auth userId:', userId)
+
     if (!userId) {
+      console.log('[v0] [USER-WISHLIST-API] No userId from auth, returning 401')
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    console.log('[v0] Fetching wishlist for user:', userId)
+    console.log('[v0] [USER-WISHLIST-API] Fetching wishlist for user:', userId)
 
     const user = await sanityWriteClient.fetch(
       `*[_type == "user" && clerkId == $clerkId][0] { _id, clerkId, wishlist }`,
       { clerkId: userId }
     )
 
-    console.log('[v0] User found:', !!user)
-    console.log('[v0] User document:', user)
-    console.log('[v0] User wishlist:', user?.wishlist)
-    console.log('[v0] Wishlist is array:', Array.isArray(user?.wishlist))
+    console.log('[v0] [USER-WISHLIST-API] User fetch result:', {
+      found: !!user,
+      userId: user?.clerkId,
+      documentId: user?._id,
+      wishlistField: user?.wishlist,
+      wishlistType: typeof user?.wishlist,
+      wishlistIsArray: Array.isArray(user?.wishlist),
+      wishlistLength: user?.wishlist?.length || 0,
+    })
+
+    if (user?.wishlist) {
+      console.log('[v0] [USER-WISHLIST-API] Wishlist contents:')
+      user.wishlist.forEach((id: string, index: number) => {
+        console.log(`  [${index}]: ${id} (type: ${typeof id}, length: ${String(id).length})`)
+      })
+    }
 
     // If user document doesn't exist, return empty wishlist
     if (!user) {
-      console.log('[v0] User document not found')
+      console.log('[v0] [USER-WISHLIST-API] User document not found, creating or returning empty')
       return NextResponse.json(
         {
           success: true,
@@ -41,7 +57,11 @@ export async function GET(request: NextRequest) {
 
     // Return wishlist (even if undefined/null, convert to array)
     const wishlist = Array.isArray(user.wishlist) ? user.wishlist : []
-    console.log('[v0] Returning wishlist:', wishlist)
+    
+    console.log('[v0] [USER-WISHLIST-API] Final wishlist to return:', {
+      count: wishlist.length,
+      items: wishlist,
+    })
 
     return NextResponse.json(
       {
@@ -55,9 +75,14 @@ export async function GET(request: NextRequest) {
       }
     )
   } catch (error) {
-    console.error('[v0] Error fetching wishlist:', error)
+    console.error('[v0] [USER-WISHLIST-API] Error fetching wishlist:', error)
+    console.error('[v0] [USER-WISHLIST-API] Error details:', error instanceof Error ? error.stack : String(error))
     return NextResponse.json(
-      { error: 'Failed to fetch wishlist', details: error instanceof Error ? error.message : String(error) },
+      { 
+        error: 'Failed to fetch wishlist', 
+        details: error instanceof Error ? error.message : String(error),
+        wishlist: []
+      },
       { status: 500 }
     )
   }
