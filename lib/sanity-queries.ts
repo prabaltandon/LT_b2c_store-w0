@@ -71,10 +71,11 @@ export async function getAllCollections() {
       _id,
       _type,
       name,
+      title,
       slug,
       description,
       image,
-      products,
+      fallbackImage,
       _createdAt
     }`
     return await cmsFetch<Collection[]>({
