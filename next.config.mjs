@@ -7,9 +7,6 @@ const nextConfig = {
     unoptimized: true,
     qualities: [75, 85],
   },
-  turbopack: {
-    root: '.',
-  },
 }
 
 export default nextConfig
