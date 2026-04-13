@@ -8,6 +8,8 @@
  */
 
 import { cms } from './cms'
+import { cmsFetch } from './cms/config/client'
+import { GET_ALL_COLLECTIONS, GET_COLLECTION_BY_SLUG } from './cms/queries/groq'
 import { Product, User, Order, Collection, Policy } from './cms/types'
 
 // Type exports for backward compatibility
@@ -60,21 +62,38 @@ export async function getHeroSection(slug: string) {
 }
 
 /**
- * @deprecated Use cms.products.getCollections() from @/lib/cms instead
+ * @deprecated Fetch collections directly from CMS
  */
 export async function getAllCollections() {
-  return cms.products.getCollections()
+  try {
+    return await cmsFetch<Collection[]>({
+      query: GET_ALL_COLLECTIONS,
+      tags: ['collections'],
+    })
+  } catch (error) {
+    console.error('[CMS] Error fetching collections:', error)
+    return []
+  }
 }
 
 /**
- * @deprecated Use cms.products.getCollectionBySlug() from @/lib/cms instead
+ * @deprecated Fetch collection by slug directly from CMS
  */
 export async function getCollectionBySlug(slug: string) {
-  return cms.products.getCollectionBySlug(slug)
+  try {
+    return await cmsFetch<Collection | null>({
+      query: GET_COLLECTION_BY_SLUG,
+      params: { slug },
+      tags: ['collections', `collection-${slug}`],
+    })
+  } catch (error) {
+    console.error('[CMS] Error fetching collection by slug:', error)
+    return null
+  }
 }
 
 /**
- * @deprecated Use cms.users.getBrandSettings() from @/lib/cms instead
+ * @deprecated Use cms.users.getProfile() from @/lib/cms instead
  */
 export async function getBrandSettings() {
   try {
