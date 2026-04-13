@@ -96,10 +96,30 @@ export async function getCollectionBySlug(slug: string) {
       _id,
       _type,
       name,
+      title,
       slug,
       description,
       image,
-      products,
+      products[] -> {
+        _id,
+        _type,
+        name,
+        title,
+        slug,
+        price,
+        category,
+        gender,
+        image,
+        fallbackImage,
+        description,
+        sizes,
+        colors,
+        sku,
+        stock,
+        reviews,
+        isFeatured,
+        tags
+      },
       _createdAt
     }`
     return await cmsFetch<Collection | null>({
