@@ -46,7 +46,7 @@ The new CMS layer provides a clean abstraction with:
 
 ### ProductService
 
-```typescript
+\`\`\`typescript
 getBySlug(slug: string) → CMSProduct | null
 getByCategory(category: string) → CMSProduct[]
 getByGender(gender: string) → CMSProduct[]
@@ -55,11 +55,11 @@ getFeatured() → CMSProduct[]
 getColorsByCategory(category: string) → string[]
 search(searchTerm: string) → CMSProduct[]
 getById(productId: string) → CMSProduct | null
-```
+\`\`\`
 
 ### OrderService
 
-```typescript
+\`\`\`typescript
 getById(orderId: string) → CMSOrder | null
 getByClerkId(clerkId: string) → CMSOrder[]
 getByOrderNumber(orderNumber: string) → CMSOrder | null
@@ -69,11 +69,11 @@ updateStatus(orderId, status) → CMSOrder
 updatePaymentInfo(orderId, paymentInfo) → CMSOrder
 updateInvoiceDetails(orderId, details) → CMSOrder
 cancel(orderId) → CMSOrder
-```
+\`\`\`
 
 ### UserService
 
-```typescript
+\`\`\`typescript
 getByClerkId(clerkId: string) → CMSUser | null
 getByEmail(email: string) → CMSUser | null
 create(userData) → CMSUser
@@ -85,11 +85,11 @@ removeFromWishlist(clerkId, productId) → CMSUser
 saveCart(clerkId, cartItems) → CMSUser
 getCart(clerkId) → any[] | null
 clearCart(clerkId) → CMSUser
-```
+\`\`\`
 
 ## Architecture Diagram
 
-```
+\`\`\`
 Application Layer (Components, Routes, Hooks)
          ↓
 CMS Facade (/lib/cms/index.ts)
@@ -104,7 +104,7 @@ GROQ Queries Layer (/lib/cms/queries/groq.ts)
 CMS Client Config (/lib/cms/config/client.ts)
          ↓
 Sanity (External)
-```
+\`\`\`
 
 ## Key Benefits
 
@@ -124,37 +124,37 @@ Sanity (External)
 When updating existing files to use the new CMS:
 
 **Before:**
-```typescript
+\`\`\`typescript
 import { getSanityWriteClient } from '@/lib/sanity'
 
 const client = getSanityWriteClient()
 const order = await client.fetch(`*[_type == "order" && _id == $id][0]`, { id: 'order_123' })
 await client.patch('order_123').set({ status: 'shipped' }).commit()
-```
+\`\`\`
 
 **After:**
-```typescript
+\`\`\`typescript
 import { cms } from '@/lib/cms'
 
 const order = await cms.orders.getById('order_123')
 await cms.orders.updateStatus('order_123', 'shipped')
-```
+\`\`\`
 
 ### For New Code
 
 Always use:
-```typescript
+\`\`\`typescript
 import { cms } from '@/lib/cms'
-```
+\`\`\`
 
 Never import Sanity directly:
-```typescript
+\`\`\`typescript
 // ❌ Don't do this
 import { getSanityWriteClient } from '@/lib/sanity'
 
 // ✅ Do this instead
 import { cms } from '@/lib/cms'
-```
+\`\`\`
 
 ## Next Steps
 

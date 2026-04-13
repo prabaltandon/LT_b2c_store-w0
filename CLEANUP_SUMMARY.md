@@ -50,22 +50,22 @@ The Lagorithreads application has been successfully cleaned up and reorganized w
 ### 2. Code Duplication Eliminated ✅
 
 **Before**: 5 category pages with 95% identical code
-```
+\`\`\`
 /app/shop/men/ClientMenPage.tsx       (100 lines)
 /app/shop/women/women-client.tsx      (100 lines)
 /app/shop/kids/kids-client.tsx        (100 lines)
 + 2 unique category pages
 = 260+ lines of duplicated filtering logic
-```
+\`\`\`
 
 **After**: 1 reusable component + 3 simple wrappers
-```
+\`\`\`
 /components/product-category-client.tsx    (118 lines - reusable)
 /app/shop/men/ClientMenPage.tsx            (13 lines)
 /app/shop/women/women-client.tsx           (13 lines)
 /app/shop/kids/kids-client.tsx             (13 lines)
 = 87% code reduction per category page
-```
+\`\`\`
 
 **How It Works**:
 - Created `ProductCategoryClient` component
@@ -116,7 +116,7 @@ The Lagorithreads application has been successfully cleaned up and reorganized w
 
 ## Component Architecture Now
 
-```
+\`\`\`
 Clean, Organized Structure:
 
 /components/
@@ -145,7 +145,7 @@ Documentation/
 ├── DESIGN_SYSTEM_QUICK_START.md  ← Developer guide (298 lines)
 ├── CODEBASE_CLEANUP_REPORT.md    ← This cleanup report
 └── ... (integration guides)
-```
+\`\`\`
 
 ---
 

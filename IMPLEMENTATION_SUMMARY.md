@@ -46,12 +46,12 @@ AWS SES email service for sending transactional emails.
 - `sendOrderConfirmationEmail()` - Send order confirmation with invoice
 
 **Environment Variables:**
-```
+\`\`\`
 AWS_ACCESS_KEY_ID
 AWS_SECRET_ACCESS_KEY
 AWS_REGION (default: us-east-1)
 AWS_SES_FROM_EMAIL (default: noreply@lagorithreads.co.in)
-```
+\`\`\`
 
 ## Files Modified
 
@@ -59,9 +59,9 @@ AWS_SES_FROM_EMAIL (default: noreply@lagorithreads.co.in)
 Added invoice share link generation.
 
 **New Function:**
-```typescript
+\`\`\`typescript
 generateZohoInvoiceShareLink(invoiceId: string): Promise<string>
-```
+\`\`\`
 - Generates shareable URL for invoice
 - Returns Zoho portal link
 - Includes error handling with fallback
@@ -87,7 +87,7 @@ Updated payment verification to handle complete invoice and email workflow.
 ## Email Design Highlights
 
 ### Visual Structure
-```
+\`\`\`
 ┌─────────────────────────────────────┐
 │         ORDER CONFIRMED             │
 │  Thank you for your purchase!       │
@@ -114,7 +114,7 @@ Updated payment verification to handle complete invoice and email workflow.
 ├─────────────────────────────────────┤
 │ © 2025 Lagorithreads               │
 └─────────────────────────────────────┘
-```
+\`\`\`
 
 ### Button Styling
 - **Gradient**: Purple gradient (667eea → 764ba2)
@@ -127,7 +127,7 @@ Updated payment verification to handle complete invoice and email workflow.
 ## Data Flow
 
 ### Email Content Structure
-```typescript
+\`\`\`typescript
 interface OrderEmailContent {
   orderNumber: string              // "ORD-123456"
   customerName: string             // "John Doe"
@@ -151,10 +151,10 @@ interface OrderEmailContent {
   }
   invoiceDownloadLink: string      // Zoho invoice URL
 }
-```
+\`\`\`
 
 ### Zoho Integration
-```
+\`\`\`
 Order Created in Sanity
          ↓
 Create Customer in Zoho (or get existing)
@@ -166,7 +166,7 @@ Generate Share Link (API call)
 Save Invoice ID + Link to Sanity
          ↓
 Use Link in Email Template
-```
+\`\`\`
 
 ## Testing Checklist
 
@@ -245,7 +245,7 @@ Use Link in Email Template
 ## API Responses & Logging
 
 ### Success Flow Logs
-```
+\`\`\`
 [v0] Verifying payment for order: ORD-123456
 [v0] Payment verification result: isPaymentConfirmed=true
 [v0] Updating order status to payment_confirmed
@@ -259,10 +259,10 @@ Use Link in Email Template
 [v0] Email sent successfully via AWS SES: MessageId-12345
 [v0] Order confirmation email sent successfully
 [v0] Order updated with Zoho invoice details and share link
-```
+\`\`\`
 
 ### Error Handling Logs
-```
+\`\`\`
 [v0] Failed to create Zoho invoice: [error details]
        → Order still confirms, email sent without invoice link
        
@@ -271,7 +271,7 @@ Use Link in Email Template
        
 [v0] Error sending email via AWS SES: [error details]
        → Order confirms, user can access invoice in Zoho directly
-```
+\`\`\`
 
 ## Related Documentation
 

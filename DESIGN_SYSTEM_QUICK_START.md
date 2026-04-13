@@ -25,11 +25,11 @@ Use CSS variables only: `className="text-foreground bg-primary"` ✅
 
 ### Step 3: Review Spacing (2 min)
 Base unit: **8px**
-```
+\`\`\`
 p-4   = 16px (most common)
 gap-4 = 16px gap between items
 px-6  = 24px horizontal padding
-```
+\`\`\`
 
 ### Step 4: Check Component Patterns (10 min)
 Look at `/COMPONENT_PATTERNS.md` for your component type:
@@ -55,7 +55,7 @@ Use the "Component Checklist" from `/DESIGN_SYSTEM.md`:
 ## For Quick Reference During Development
 
 ### Colors (Copy-Paste)
-```tsx
+\`\`\`tsx
 // Text
 className="text-foreground"        // Main text
 className="text-muted-foreground"  // Subtle text
@@ -70,10 +70,10 @@ className="bg-primary"             // Primary bg
 // Borders
 className="border-border"          // Border color
 className="border rounded-lg"      // Border + radius
-```
+\`\`\`
 
 ### Spacing (Copy-Paste)
-```tsx
+\`\`\`tsx
 // Padding
 className="p-4"        // All sides (16px)
 className="px-6 py-4"  // Horizontal + vertical
@@ -88,10 +88,10 @@ className="mx-auto"    // Auto horizontal (center)
 className="gap-4"      // Gap between flex items
 className="gap-x-6"    // Horizontal gap
 className="gap-y-8"    // Vertical gap
-```
+\`\`\`
 
 ### Layout (Copy-Paste)
-```tsx
+\`\`\`tsx
 // Flex
 className="flex items-center justify-center gap-4"
 className="flex flex-col gap-4"
@@ -102,10 +102,10 @@ className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
 
 // Container
 className="w-full max-w-7xl mx-auto px-4"
-```
+\`\`\`
 
 ### Interactive States (Copy-Paste)
-```tsx
+\`\`\`tsx
 // Button
 <Button variant="default" size="lg">Buy Now</Button>
 
@@ -121,10 +121,10 @@ className="disabled:opacity-50 disabled:cursor-not-allowed"
 
 // Loading
 className="aria-busy:opacity-50"
-```
+\`\`\`
 
 ### Responsive (Copy-Paste)
-```tsx
+\`\`\`tsx
 // Text size responsive
 className="text-2xl md:text-3xl lg:text-4xl"
 
@@ -139,14 +139,14 @@ className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
 
 // Padding responsive
 className="px-4 md:px-6 lg:px-8"
-```
+\`\`\`
 
 ---
 
 ## Common Patterns
 
 ### Form Field
-```tsx
+\`\`\`tsx
 <div className="flex flex-col gap-2">
   <label htmlFor="name" className="font-medium text-sm">
     Name <span className="text-destructive">*</span>
@@ -161,28 +161,28 @@ className="px-4 md:px-6 lg:px-8"
     <span className="text-destructive text-sm">{error}</span>
   )}
 </div>
-```
+\`\`\`
 
 ### Card
-```tsx
+\`\`\`tsx
 <div className="bg-card border border-border rounded-lg p-6 hover:shadow-lg transition-shadow">
   <h3 className="font-serif font-bold text-lg mb-2">Title</h3>
   <p className="text-muted-foreground text-sm mb-4">Description</p>
   <Button variant="outline" size="sm">Action</Button>
 </div>
-```
+\`\`\`
 
 ### Button Group
-```tsx
+\`\`\`tsx
 <div className="flex gap-3">
   <Button variant="default">Primary</Button>
   <Button variant="outline">Secondary</Button>
   <Button variant="ghost">Tertiary</Button>
 </div>
-```
+\`\`\`
 
 ### Hero Section
-```tsx
+\`\`\`tsx
 <section className="bg-card border-b border-border">
   <div className="max-w-7xl mx-auto px-4 py-12 md:py-16">
     <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4 text-balance">
@@ -193,14 +193,14 @@ className="px-4 md:px-6 lg:px-8"
     </p>
   </div>
 </section>
-```
+\`\`\`
 
 ---
 
 ## Common Mistakes to Avoid
 
 ### ❌ DON'T
-```tsx
+\`\`\`tsx
 // Hardcode colors
 <div style={{ color: '#2d6a4f' }}>
 
@@ -218,10 +218,10 @@ const data = await fetch(url).then(r => r.json())
 
 // Use console.log in production
 console.log('Debug message')
-```
+\`\`\`
 
 ### ✅ DO
-```tsx
+\`\`\`tsx
 // Use CSS variables
 <div className="text-primary">
 
@@ -243,7 +243,7 @@ try {
 
 // Remove debug logs before shipping
 // console.log('Debug message') - REMOVED
-```
+\`\`\`
 
 ---
 
@@ -258,7 +258,7 @@ try {
 
 ## Workflow
 
-```
+\`\`\`
 Start New Component
     ↓
 Read DESIGN_SYSTEM.md (design philosophy + specs)
@@ -272,7 +272,7 @@ Verify against Component Checklist
 Code review (reference design system)
     ↓
 Deploy ✅
-```
+\`\`\`
 
 ---
 

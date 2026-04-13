@@ -15,9 +15,9 @@
 
 ## How It Works (Simple Version)
 
-```
+\`\`\`
 Customer pays → Invoice created in Zoho → Link generated → Beautiful email sent with button
-```
+\`\`\`
 
 ---
 
@@ -35,12 +35,12 @@ Customer pays → Invoice created in Zoho → Link generated → Beautiful email
 
 ## Required Environment Variables
 
-```
+\`\`\`
 AWS_ACCESS_KEY_ID              ← Your AWS access key
 AWS_SECRET_ACCESS_KEY          ← Your AWS secret key
 AWS_REGION                     ← Default: us-east-1
 AWS_SES_FROM_EMAIL             ← Default: noreply@lagorithreads.co.in
-```
+\`\`\`
 
 Plus existing Zoho and Cashfree credentials.
 
@@ -62,13 +62,13 @@ Plus existing Zoho and Cashfree credentials.
 
 ## Invoice Button Design
 
-```
+\`\`\`
 ┌─────────────────────────────┐
 │  ⬇️ Download Invoice        │  ← Purple gradient
 │     Click to view PDF       │     14px 32px padding
 │                             │     Styled link to Zoho
 └─────────────────────────────┘
-```
+\`\`\`
 
 Color: Gradient from `#667eea` → `#764ba2`
 
@@ -100,7 +100,7 @@ Color: Gradient from `#667eea` → `#764ba2`
 
 ## File Locations
 
-```
+\`\`\`
 /lib/email-templates.ts          ← Email generators
 /lib/ses-service.ts              ← AWS SES service
 /lib/zoho-service.ts             ← Zoho integration (modified)
@@ -108,34 +108,34 @@ Color: Gradient from `#667eea` → `#764ba2`
 /INVOICE_EMAIL_IMPLEMENTATION.md ← Full docs
 /IMPLEMENTATION_SUMMARY.md       ← Summary
 /WORKFLOW_GUIDE.md               ← Visual guide
-```
+\`\`\`
 
 ---
 
 ## Key Functions
 
 ### Email Templates
-```typescript
+\`\`\`typescript
 generateOrderConfirmationEmailHTML(content) → HTML string
 generateOrderConfirmationEmailText(content)  → Plain text string
-```
+\`\`\`
 
 ### AWS SES
-```typescript
+\`\`\`typescript
 sendEmailViaSES(options)           → Sends email, returns MessageId
 sendOrderConfirmationEmail(...)    → Send order confirmation
-```
+\`\`\`
 
 ### Zoho
-```typescript
+\`\`\`typescript
 generateZohoInvoiceShareLink(id)   → Returns invoice URL
-```
+\`\`\`
 
 ---
 
 ## Data Flow
 
-```
+\`\`\`
 Cashfree Payment
        ↓
 Verify Payment
@@ -149,7 +149,7 @@ Build Email Content (with link)
 Send via AWS SES
        ↓
 Customer Receives Email with Download Button
-```
+\`\`\`
 
 ---
 

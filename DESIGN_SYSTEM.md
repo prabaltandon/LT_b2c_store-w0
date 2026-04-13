@@ -42,7 +42,7 @@ This document is the **single source of truth** for all design decisions, compon
 The color system uses **OKLCH color space** (perceptually uniform) with clearly defined light and dark modes.
 
 ### Light Mode (Default)
-```css
+\`\`\`css
 --background: oklch(0.97 0.01 40)      /* Near-white background */
 --foreground: oklch(0.2 0.02 20)        /* Dark text for contrast */
 --card: oklch(0.98 0.01 30)             /* Slightly lighter than bg */
@@ -58,10 +58,10 @@ The color system uses **OKLCH color space** (perceptually uniform) with clearly 
 --input: oklch(0.85 0.01 120)           /* Input field background */
 --muted: oklch(0.93 0.02 45)            /* Muted text/disabled states */
 --muted-foreground: oklch(0.45 0.02 20) /* Muted text color */
-```
+\`\`\`
 
 ### Dark Mode
-```css
+\`\`\`css
 .dark {
   --background: oklch(0.145 0 0)        /* Very dark background */
   --foreground: oklch(0.985 0 0)        /* Near-white text */
@@ -70,7 +70,7 @@ The color system uses **OKLCH color space** (perceptually uniform) with clearly 
   --secondary: oklch(0.269 0 0)         /* Dark gray secondary */
   --accent: oklch(0.269 0 0)            /* Muted accent in dark */
 }
-```
+\`\`\`
 
 ### Color Usage
 | Color | Use Case | Example |
@@ -83,7 +83,7 @@ The color system uses **OKLCH color space** (perceptually uniform) with clearly 
 | Border | Dividers, input borders | Form input borders, product separators |
 
 ### CSS Variable Usage
-```tsx
+\`\`\`tsx
 // Always use CSS variables via Tailwind classes, not hardcoded colors
 ✅ className="text-foreground bg-primary"
 ❌ className="text-black bg-green-500"
@@ -91,7 +91,7 @@ The color system uses **OKLCH color space** (perceptually uniform) with clearly 
 // When needed, reference raw CSS variables
 ✅ style={{ color: 'var(--primary)' }}
 ❌ style={{ color: '#2d6a4f' }}
-```
+\`\`\`
 
 ---
 
@@ -107,7 +107,7 @@ The color system uses **OKLCH color space** (perceptually uniform) with clearly 
   - Why: Elegant, distinctive, reflects luxury/sustainability positioning
 
 ### Type Scale
-```
+\`\`\`
 Display L:  48px / 56px (1.17)  [h1]
 Display M:  36px / 44px (1.22)  [h1]
 Display S:  32px / 40px (1.25)  [h2]
@@ -118,7 +118,7 @@ Label L:    18px / 28px (1.56)  [p, label]
 Label M:    16px / 24px (1.5)   [p, label]
 Label S:    14px / 20px (1.43)  [small, p]
 Caption:    12px / 16px (1.33)  [span, caption]
-```
+\`\`\`
 
 ### Font Weights
 - **Regular (400)**: Body text, most content
@@ -132,7 +132,7 @@ Caption:    12px / 16px (1.33)  [span, caption]
 - **Tight (1.4)**: Headings, limited vertical space
 
 ### Usage Examples
-```tsx
+\`\`\`tsx
 // Heading
 <h1 className="font-serif text-3xl font-bold leading-tight">Premium Collection</h1>
 
@@ -145,14 +145,14 @@ Caption:    12px / 16px (1.33)  [span, caption]
 <label className="font-sans text-sm font-medium leading-none">
   Size: <span className="text-primary">Required</span>
 </label>
-```
+\`\`\`
 
 ---
 
 ## 4. Component Architecture
 
 ### Component Hierarchy
-```
+\`\`\`
 Base Components (shadcn/ui)
 ├── Button
 ├── Input
@@ -175,30 +175,30 @@ Page-Level Components
 ├── CartPage
 ├── CheckoutPage
 └── ... (page compositions)
-```
+\`\`\`
 
 ### Component Rules
 
 1. **Always Use Semantic HTML**
-   ```tsx
+   \`\`\`tsx
    ✅ <button onClick={handleClick}>Add to Cart</button>
    ❌ <div onClick={handleClick}>Add to Cart</div>
-   ```
+   \`\`\`
 
 2. **Props Should Have Defaults**
-   ```tsx
+   \`\`\`tsx
    interface ProductCardProps {
      productId: string
      size?: 'sm' | 'md' | 'lg' // Default 'md'
      showBadge?: boolean // Default true
    }
-   ```
+   \`\`\`
 
 3. **Use Composition, Not Conditionals**
-   ```tsx
+   \`\`\`tsx
    ✅ <Button variant="primary" size="lg">Buy Now</Button>
    ❌ <Button className={isLarge ? 'h-12' : 'h-9'} style={{...}}>Buy Now</Button>
-   ```
+   \`\`\`
 
 4. **Separate Concerns**
    - Container components (fetch data, manage state)
@@ -212,7 +212,7 @@ Page-Level Components
 ### 8px Base Unit Scale
 All spacing uses multiples of 8px for consistency:
 
-```
+\`\`\`
 2px   = 0.25rem  (1px gaps, border variations)
 4px   = 0.5rem   (xs)
 8px   = 1rem     (sm) - Primary unit
@@ -222,21 +222,21 @@ All spacing uses multiples of 8px for consistency:
 32px  = 2rem     (2xl)
 48px  = 3rem     (3xl)
 64px  = 4rem     (4xl)
-```
+\`\`\`
 
 ### Tailwind Spacing Classes (Preferred)
-```
+\`\`\`
 p-2   = 8px padding
 p-4   = 16px padding
 p-6   = 24px padding
 m-2   = 8px margin
 gap-4 = 16px gap
-```
+\`\`\`
 
 ### Layout Patterns
 
 #### 1. Flex Layout (Most Common)
-```tsx
+\`\`\`tsx
 // Horizontal centering
 <div className="flex items-center justify-center gap-4">
   <ProductImage />
@@ -254,25 +254,25 @@ gap-4 = 16px gap
   <ProductCard />
   <ProductCard />
 </div>
-```
+\`\`\`
 
 #### 2. Grid Layout (For Multi-Column)
-```tsx
+\`\`\`tsx
 // Responsive product grid
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
   {products.map((product) => (
     <ProductCard key={product.id} product={product} />
   ))}
 </div>
-```
+\`\`\`
 
 #### 3. Container Pattern
-```tsx
+\`\`\`tsx
 // Page container with padding
 <main className="w-full max-w-7xl mx-auto px-4 py-12">
   {/* Page content */}
 </main>
-```
+\`\`\`
 
 ### Common Spacing Values
 - Card padding: `p-6`
@@ -287,34 +287,34 @@ gap-4 = 16px gap
 ### Button Variants
 
 #### Default (Primary Action)
-```tsx
+\`\`\`tsx
 <Button variant="default">Add to Cart</Button>
 // bg-primary text-primary-foreground hover:bg-primary/90
-```
+\`\`\`
 
 #### Secondary (Grouped Actions)
-```tsx
+\`\`\`tsx
 <Button variant="secondary">Save for Later</Button>
 // bg-secondary text-secondary-foreground hover:bg-secondary/80
-```
+\`\`\`
 
 #### Outline (Less Prominent)
-```tsx
+\`\`\`tsx
 <Button variant="outline">View Details</Button>
 // border bg-background shadow-xs hover:bg-accent
-```
+\`\`\`
 
 #### Ghost (Minimal)
-```tsx
+\`\`\`tsx
 <Button variant="ghost">Skip</Button>
 // hover:bg-accent hover:text-accent-foreground
-```
+\`\`\`
 
 #### Destructive (Danger)
-```tsx
+\`\`\`tsx
 <Button variant="destructive">Delete</Button>
 // bg-destructive text-white hover:bg-destructive/90
-```
+\`\`\`
 
 ### Button Sizes
 - `sm`: `h-8 px-3` - Compact, form controls
@@ -349,20 +349,20 @@ gap-4 = 16px gap
 ### Form States
 
 #### Valid Input
-```tsx
+\`\`\`tsx
 <input className="border-border focus:border-primary" />
-```
+\`\`\`
 
 #### Invalid Input
-```tsx
+\`\`\`tsx
 <input className="border-destructive focus:ring-destructive/20" />
 <span className="text-destructive text-sm">Required field</span>
-```
+\`\`\`
 
 #### Focused Input
-```tsx
+\`\`\`tsx
 <input className="ring-2 ring-ring/50 border-ring" />
-```
+\`\`\`
 
 ---
 
@@ -384,14 +384,14 @@ Design for mobile first, then add breakpoints for larger screens.
 ### Responsive Patterns
 
 #### Single Column → Multi Column
-```tsx
+\`\`\`tsx
 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
   {/* Cards stack on mobile, 2-3 columns on larger screens */}
 </div>
-```
+\`\`\`
 
 #### Hide/Show Elements
-```tsx
+\`\`\`tsx
 <div className="block lg:hidden">
   {/* Mobile menu - only shown on small screens */}
 </div>
@@ -399,19 +399,19 @@ Design for mobile first, then add breakpoints for larger screens.
 <div className="hidden lg:block">
   {/* Desktop menu - only shown on large screens */}
 </div>
-```
+\`\`\`
 
 #### Adjust Spacing
-```tsx
+\`\`\`tsx
 <section className="px-4 py-6 md:px-8 md:py-12">
   {/* 16px padding on mobile, 32px on desktop */}
 </section>
-```
+\`\`\`
 
 #### Adjust Font Sizes
-```tsx
+\`\`\`tsx
 <h1 className="text-2xl md:text-4xl lg:text-5xl">Heading</h1>
-```
+\`\`\`
 
 ---
 
@@ -433,31 +433,31 @@ Design for mobile first, then add breakpoints for larger screens.
 #### Screen Readers
 - Use semantic HTML: `<main>`, `<nav>`, `<article>`, `<section>`
 - Add ARIA labels where needed:
-  ```tsx
+  \`\`\`tsx
   <button aria-label="Add to cart">
     <ShoppingCart />
   </button>
-  ```
+  \`\`\`
 - Alt text for all images:
-  ```tsx
+  \`\`\`tsx
   <img src="product.jpg" alt="Blue sustainable cotton t-shirt" />
-  ```
+  \`\`\`
 
 #### Form Accessibility
 - Always use `<label>` elements:
-  ```tsx
+  \`\`\`tsx
   <label htmlFor="email">Email Address</label>
   <input id="email" type="email" />
-  ```
+  \`\`\`
 - Error messages linked to inputs:
-  ```tsx
+  \`\`\`tsx
   <input aria-invalid="true" aria-describedby="email-error" />
   <span id="email-error" className="text-destructive">Invalid email</span>
-  ```
+  \`\`\`
 
 #### Motion & Animations
 - Respect `prefers-reduced-motion`:
-  ```tsx
+  \`\`\`tsx
   @media (prefers-reduced-motion: reduce) {
     * {
       animation-duration: 0.01ms !important;
@@ -465,7 +465,7 @@ Design for mobile first, then add breakpoints for larger screens.
       transition-duration: 0.01ms !important;
     }
   }
-  ```
+  \`\`\`
 
 #### Mobile Accessibility
 - Touch targets at least 44x44px
@@ -477,7 +477,7 @@ Design for mobile first, then add breakpoints for larger screens.
 ## 9. Z-Index Stacking Context
 
 ### Hierarchy (Always Follow)
-```
+\`\`\`
 0     - Default (page content)
 10    - Sticky/Fixed Elements (navbar, sticky header)
 20    - Dropdowns & Popovers (navigation menus, tooltips)
@@ -488,10 +488,10 @@ Design for mobile first, then add breakpoints for larger screens.
 90    - Modal Controls (close button, nested modals)
 100   - Tooltips & Tips (floating tips above all)
 9999  - Special Cases (Cashfree payment SDK, external scripts)
-```
+\`\`\`
 
 ### CSS Classes (Predefined in globals.css)
-```tsx
+\`\`\`tsx
 <nav className="z-navbar">
   {/* Navigation at z-10 */}
 </nav>
@@ -507,7 +507,7 @@ Design for mobile first, then add breakpoints for larger screens.
 <div className="z-tooltip">
   {/* Tooltip at z-100 */}
 </div>
-```
+\`\`\`
 
 ### Rules
 - Never use arbitrary z-index values
@@ -531,15 +531,15 @@ Design for mobile first, then add breakpoints for larger screens.
 - Avoid `ease-in-out` for UI animations
 
 ### Common Animations (Predefined in globals.css)
-```css
+\`\`\`css
 .animate-slide-in-right  /* 1.2s ease-out */
 .animate-slide-in-left   /* 1.2s ease-out */
 .animate-slide-out-left  /* 1.2s ease-out */
 .animate-slide-out-right /* 1.2s ease-out */
-```
+\`\`\`
 
 ### Animation Usage
-```tsx
+\`\`\`tsx
 // Page transitions
 <div className="animate-slide-in-right">
   {/* Content slides in from right */}
@@ -554,18 +554,18 @@ Design for mobile first, then add breakpoints for larger screens.
 <div className="animate-spin">
   {/* Spinning loader */}
 </div>
-```
+\`\`\`
 
 ### Motion Accessibility
 Always include:
-```css
+\`\`\`css
 @media (prefers-reduced-motion: reduce) {
   .animate-slide-in-right,
   .animate-slide-in-left {
     animation: none;
   }
 }
-```
+\`\`\`
 
 ---
 
@@ -610,7 +610,7 @@ Before adding any new component, verify all items:
 ## 12. Quick Reference
 
 ### Most Common Classes
-```
+\`\`\`
 // Colors
 text-foreground           /* Default text */
 text-primary             /* Important text */
@@ -641,10 +641,10 @@ transition-all                   /* Smooth transitions */
 md:text-lg                       /* Larger on tablets+ */
 lg:flex hidden                   /* Hidden on mobile */
 text-2xl md:text-3xl lg:text-4xl /* Responsive fonts */
-```
+\`\`\`
 
 ### Component Template
-```tsx
+\`\`\`tsx
 interface ComponentProps {
   children?: React.ReactNode
   className?: string
@@ -658,10 +658,10 @@ export function Component({ children, className }: ComponentProps) {
     </div>
   )
 }
-```
+\`\`\`
 
 ### Form Template
-```tsx
+\`\`\`tsx
 <form className="flex flex-col gap-6">
   <div className="flex flex-col gap-2">
     <label htmlFor="name" className="font-medium">Name</label>
@@ -672,15 +672,15 @@ export function Component({ children, className }: ComponentProps) {
     Submit
   </button>
 </form>
-```
+\`\`\`
 
 ### Card Template
-```tsx
+\`\`\`tsx
 <div className="bg-card border border-border rounded-lg p-6">
   <h3 className="font-serif font-bold text-lg mb-2">Title</h3>
   <p className="text-muted-foreground text-sm">Description</p>
 </div>
-```
+\`\`\`
 
 ---
 

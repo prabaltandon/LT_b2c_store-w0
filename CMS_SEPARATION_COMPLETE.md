@@ -8,7 +8,7 @@ Sanity has been successfully separated from the main codebase and abstracted int
 
 ### New CMS Layer Structure
 
-```
+\`\`\`
 /lib/cms/
 ├── index.ts                    # Main facade export
 ├── config/
@@ -21,7 +21,7 @@ Sanity has been successfully separated from the main codebase and abstracted int
     ├── product.service.ts     # Business logic for products
     ├── order.service.ts       # Business logic for orders
     └── user.service.ts        # Business logic for users
-```
+\`\`\`
 
 ### Files Created (9 files)
 
@@ -71,7 +71,7 @@ Each data domain has a dedicated service class:
 
 ### Before (Direct Sanity Usage)
 
-```typescript
+\`\`\`typescript
 // Scattered across 50+ files
 import { getSanityWriteClient } from '@/lib/sanity'
 import { sanityFetch } from '@/lib/sanity'
@@ -86,17 +86,17 @@ await client
   .patch('order_123')
   .set({ status: 'shipped' })
   .commit()
-```
+\`\`\`
 
 ### After (CMS Facade)
 
-```typescript
+\`\`\`typescript
 // Clean, semantic imports
 import { cms } from '@/lib/cms'
 
 const order = await cms.orders.getById('order_123')
 await cms.orders.updateStatus('order_123', 'shipped')
-```
+\`\`\`
 
 ## Benefits
 
@@ -149,7 +149,7 @@ await cms.orders.updateStatus('order_123', 'shipped')
 
 ### Creating a New Component
 
-```typescript
+\`\`\`typescript
 import { cms } from '@/lib/cms'
 
 export async function MyComponent() {
@@ -163,11 +163,11 @@ export async function MyComponent() {
     </div>
   )
 }
-```
+\`\`\`
 
 ### Creating an API Route
 
-```typescript
+\`\`\`typescript
 import { cms } from '@/lib/cms'
 import { NextResponse } from 'next/server'
 
@@ -178,7 +178,7 @@ export async function GET(request: Request) {
   const user = await cms.users.getByClerkId(clerkId)
   return NextResponse.json(user)
 }
-```
+\`\`\`
 
 ## Files You Can Now Remove (Future)
 

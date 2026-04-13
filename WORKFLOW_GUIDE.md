@@ -2,7 +2,7 @@
 
 ## 1. Complete Payment → Email Workflow
 
-```
+\`\`\`
 ┌──────────────────────────────────────────────────────────────────┐
 │                    CUSTOMER CHECKOUT                             │
 ├──────────────────────────────────────────────────────────────────┤
@@ -154,11 +154,11 @@
 │  Can download PDF, view details, print                         │
 │                                                                  │
 └──────────────────────────────────────────────────────────────────┘
-```
+\`\`\`
 
 ## 2. File Structure
 
-```
+\`\`\`
 PROJECT ROOT
 │
 ├── lib/
@@ -194,11 +194,11 @@ PROJECT ROOT
 ├── IMPLEMENTATION_SUMMARY.md        ← NEW: Implementation summary
 │
 └── AWS_SES_SETUP.md                 ← Existing AWS SES guide
-```
+\`\`\`
 
 ## 3. Data Model: Order Schema in Sanity
 
-```typescript
+\`\`\`typescript
 {
   _type: "order",
   _id: "order-123...",
@@ -266,11 +266,11 @@ PROJECT ROOT
   zohoInvoiceUrl: "https://books.zoho.com/...",
   invoiceShareLink: "https://books.zoho.com/portal/..."
 }
-```
+\`\`\`
 
 ## 4. Environment Variables
 
-```bash
+\`\`\`bash
 # AWS SES Configuration
 AWS_ACCESS_KEY_ID=AKIA...
 AWS_SECRET_ACCESS_KEY=...
@@ -294,11 +294,11 @@ NEXT_PUBLIC_SANITY_PROJECT_ID=...
 NEXT_PUBLIC_SANITY_DATASET=...
 SANITY_API_READ_TOKEN=...
 SANITY_API_WRITE_TOKEN=...
-```
+\`\`\`
 
 ## 5. Error Handling Decision Tree
 
-```
+\`\`\`
 Payment Verification Triggered
          ↓
 Payment Status = SUCCESS?
@@ -335,11 +335,11 @@ Update Order with Invoice ID
     ✓ Order has invoice reference
          ↓
 Return Success Response
-```
+\`\`\`
 
 ## 6. Performance Notes
 
-```
+\`\`\`
 Timeline for Complete Workflow
 ├─ Payment Verification: ~500ms
 ├─ Sanity Update: ~300ms
@@ -352,11 +352,11 @@ Timeline for Complete Workflow
    
 Non-blocking Operations:
 └─ Email delivery to customer: 1-5 minutes (asynchronous)
-```
+\`\`\`
 
 ## 7. Testing Commands
 
-```bash
+\`\`\`bash
 # Test AWS SES Configuration
 aws ses get-account-sending-enabled --region us-east-1
 
@@ -373,13 +373,13 @@ aws ses send-email \
 
 # Check SES Send Statistics
 aws ses get-send-statistics --region us-east-1
-```
+\`\`\`
 
 ## 8. Success Metrics
 
 Monitor these metrics to ensure everything is working:
 
-```
+\`\`\`
 ✓ Email Delivery Rate
   - Target: >95%
   - Track in AWS SES console
@@ -399,4 +399,4 @@ Monitor these metrics to ensure everything is working:
 ✓ Invoice Download Rate
   - Indicates PDF usage
   - Check Zoho analytics
-```
+\`\`\`

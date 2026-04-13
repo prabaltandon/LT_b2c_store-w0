@@ -46,7 +46,7 @@ Successfully removed all Sanity configuration from the main application reposito
 
 ## Architecture
 
-```
+\`\`\`
 Application Code (unchanged)
          ↓
 Old Sanity Utilities (compatibility wrappers)
@@ -67,48 +67,48 @@ Environment Variables (no local config!)
   └─ SANITY_API_WRITE_TOKEN
          ↓
 Remote Sanity Repository
-```
+\`\`\`
 
 ## No Breaking Changes
 
 All existing code continues to work without modification:
 
-```typescript
+\`\`\`typescript
 // Old imports still work (via wrappers)
 import { getProductsByGender } from '@/lib/sanity-queries'
 import { getSanityWriteClient } from '@/lib/sanity'
 
 // New imports now recommended
 import { cms } from '@/lib/cms'
-```
+\`\`\`
 
 ## Migration Path
 
 The compatibility wrappers are deprecated but functional. You can gradually migrate code to use the CMS facade:
 
 ### Before
-```typescript
+\`\`\`typescript
 import { getProductBySlug, getSanityWriteClient } from '@/lib/sanity-queries'
 const product = await getProductBySlug('t-shirt-blue')
-```
+\`\`\`
 
 ### After
-```typescript
+\`\`\`typescript
 import { cms } from '@/lib/cms'
 const product = await cms.products.getBySlug('t-shirt-blue')
-```
+\`\`\`
 
 ## Environment Variables
 
 Ensure these are set in your Vercel deployment:
 
-```
+\`\`\`
 NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
 NEXT_PUBLIC_SANITY_DATASET=production or development
 NEXT_PUBLIC_SANITY_API_VERSION=2024-01-01
 SANITY_API_READ_TOKEN=token_here
 SANITY_API_WRITE_TOKEN=token_here
-```
+\`\`\`
 
 ## Benefits
 

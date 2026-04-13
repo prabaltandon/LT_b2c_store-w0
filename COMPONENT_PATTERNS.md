@@ -17,7 +17,7 @@ This document shows practical examples and patterns for building consistent comp
 ## 1. Folder Structure
 
 ### Component Organization
-```
+\`\`\`
 components/
 ├── ui/                          # Base components (shadcn/ui)
 │   ├── button.tsx
@@ -63,7 +63,7 @@ app/
 │   ├── payment/route.ts
 │   └── webhooks/cashfree/route.ts
 └── ...
-```
+\`\`\`
 
 ### Rules
 1. One component per file
@@ -79,7 +79,7 @@ Feature components encapsulate a specific business feature with state, effects, 
 
 ### Example: AddToCart Component
 
-```tsx
+\`\`\`tsx
 // components/add-to-cart.tsx
 'use client'
 
@@ -183,7 +183,7 @@ export function AddToCart({
     </div>
   )
 }
-```
+\`\`\`
 
 ### Pattern Characteristics
 - ✅ Encapsulates state (isLoading, error)
@@ -202,7 +202,7 @@ Page components composed of server + client logic, following App Router patterns
 
 ### Example: ProductCategoryPage (Reusable)
 
-```tsx
+\`\`\`tsx
 // components/product-category-page.tsx
 'use client'
 
@@ -340,11 +340,11 @@ export function ProductCategoryPage({
     </main>
   )
 }
-```
+\`\`\`
 
 ### Usage in Page File
 
-```tsx
+\`\`\`tsx
 // app/shop/men/page.tsx
 import { fetchProductsByCategory } from '@/lib/sanity-queries'
 import { ProductCategoryPage } from '@/components/product-category-page'
@@ -367,7 +367,7 @@ export default async function MenPage() {
     />
   )
 }
-```
+\`\`\`
 
 ### Pattern Characteristics
 - ✅ Server fetches data (async)
@@ -386,7 +386,7 @@ Forms with validation, error handling, and accessibility.
 
 ### Example: CheckoutForm
 
-```tsx
+\`\`\`tsx
 // components/checkout-form.tsx
 'use client'
 
@@ -620,7 +620,7 @@ export function CheckoutForm({ onSubmit, isLoading = false }: CheckoutFormProps)
     </form>
   )
 }
-```
+\`\`\`
 
 ### Pattern Characteristics
 - ✅ Uses react-hook-form for efficient validation
@@ -637,7 +637,7 @@ export function CheckoutForm({ onSubmit, isLoading = false }: CheckoutFormProps)
 
 Reusable card for displaying content (products, testimonials, etc.).
 
-```tsx
+\`\`\`tsx
 // Usage of the built-in card component
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
@@ -682,7 +682,7 @@ export function ProductCard({ product }: ProductCardProps) {
     </Card>
   )
 }
-```
+\`\`\`
 
 ---
 
@@ -690,7 +690,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
 Multiple buttons with proper styling and spacing.
 
-```tsx
+\`\`\`tsx
 <div className="flex gap-3 flex-wrap">
   <Button variant="default" size="lg">
     Primary Action
@@ -704,7 +704,7 @@ Multiple buttons with proper styling and spacing.
     Optional Action
   </Button>
 </div>
-```
+\`\`\`
 
 ---
 
@@ -712,7 +712,7 @@ Multiple buttons with proper styling and spacing.
 
 Dialog/modal for important interactions.
 
-```tsx
+\`\`\`tsx
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
 export function ConfirmDialog({ isOpen, onClose, onConfirm, title, description }: Props) {
@@ -736,32 +736,32 @@ export function ConfirmDialog({ isOpen, onClose, onConfirm, title, description }
     </Dialog>
   )
 }
-```
+\`\`\`
 
 ---
 
 ## 8. Common Anti-Patterns to Avoid
 
 ### ❌ DON'T: Hardcode Colors
-```tsx
+\`\`\`tsx
 ❌ BAD:
 <div style={{ color: '#2d6a4f', backgroundColor: '#f0f5f3' }}>
 
 ✅ GOOD:
 <div className="text-primary bg-card">
-```
+\`\`\`
 
 ### ❌ DON'T: Inline Styles for Spacing
-```tsx
+\`\`\`tsx
 ❌ BAD:
 <div style={{ marginBottom: '16px', paddingLeft: '24px' }}>
 
 ✅ GOOD:
 <div className="mb-4 pl-6">
-```
+\`\`\`
 
 ### ❌ DON'T: Create Component Without Props
-```tsx
+\`\`\`tsx
 ❌ BAD:
 export function BuyButton() {
   return <button>Buy Now</button>
@@ -773,10 +773,10 @@ export function BuyButton({ onClick, isLoading }: BuyButtonProps) {
     {isLoading ? 'Processing...' : 'Buy Now'}
   </button>
 }
-```
+\`\`\`
 
 ### ❌ DON'T: Skip Error Handling
-```tsx
+\`\`\`tsx
 ❌ BAD:
 const response = await fetch(url)
 const data = await response.json()
@@ -792,26 +792,26 @@ try {
   console.error('[Component] Error:', error)
   setError('Something went wrong')
 }
-```
+\`\`\`
 
 ### ❌ DON'T: Duplicate Components
-```tsx
+\`\`\`tsx
 ❌ BAD:
 ClientMenPage.tsx (200 lines)
 ClientWomenPage.tsx (200 lines - 95% identical)
 
 ✅ GOOD:
 ProductCategoryPage.tsx (100 lines - reusable)
-```
+\`\`\`
 
 ### ❌ DON'T: Use divs for buttons
-```tsx
+\`\`\`tsx
 ❌ BAD:
 <div onClick={handleClick} role="button">Click me</div>
 
 ✅ GOOD:
 <button onClick={handleClick}>Click me</button>
-```
+\`\`\`
 
 ---
 

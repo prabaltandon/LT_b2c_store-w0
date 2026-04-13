@@ -74,7 +74,7 @@ Provide visual examples and folder structure for common patterns:
 
 ## Implementation Order
 
-```
+\`\`\`
 1. Create /DESIGN_SYSTEM.md (reference document)
    ↓
 2. Create /COMPONENT_PATTERNS.md (implementation examples)
@@ -88,7 +88,7 @@ Provide visual examples and folder structure for common patterns:
 6. Delete duplicate client components
    ↓
 7. Update all imports and verify no broken references
-```
+\`\`\`
 
 ---
 

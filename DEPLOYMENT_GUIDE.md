@@ -23,12 +23,12 @@ Your application now has a fully functional invoice PDF email system that:
 ### Step 2: Verify Environment Variables
 Ensure these are set in your Vercel project settings (Vars section):
 
-```
+\`\`\`
 AWS_ACCESS_KEY_ID=your_key
 AWS_SECRET_ACCESS_KEY=your_secret
 AWS_REGION=us-east-1
 AWS_SES_FROM_EMAIL=noreply@lagorithreads.co.in
-```
+\`\`\`
 
 These should already be configured from earlier setup. Double-check they're all present.
 
@@ -45,7 +45,7 @@ For now, **sandbox mode works for testing** if you verify your test email.
 ### Step 4: Test the Complete Flow
 
 **Test Checklist:**
-```
+\`\`\`
 □ Place order with test items
 □ Complete Cashfree payment (use sandbox credentials)
 □ Wait 30 seconds for processing
@@ -54,7 +54,7 @@ For now, **sandbox mode works for testing** if you verify your test email.
 □ Click "Download Invoice" button
 □ Confirm invoice opens in browser
 □ Check invoice is readable and complete
-```
+\`\`\`
 
 ---
 
@@ -100,7 +100,7 @@ After deployment, verify these are working:
 
 Set up monitoring for these key metrics:
 
-```
+\`\`\`
 ✓ Email Delivery Rate
   Goal: >95%
   Check: AWS SES console
@@ -120,7 +120,7 @@ Set up monitoring for these key metrics:
 ✓ PDF Download Rate
   Goal: >70% of recipients
   Check: Zoho analytics
-```
+\`\`\`
 
 ---
 

@@ -6,7 +6,7 @@ This implementation sends beautiful order confirmation emails with invoice downl
 ## Architecture
 
 ### Flow Diagram
-```
+\`\`\`
 1. Cashfree Payment Successful
    ↓
 2. GET /api/payment/verify-payment triggered
@@ -22,7 +22,7 @@ This implementation sends beautiful order confirmation emails with invoice downl
 7. Send Email via AWS SES with Invoice Link
    ↓
 8. Customer receives email with "Download Invoice" button
-```
+\`\`\`
 
 ## Components
 
@@ -42,7 +42,7 @@ Creates beautiful, responsive HTML and plain text email templates.
 - `generateOrderConfirmationEmailText(content)` - Creates plain text fallback
 
 **Input Interface (`OrderEmailContent`):**
-```typescript
+\`\`\`typescript
 {
   orderNumber: string
   customerName: string
@@ -55,7 +55,7 @@ Creates beautiful, responsive HTML and plain text email templates.
   shippingAddress: { name, address, city, state, postalCode, country }
   invoiceDownloadLink: string
 }
-```
+\`\`\`
 
 ### 2. AWS SES Service (`/lib/ses-service.ts`)
 Handles all AWS SES email sending operations.
@@ -70,12 +70,12 @@ Handles all AWS SES email sending operations.
 - `sendOrderConfirmationEmail()` - Wrapper for order confirmation emails
 
 **Environment Variables Required:**
-```
+\`\`\`
 AWS_ACCESS_KEY_ID
 AWS_SECRET_ACCESS_KEY
 AWS_REGION (default: us-east-1)
 AWS_SES_FROM_EMAIL (default: noreply@lagorithreads.co.in)
-```
+\`\`\`
 
 ### 3. Zoho Service Enhancement (`/lib/zoho-service.ts`)
 Added invoice share link generation.
@@ -102,7 +102,7 @@ Updated to handle complete invoice and email workflow.
 ## Implementation Details
 
 ### Email Content Structure
-```typescript
+\`\`\`typescript
 const emailContent = {
   orderNumber: 'ORD-123456',
   customerName: 'John Doe',
@@ -125,10 +125,10 @@ const emailContent = {
   },
   invoiceDownloadLink: 'https://books.zoho.com/portal/lagorithreads/invoices/12345'
 }
-```
+\`\`\`
 
 ### Payment Verification Logic
-```javascript
+\`\`\`javascript
 // After Cashfree payment verified
 if (isPaymentConfirmed) {
   // 1. Update order status
@@ -158,7 +158,7 @@ if (isPaymentConfirmed) {
     invoiceShareLink: link
   }).commit()
 }
-```
+\`\`\`
 
 ## Error Handling
 
@@ -169,7 +169,7 @@ The implementation has multi-layer error handling:
 3. **Email Send Fails** → Order confirms successfully, user can manually check invoice in Zoho
 4. **All operations logged** → Console logs for debugging in production
 
-```javascript
+\`\`\`javascript
 try {
   // Create invoice
 } catch (zohoError) {
@@ -190,7 +190,7 @@ try {
   console.error('Error sending email:', emailError)
   // Don't fail payment - order confirmed successfully
 }
-```
+\`\`\`
 
 ## Email Design Features
 
@@ -203,7 +203,7 @@ The HTML email includes:
 - **Security** - Zoho invoice link requires proper access
 
 ### Invoice Button Design
-```html
+\`\`\`html
 <a href="[invoice_link]" style="
   display: inline-block; 
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -217,7 +217,7 @@ The HTML email includes:
 ">
   ⬇️ Download Invoice
 </a>
-```
+\`\`\`
 
 ## Testing
 
@@ -254,16 +254,16 @@ The HTML email includes:
 ## Dependencies
 
 AWS SDK (already in project):
-```json
+\`\`\`json
 {
   "@aws-sdk/client-ses": "^3.x"
 }
-```
+\`\`\`
 
 ## Environment Variables Required
 
 Already configured in project, but verify these are set:
-```
+\`\`\`
 AWS_ACCESS_KEY_ID
 AWS_SECRET_ACCESS_KEY
 AWS_REGION
@@ -272,7 +272,7 @@ ZOHO_CLIENT_ID
 ZOHO_CLIENT_SECRET
 ZOHO_REFRESH_TOKEN
 ZOHO_ORGANIZATION_ID
-```
+\`\`\`
 
 ## Next Steps
 

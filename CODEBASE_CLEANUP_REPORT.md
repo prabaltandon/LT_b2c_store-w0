@@ -141,7 +141,7 @@ All category pages now use `ProductCategoryClient`:
 
 ## Component Architecture After Cleanup
 
-```
+\`\`\`
 Design System Established
 ├── /DESIGN_SYSTEM.md (single source of truth)
 └── /COMPONENT_PATTERNS.md (implementation guide)
@@ -165,7 +165,7 @@ Utilities Organized
 ├── lib/zoho-service.ts
 ├── lib/ses-service.ts
 └── ...
-```
+\`\`\`
 
 ---
 

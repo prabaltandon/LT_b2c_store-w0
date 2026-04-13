@@ -6,7 +6,7 @@ The CMS layer provides a complete abstraction of Sanity functionality. All data 
 
 ## Architecture
 
-```
+\`\`\`
 Application Code
     ↓
 CMS Facade (/lib/cms/index.ts)
@@ -18,11 +18,11 @@ GROQ Queries Layer
 CMS Client Config
     ↓
 Sanity
-```
+\`\`\`
 
 ## File Structure
 
-```
+\`\`\`
 /lib/cms/
 ├── index.ts                    # Main export (facade)
 ├── config/
@@ -35,13 +35,13 @@ Sanity
     ├── product.service.ts     # Product operations
     ├── order.service.ts       # Order operations
     └── user.service.ts        # User operations
-```
+\`\`\`
 
 ## Usage Examples
 
 ### Products
 
-```typescript
+\`\`\`typescript
 import { cms } from '@/lib/cms'
 
 // Get product by slug
@@ -55,11 +55,11 @@ const featured = await cms.products.getFeatured()
 
 // Search products
 const results = await cms.products.search('cotton')
-```
+\`\`\`
 
 ### Orders
 
-```typescript
+\`\`\`typescript
 import { cms } from '@/lib/cms'
 
 // Get user's orders
@@ -97,11 +97,11 @@ await cms.orders.updateInvoiceDetails(orderId, {
   zohoInvoiceId: 'inv_123',
   invoiceShareLink: 'https://share.zoho.com/...',
 })
-```
+\`\`\`
 
 ### Users
 
-```typescript
+\`\`\`typescript
 import { cms } from '@/lib/cms'
 
 // Get user by Clerk ID
@@ -140,13 +140,13 @@ await cms.users.removeFromWishlist('user_123', 'product_123')
 await cms.users.saveCart('user_123', cartItems)
 const cart = await cms.users.getCart('user_123')
 await cms.users.clearCart('user_123')
-```
+\`\`\`
 
 ## Migration from Old Code
 
 ### Before (Direct Sanity Imports)
 
-```typescript
+\`\`\`typescript
 import { getSanityWriteClient } from '@/lib/sanity'
 import { sanityFetch } from '@/lib/sanity'
 
@@ -160,16 +160,16 @@ await client
   .patch('order_123')
   .set({ status: 'shipped' })
   .commit()
-```
+\`\`\`
 
 ### After (CMS Services)
 
-```typescript
+\`\`\`typescript
 import { cms } from '@/lib/cms'
 
 const order = await cms.orders.getById('order_123')
 await cms.orders.updateStatus('order_123', 'shipped')
-```
+\`\`\`
 
 ## Adding New Services
 
@@ -180,7 +180,7 @@ await cms.orders.updateStatus('order_123', 'shipped')
 
 Example:
 
-```typescript
+\`\`\`typescript
 // /lib/cms/services/collection.service.ts
 import { cmsFetch } from '../config/client'
 import type { CMSCollection } from '../types'
@@ -203,7 +203,7 @@ export const cms = {
   users: UserService,
   collections: CollectionService, // Add here
 }
-```
+\`\`\`
 
 ## Benefits of This Architecture
 
