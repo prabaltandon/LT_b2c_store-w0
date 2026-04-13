@@ -185,12 +185,30 @@ export async function getCollectionBySlug(slug: string) {
 }
 
 /**
- * @deprecated Use cms.users.getProfile() from @/lib/cms instead
+ * @deprecated Use cms.orders.getPolicies() from @/lib/cms instead
  */
 export async function getBrandSettings() {
   try {
-    return await cms.users.getProfile('brand')
-  } catch {
+    const query = `*[_type == "brandSettings"][0] {
+      _id,
+      _type,
+      brandName,
+      logo,
+      contactEmail,
+      phone,
+      address,
+      socialLinks,
+      brandDescription,
+      philosophyImage,
+      _createdAt,
+      _updatedAt
+    }`
+    return await cmsFetch<any>({
+      query,
+      tags: ['brand-settings'],
+    })
+  } catch (error) {
+    console.error('[CMS] Error fetching brand settings:', error)
     return null
   }
 }

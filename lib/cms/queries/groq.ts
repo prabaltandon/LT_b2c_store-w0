@@ -190,12 +190,18 @@ export const GET_COLLECTION_BY_SLUG = `
 
 export const GET_BRAND_SETTINGS = `
   *[_type == "brandSettings"][0] {
+    _id,
+    _type,
     brandName,
     logo,
     contactEmail,
     phone,
     address,
-    socialLinks
+    socialLinks,
+    brandDescription,
+    philosophyImage,
+    _createdAt,
+    _updatedAt
   }
 `
 
