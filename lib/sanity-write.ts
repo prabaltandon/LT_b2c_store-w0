@@ -48,7 +48,15 @@ export async function createOrUpdateUser(userData: {
   imageUrl?: string
   phone?: string
 }) {
-  return cms.users.createOrUpdate(userData)
+  console.log('[SANITY-WRITE] createOrUpdateUser called with:', userData.clerkId)
+  try {
+    const result = await cms.users.createOrUpdate(userData)
+    console.log('[SANITY-WRITE] createOrUpdateUser succeeded:', result._id)
+    return result
+  } catch (error) {
+    console.error('[SANITY-WRITE] createOrUpdateUser failed:', error)
+    throw error
+  }
 }
 
 /**
@@ -62,5 +70,13 @@ export async function getUserByClerkId(clerkId: string) {
  * @deprecated Use cms.users.delete() from @/lib/cms instead
  */
 export async function deleteUser(clerkId: string) {
-  return cms.users.delete(clerkId)
+  console.log('[SANITY-WRITE] deleteUser called with:', clerkId)
+  try {
+    const result = await cms.users.delete(clerkId)
+    console.log('[SANITY-WRITE] deleteUser succeeded')
+    return result
+  } catch (error) {
+    console.error('[SANITY-WRITE] deleteUser failed:', error)
+    throw error
+  }
 }

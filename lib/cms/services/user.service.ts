@@ -68,6 +68,55 @@ export class UserService {
   }
 
   /**
+   * Create or update user (upsert operation)
+   * If user with given clerkId exists, update them; otherwise create new user
+   */
+  static async createOrUpdate(userData: {
+    clerkId: string
+    email: string
+    firstName?: string
+    lastName?: string
+    fullName?: string
+    imageUrl?: string
+    phone?: string
+  }): Promise<CMSUser> {
+    try {
+      console.log('[CMS] Creating or updating user:', userData.clerkId)
+      
+      // Try to find existing user by clerkId
+      const existingUser = await this.getByClerkId(userData.clerkId)
+
+      if (existingUser) {
+        // User exists, update their profile
+        console.log('[CMS] User exists, updating profile:', existingUser._id)
+        return await this.updateProfile(userData.clerkId, {
+          email: userData.email,
+          firstName: userData.firstName,
+          lastName: userData.lastName,
+          fullName: userData.fullName,
+          imageUrl: userData.imageUrl,
+          phone: userData.phone,
+        })
+      } else {
+        // User doesn't exist, create new user
+        console.log('[CMS] User does not exist, creating new user:', userData.clerkId)
+        return await this.create({
+          clerkId: userData.clerkId,
+          email: userData.email,
+          firstName: userData.firstName,
+          lastName: userData.lastName,
+          fullName: userData.fullName,
+          imageUrl: userData.imageUrl,
+          phone: userData.phone,
+        })
+      }
+    } catch (error) {
+      console.error('[CMS] Error in createOrUpdate:', error)
+      throw error
+    }
+  }
+
+  /**
    * Update user profile
    */
   static async updateProfile(
@@ -246,6 +295,27 @@ export class UserService {
       return await this.saveCart(clerkId, [])
     } catch (error) {
       console.error('[CMS] Error clearing cart:', error)
+      throw error
+    }
+  }
+
+  /**
+   * Delete user by Clerk ID
+   */
+  static async delete(clerkId: string): Promise<void> {
+    try {
+      const client = getCmsWriteClient()
+      const user = await this.getByClerkId(clerkId)
+
+      if (!user) {
+        console.warn('[CMS] User not found for deletion:', clerkId)
+        return
+      }
+
+      await client.delete(user._id)
+      console.log('[CMS] User deleted successfully:', user._id)
+    } catch (error) {
+      console.error('[CMS] Error deleting user:', error)
       throw error
     }
   }
