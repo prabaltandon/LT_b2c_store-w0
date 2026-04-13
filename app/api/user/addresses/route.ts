@@ -17,23 +17,39 @@ interface Address {
 export async function GET(request: NextRequest) {
   try {
     const { userId } = await auth()
-    console.log('[v0] GET addresses - userId:', userId)
+    console.log('[v0] [ADDRESS-API] GET addresses - userId:', userId)
 
     if (!userId) {
+      console.log('[v0] [ADDRESS-API] No userId provided')
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     const user = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0] { addresses }`,
+      `*[_type == "user" && clerkId == $clerkId][0] { _id, clerkId, addresses }`,
       { clerkId: userId }
     )
-    console.log('[v0] GET addresses - user:', user)
+    
+    console.log('[v0] [ADDRESS-API] User fetched:', {
+      found: !!user,
+      userId: user?.clerkId,
+      documentId: user?._id,
+      addressesCount: user?.addresses?.length || 0,
+    })
+    
+    if (user?.addresses) {
+      console.log('[v0] [ADDRESS-API] Addresses details:')
+      user.addresses.forEach((addr: Address, index: number) => {
+        console.log(`  [${index}]: ${addr.label} - ${addr.street}, ${addr.city}, ${addr.state} ${addr.postalCode}`)
+      })
+    } else {
+      console.log('[v0] [ADDRESS-API] No addresses found for user')
+    }
 
     return NextResponse.json({
       addresses: user?.addresses || [],
     })
   } catch (error) {
-    console.error('[v0] Get addresses error:', error)
+    console.error('[v0] [ADDRESS-API] Get addresses error:', error)
     return NextResponse.json(
       { error: 'Failed to fetch addresses' },
       { status: 500 }
