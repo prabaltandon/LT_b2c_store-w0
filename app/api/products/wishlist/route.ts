@@ -17,37 +17,43 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ products: [] })
     }
 
-    console.log('[v0] Fetching products by IDs:', ids)
+    console.log('[v0] Fetching wishlist products by IDs:', ids)
 
-    // Query products by _id, id field, or slug
+    // Query products by _id, id field, or slug - using complete product fragment
     const query = `
       *[_type == "product" && (_id in $productIds || id in $productIds || slug.current in $productIds)] {
         _id,
+        _type,
         id,
         name,
-        slug {
-          current
-        },
+        slug,
         price,
         color,
         category,
-        image {
-          asset-> {
-            _id,
-            url
-          }
-        },
         gender,
         featured,
-        sizeInventory[] {
-          size,
-          quantity
-        }
+        image,
+        images,
+        fallbackImage,
+        productDescription,
+        designDescription,
+        fabricQuality,
+        whyYouWillLoveIt,
+        stylingSuggestions,
+        sizeGuide,
+        washCare,
+        perfectFor,
+        materials,
+        sizeInventory,
+        amazonLink,
+        reviews,
+        _createdAt,
+        _updatedAt
       }
     `
 
     const products = await cmsReadClient.fetch(query, { productIds: ids })
-    console.log('[v0] Fetched', products.length, 'wishlist products')
+    console.log('[v0] Fetched', products.length, 'wishlist products from', ids.length, 'IDs')
 
     return NextResponse.json(
       { products },

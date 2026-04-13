@@ -103,10 +103,9 @@ export function WishlistClient() {
     )
   }
 
-  // Determine gender for ProductGrid - use the first product's gender or default
-  const gender = (products[0]?.gender?.toLowerCase() as 'men' | 'women' | 'kids') || 'women'
+  // Render ProductGrid with fetched products
+  // ProductGrid will use each product's own gender value or default to fallback
+  console.log('[v0] Rendering ProductGrid with', products.length, 'wishlist products')
 
-  console.log('[v0] Rendering ProductGrid with', products.length, 'products and gender:', gender)
-
-  return <ProductGrid products={products} gender={gender} />
+  return <ProductGrid products={products} />
 }
