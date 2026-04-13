@@ -38,6 +38,8 @@ export default function ProfilePage() {
   const [isLoading, setIsLoading] = useState(true)
   const [editingPhone, setEditingPhone] = useState(false)
   const [phoneNumber, setPhoneNumber] = useState('')
+  const [isSyncing, setIsSyncing] = useState(false)
+  const [syncMessage, setSyncMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
   // Fetch user data from Sanity
   useEffect(() => {
@@ -99,6 +101,52 @@ export default function ProfilePage() {
     }
   }
 
+  const handleSyncUser = async () => {
+    try {
+      setIsSyncing(true)
+      setSyncMessage(null)
+      
+      console.log('[v0] Starting user sync...')
+      const response = await fetch('/api/user/sync', {
+        method: 'POST',
+      })
+
+      console.log('[v0] Sync response status:', response.status)
+      
+      if (response.ok) {
+        const data = await response.json()
+        console.log('[v0] Sync successful:', data)
+        setSyncMessage({
+          type: 'success',
+          text: 'Profile synced successfully! Your data is now available in your account.',
+        })
+        
+        // Refresh user data after sync
+        const profileResponse = await fetch(`/api/user/profile?clerkId=${userId}`)
+        if (profileResponse.ok) {
+          const profileData = await profileResponse.json()
+          setUserData(profileData)
+          setPhoneNumber(profileData.phone?.replace('+91', '') || '')
+        }
+      } else {
+        const error = await response.json()
+        console.error('[v0] Sync error:', error)
+        setSyncMessage({
+          type: 'error',
+          text: error.error || 'Failed to sync profile. Please try again.',
+        })
+      }
+    } catch (error) {
+      console.error('[v0] Error during sync:', error)
+      setSyncMessage({
+        type: 'error',
+        text: 'An error occurred while syncing. Please try again.',
+      })
+    } finally {
+      setIsSyncing(false)
+    }
+  }
+
   if (isLoading) {
     return (
       <main className="min-h-screen pt-24 pb-16">
@@ -140,6 +188,40 @@ export default function ProfilePage() {
             </div>
           </div>
         </div>
+
+        {/* Sync Message */}
+        {syncMessage && (
+          <div
+            className={`mb-6 p-4 rounded-lg border ${
+              syncMessage.type === 'success'
+                ? 'bg-green-50 border-green-200 text-green-800'
+                : 'bg-red-50 border-red-200 text-red-800'
+            }`}
+          >
+            {syncMessage.text}
+          </div>
+        )}
+
+        {/* Sync Button - Show if user data not yet synced */}
+        {!userData && (
+          <div className="mb-8 p-6 border-2 border-dashed border-primary/30 rounded-lg bg-primary/5">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="font-semibold mb-2">Sync Your Profile</h3>
+                <p className="text-sm text-muted-foreground">
+                  Click the button below to sync your profile data and enable features like saving addresses and phone numbers.
+                </p>
+              </div>
+              <Button 
+                onClick={handleSyncUser} 
+                disabled={isSyncing}
+                className="ml-4 whitespace-nowrap"
+              >
+                {isSyncing ? 'Syncing...' : 'Sync Profile'}
+              </Button>
+            </div>
+          </div>
+        )}
 
         <div className="grid md:grid-cols-3 gap-8">
           {/* Left Sidebar - Contact Info */}
