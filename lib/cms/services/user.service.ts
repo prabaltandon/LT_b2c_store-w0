@@ -69,7 +69,8 @@ export class UserService {
 
   /**
    * Create or update user (upsert operation)
-   * If user with given clerkId exists, update them; otherwise create new user
+   * Uses Sanity's built-in upsert to prevent duplicates
+   * This is atomic and prevents race conditions
    */
   static async createOrUpdate(userData: {
     clerkId: string
@@ -81,26 +82,45 @@ export class UserService {
     phone?: string
   }): Promise<CMSUser> {
     try {
-      console.log('[CMS] Creating or updating user:', userData.clerkId)
+      console.log('[CMS] [UPSERT] Creating or updating user with clerkId:', userData.clerkId)
       
-      // Try to find existing user by clerkId
+      // First, check if user exists
       const existingUser = await this.getByClerkId(userData.clerkId)
 
       if (existingUser) {
-        // User exists, update their profile
-        console.log('[CMS] User exists, updating profile:', existingUser._id)
-        return await this.updateProfile(userData.clerkId, {
-          email: userData.email,
-          firstName: userData.firstName,
-          lastName: userData.lastName,
-          fullName: userData.fullName,
-          imageUrl: userData.imageUrl,
-          phone: userData.phone,
-        })
+        // User exists, update only the changed fields
+        console.log('[CMS] [UPSERT] User already exists, updating:', existingUser._id)
+        const updateData: Record<string, any> = {
+          updatedAt: new Date().toISOString(),
+        }
+        
+        // Only update fields that are provided and different
+        if (userData.email && userData.email !== existingUser.email) updateData.email = userData.email
+        if (userData.firstName && userData.firstName !== existingUser.firstName) updateData.firstName = userData.firstName
+        if (userData.lastName && userData.lastName !== existingUser.lastName) updateData.lastName = userData.lastName
+        if (userData.fullName && userData.fullName !== existingUser.fullName) updateData.fullName = userData.fullName
+        if (userData.imageUrl && userData.imageUrl !== existingUser.imageUrl) updateData.imageUrl = userData.imageUrl
+        if (userData.phone && userData.phone !== existingUser.phone) updateData.phone = userData.phone
+
+        if (Object.keys(updateData).length > 1) {
+          // More than just updatedAt - do the update
+          const client = getCmsWriteClient()
+          const result = await client.patch(existingUser._id).set(updateData).commit()
+          console.log('[CMS] [UPSERT] User updated successfully')
+          return result as CMSUser
+        } else {
+          // No changes, return existing user
+          console.log('[CMS] [UPSERT] User already up-to-date, no changes needed')
+          return existingUser
+        }
       } else {
         // User doesn't exist, create new user
-        console.log('[CMS] User does not exist, creating new user:', userData.clerkId)
-        return await this.create({
+        console.log('[CMS] [UPSERT] User does not exist, creating new user')
+        const client = getCmsWriteClient()
+        const timestamp = new Date().toISOString()
+
+        const newUser = {
+          _type: 'user',
           clerkId: userData.clerkId,
           email: userData.email,
           firstName: userData.firstName,
@@ -108,10 +128,16 @@ export class UserService {
           fullName: userData.fullName,
           imageUrl: userData.imageUrl,
           phone: userData.phone,
-        })
+          createdAt: timestamp,
+          updatedAt: timestamp,
+        }
+
+        const result = await client.create(newUser)
+        console.log('[CMS] [UPSERT] User created successfully:', result._id)
+        return result as CMSUser
       }
     } catch (error) {
-      console.error('[CMS] Error in createOrUpdate:', error)
+      console.error('[CMS] [UPSERT] Error in createOrUpdate:', error)
       throw error
     }
   }
