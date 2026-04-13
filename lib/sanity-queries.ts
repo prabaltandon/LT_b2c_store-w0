@@ -11,7 +11,6 @@
 
 import { cms } from './cms'
 import { cmsFetch } from './cms/config/client'
-import { GET_ALL_COLLECTIONS, GET_COLLECTION_BY_SLUG } from './cms/queries/groq'
 import { Product, User, Order, Collection, Policy } from './cms/types'
 
 // Type exports for backward compatibility
@@ -68,8 +67,18 @@ export async function getHeroSection(slug: string) {
  */
 export async function getAllCollections() {
   try {
+    const query = `*[_type == "collection"] | order(name asc) {
+      _id,
+      _type,
+      name,
+      slug,
+      description,
+      image,
+      products,
+      _createdAt
+    }`
     return await cmsFetch<Collection[]>({
-      query: GET_ALL_COLLECTIONS,
+      query,
       tags: ['collections'],
     })
   } catch (error) {
@@ -83,8 +92,18 @@ export async function getAllCollections() {
  */
 export async function getCollectionBySlug(slug: string) {
   try {
+    const query = `*[_type == "collection" && slug.current == $slug][0] {
+      _id,
+      _type,
+      name,
+      slug,
+      description,
+      image,
+      products,
+      _createdAt
+    }`
     return await cmsFetch<Collection | null>({
-      query: GET_COLLECTION_BY_SLUG,
+      query,
       params: { slug },
       tags: ['collections', `collection-${slug}`],
     })
