@@ -114,32 +114,49 @@ export async function getCollectionBySlug(slug: string) {
 
     if (!collection) return null
 
+    console.log("[v0] Collection fetched:", {
+      title: collection.title,
+      productsCount: collection.products?.length,
+      firstProduct: collection.products?.[0]
+    })
+
     // If products exist and are references, fetch the actual product details
     if (collection.products && collection.products.length > 0) {
       const productIds = collection.products
         .map((p: any) => typeof p === 'string' ? p : p._ref)
         .filter(Boolean)
 
+      console.log("[v0] Extracting product IDs:", productIds)
+
       if (productIds.length > 0) {
         const productsQuery = `*[_id in $ids] {
           _id,
           _type,
+          id,
           name,
-          title,
           slug,
           price,
+          color,
           category,
           gender,
+          featured,
           image,
+          images,
           fallbackImage,
-          description,
-          sizes,
-          colors,
-          sku,
-          stock,
+          productDescription,
+          designDescription,
+          fabricQuality,
+          whyYouWillLoveIt,
+          stylingSuggestions,
+          sizeGuide,
+          washCare,
+          perfectFor,
+          materials,
+          sizeInventory,
+          amazonLink,
           reviews,
-          isFeatured,
-          tags
+          _createdAt,
+          _updatedAt
         }`
 
         const products = await cmsFetch<any[]>({
@@ -147,6 +164,8 @@ export async function getCollectionBySlug(slug: string) {
           params: { ids: productIds },
           tags: ['products'],
         })
+
+        console.log("[v0] Products fetched from IDs:", products?.length)
 
         return {
           ...collection,
