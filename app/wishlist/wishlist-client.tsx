@@ -50,6 +50,16 @@ export function WishlistClient() {
 
       if (!wishlist) {
         console.log('[v0] [WISHLIST] Wishlist field is null/undefined')
+        console.log('[v0] [WISHLIST] Calling debug endpoint to see actual user data structure')
+        try {
+          const debugResponse = await fetch('/api/debug/wishlist')
+          if (debugResponse.ok) {
+            const debugData = await debugResponse.json()
+            console.log('[v0] [WISHLIST] DEBUG RESPONSE:', JSON.stringify(debugData, null, 2))
+          }
+        } catch (debugErr) {
+          console.error('[v0] [WISHLIST] Debug fetch error:', debugErr)
+        }
         setProducts([])
         setIsLoading(false)
         return

@@ -22,6 +22,18 @@ export async function GET(request: NextRequest) {
       { clerkId: userId }
     )
 
+    console.log('[v0] [USER-WISHLIST-API] ===== RAW USER OBJECT START =====')
+    console.log('[v0] [USER-WISHLIST-API] typeof user:', typeof user)
+    console.log('[v0] [USER-WISHLIST-API] user:', JSON.stringify(user, null, 2))
+    console.log('[v0] [USER-WISHLIST-API] user keys:', Object.keys(user || {}))
+    console.log('[v0] [USER-WISHLIST-API] user._id:', user?._id)
+    console.log('[v0] [USER-WISHLIST-API] user.clerkId:', user?.clerkId)
+    console.log('[v0] [USER-WISHLIST-API] user.wishlist:', user?.wishlist)
+    console.log('[v0] [USER-WISHLIST-API] typeof user.wishlist:', typeof user?.wishlist)
+    console.log('[v0] [USER-WISHLIST-API] Array.isArray(user.wishlist):', Array.isArray(user?.wishlist))
+    console.log('[v0] [USER-WISHLIST-API] user.wishlist length:', (user?.wishlist as any)?.length)
+    console.log('[v0] [USER-WISHLIST-API] ===== RAW USER OBJECT END =====')
+
     console.log('[v0] [USER-WISHLIST-API] User fetch result:', {
       found: !!user,
       userId: user?.clerkId,
@@ -34,9 +46,16 @@ export async function GET(request: NextRequest) {
 
     if (user?.wishlist) {
       console.log('[v0] [USER-WISHLIST-API] Wishlist contents:')
-      user.wishlist.forEach((id: string, index: number) => {
-        console.log(`  [${index}]: ${id} (type: ${typeof id}, length: ${String(id).length})`)
-      })
+      if (Array.isArray(user.wishlist)) {
+        user.wishlist.forEach((id: string, index: number) => {
+          console.log(`  [${index}]: ${id} (type: ${typeof id}, length: ${String(id).length})`)
+        })
+      } else {
+        console.log('[v0] [USER-WISHLIST-API] WARNING: wishlist is not an array!')
+        console.log('[v0] [USER-WISHLIST-API] wishlist value:', user.wishlist)
+      }
+    } else {
+      console.log('[v0] [USER-WISHLIST-API] WARNING: user.wishlist is null/undefined')
     }
 
     // If user document doesn't exist, return empty wishlist
