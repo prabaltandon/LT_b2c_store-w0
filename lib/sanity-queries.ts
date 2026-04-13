@@ -93,7 +93,8 @@ export async function getAllCollections() {
  */
 export async function getCollectionBySlug(slug: string) {
   try {
-    const query = `*[_type == "collection" && slug.current == $slug][0] {
+    // First, fetch the collection with product references
+    const collectionQuery = `*[_type == "collection" && slug.current == $slug][0] {
       _id,
       _type,
       name,
@@ -101,33 +102,63 @@ export async function getCollectionBySlug(slug: string) {
       slug,
       description,
       image,
-      products[] -> {
-        _id,
-        _type,
-        name,
-        title,
-        slug,
-        price,
-        category,
-        gender,
-        image,
-        fallbackImage,
-        description,
-        sizes,
-        colors,
-        sku,
-        stock,
-        reviews,
-        isFeatured,
-        tags
-      },
+      products,
       _createdAt
     }`
-    return await cmsFetch<Collection | null>({
-      query,
+    
+    const collection = await cmsFetch<any>({
+      query: collectionQuery,
       params: { slug },
       tags: ['collections', `collection-${slug}`],
     })
+
+    if (!collection) return null
+
+    // If products exist and are references, fetch the actual product details
+    if (collection.products && collection.products.length > 0) {
+      const productIds = collection.products
+        .map((p: any) => typeof p === 'string' ? p : p._ref)
+        .filter(Boolean)
+
+      if (productIds.length > 0) {
+        const productsQuery = `*[_id in $ids] {
+          _id,
+          _type,
+          name,
+          title,
+          slug,
+          price,
+          category,
+          gender,
+          image,
+          fallbackImage,
+          description,
+          sizes,
+          colors,
+          sku,
+          stock,
+          reviews,
+          isFeatured,
+          tags
+        }`
+
+        const products = await cmsFetch<any[]>({
+          query: productsQuery,
+          params: { ids: productIds },
+          tags: ['products'],
+        })
+
+        return {
+          ...collection,
+          products: products || []
+        }
+      }
+    }
+
+    return {
+      ...collection,
+      products: []
+    }
   } catch (error) {
     console.error('[CMS] Error fetching collection by slug:', error)
     return null
