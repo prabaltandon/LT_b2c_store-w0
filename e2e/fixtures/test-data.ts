@@ -105,6 +105,29 @@ export const testData = {
     quickViewButton: 'button:has-text("Quick View")',
     addToCartButton: 'button:has-text("Add to Cart")',
 
+    // Collections
+    collectionCard: '[data-testid="collection-card"]',
+    collectionTitle: '[data-testid="collection-title"]',
+    collectionImage: '[data-testid="collection-card"] img',
+    shopNowButton: 'button:has-text("Shop Now"), a:has-text("Shop Now")',
+    collectionLink: 'a[href*="/shop/collection/"]',
+
+    // Philosophy Section
+    philosophySection: 'section:has-text("Our Philosophy")',
+    philosophyTitle: 'h2:has-text("Our Philosophy")',
+    philosophyContent: 'section:has-text("Our Philosophy") p, section:has-text("Our Philosophy") div',
+    philosophyImage: 'section:has-text("Our Philosophy") img',
+
+    // Footer
+    footer: 'footer',
+    footerLink: 'footer a',
+    footerBrand: 'footer h3, footer h4',
+    footerDescription: 'footer p',
+    footerSocial: 'footer a[href*="instagram"], footer a[href*="facebook"], footer a[href*="twitter"]',
+    contactButton: 'footer button:has-text("Contact"), footer a:has-text("Contact")',
+    policyLink: 'footer a:has-text("Policy"), footer a:has-text("Terms"), footer a:has-text("Privacy")',
+    sitemapSection: 'footer text=Sitemap',
+
     // Cart
     cartBadge: '.absolute.top-1.right-1',
     emptyCartMessage: 'text=Your cart is empty',
