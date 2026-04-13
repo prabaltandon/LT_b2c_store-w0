@@ -199,4 +199,30 @@ export class OrderService {
       throw error
     }
   }
+
+  /**
+   * Get policies
+   */
+  static async getPolicies() {
+    try {
+      const query = `*[_type == "policy" && slug.current == "policies"][0] {
+        _id,
+        _type,
+        title,
+        slug,
+        refundPolicy,
+        shippingPolicy,
+        privacyPolicy,
+        termsOfService
+      }`
+      const policies = await cmsFetch({
+        query,
+        tags: ['policies'],
+      })
+      return policies || null
+    } catch (error) {
+      console.error('[CMS] Error fetching policies:', error)
+      return null
+    }
+  }
 }
