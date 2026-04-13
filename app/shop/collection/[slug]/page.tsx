@@ -14,23 +14,9 @@ interface CollectionPageProps {
 
 export default async function CollectionPage({ params }: CollectionPageProps) {
   const { slug } = await params
-  console.log("[v0] Collection page - slug:", slug)
   const collection = await getCollectionBySlug(slug)
-  console.log("[v0] Collection page - collection found:", !!collection, collection?.title)
-  
-  if (collection?.products) {
-    console.log("[v0] Collection products count:", collection.products.length)
-    console.log("[v0] First product sample:", collection.products[0] ? {
-      _id: collection.products[0]._id,
-      name: collection.products[0].name,
-      price: collection.products[0].price,
-      hasImage: !!collection.products[0].image,
-      gender: collection.products[0].gender
-    } : null)
-  }
 
   if (!collection) {
-    console.log("[v0] Collection not found for slug:", slug)
     notFound()
   }
 
