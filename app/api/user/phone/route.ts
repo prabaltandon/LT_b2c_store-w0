@@ -60,12 +60,48 @@ export async function PUT(request: NextRequest) {
     }
 
     // Get the user document ID
-    const userDoc = await sanityWriteClient.fetch(
+    let userDoc = await sanityWriteClient.fetch(
       `*[_type == "user" && clerkId == $clerkId][0]._id`,
       { clerkId: userId }
     )
 
     console.log('[v0] User document ID:', userDoc)
+
+    // If user doesn't exist, create them first
+    if (!userDoc) {
+      console.log('[v0] PUT phone - User not found, attempting to sync user first')
+      try {
+        const { createOrUpdateUser } = await import('@/lib/sanity-write')
+        const { currentUser } = await import('@clerk/nextjs/server')
+        
+        const clerkUser = await currentUser()
+        console.log('[v0] PUT phone - Current user from Clerk:', clerkUser?.id)
+        
+        if (!clerkUser) {
+          return NextResponse.json({ error: 'Failed to get current user information' }, { status: 401 })
+        }
+
+        // Create user in Sanity
+        const createdUser = await createOrUpdateUser({
+          clerkId: userId,
+          email: clerkUser.emailAddresses[0]?.emailAddress || '',
+          firstName: clerkUser.firstName || '',
+          lastName: clerkUser.lastName || '',
+          fullName: clerkUser.fullName || '',
+          imageUrl: clerkUser.imageUrl || '',
+          phone: phone || '',
+        })
+
+        console.log('[v0] PUT phone - User created/synced in Sanity:', createdUser._id)
+        userDoc = createdUser._id
+      } catch (syncError) {
+        console.error('[v0] PUT phone - Error syncing user:', syncError)
+        return NextResponse.json(
+          { error: 'User not found and could not be created. Please refresh and try again.' },
+          { status: 404 }
+        )
+      }
+    }
 
     if (!userDoc) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })

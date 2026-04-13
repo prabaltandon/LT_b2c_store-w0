@@ -90,15 +90,53 @@ export async function POST(request: NextRequest) {
     const addressKey = `addr_${Date.now()}`
 
     // First, get the user document ID
-    const userDoc = await sanityWriteClient.fetch(
+    let userDoc = await sanityWriteClient.fetch(
       `*[_type == "user" && clerkId == $clerkId][0]._id`,
       { clerkId: userId }
     )
+    
     console.log('[v0] POST addresses - userDoc:', userDoc)
+
+    // If user doesn't exist, create them first by calling the sync endpoint
+    if (!userDoc) {
+      console.log('[v0] POST addresses - User not found, attempting to sync user first')
+      try {
+        // Import and use createOrUpdateUser directly
+        const { createOrUpdateUser } = await import('@/lib/sanity-write')
+        const { currentUser } = await import('@clerk/nextjs/server')
+        
+        const clerkUser = await currentUser()
+        console.log('[v0] POST addresses - Current user from Clerk:', clerkUser?.id)
+        
+        if (!clerkUser) {
+          return NextResponse.json({ error: 'Failed to get current user information' }, { status: 401 })
+        }
+
+        // Create user in Sanity
+        const createdUser = await createOrUpdateUser({
+          clerkId: userId,
+          email: clerkUser.emailAddresses[0]?.emailAddress || '',
+          firstName: clerkUser.firstName || '',
+          lastName: clerkUser.lastName || '',
+          fullName: clerkUser.fullName || '',
+          imageUrl: clerkUser.imageUrl || '',
+          phone: clerkUser.phoneNumbers[0]?.phoneNumber || '',
+        })
+
+        console.log('[v0] POST addresses - User created/synced in Sanity:', createdUser._id)
+        userDoc = createdUser._id
+      } catch (syncError) {
+        console.error('[v0] POST addresses - Error syncing user:', syncError)
+        return NextResponse.json(
+          { error: 'User not found and could not be created. Please refresh and try again.' },
+          { status: 404 }
+        )
+      }
+    }
 
     if (!userDoc) {
       console.error('[v0] User not found for clerkId:', userId)
-      return NextResponse.json({ error: 'User not found. Please sync your profile first.' }, { status: 404 })
+      return NextResponse.json({ error: 'User not found. Please refresh the page and try again.' }, { status: 404 })
     }
 
     // Now patch with the document ID
