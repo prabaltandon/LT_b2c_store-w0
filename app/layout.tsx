@@ -9,6 +9,7 @@ import { CartRestoration } from "@/components/cart-restoration"
 import { PoliciesProvider } from "@/contexts/policies-context"
 import { CartProvider } from "@/contexts/cart-context"
 import { getBrandSettings, getPolicies } from "@/lib/sanity-queries"
+import { syncUserWithSanity } from "@/lib/sync-user"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -47,6 +48,10 @@ export const metadata: Metadata = {
 }
 
 async function LayoutContent({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Sync the current user with Sanity on every page load
+  // This ensures that logged-in users are always synced between Clerk and Sanity
+  await syncUserWithSanity()
+
   const brandSettings = await getBrandSettings()
   const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
   

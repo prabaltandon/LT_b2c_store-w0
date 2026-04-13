@@ -7,8 +7,10 @@ import { NextResponse } from "next/server"
 export async function POST(req: Request) {
   const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET
 
+  console.log("[v0] [WEBHOOK] Clerk webhook received")
+
   if (!WEBHOOK_SECRET) {
-    console.error("Missing CLERK_WEBHOOK_SECRET environment variable")
+    console.error("[v0] [WEBHOOK] Missing CLERK_WEBHOOK_SECRET environment variable")
     return NextResponse.json({ error: "Webhook secret not configured" }, { status: 500 })
   }
 
@@ -20,6 +22,7 @@ export async function POST(req: Request) {
 
   // If there are no headers, error out
   if (!svix_id || !svix_timestamp || !svix_signature) {
+    console.error("[v0] [WEBHOOK] Missing svix headers")
     return NextResponse.json({ error: "Missing svix headers" }, { status: 400 })
   }
 
@@ -39,13 +42,15 @@ export async function POST(req: Request) {
       "svix-timestamp": svix_timestamp,
       "svix-signature": svix_signature,
     }) as WebhookEvent
+    console.log("[v0] [WEBHOOK] Webhook signature verified successfully")
   } catch (err) {
-    console.error("Error verifying webhook:", err)
+    console.error("[v0] [WEBHOOK] Error verifying webhook:", err)
     return NextResponse.json({ error: "Error verifying webhook" }, { status: 400 })
   }
 
   // Handle the webhook event
   const eventType = evt.type
+  console.log("[v0] [WEBHOOK] Processing event type:", eventType)
 
   try {
     switch (eventType) {
@@ -53,15 +58,28 @@ export async function POST(req: Request) {
       case "user.updated": {
         const { id, email_addresses, first_name, last_name, image_url, phone_numbers } = evt.data
 
+        console.log("[v0] [WEBHOOK] User data received:", {
+          id,
+          eventType,
+          email_count: email_addresses?.length,
+          phone_count: phone_numbers?.length,
+        })
+
         const primaryEmail = email_addresses?.find((e) => e.id === evt.data.primary_email_address_id)?.email_address
         const primaryPhone = phone_numbers?.find((p) => p.id === evt.data.primary_phone_number_id)?.phone_number
 
         if (!primaryEmail) {
-          console.error("No primary email found for user:", id)
+          console.error("[v0] [WEBHOOK] No primary email found for user:", id)
           return NextResponse.json({ error: "No primary email found" }, { status: 400 })
         }
 
-        await createOrUpdateUser({
+        console.log("[v0] [WEBHOOK] Creating/updating user in Sanity:", {
+          clerkId: id,
+          email: primaryEmail,
+          phone: primaryPhone,
+        })
+
+        const result = await createOrUpdateUser({
           clerkId: id,
           email: primaryEmail,
           firstName: first_name || undefined,
@@ -71,26 +89,28 @@ export async function POST(req: Request) {
           phone: primaryPhone || undefined,
         })
 
-        console.log(`User ${eventType === "user.created" ? "created" : "updated"} in Sanity:`, id)
+        console.log(`[v0] [WEBHOOK] User ${eventType === "user.created" ? "created" : "updated"} in Sanity:`, result._id)
         break
       }
 
       case "user.deleted": {
         const { id } = evt.data
+        console.log("[v0] [WEBHOOK] Deleting user from Sanity:", id)
         if (id) {
           await deleteUser(id)
-          console.log("User deleted from Sanity:", id)
+          console.log("[v0] [WEBHOOK] User deleted from Sanity:", id)
         }
         break
       }
 
       default:
-        console.log("Unhandled webhook event:", eventType)
+        console.log("[v0] [WEBHOOK] Unhandled webhook event:", eventType)
     }
 
+    console.log("[v0] [WEBHOOK] Webhook processing completed successfully")
     return NextResponse.json({ success: true })
   } catch (error) {
-    console.error("Error processing webhook:", error)
+    console.error("[v0] [WEBHOOK] Error processing webhook:", error)
     return NextResponse.json({ error: "Error processing webhook" }, { status: 500 })
   }
 }
