@@ -5,6 +5,8 @@
  *
  * This file re-exports the CMS service functions using their original names
  * to avoid breaking existing code while the migration happens.
+ * 
+ * v2: Collections use cmsFetch directly
  */
 
 import { cms } from './cms'
