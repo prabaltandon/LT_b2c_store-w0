@@ -1,6 +1,6 @@
 # Page snapshot
 
-\`\`\`yaml
+```yaml
 - generic [active] [ref=e1]:
   - navigation [ref=e2]:
     - generic [ref=e3]:
@@ -27,106 +27,104 @@
         - link "Shopping bag" [ref=e22] [cursor=pointer]:
           - /url: /cart
           - img [ref=e23]
-        - button "Sign in" [ref=e27]:
-          - img [ref=e28]
-  - generic [ref=e34]:
-    - generic [ref=e35]:
-      - generic [ref=e37]:
-        - heading "Sign in to The Lagori Threads" [level=1] [ref=e38]
-        - paragraph [ref=e39]: Welcome back! Please sign in to continue
-      - generic [ref=e40]:
-        - generic [ref=e42]:
-          - button "Sign in with Facebook Facebook" [ref=e43] [cursor=pointer]:
+  - generic [ref=e29]:
+    - generic [ref=e30]:
+      - generic [ref=e32]:
+        - heading "Sign in to The Lagori Threads" [level=1] [ref=e33]
+        - paragraph [ref=e34]: Welcome back! Please sign in to continue
+      - generic [ref=e35]:
+        - generic [ref=e37]:
+          - button "Sign in with Facebook Facebook" [ref=e38] [cursor=pointer]:
+            - generic [ref=e39]:
+              - img "Sign in with Facebook" [ref=e41]
+              - generic [ref=e42]: Facebook
+          - button "Sign in with Google Google" [ref=e43] [cursor=pointer]:
             - generic [ref=e44]:
-              - img "Sign in with Facebook" [ref=e46]
-              - generic [ref=e47]: Facebook
-          - button "Sign in with Google Google" [ref=e48] [cursor=pointer]:
-            - generic [ref=e49]:
-              - img "Sign in with Google" [ref=e51]
-              - generic [ref=e52]: Google
-        - paragraph [ref=e55]: or
-        - generic [ref=e57]:
-          - generic [ref=e61]:
-            - generic [ref=e63]: Email address
-            - textbox "Email address" [ref=e64]:
+              - img "Sign in with Google" [ref=e46]
+              - generic [ref=e47]: Google
+        - paragraph [ref=e50]: or
+        - generic [ref=e52]:
+          - generic [ref=e56]:
+            - generic [ref=e58]: Email address
+            - textbox "Email address" [ref=e59]:
               - /placeholder: Enter your email address
-          - button "Continue" [ref=e67] [cursor=pointer]:
-            - generic [ref=e68]:
+          - button "Continue" [ref=e62] [cursor=pointer]:
+            - generic [ref=e63]:
               - text: Continue
-              - img [ref=e69]
-    - generic [ref=e71]:
-      - generic [ref=e72]:
-        - generic [ref=e73]: Don’t have an account?
-        - link "Sign up" [ref=e74] [cursor=pointer]:
+              - img [ref=e64]
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - generic [ref=e68]: Don’t have an account?
+        - link "Sign up" [ref=e69] [cursor=pointer]:
           - /url: http://localhost:3001/sign-up
-      - generic [ref=e76]:
-        - generic [ref=e78]:
-          - paragraph [ref=e79]: Secured by
-          - link "Clerk logo" [ref=e80] [cursor=pointer]:
+      - generic [ref=e71]:
+        - generic [ref=e73]:
+          - paragraph [ref=e74]: Secured by
+          - link "Clerk logo" [ref=e75] [cursor=pointer]:
             - /url: https://go.clerk.com/components
-            - img [ref=e81]
-        - paragraph [ref=e86]: Development mode
-  - contentinfo [ref=e87]:
-    - generic [ref=e88]:
-      - generic [ref=e89]:
-        - heading "Lagorithreads" [level=3] [ref=e90]
-        - paragraph [ref=e91]: Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
-        - generic [ref=e92]:
-          - link "Follow us on Facebook" [ref=e93] [cursor=pointer]:
+            - img [ref=e76]
+        - paragraph [ref=e81]: Development mode
+  - contentinfo [ref=e82]:
+    - generic [ref=e83]:
+      - generic [ref=e84]:
+        - heading "Lagorithreads" [level=3] [ref=e85]
+        - paragraph [ref=e86]: Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
+        - generic [ref=e87]:
+          - link "Follow us on Facebook" [ref=e88] [cursor=pointer]:
             - /url: https://facebook.com/lagorithreads
-            - img [ref=e94]
-          - link "Follow us on Instagram" [ref=e96] [cursor=pointer]:
+            - img [ref=e89]
+          - link "Follow us on Instagram" [ref=e91] [cursor=pointer]:
             - /url: https://instagram.com/lagorithreads
-            - img [ref=e97]
-      - generic [ref=e100]:
-        - heading "Sitemap" [level=4] [ref=e101]
-        - list [ref=e102]:
-          - listitem [ref=e103]:
-            - link "Home" [ref=e104] [cursor=pointer]:
+            - img [ref=e92]
+      - generic [ref=e95]:
+        - heading "Sitemap" [level=4] [ref=e96]
+        - list [ref=e97]:
+          - listitem [ref=e98]:
+            - link "Home" [ref=e99] [cursor=pointer]:
               - /url: /
-          - listitem [ref=e105]:
-            - link "New Arrivals" [ref=e106] [cursor=pointer]:
+          - listitem [ref=e100]:
+            - link "New Arrivals" [ref=e101] [cursor=pointer]:
               - /url: /shop/new
-          - listitem [ref=e107]:
-            - link "Women" [ref=e108] [cursor=pointer]:
+          - listitem [ref=e102]:
+            - link "Women" [ref=e103] [cursor=pointer]:
               - /url: /shop/women
-          - listitem [ref=e109]:
-            - link "Men" [ref=e110] [cursor=pointer]:
+          - listitem [ref=e104]:
+            - link "Men" [ref=e105] [cursor=pointer]:
               - /url: /shop/men
-          - listitem [ref=e111]:
-            - link "Kids" [ref=e112] [cursor=pointer]:
+          - listitem [ref=e106]:
+            - link "Kids" [ref=e107] [cursor=pointer]:
               - /url: /shop/kids
-          - listitem [ref=e113]:
-            - link "Featured" [ref=e114] [cursor=pointer]:
+          - listitem [ref=e108]:
+            - link "Featured" [ref=e109] [cursor=pointer]:
               - /url: /shop/featured
-      - generic [ref=e115]:
-        - heading "Help" [level=4] [ref=e116]
-        - list [ref=e117]:
-          - listitem [ref=e118]:
-            - button "Refund Policy" [ref=e119]
-          - listitem [ref=e120]:
-            - button "Shipping Policy" [ref=e121]
-          - listitem [ref=e122]:
-            - button "Privacy Policy" [ref=e123]
-          - listitem [ref=e124]:
-            - button "Terms of Service" [ref=e125]
-          - listitem [ref=e126]:
-            - link "Size Guide" [ref=e127] [cursor=pointer]:
+      - generic [ref=e110]:
+        - heading "Help" [level=4] [ref=e111]
+        - list [ref=e112]:
+          - listitem [ref=e113]:
+            - button "Refund Policy" [ref=e114]
+          - listitem [ref=e115]:
+            - button "Shipping Policy" [ref=e116]
+          - listitem [ref=e117]:
+            - button "Privacy Policy" [ref=e118]
+          - listitem [ref=e119]:
+            - button "Terms of Service" [ref=e120]
+          - listitem [ref=e121]:
+            - link "Size Guide" [ref=e122] [cursor=pointer]:
               - /url: "#"
-          - listitem [ref=e128]:
-            - button "Contact Us" [ref=e129]
-      - generic [ref=e130]:
-        - heading "Join Us" [level=4] [ref=e131]
-        - paragraph [ref=e132]: Subscribe for early access and sustainability updates.
-        - generic [ref=e133]:
-          - textbox "Email address" [ref=e134]
-          - button "Sign Up" [ref=e135]
-    - generic [ref=e136]:
-      - paragraph [ref=e137]: © 2025 Lagorithreads. All rights reserved.
-      - generic [ref=e138]:
-        - button "Privacy Policy" [ref=e139]
-        - button "Terms of Service" [ref=e140]
-  - button "Open Next.js Dev Tools" [ref=e146] [cursor=pointer]:
-    - img [ref=e147]
-  - alert [ref=e150]
-\`\`\`
+          - listitem [ref=e123]:
+            - button "Contact Us" [ref=e124]
+      - generic [ref=e125]:
+        - heading "Join Us" [level=4] [ref=e126]
+        - paragraph [ref=e127]: Subscribe for early access and sustainability updates.
+        - generic [ref=e128]:
+          - textbox "Email address" [ref=e129]
+          - button "Sign Up" [ref=e130]
+    - generic [ref=e131]:
+      - paragraph [ref=e132]: © 2025 Lagorithreads. All rights reserved.
+      - generic [ref=e133]:
+        - button "Privacy Policy" [ref=e134]
+        - button "Terms of Service" [ref=e135]
+  - button "Open Next.js Dev Tools" [ref=e141] [cursor=pointer]:
+    - img [ref=e142]
+  - alert [ref=e145]
+```

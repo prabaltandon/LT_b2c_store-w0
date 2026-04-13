@@ -1,6 +1,6 @@
 # Page snapshot
 
-\`\`\`yaml
+```yaml
 - generic [active] [ref=e1]:
   - navigation [ref=e2]:
     - generic [ref=e3]:
@@ -26,72 +26,70 @@
         - link "Shopping bag" [ref=e24] [cursor=pointer]:
           - /url: /cart
           - img [ref=e25]
-        - button "Sign in" [ref=e30]:
-          - img [ref=e31]
-  - generic [ref=e35]:
-    - heading "404" [level=1] [ref=e36]
-    - heading "This page could not be found." [level=2] [ref=e38]
-  - contentinfo [ref=e39]:
-    - generic [ref=e40]:
-      - generic [ref=e41]:
-        - heading "Lagorithreads" [level=3] [ref=e42]
-        - paragraph [ref=e43]: Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
-        - generic [ref=e44]:
-          - link "Follow us on Facebook" [ref=e45] [cursor=pointer]:
+  - generic [ref=e30]:
+    - heading "404" [level=1] [ref=e31]
+    - heading "This page could not be found." [level=2] [ref=e33]
+  - contentinfo [ref=e34]:
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - heading "Lagorithreads" [level=3] [ref=e37]
+        - paragraph [ref=e38]: Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
+        - generic [ref=e39]:
+          - link "Follow us on Facebook" [ref=e40] [cursor=pointer]:
             - /url: https://facebook.com/lagorithreads
-            - img [ref=e46]
-          - link "Follow us on Instagram" [ref=e48] [cursor=pointer]:
+            - img [ref=e41]
+          - link "Follow us on Instagram" [ref=e43] [cursor=pointer]:
             - /url: https://instagram.com/lagorithreads
-            - img [ref=e49]
-      - generic [ref=e53]:
-        - heading "Sitemap" [level=4] [ref=e54]
-        - list [ref=e55]:
-          - listitem [ref=e56]:
-            - link "Home" [ref=e57] [cursor=pointer]:
+            - img [ref=e44]
+      - generic [ref=e48]:
+        - heading "Sitemap" [level=4] [ref=e49]
+        - list [ref=e50]:
+          - listitem [ref=e51]:
+            - link "Home" [ref=e52] [cursor=pointer]:
               - /url: /
-          - listitem [ref=e58]:
-            - link "New Arrivals" [ref=e59] [cursor=pointer]:
+          - listitem [ref=e53]:
+            - link "New Arrivals" [ref=e54] [cursor=pointer]:
               - /url: /shop/new
-          - listitem [ref=e60]:
-            - link "Women" [ref=e61] [cursor=pointer]:
+          - listitem [ref=e55]:
+            - link "Women" [ref=e56] [cursor=pointer]:
               - /url: /shop/women
-          - listitem [ref=e62]:
-            - link "Men" [ref=e63] [cursor=pointer]:
+          - listitem [ref=e57]:
+            - link "Men" [ref=e58] [cursor=pointer]:
               - /url: /shop/men
-          - listitem [ref=e64]:
-            - link "Kids" [ref=e65] [cursor=pointer]:
+          - listitem [ref=e59]:
+            - link "Kids" [ref=e60] [cursor=pointer]:
               - /url: /shop/kids
-          - listitem [ref=e66]:
-            - link "Featured" [ref=e67] [cursor=pointer]:
+          - listitem [ref=e61]:
+            - link "Featured" [ref=e62] [cursor=pointer]:
               - /url: /shop/featured
-      - generic [ref=e68]:
-        - heading "Help" [level=4] [ref=e69]
-        - list [ref=e70]:
-          - listitem [ref=e71]:
-            - button "Refund Policy" [ref=e72]
-          - listitem [ref=e73]:
-            - button "Shipping Policy" [ref=e74]
-          - listitem [ref=e75]:
-            - button "Privacy Policy" [ref=e76]
-          - listitem [ref=e77]:
-            - button "Terms of Service" [ref=e78]
-          - listitem [ref=e79]:
-            - link "Size Guide" [ref=e80] [cursor=pointer]:
+      - generic [ref=e63]:
+        - heading "Help" [level=4] [ref=e64]
+        - list [ref=e65]:
+          - listitem [ref=e66]:
+            - button "Refund Policy" [ref=e67]
+          - listitem [ref=e68]:
+            - button "Shipping Policy" [ref=e69]
+          - listitem [ref=e70]:
+            - button "Privacy Policy" [ref=e71]
+          - listitem [ref=e72]:
+            - button "Terms of Service" [ref=e73]
+          - listitem [ref=e74]:
+            - link "Size Guide" [ref=e75] [cursor=pointer]:
               - /url: "#"
-          - listitem [ref=e81]:
-            - button "Contact Us" [ref=e82]
-      - generic [ref=e83]:
-        - heading "Join Us" [level=4] [ref=e84]
-        - paragraph [ref=e85]: Subscribe for early access and sustainability updates.
-        - generic [ref=e86]:
-          - textbox "Email address" [ref=e87]
-          - button "Sign Up" [ref=e88]
-    - generic [ref=e89]:
-      - paragraph [ref=e90]: © 2025 Lagorithreads. All rights reserved.
-      - generic [ref=e91]:
-        - button "Privacy Policy" [ref=e92]
-        - button "Terms of Service" [ref=e93]
-  - button "Open Next.js Dev Tools" [ref=e99] [cursor=pointer]:
-    - img [ref=e100]
-  - alert [ref=e104]
-\`\`\`
+          - listitem [ref=e76]:
+            - button "Contact Us" [ref=e77]
+      - generic [ref=e78]:
+        - heading "Join Us" [level=4] [ref=e79]
+        - paragraph [ref=e80]: Subscribe for early access and sustainability updates.
+        - generic [ref=e81]:
+          - textbox "Email address" [ref=e82]
+          - button "Sign Up" [ref=e83]
+    - generic [ref=e84]:
+      - paragraph [ref=e85]: © 2025 Lagorithreads. All rights reserved.
+      - generic [ref=e86]:
+        - button "Privacy Policy" [ref=e87]
+        - button "Terms of Service" [ref=e88]
+  - button "Open Next.js Dev Tools" [ref=e94] [cursor=pointer]:
+    - img [ref=e95]
+  - alert [ref=e99]
+```
