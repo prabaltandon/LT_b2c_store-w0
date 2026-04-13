@@ -27,7 +27,7 @@ export function ProductCard({ product, gender = "kids" }: ProductCardProps) {
           <div className="relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg mb-3">
             <Image
               src={imageUrl || "/placeholder.svg"}
-              alt={product.name}
+              alt={product.name || product.title || "Product image"}
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
