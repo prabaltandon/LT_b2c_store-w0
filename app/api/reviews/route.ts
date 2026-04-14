@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { sanityWriteClient } from "@/lib/sanity-write"
+import { getCmsWriteClient } from "@/lib/cms"
 
 interface ReviewPayload {
   productId: string
@@ -64,8 +64,9 @@ export async function POST(request: NextRequest) {
     console.log("[v0] POST /api/reviews - Adding review to product:", productId)
     console.log("[v0] POST /api/reviews - Review object:", JSON.stringify(newReview))
 
-    // Use patch to ensure the reviews array exists and append the review
-    const result = await sanityWriteClient
+    // Get the write client and use it to patch the product
+    const client = getCmsWriteClient()
+    const result = await client
       .patch(productId)
       .setIfMissing({ reviews: [] })
       .append("reviews", [newReview])
@@ -75,7 +76,7 @@ export async function POST(request: NextRequest) {
     
     // Verify the review was actually saved by fetching the product
     const verifyQuery = `*[_id == $productId][0] { reviews[] { _key, rating } }`
-    const verifyResult = await sanityWriteClient.fetch(verifyQuery, { productId })
+    const verifyResult = await client.fetch(verifyQuery, { productId })
     console.log("[v0] POST /api/reviews - Verification fetch - Reviews count after append:", verifyResult?.reviews?.length || 0)
     if (verifyResult?.reviews?.length > 0) {
       console.log("[v0] POST /api/reviews - Last review _key:", verifyResult.reviews[verifyResult.reviews.length - 1]._key)
@@ -98,8 +99,9 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Missing productId" }, { status: 400 })
     }
 
+    const client = getCmsWriteClient()
     const query = `*[_id == $productId][0] { reviews }`
-    const result = await sanityWriteClient.fetch(query, { productId })
+    const result = await client.fetch(query, { productId })
     
     console.log("[v0] GET /api/reviews - Query result:", result)
     console.log("[v0] GET /api/reviews - Reviews count:", result?.reviews?.length || 0)
