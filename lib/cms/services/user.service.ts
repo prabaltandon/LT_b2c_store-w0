@@ -326,6 +326,76 @@ export class UserService {
   }
 
   /**
+   * Add product to user's wishlist
+   */
+  static async addToWishlist(clerkId: string, productId: string): Promise<CMSUser> {
+    try {
+      const client = getCmsWriteClient()
+      const user = await this.getByClerkId(clerkId)
+
+      if (!user) {
+        throw new Error(`User with clerkId ${clerkId} not found`)
+      }
+
+      // Get current wishlist
+      const wishlist = Array.isArray(user.wishlist) ? user.wishlist : []
+      
+      // Add product if not already in wishlist
+      if (!wishlist.includes(productId)) {
+        wishlist.push(productId)
+      }
+
+      const updatedUser = await client
+        .patch(user._id)
+        .set({
+          wishlist,
+          updatedAt: new Date().toISOString(),
+        })
+        .commit()
+
+      console.log('[CMS] Product added to wishlist for user:', user._id)
+      return updatedUser as CMSUser
+    } catch (error) {
+      console.error('[CMS] Error adding to wishlist:', error)
+      throw error
+    }
+  }
+
+  /**
+   * Remove product from user's wishlist
+   */
+  static async removeFromWishlist(clerkId: string, productId: string): Promise<CMSUser> {
+    try {
+      const client = getCmsWriteClient()
+      const user = await this.getByClerkId(clerkId)
+
+      if (!user) {
+        throw new Error(`User with clerkId ${clerkId} not found`)
+      }
+
+      // Get current wishlist
+      const wishlist = Array.isArray(user.wishlist) ? user.wishlist : []
+      
+      // Remove product from wishlist
+      const filteredWishlist = wishlist.filter((id: string) => id !== productId)
+
+      const updatedUser = await client
+        .patch(user._id)
+        .set({
+          wishlist: filteredWishlist,
+          updatedAt: new Date().toISOString(),
+        })
+        .commit()
+
+      console.log('[CMS] Product removed from wishlist for user:', user._id)
+      return updatedUser as CMSUser
+    } catch (error) {
+      console.error('[CMS] Error removing from wishlist:', error)
+      throw error
+    }
+  }
+
+  /**
    * Delete user by Clerk ID
    */
   static async delete(clerkId: string): Promise<void> {

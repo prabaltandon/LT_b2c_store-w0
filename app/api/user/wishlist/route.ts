@@ -1,5 +1,5 @@
-import { auth } from '@clerk/nextjs/server'
-import { sanityWriteClient } from '@/lib/sanity-write'
+import { auth, currentUser } from '@clerk/nextjs/server'
+import { cms } from '@/lib/cms'
 import { NextResponse, type NextRequest } from 'next/server'
 
 // GET - Fetch user's wishlist
@@ -7,60 +7,20 @@ export async function GET(request: NextRequest) {
   try {
     const { userId } = await auth()
 
-    console.log('[v0] [USER-WISHLIST-API] GET /api/user/wishlist called')
-    console.log('[v0] [USER-WISHLIST-API] Auth userId:', userId)
+    console.log('[v0] [WISHLIST-API] GET /api/user/wishlist called')
+    console.log('[v0] [WISHLIST-API] Auth userId:', userId)
 
     if (!userId) {
-      console.log('[v0] [USER-WISHLIST-API] No userId from auth, returning 401')
+      console.log('[v0] [WISHLIST-API] No userId from auth, returning 401')
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    console.log('[v0] [USER-WISHLIST-API] Fetching wishlist for user:', userId)
+    console.log('[v0] [WISHLIST-API] Fetching wishlist for user:', userId)
 
-    const user = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0] { _id, clerkId, wishlist }`,
-      { clerkId: userId }
-    )
+    const user = await cms.users.getByClerkId(userId)
 
-    console.log('[v0] [USER-WISHLIST-API] ===== RAW USER OBJECT START =====')
-    console.log('[v0] [USER-WISHLIST-API] typeof user:', typeof user)
-    console.log('[v0] [USER-WISHLIST-API] user:', JSON.stringify(user, null, 2))
-    console.log('[v0] [USER-WISHLIST-API] user keys:', Object.keys(user || {}))
-    console.log('[v0] [USER-WISHLIST-API] user._id:', user?._id)
-    console.log('[v0] [USER-WISHLIST-API] user.clerkId:', user?.clerkId)
-    console.log('[v0] [USER-WISHLIST-API] user.wishlist:', user?.wishlist)
-    console.log('[v0] [USER-WISHLIST-API] typeof user.wishlist:', typeof user?.wishlist)
-    console.log('[v0] [USER-WISHLIST-API] Array.isArray(user.wishlist):', Array.isArray(user?.wishlist))
-    console.log('[v0] [USER-WISHLIST-API] user.wishlist length:', (user?.wishlist as any)?.length)
-    console.log('[v0] [USER-WISHLIST-API] ===== RAW USER OBJECT END =====')
-
-    console.log('[v0] [USER-WISHLIST-API] User fetch result:', {
-      found: !!user,
-      userId: user?.clerkId,
-      documentId: user?._id,
-      wishlistField: user?.wishlist,
-      wishlistType: typeof user?.wishlist,
-      wishlistIsArray: Array.isArray(user?.wishlist),
-      wishlistLength: user?.wishlist?.length || 0,
-    })
-
-    if (user?.wishlist) {
-      console.log('[v0] [USER-WISHLIST-API] Wishlist contents:')
-      if (Array.isArray(user.wishlist)) {
-        user.wishlist.forEach((id: string, index: number) => {
-          console.log(`  [${index}]: ${id} (type: ${typeof id}, length: ${String(id).length})`)
-        })
-      } else {
-        console.log('[v0] [USER-WISHLIST-API] WARNING: wishlist is not an array!')
-        console.log('[v0] [USER-WISHLIST-API] wishlist value:', user.wishlist)
-      }
-    } else {
-      console.log('[v0] [USER-WISHLIST-API] WARNING: user.wishlist is null/undefined')
-    }
-
-    // If user document doesn't exist, return empty wishlist
     if (!user) {
-      console.log('[v0] [USER-WISHLIST-API] User document not found, creating or returning empty')
+      console.log('[v0] [WISHLIST-API] User document not found, returning empty wishlist')
       return NextResponse.json(
         {
           success: true,
@@ -74,10 +34,9 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    // Return wishlist (even if undefined/null, convert to array)
     const wishlist = Array.isArray(user.wishlist) ? user.wishlist : []
     
-    console.log('[v0] [USER-WISHLIST-API] Final wishlist to return:', {
+    console.log('[v0] [WISHLIST-API] Final wishlist to return:', {
       count: wishlist.length,
       items: wishlist,
     })
@@ -94,8 +53,7 @@ export async function GET(request: NextRequest) {
       }
     )
   } catch (error) {
-    console.error('[v0] [USER-WISHLIST-API] Error fetching wishlist:', error)
-    console.error('[v0] [USER-WISHLIST-API] Error details:', error instanceof Error ? error.stack : String(error))
+    console.error('[v0] [WISHLIST-API] Error fetching wishlist:', error)
     return NextResponse.json(
       { 
         error: 'Failed to fetch wishlist', 
@@ -122,32 +80,52 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Product ID is required' }, { status: 400 })
     }
 
-    console.log('[v0] Adding product to wishlist:', productId, 'for user:', userId)
+    console.log('[v0] [WISHLIST-API] Adding product to wishlist:', productId, 'for user:', userId)
 
-    // Get user document
-    const userDoc = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0]._id`,
-      { clerkId: userId }
-    )
+    // Get user or create if doesn't exist
+    let user = await cms.users.getByClerkId(userId)
 
-    console.log('[v0] User document ID:', userDoc)
+    if (!user) {
+      console.log('[v0] [WISHLIST-API] User not found, attempting to sync user first')
+      try {
+        const clerkUser = await currentUser()
 
-    if (!userDoc) {
-      console.error('[v0] User not found')
-      return NextResponse.json({ error: 'User not found' }, { status: 404 })
+        if (!clerkUser) {
+          return NextResponse.json({ error: 'Failed to get current user information' }, { status: 401 })
+        }
+
+        // Create user in Sanity
+        const fullName = [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(' ') || ''
+        const primaryEmail = clerkUser.emailAddresses?.[0]?.emailAddress
+
+        if (!primaryEmail) {
+          return NextResponse.json({ error: 'User has no email address' }, { status: 400 })
+        }
+
+        user = await cms.users.createOrUpdate({
+          clerkId: userId,
+          email: primaryEmail,
+          firstName: clerkUser.firstName || undefined,
+          lastName: clerkUser.lastName || undefined,
+          fullName: fullName || undefined,
+          imageUrl: clerkUser.imageUrl || undefined,
+          phone: clerkUser.phoneNumbers[0]?.phoneNumber || undefined,
+        })
+
+        console.log('[v0] [WISHLIST-API] User created/synced in Sanity:', user._id)
+      } catch (syncError) {
+        console.error('[v0] [WISHLIST-API] Error syncing user:', syncError)
+        return NextResponse.json(
+          { error: 'User not found and could not be created. Please refresh and try again.' },
+          { status: 404 }
+        )
+      }
     }
 
     // Check if product is already in wishlist
-    const user = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0] { wishlist }`,
-      { clerkId: userId }
-    )
-
-    console.log('[v0] Current user wishlist before add:', user?.wishlist)
-
     const wishlist = Array.isArray(user?.wishlist) ? user.wishlist : []
     if (wishlist.includes(productId)) {
-      console.log('[v0] Product already in wishlist')
+      console.log('[v0] [WISHLIST-API] Product already in wishlist')
       return NextResponse.json(
         { error: 'Product already in wishlist' },
         { status: 400 }
@@ -156,22 +134,19 @@ export async function POST(request: NextRequest) {
 
     // Add product to wishlist
     const updatedWishlist = [...wishlist, productId]
-    console.log('[v0] Updated wishlist:', updatedWishlist)
+    console.log('[v0] [WISHLIST-API] Updated wishlist:', updatedWishlist)
 
-    await sanityWriteClient
-      .patch(userDoc)
-      .set({ wishlist: updatedWishlist })
-      .commit()
+    const updatedUser = await cms.users.addToWishlist(userId, productId)
 
-    console.log('[v0] Product added to wishlist successfully')
+    console.log('[v0] [WISHLIST-API] Product added to wishlist successfully')
 
     return NextResponse.json({
       success: true,
       message: 'Product added to wishlist',
-      wishlist: updatedWishlist,
+      wishlist: updatedUser?.wishlist || updatedWishlist,
     })
   } catch (error) {
-    console.error('[v0] Error adding to wishlist:', error)
+    console.error('[v0] [WISHLIST-API] Error adding to wishlist:', error)
     return NextResponse.json(
       { error: 'Failed to add to wishlist', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
@@ -194,47 +169,28 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Product ID is required' }, { status: 400 })
     }
 
-    console.log('[v0] Removing product from wishlist:', productId, 'for user:', userId)
+    console.log('[v0] [WISHLIST-API] Removing product from wishlist:', productId, 'for user:', userId)
 
-    // Get user document
-    const userDoc = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0]._id`,
-      { clerkId: userId }
-    )
+    // Get user
+    let user = await cms.users.getByClerkId(userId)
 
-    if (!userDoc) {
-      console.error('[v0] User not found')
+    if (!user) {
+      console.log('[v0] [WISHLIST-API] User not found')
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
-    // Get current wishlist
-    const user = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0] { wishlist }`,
-      { clerkId: userId }
-    )
+    // Remove product from wishlist
+    const updatedUser = await cms.users.removeFromWishlist(userId, productId)
 
-    console.log('[v0] Current wishlist before remove:', user?.wishlist)
-
-    const wishlist = Array.isArray(user?.wishlist) ? user.wishlist : []
-    const updatedWishlist = wishlist.filter((id: string) => id !== productId)
-
-    console.log('[v0] Updated wishlist after remove:', updatedWishlist)
-
-    // Update wishlist
-    await sanityWriteClient
-      .patch(userDoc)
-      .set({ wishlist: updatedWishlist })
-      .commit()
-
-    console.log('[v0] Product removed from wishlist successfully')
+    console.log('[v0] [WISHLIST-API] Product removed from wishlist successfully')
 
     return NextResponse.json({
       success: true,
       message: 'Product removed from wishlist',
-      wishlist: updatedWishlist,
+      wishlist: updatedUser?.wishlist || [],
     })
   } catch (error) {
-    console.error('[v0] Error removing from wishlist:', error)
+    console.error('[v0] [WISHLIST-API] Error removing from wishlist:', error)
     return NextResponse.json(
       { error: 'Failed to remove from wishlist', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
