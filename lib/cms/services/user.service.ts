@@ -7,13 +7,13 @@
 import { cmsFetch, getCmsWriteClient } from '../config/client'
 import type { CMSUser, CMSUserAddress } from '../types'
 import { GET_USER_BY_CLERK_ID, GET_USER_BY_EMAIL } from '../queries/groq'
+import { createDeduplicator } from '@/lib/deduplicator'
 
 /**
- * In-memory map to track concurrent createOrUpdate operations per clerkId
- * Key: clerkId, Value: Promise<CMSUser>
- * This prevents thundering herd of concurrent create attempts
+ * Shared deduplicator instance for user create/update operations
+ * Prevents concurrent createOrUpdate requests for the same user
  */
-const createUpdatePromises = new Map<string, Promise<CMSUser>>()
+const userCreateUpdateDedup = createDeduplicator<CMSUser>('userCreateUpdate')
 
 export class UserService {
   /**
@@ -77,7 +77,7 @@ export class UserService {
   /**
    * Create or update user (upsert operation)
    * Uses deterministic document ID based on clerkId to ensure only one document per user
-   * Deduplicates concurrent requests to prevent race conditions
+   * Deduplicates concurrent requests to prevent race conditions via shared RequestDeduplicator
    * Tries to create first, then patches if document already exists
    */
   static async createOrUpdate(userData: {
@@ -91,33 +91,10 @@ export class UserService {
   }): Promise<CMSUser> {
     const { clerkId } = userData
 
-    // Check if there's already a create/update in progress for this user
-    // If yes, wait for it and return the same result (deduplication)
-    if (createUpdatePromises.has(clerkId)) {
-      console.log('[CMS] [UPSERT] Create/update already in progress for clerkId:', clerkId, '- waiting for existing operation')
-      try {
-        return await createUpdatePromises.get(clerkId)!
-      } catch (error) {
-        console.error('[CMS] [UPSERT] Existing operation failed, retrying fresh')
-        createUpdatePromises.delete(clerkId)
-      }
-    }
-
-    // Create a new operation promise for this user
-    const operationPromise = this._performCreateOrUpdate(userData)
-    createUpdatePromises.set(clerkId, operationPromise)
-
-    try {
-      const result = await operationPromise
-      console.log('[CMS] [UPSERT] Create/update completed successfully for clerkId:', clerkId)
-      return result
-    } finally {
-      // Clean up the promise from the map after it completes
-      // Add a small delay to allow other concurrent requests to join the same promise
-      setTimeout(() => {
-        createUpdatePromises.delete(clerkId)
-      }, 100)
-    }
+    // Use shared deduplicator to prevent concurrent create/update for same user
+    return await userCreateUpdateDedup.deduplicate(clerkId, () =>
+      this._performCreateOrUpdate(userData)
+    )
   }
 
   /**

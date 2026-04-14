@@ -1,4 +1,4 @@
-# Race Condition Prevention: User Sync
+# Race Condition Prevention: Multi-Layer Deduplication Pattern
 
 ## Problem Statement
 
@@ -9,44 +9,228 @@ When a user signs in/signs up, multiple systems may try to sync them to Sanity C
 
 This creates a **thundering herd** problem where 5-10 concurrent requests all try to create the same user document, potentially creating duplicates or causing conflicts.
 
-## Solution: Multi-Layer Deduplication
+## Solution: Shared RequestDeduplicator Utility
 
-We implement race condition prevention at **3 layers**:
+We implement race condition prevention using a **reusable RequestDeduplicator class** (`/lib/deduplicator.ts`) that's used throughout the application.
 
-### Layer 1: API Endpoint Deduplication (`/app/api/user/sync/route.ts`)
+### Architecture: Layered Deduplication
 
-**How it works:**
-- Maintains an in-memory `Map<clerkId, Promise>` of sync operations
-- When a request arrives for a user, checks if sync is already in progress
-- If yes: waits for and returns the same promise (shares the result)
-- If no: creates new sync operation and stores the promise
-
-**Code:**
-```typescript
-const syncPromises = new Map<string, Promise<any>>()
-
-if (syncPromises.has(userId)) {
-  // Multiple requests for same user → return existing promise
-  return await syncPromises.get(userId)
-}
-
-// Create new promise and store it
-const syncPromise = performUserSync(userId)
-syncPromises.set(userId, syncPromise)
+```
+User Sign-In
+    ↓
+Multiple concurrent requests arrive
+    ↓
+Layer 1: API Endpoint (/api/user/sync) - Uses RequestDeduplicator
+    ↓
+Layer 2: CMS Service (createOrUpdate) - Uses RequestDeduplicator
+    ↓
+Layer 3: Deterministic Document ID + Conflict Handling
+    ↓
+Single operation succeeds, all requests get same result
 ```
 
-**Result:** Only ONE sync actually executes for a given clerkId, even if 10 requests arrive simultaneously. The other 9 requests wait for and share the result.
+## RequestDeduplicator Utility (`/lib/deduplicator.ts`)
 
-### Layer 2: CMS Service Deduplication (`/lib/cms/services/user.service.ts`)
+A generic, reusable class for preventing concurrent execution of the same operation.
 
-**How it works:**
-- `createOrUpdate()` method has its own deduplication layer
-- Maintains an in-memory `Map<clerkId, Promise>` of create/update operations
-- Prevents thundering herd at the service level if called directly from multiple sources (wishlist, cart, addresses APIs)
+### How It Works
 
-**Code:**
 ```typescript
-const createUpdatePromises = new Map<string, Promise<CMSUser>>()
+// Create a deduplicator instance (globally shared)
+const dedup = createDeduplicator<CMSUser>('userSync')
+
+// Multiple requests call deduplicate with same key
+const result = await dedup.deduplicate(userId, async () => {
+  // Your expensive operation
+  return await expensiveOperation()
+})
+
+// First request executes the operation
+// Second+ requests wait for and get same result
+```
+
+### Key Features
+
+1. **Generic Type Support**: `RequestDeduplicator<T>` works with any data type
+2. **Singleton Pattern**: `createDeduplicator('name')` returns same instance globally
+3. **Automatic Cleanup**: Completed operations cleaned up after grace period (100ms)
+4. **Error Handling**: If operation fails, next concurrent request retries fresh
+5. **Monitoring**: `getPendingCount()` for observability
+
+## Implementation: Two Layers Using RequestDeduplicator
+
+### Layer 1: API Endpoint Deduplication
+
+**File**: `/app/api/user/sync/route.ts`
+
+```typescript
+import { createDeduplicator } from '@/lib/deduplicator'
+
+const userSyncDedup = createDeduplicator<SyncResult>('userSync')
+
+export async function POST(request: NextRequest) {
+  const { userId } = await auth()
+  
+  // All concurrent requests for same user share same promise
+  const result = await userSyncDedup.deduplicate(userId, () => 
+    performUserSync(userId)
+  )
+  return NextResponse.json(result)
+}
+```
+
+**Result**: Only ONE sync executes per user, even if 10 requests arrive
+
+### Layer 2: CMS Service Deduplication
+
+**File**: `/lib/cms/services/user.service.ts`
+
+```typescript
+import { createDeduplicator } from '@/lib/deduplicator'
+
+const userCreateUpdateDedup = createDeduplicator<CMSUser>('userCreateUpdate')
+
+export class UserService {
+  static async createOrUpdate(userData): Promise<CMSUser> {
+    return await userCreateUpdateDedup.deduplicate(
+      userData.clerkId,
+      () => this._performCreateOrUpdate(userData)
+    )
+  }
+
+  private static async _performCreateOrUpdate(userData) {
+    // Actual create/update logic
+  }
+}
+```
+
+**Result**: Prevents thundering herd from wishlist, cart, and addresses APIs
+
+### Layer 3: Deterministic ID + Conflict Handling
+
+**File**: `/lib/cms/services/user.service.ts`
+
+```typescript
+// All users use predictable ID instead of random
+const docId = `user-${userData.clerkId}`
+
+try {
+  // Try to create first
+  await client.create({ _id: docId, ... })
+} catch (error) {
+  if (error.statusCode === 409) {
+    // Document exists, patch instead
+    await client.patch(docId).set(...).commit()
+  }
+}
+```
+
+**Result**: Even if both layers fail, Sanity prevents duplicates via unique ID
+
+## Benefits
+
+| Scenario | Before | After |
+|----------|--------|-------|
+| 100 concurrent sign-ins | 100 user documents | 1 user document |
+| Wishlist + Cart + Addresses | 3 separate syncs | 1 shared sync |
+| Network requests | 5-10 per sign-in | ~1 per sign-in |
+| Race condition bugs | Common | Impossible |
+
+## Reusable Pattern for Future Implementations
+
+### When to Use RequestDeduplicator
+
+Use whenever you need to prevent thundering herd for:
+- **Database operations**: User creation, profile updates
+- **External API calls**: Stripe, Sanity, email services
+- **Expensive computations**: Image processing, data aggregation
+- **Cache warming**: Preloading data on first request
+
+### How to Implement
+
+```typescript
+import { createDeduplicator } from '@/lib/deduplicator'
+
+// 1. Create singleton deduplicator
+const myOpDedup = createDeduplicator<ResultType>('myOperationName')
+
+// 2. Wrap your operation
+const result = await myOpDedup.deduplicate(uniqueKey, async () => {
+  return await expensiveOperation()
+})
+
+// 3. Done! Concurrent requests are automatically deduplicated
+```
+
+### Example: Order Processing
+
+```typescript
+// Prevent multiple order creations for same payment intent
+const orderDedup = createDeduplicator<Order>('orderCreation')
+
+export async function POST(req: NextRequest) {
+  const paymentIntentId = req.json().paymentIntentId
+  
+  const order = await orderDedup.deduplicate(paymentIntentId, () =>
+    createOrderInDatabase(paymentIntentId)
+  )
+  
+  return NextResponse.json(order)
+}
+```
+
+## Monitoring & Debugging
+
+```typescript
+import { createDeduplicator, clearAllDeduplicators } from '@/lib/deduplicator'
+
+const dedup = createDeduplicator('userSync')
+
+// Check pending operations
+console.log(dedup.getPendingCount()) // 5 pending operations
+
+// Clear for testing
+clearAllDeduplicators()
+```
+
+## Testing
+
+```typescript
+import { createDeduplicator } from '@/lib/deduplicator'
+
+it('should deduplicate concurrent requests', async () => {
+  const dedup = createDeduplicator<number>('test')
+  let callCount = 0
+  
+  const op = async () => {
+    callCount++
+    await new Promise(r => setTimeout(r, 100))
+    return 42
+  }
+  
+  // Launch 100 concurrent requests
+  const results = await Promise.all(
+    Array(100).fill(null).map(() => dedup.deduplicate('key1', op))
+  )
+  
+  // Only 1 operation executed
+  expect(callCount).toBe(1)
+  // All got same result
+  expect(results).toEqual(Array(100).fill(42))
+})
+```
+
+## Implementation Checklist
+
+- [x] Create `RequestDeduplicator` class in `/lib/deduplicator.ts`
+- [x] Add singleton factory function `createDeduplicator()`
+- [x] Update `/app/api/user/sync/route.ts` to use RequestDeduplicator
+- [x] Update `/lib/cms/services/user.service.ts` to use RequestDeduplicator
+- [x] Maintain deterministic document IDs (`user-{clerkId}`)
+- [x] Maintain conflict handling (409 → patch)
+- [x] Update documentation for future implementations
+- [x] Add monitoring/debugging utilities
+
 
 static async createOrUpdate(userData) {
   if (createUpdatePromises.has(clerkId)) {

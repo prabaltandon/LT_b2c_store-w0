@@ -1,13 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { cms } from '@/lib/cms'
+import { createDeduplicator } from '@/lib/deduplicator'
 
 /**
- * In-memory map to track concurrent sync requests per user
- * Key: clerkId, Value: Promise<response>
- * This prevents race conditions by returning the same promise if multiple requests come in simultaneously
+ * Shared deduplicator instance for user sync operations
+ * Prevents concurrent sync requests for the same user
  */
-const syncPromises = new Map<string, Promise<any>>()
+const userSyncDedup = createDeduplicator<{
+  success: boolean
+  message: string
+  userId: string
+  clerkId: string
+}>('userSync')
 
 /**
  * POST /api/user/sync
@@ -17,7 +22,7 @@ const syncPromises = new Map<string, Promise<any>>()
  * without waiting for the next page load
  * 
  * Race condition prevention:
- * - Deduplicates concurrent requests for the same user
+ * - Deduplicates concurrent requests for the same user via RequestDeduplicator
  * - Only one sync happens per clerkId at a time
  * - Other requests wait for and return the same result
  * 
@@ -38,38 +43,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    // Check if there's already a sync in progress for this user
-    // If yes, wait for it and return the same result (deduplication)
-    if (syncPromises.has(userId)) {
-      console.log('[v0] [USER-SYNC-API] Sync already in progress for user:', userId, '- waiting for existing request')
-      try {
-        const result = await syncPromises.get(userId)
-        console.log('[v0] [USER-SYNC-API] Returning result from existing sync request')
-        return NextResponse.json(result)
-      } catch (error) {
-        console.error('[v0] [USER-SYNC-API] Existing sync request failed, retrying')
-        syncPromises.delete(userId)
-      }
-    }
-
-    // Create a new sync promise for this user
-    const syncPromise = performUserSync(userId)
-    syncPromises.set(userId, syncPromise)
-
-    try {
-      const result = await syncPromise
-      console.log('[v0] [USER-SYNC-API] Sync completed successfully for user:', userId)
-      return NextResponse.json(result)
-    } catch (error) {
-      console.error('[v0] [USER-SYNC-API] Sync failed:', error)
-      throw error
-    } finally {
-      // Clean up the promise from the map after it completes
-      // Add a small delay to allow other concurrent requests to join the same promise
-      setTimeout(() => {
-        syncPromises.delete(userId)
-      }, 100)
-    }
+    // Use shared deduplicator to prevent concurrent sync requests for same user
+    const result = await userSyncDedup.deduplicate(userId, () => performUserSync(userId))
+    return NextResponse.json(result)
   } catch (error) {
     console.error('[v0] [USER-SYNC-API] Error in sync endpoint:', error)
     return NextResponse.json(
