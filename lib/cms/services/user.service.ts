@@ -69,8 +69,8 @@ export class UserService {
 
   /**
    * Create or update user (upsert operation)
-   * Uses Sanity's atomic createIfNotExists + patch pattern to prevent duplicates
-   * Generates document ID from clerkId to ensure only one document per user
+   * Uses deterministic document ID based on clerkId to ensure only one document per user
+   * Tries to create first, then patches if document already exists
    */
   static async createOrUpdate(userData: {
     clerkId: string
@@ -103,44 +103,37 @@ export class UserService {
         updatedAt: timestamp,
       }
 
-      // First try to create if not exists (atomic operation)
-      console.log('[CMS] [UPSERT] Using createIfNotExists with docId:', docId)
-      
+      // Try to create new document first
+      console.log('[CMS] [UPSERT] Attempting to create document with docId:', docId)
       try {
-        // This will fail if document already exists, which is fine
-        const createdUser = await client
-          .patch(docId)
-          .setIfMissing({
-            _type: 'user',
-            clerkId: userData.clerkId,
-            createdAt: timestamp,
-          })
-          .set(updateData)
-          .commit()
-
-        console.log('[CMS] [UPSERT] User created or updated successfully:', createdUser._id)
-        return createdUser as CMSUser
-      } catch (patchError: any) {
-        // If patch fails, try direct create
-        if (patchError.message?.includes('does not exist')) {
-          console.log('[CMS] [UPSERT] Document does not exist, creating new one')
-          const newUser = await client.create({
-            _id: docId,
-            _type: 'user',
-            clerkId: userData.clerkId,
-            email: userData.email,
-            firstName: userData.firstName,
-            lastName: userData.lastName,
-            fullName: userData.fullName,
-            imageUrl: userData.imageUrl,
-            phone: userData.phone,
-            createdAt: timestamp,
-            updatedAt: timestamp,
-          })
-          console.log('[CMS] [UPSERT] User created successfully:', newUser._id)
-          return newUser as CMSUser
+        const newUser = await client.create({
+          _id: docId,
+          _type: 'user',
+          clerkId: userData.clerkId,
+          email: userData.email,
+          firstName: userData.firstName,
+          lastName: userData.lastName,
+          fullName: userData.fullName,
+          imageUrl: userData.imageUrl,
+          phone: userData.phone,
+          createdAt: timestamp,
+          updatedAt: timestamp,
+        })
+        console.log('[CMS] [UPSERT] User created successfully:', newUser._id)
+        return newUser as CMSUser
+      } catch (createError: any) {
+        // If document already exists, update it instead
+        if (createError.statusCode === 409 || createError.message?.includes('already exists')) {
+          console.log('[CMS] [UPSERT] Document already exists, updating existing user')
+          const updatedUser = await client
+            .patch(docId)
+            .set(updateData)
+            .commit()
+          console.log('[CMS] [UPSERT] User updated successfully:', updatedUser._id)
+          return updatedUser as CMSUser
         }
-        throw patchError
+        // If it's a different error, throw it
+        throw createError
       }
     } catch (error) {
       console.error('[CMS] [UPSERT] Error in createOrUpdate:', error)

@@ -1,5 +1,6 @@
 import { auth } from '@clerk/nextjs/server'
-import { sanityWriteClient } from '@/lib/sanity-write'
+import { cms } from '@/lib/cms'
+import { getCmsWriteClient } from '@/lib/cms/index'
 import { NextResponse, type NextRequest } from 'next/server'
 import { CartItem } from '@/contexts/cart-context'
 
@@ -12,15 +13,12 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    console.log('[v0] Fetching saved cart for user:', userId)
+    console.log('[v0] [CART-API] Fetching saved cart for user:', userId)
 
-    const user = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0] { _id, clerkId, savedCart }`,
-      { clerkId: userId }
-    )
+    const user = await cms.users.getByClerkId(userId)
 
     if (!user) {
-      console.log('[v0] User document not found')
+      console.log('[v0] [CART-API] User document not found')
       return NextResponse.json(
         {
           success: true,
@@ -35,7 +33,7 @@ export async function GET(request: NextRequest) {
     }
 
     const savedCart = Array.isArray(user.savedCart) ? user.savedCart : []
-    console.log('[v0] Returning saved cart with', savedCart.length, 'items')
+    console.log('[v0] [CART-API] Returning saved cart with', savedCart.length, 'items')
 
     return NextResponse.json(
       {
@@ -49,7 +47,7 @@ export async function GET(request: NextRequest) {
       }
     )
   } catch (error) {
-    console.error('[v0] Error fetching saved cart:', error)
+    console.error('[v0] [CART-API] Error fetching saved cart:', error)
     return NextResponse.json(
       { error: 'Failed to fetch saved cart', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
@@ -72,29 +70,22 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Cart must be an array' }, { status: 400 })
     }
 
-    console.log('[v0] Saving cart with', cart.length, 'items for user:', userId)
+    console.log('[v0] [CART-API] Saving cart with', cart.length, 'items for user:', userId)
 
-    // Get user document
-    const userDoc = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0]._id`,
-      { clerkId: userId }
-    )
+    // Use deterministic document ID
+    const docId = `user-${userId}`
+    const client = getCmsWriteClient()
 
-    if (!userDoc) {
-      console.error('[v0] User not found')
-      return NextResponse.json({ error: 'User not found' }, { status: 404 })
-    }
-
-    // Update cart
-    await sanityWriteClient
-      .patch(userDoc)
-      .set({ 
+    // Patch the user document with the new cart
+    const updatedUser = await client
+      .patch(docId)
+      .set({
         savedCart: cart,
         updatedAt: new Date().toISOString(),
       })
       .commit()
 
-    console.log('[v0] Cart saved successfully')
+    console.log('[v0] [CART-API] Cart saved successfully')
 
     return NextResponse.json({
       success: true,
@@ -102,7 +93,7 @@ export async function POST(request: NextRequest) {
       cartItemCount: cart.length,
     })
   } catch (error) {
-    console.error('[v0] Error saving cart:', error)
+    console.error('[v0] [CART-API] Error saving cart:', error)
     return NextResponse.json(
       { error: 'Failed to save cart', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
@@ -119,36 +110,29 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    console.log('[v0] Clearing saved cart for user:', userId)
+    console.log('[v0] [CART-API] Clearing saved cart for user:', userId)
 
-    // Get user document
-    const userDoc = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0]._id`,
-      { clerkId: userId }
-    )
-
-    if (!userDoc) {
-      console.error('[v0] User not found')
-      return NextResponse.json({ error: 'User not found' }, { status: 404 })
-    }
+    // Use deterministic document ID
+    const docId = `user-${userId}`
+    const client = getCmsWriteClient()
 
     // Clear saved cart
-    await sanityWriteClient
-      .patch(userDoc)
-      .set({ 
+    const updatedUser = await client
+      .patch(docId)
+      .set({
         savedCart: [],
         updatedAt: new Date().toISOString(),
       })
       .commit()
 
-    console.log('[v0] Saved cart cleared successfully')
+    console.log('[v0] [CART-API] Saved cart cleared successfully')
 
     return NextResponse.json({
       success: true,
       message: 'Saved cart cleared successfully',
     })
   } catch (error) {
-    console.error('[v0] Error clearing saved cart:', error)
+    console.error('[v0] [CART-API] Error clearing saved cart:', error)
     return NextResponse.json(
       { error: 'Failed to clear saved cart', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
