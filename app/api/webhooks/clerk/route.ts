@@ -1,7 +1,7 @@
 import { Webhook } from "svix"
 import { headers } from "next/headers"
 import type { WebhookEvent } from "@clerk/nextjs/server"
-import { createOrUpdateUser, deleteUser } from "@/lib/sanity-write"
+import { cms } from "@/lib/cms"
 import { NextResponse } from "next/server"
 
 export async function POST(req: Request) {
@@ -73,13 +73,13 @@ export async function POST(req: Request) {
           return NextResponse.json({ error: "No primary email found" }, { status: 400 })
         }
 
-        console.log("[v0] [WEBHOOK] Creating/updating user in Sanity:", {
+        console.log("[v0] [WEBHOOK] Creating/updating user in CMS:", {
           clerkId: id,
           email: primaryEmail,
           phone: primaryPhone,
         })
 
-        const result = await createOrUpdateUser({
+        const result = await cms.users.createOrUpdate({
           clerkId: id,
           email: primaryEmail,
           firstName: first_name || undefined,
@@ -89,16 +89,16 @@ export async function POST(req: Request) {
           phone: primaryPhone || undefined,
         })
 
-        console.log(`[v0] [WEBHOOK] User ${eventType === "user.created" ? "created" : "updated"} in Sanity:`, result._id)
+        console.log(`[v0] [WEBHOOK] User ${eventType === "user.created" ? "created" : "updated"} in CMS:`, result._id)
         break
       }
 
       case "user.deleted": {
         const { id } = evt.data
-        console.log("[v0] [WEBHOOK] Deleting user from Sanity:", id)
+        console.log("[v0] [WEBHOOK] Deleting user from CMS:", id)
         if (id) {
-          await deleteUser(id)
-          console.log("[v0] [WEBHOOK] User deleted from Sanity:", id)
+          await cms.users.delete(id)
+          console.log("[v0] [WEBHOOK] User deleted from CMS:", id)
         }
         break
       }

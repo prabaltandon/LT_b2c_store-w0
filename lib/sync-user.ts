@@ -1,5 +1,5 @@
 import { auth, currentUser } from "@clerk/nextjs/server"
-import { createOrUpdateUser } from "@/lib/sanity-write"
+import { cms } from "@/lib/cms"
 
 // Cache to track which users have been synced in this server instance
 // Key: clerkId, Value: timestamp
@@ -7,9 +7,9 @@ const syncedUsers = new Map<string, number>()
 const SYNC_CACHE_TTL = 5 * 60 * 1000 // 5 minutes - only sync once per 5 minutes per user
 
 /**
- * Syncs the current authenticated user with Sanity CMS
+ * Syncs the current authenticated user with CMS (Sanity)
  * Only syncs if user hasn't been synced recently to prevent duplicate creation
- * This ensures that every authenticated user has a document in Sanity
+ * This ensures that every authenticated user has a document in CMS
  * Called automatically on each request - safe to call multiple times
  */
 export async function syncUserWithSanity() {
@@ -37,7 +37,7 @@ export async function syncUserWithSanity() {
       return null
     }
 
-    console.log("[v0] [SYNC] Syncing user to Sanity - clerkId:", userId)
+    console.log("[v0] [SYNC] Syncing user to CMS - clerkId:", userId)
 
     // Extract primary email
     const primaryEmail = user.emailAddresses?.find((e) => e.id === user.primaryEmailAddressId)?.emailAddress
@@ -50,7 +50,7 @@ export async function syncUserWithSanity() {
 
     const fullName = [user.firstName, user.lastName].filter(Boolean).join(" ") || user.username || ""
 
-    console.log("[v0] [SYNC] Creating/updating user in Sanity with:", {
+    console.log("[v0] [SYNC] Creating/updating user in CMS with:", {
       clerkId: userId,
       email: primaryEmail,
       firstName: user.firstName,
@@ -60,7 +60,7 @@ export async function syncUserWithSanity() {
       phone: primaryPhone,
     })
 
-    const result = await createOrUpdateUser({
+    const result = await cms.users.createOrUpdate({
       clerkId: userId,
       email: primaryEmail,
       firstName: user.firstName || undefined,
@@ -76,7 +76,7 @@ export async function syncUserWithSanity() {
     console.log("[v0] [SYNC] User synced successfully:", result._id)
     return result
   } catch (error) {
-    console.error("[v0] [SYNC] Error syncing user with Sanity:", error)
+    console.error("[v0] [SYNC] Error syncing user with CMS:", error)
     return null
   }
 }

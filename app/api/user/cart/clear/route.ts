@@ -1,5 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
-import { sanityWriteClient } from '@/lib/sanity-write'
+import { cms } from '@/lib/cms'
 import { NextResponse, type NextRequest } from 'next/server'
 
 // DELETE - Clear saved cart after successful order
