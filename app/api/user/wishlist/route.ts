@@ -82,6 +82,79 @@ export async function POST(request: NextRequest) {
 
     console.log('[v0] [WISHLIST-API] Adding product to wishlist:', productId, 'for user:', userId)
 
+    // First, ensure user exists in Sanity
+    let user = await cms.users.getByClerkId(userId)
+
+    if (!user) {
+      console.log('[v0] [WISHLIST-API] User not found, creating user first')
+      try {
+        const clerkUser = await currentUser()
+
+        if (!clerkUser) {
+          return NextResponse.json({ error: 'Failed to get current user information' }, { status: 401 })
+        }
+
+        const fullName = [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(' ') || ''
+        const primaryEmail = clerkUser.emailAddresses?.[0]?.emailAddress
+
+        if (!primaryEmail) {
+          return NextResponse.json({ error: 'User has no email address' }, { status: 400 })
+        }
+
+        await cms.users.createOrUpdate({
+          clerkId: userId,
+          email: primaryEmail,
+          firstName: clerkUser.firstName || undefined,
+          lastName: clerkUser.lastName || undefined,
+          fullName: fullName || undefined,
+          imageUrl: clerkUser.imageUrl || undefined,
+          phone: clerkUser.phoneNumbers[0]?.phoneNumber || undefined,
+        })
+
+        console.log('[v0] [WISHLIST-API] User created in Sanity')
+      } catch (syncError) {
+        console.error('[v0] [WISHLIST-API] Error creating user:', syncError)
+        return NextResponse.json(
+          { error: 'Failed to create user. Please refresh and try again.' },
+          { status: 500 }
+        )
+      }
+    }
+
+    // Add product to wishlist
+    try {
+      const updatedUser = await cms.users.addToWishlist(userId, productId)
+      console.log('[v0] [WISHLIST-API] Product added to wishlist successfully')
+
+      return NextResponse.json({
+        success: true,
+        message: 'Product added to wishlist',
+        wishlist: updatedUser?.wishlist || [productId],
+      })
+    } catch (wishlistError) {
+      console.error('[v0] [WISHLIST-API] Error adding to wishlist:', wishlistError)
+      return NextResponse.json(
+        { error: 'Failed to add product to wishlist' },
+        { status: 500 }
+      )
+    }
+  } catch (error) {
+    console.error('[v0] [WISHLIST-API] Error in POST:', error)
+    return NextResponse.json(
+      { error: 'Failed to add to wishlist', details: error instanceof Error ? error.message : String(error) },
+      { status: 500 }
+    )
+  }
+}
+
+    const { productId } = await request.json()
+
+    if (!productId) {
+      return NextResponse.json({ error: 'Product ID is required' }, { status: 400 })
+    }
+
+    console.log('[v0] [WISHLIST-API] Adding product to wishlist:', productId, 'for user:', userId)
+
     // Get user or create if doesn't exist
     let user = await cms.users.getByClerkId(userId)
 
@@ -162,6 +235,39 @@ export async function DELETE(request: NextRequest) {
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+
+    const { productId } = await request.json()
+
+    if (!productId) {
+      return NextResponse.json({ error: 'Product ID is required' }, { status: 400 })
+    }
+
+    console.log('[v0] [WISHLIST-API] Removing product from wishlist:', productId, 'for user:', userId)
+
+    try {
+      const updatedUser = await cms.users.removeFromWishlist(userId, productId)
+      console.log('[v0] [WISHLIST-API] Product removed from wishlist successfully')
+
+      return NextResponse.json({
+        success: true,
+        message: 'Product removed from wishlist',
+        wishlist: updatedUser?.wishlist || [],
+      })
+    } catch (wishlistError) {
+      console.error('[v0] [WISHLIST-API] Error removing from wishlist:', wishlistError)
+      return NextResponse.json(
+        { error: 'Failed to remove product from wishlist' },
+        { status: 500 }
+      )
+    }
+  } catch (error) {
+    console.error('[v0] [WISHLIST-API] Error in DELETE:', error)
+    return NextResponse.json(
+      { error: 'Failed to remove from wishlist', details: error instanceof Error ? error.message : String(error) },
+      { status: 500 }
+    )
+  }
+}
 
     const { productId } = await request.json()
 
