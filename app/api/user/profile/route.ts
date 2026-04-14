@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
-import { sanityWriteClient } from '@/lib/sanity-write'
+import { cms } from '@/lib/cms'
 
-// GET user profile data
+// GET user profile data from CMS
 export async function GET(request: NextRequest) {
   try {
     const { userId } = await auth()
@@ -15,29 +15,36 @@ export async function GET(request: NextRequest) {
 
     const userClerkId = clerkId || userId
 
-    // Fetch user from Sanity
-    const user = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0] { 
-        _id, 
-        clerkId, 
-        email, 
-        firstName, 
-        lastName, 
-        fullName, 
-        imageUrl, 
-        phone, 
-        addresses 
-      }`,
-      { clerkId: userClerkId }
-    )
+    console.log('[v0] [PROFILE-API] Fetching profile for clerkId:', userClerkId)
+
+    // Fetch user from CMS
+    const user = await cms.users.getByClerkId(userClerkId)
 
     if (!user) {
+      console.log('[v0] [PROFILE-API] User not found:', userClerkId)
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
-    return NextResponse.json(user)
+    console.log('[v0] [PROFILE-API] User fetched:', {
+      id: user._id,
+      email: user.email,
+      phone: user.phone,
+      addressCount: user.addresses?.length || 0,
+    })
+
+    return NextResponse.json({
+      _id: user._id,
+      clerkId: user.clerkId,
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      fullName: user.fullName,
+      imageUrl: user.imageUrl,
+      phone: user.phone,
+      addresses: user.addresses,
+    })
   } catch (error) {
-    console.error('[v0] Get profile error:', error)
+    console.error('[v0] [PROFILE-API] Get profile error:', error)
     return NextResponse.json(
       { error: 'Failed to fetch profile' },
       { status: 500 }

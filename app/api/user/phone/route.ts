@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@clerk/nextjs/server'
-import { sanityWriteClient } from '@/lib/sanity-write'
+import { auth, currentUser } from '@clerk/nextjs/server'
+import { cms } from '@/lib/cms'
 
-// GET user phone number
+// GET user phone number from CMS profile
 export async function GET(request: NextRequest) {
   try {
     const { userId } = await auth()
@@ -11,17 +11,26 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0] { phone, _id }`,
-      { clerkId: userId }
-    )
+    console.log('[v0] [PHONE-API] GET phone for user:', userId)
+
+    const user = await cms.users.getByClerkId(userId)
+    
+    if (!user) {
+      console.log('[v0] [PHONE-API] User not found')
+      return NextResponse.json({
+        phone: '',
+        userId: null,
+      })
+    }
+
+    console.log('[v0] [PHONE-API] Phone fetched:', user.phone)
 
     return NextResponse.json({
-      phone: user?.phone || '',
-      userId: user?._id,
+      phone: user.phone || '',
+      userId: user._id,
     })
   } catch (error) {
-    console.error('[v0] Get phone error:', error)
+    console.error('[v0] [PHONE-API] Get phone error:', error)
     return NextResponse.json(
       { error: 'Failed to fetch phone number' },
       { status: 500 }
@@ -29,18 +38,18 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// PUT update phone number
+// PUT update phone number in CMS profile
 export async function PUT(request: NextRequest) {
   try {
     const { userId } = await auth()
-    console.log('[v0] PUT phone request for user:', userId)
+    console.log('[v0] [PHONE-API] PUT phone request for user:', userId)
 
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     const { phone } = await request.json()
-    console.log('[v0] Received phone:', phone)
+    console.log('[v0] [PHONE-API] Received phone:', phone)
 
     if (!phone || phone.trim() === '') {
       return NextResponse.json(
@@ -52,72 +61,79 @@ export async function PUT(request: NextRequest) {
     // Validate phone format: should be +91 followed by 10 digits
     const phoneRegex = /^\+91\d{10}$/
     if (!phoneRegex.test(phone)) {
-      console.error('[v0] Invalid phone format:', phone)
+      console.error('[v0] [PHONE-API] Invalid phone format:', phone)
       return NextResponse.json(
         { error: 'Invalid phone number format. Expected +91 followed by 10 digits' },
         { status: 400 }
       )
     }
 
-    // Get the user document ID
-    let userDoc = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0]._id`,
-      { clerkId: userId }
-    )
+    // Get or create user
+    let user = await cms.users.getByClerkId(userId)
 
-    console.log('[v0] User document ID:', userDoc)
-
-    // If user doesn't exist, create them first
-    if (!userDoc) {
-      console.log('[v0] PUT phone - User not found, attempting to sync user first')
+    if (!user) {
+      console.log('[v0] [PHONE-API] User not found, creating user first')
       try {
-        const { createOrUpdateUser } = await import('@/lib/sanity-write')
-        const { currentUser } = await import('@clerk/nextjs/server')
-        
         const clerkUser = await currentUser()
-        console.log('[v0] PUT phone - Current user from Clerk:', clerkUser?.id)
         
         if (!clerkUser) {
           return NextResponse.json({ error: 'Failed to get current user information' }, { status: 401 })
         }
 
-        // Create user in Sanity
-        const createdUser = await createOrUpdateUser({
+        // Create user with phone
+        const fullName = [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(' ') || ''
+        const primaryEmail = clerkUser.emailAddresses?.[0]?.emailAddress
+
+        if (!primaryEmail) {
+          return NextResponse.json({ error: 'User has no email address' }, { status: 400 })
+        }
+
+        user = await cms.users.createOrUpdate({
           clerkId: userId,
-          email: clerkUser.emailAddresses[0]?.emailAddress || '',
-          firstName: clerkUser.firstName || '',
-          lastName: clerkUser.lastName || '',
-          fullName: clerkUser.fullName || '',
-          imageUrl: clerkUser.imageUrl || '',
-          phone: phone || '',
+          email: primaryEmail,
+          firstName: clerkUser.firstName || undefined,
+          lastName: clerkUser.lastName || undefined,
+          fullName: fullName || undefined,
+          imageUrl: clerkUser.imageUrl || undefined,
+          phone: phone,
         })
 
-        console.log('[v0] PUT phone - User created/synced in Sanity:', createdUser._id)
-        userDoc = createdUser._id
+        console.log('[v0] [PHONE-API] User created in CMS with phone:', user._id)
+        return NextResponse.json({
+          success: true,
+          phone,
+          userId: user._id,
+        })
       } catch (syncError) {
-        console.error('[v0] PUT phone - Error syncing user:', syncError)
+        console.error('[v0] [PHONE-API] Error creating user:', syncError)
         return NextResponse.json(
           { error: 'User not found and could not be created. Please refresh and try again.' },
-          { status: 404 }
+          { status: 500 }
         )
       }
     }
 
-    if (!userDoc) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 })
-    }
+    // Update existing user's phone number
+    const docId = `user-${userId}`
+    const client = require('@/lib/cms').getCmsWriteClient()
 
-    // Update phone number
-    console.log('[v0] Updating phone in Sanity...')
-    const result = await sanityWriteClient.patch(userDoc).set({ phone }).commit()
-    console.log('[v0] Phone updated in Sanity:', result)
+    const result = await client
+      .patch(docId)
+      .set({ 
+        phone,
+        updatedAt: new Date().toISOString(),
+      })
+      .commit()
+
+    console.log('[v0] [PHONE-API] Phone updated in CMS:', result._id)
 
     return NextResponse.json({
       success: true,
       phone,
+      userId: result._id,
     })
   } catch (error) {
-    console.error('[v0] Update phone error:', error)
+    console.error('[v0] [PHONE-API] Update phone error:', error)
     return NextResponse.json(
       { error: 'Failed to update phone number', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
