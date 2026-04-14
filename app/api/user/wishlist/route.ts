@@ -188,38 +188,4 @@ export async function DELETE(request: NextRequest) {
     )
   }
 }
-
-    const { productId } = await request.json()
-
-    if (!productId) {
-      return NextResponse.json({ error: 'Product ID is required' }, { status: 400 })
-    }
-
-    console.log('[v0] [WISHLIST-API] Removing product from wishlist:', productId, 'for user:', userId)
-
-    // Get user
-    let user = await cms.users.getByClerkId(userId)
-
-    if (!user) {
-      console.log('[v0] [WISHLIST-API] User not found')
-      return NextResponse.json({ error: 'User not found' }, { status: 404 })
-    }
-
-    // Remove product from wishlist
-    const updatedUser = await cms.users.removeFromWishlist(userId, productId)
-
-    console.log('[v0] [WISHLIST-API] Product removed from wishlist successfully')
-
-    return NextResponse.json({
-      success: true,
-      message: 'Product removed from wishlist',
-      wishlist: updatedUser?.wishlist || [],
-    })
-  } catch (error) {
-    console.error('[v0] [WISHLIST-API] Error removing from wishlist:', error)
-    return NextResponse.json(
-      { error: 'Failed to remove from wishlist', details: error instanceof Error ? error.message : String(error) },
-      { status: 500 }
-    )
-  }
 }
