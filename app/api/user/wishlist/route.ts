@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
     }
 
     const wishlist = Array.isArray(user.wishlist) ? user.wishlist : []
-    
+
     console.log('[v0] [WISHLIST-API] Final wishlist to return:', {
       count: wishlist.length,
       items: wishlist,
@@ -55,10 +55,10 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error('[v0] [WISHLIST-API] Error fetching wishlist:', error)
     return NextResponse.json(
-      { 
-        error: 'Failed to fetch wishlist', 
+      {
+        error: 'Failed to fetch wishlist',
         details: error instanceof Error ? error.message : String(error),
-        wishlist: []
+        wishlist: [],
       },
       { status: 500 }
     )
