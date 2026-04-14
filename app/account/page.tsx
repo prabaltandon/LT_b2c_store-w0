@@ -1,6 +1,6 @@
 import { currentUser } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
-import { getUserByClerkId } from "@/lib/sanity-write"
+import { cms } from "@/lib/cms"
 import Link from "next/link"
 import { User, Package, Heart, MapPin, Settings } from "lucide-react"
 
@@ -11,7 +11,15 @@ export default async function AccountPage() {
     redirect("/sign-in")
   }
 
-  const sanityUser = await getUserByClerkId(user.id)
+  console.log('[v0] [ACCOUNT-PAGE] Fetching user from CMS, userId:', user.id)
+  
+  const sanityUser = await cms.users.getByClerkId(user.id)
+  
+  console.log('[v0] [ACCOUNT-PAGE] User fetched from CMS:', {
+    found: !!sanityUser,
+    documentId: sanityUser?._id,
+    addressesCount: sanityUser?.addresses?.length || 0,
+  })
 
   return (
     <main className="min-h-screen pt-24 pb-16">

@@ -41,7 +41,7 @@ export default function ProfilePage() {
   const [isSyncing, setIsSyncing] = useState(false)
   const [syncMessage, setSyncMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
-  // Fetch user data from Sanity
+  // Fetch user data from CMS
   useEffect(() => {
     if (!isSignedIn || !userId) {
       router.push('/sign-in')
@@ -50,14 +50,34 @@ export default function ProfilePage() {
 
     const fetchUserData = async () => {
       try {
+        console.log('[v0] [PROFILE-PAGE] Fetching user profile for userId:', userId)
         const response = await fetch(`/api/user/profile?clerkId=${userId}`)
+        
+        console.log('[v0] [PROFILE-PAGE] Profile API response status:', response.status)
+        
         if (response.ok) {
           const data = await response.json()
+          console.log('[v0] [PROFILE-PAGE] Profile data fetched:', {
+            found: !!data,
+            _id: data._id,
+            clerkId: data.clerkId,
+            email: data.email,
+            phone: data.phone || '(not set)',
+            addressesCount: data.addresses?.length || 0,
+          })
+          
           setUserData(data)
-          setPhoneNumber(data.phone?.replace('+91', '') || '')
+          
+          // Extract phone number, removing country code for display
+          const phoneValue = data.phone?.replace('+91', '') || ''
+          console.log('[v0] [PROFILE-PAGE] Phone set to:', phoneValue || '(empty)')
+          setPhoneNumber(phoneValue)
+        } else {
+          const errorData = await response.text()
+          console.error('[v0] [PROFILE-PAGE] Profile API failed:', response.status, errorData)
         }
       } catch (error) {
-        console.error('[v0] Error fetching user data:', error)
+        console.error('[v0] [PROFILE-PAGE] Error fetching user data:', error)
       } finally {
         setIsLoading(false)
       }
@@ -68,6 +88,8 @@ export default function ProfilePage() {
 
   const handlePhoneUpdate = async () => {
     const cleanPhone = phoneNumber.replace(/\D/g, '')
+
+    console.log('[v0] [PROFILE-PAGE] Updating phone:', { originalInput: phoneNumber, cleanedPhone: cleanPhone })
 
     if (cleanPhone.length < 10) {
       alert('Please enter a valid 10-digit mobile number')
@@ -81,6 +103,7 @@ export default function ProfilePage() {
 
     try {
       const phoneWithCountryCode = `+91${cleanPhone}`
+      console.log('[v0] [PROFILE-PAGE] Sending phone to API:', phoneWithCountryCode)
 
       const response = await fetch('/api/user/phone', {
         method: 'PUT',
@@ -88,15 +111,21 @@ export default function ProfilePage() {
         body: JSON.stringify({ phone: phoneWithCountryCode }),
       })
 
+      console.log('[v0] [PROFILE-PAGE] Phone update API response status:', response.status)
+
       if (response.ok) {
+        const result = await response.json()
+        console.log('[v0] [PROFILE-PAGE] Phone updated successfully:', result)
+        
         setEditingPhone(false)
         setUserData((prev) => (prev ? { ...prev, phone: phoneWithCountryCode } : null))
       } else {
         const error = await response.json()
+        console.error('[v0] [PROFILE-PAGE] Phone update failed:', error)
         alert(error.error || 'Failed to update phone number')
       }
     } catch (error) {
-      console.error('[v0] Error updating phone:', error)
+      console.error('[v0] [PROFILE-PAGE] Error updating phone:', error)
       alert('Failed to update phone number')
     }
   }
@@ -106,38 +135,45 @@ export default function ProfilePage() {
       setIsSyncing(true)
       setSyncMessage(null)
       
-      console.log('[v0] Starting user sync...')
+      console.log('[v0] [PROFILE-PAGE] Starting user sync...')
       const response = await fetch('/api/user/sync', {
         method: 'POST',
       })
 
-      console.log('[v0] Sync response status:', response.status)
+      console.log('[v0] [PROFILE-PAGE] Sync API response status:', response.status)
       
       if (response.ok) {
         const data = await response.json()
-        console.log('[v0] Sync successful:', data)
+        console.log('[v0] [PROFILE-PAGE] Sync successful:', data)
         setSyncMessage({
           type: 'success',
           text: 'Profile synced successfully! Your data is now available in your account.',
         })
         
         // Refresh user data after sync
+        console.log('[v0] [PROFILE-PAGE] Refreshing user profile after sync')
         const profileResponse = await fetch(`/api/user/profile?clerkId=${userId}`)
         if (profileResponse.ok) {
           const profileData = await profileResponse.json()
+          console.log('[v0] [PROFILE-PAGE] Updated profile data:', {
+            _id: profileData._id,
+            phone: profileData.phone,
+            addressesCount: profileData.addresses?.length || 0,
+          })
+          
           setUserData(profileData)
           setPhoneNumber(profileData.phone?.replace('+91', '') || '')
         }
       } else {
         const error = await response.json()
-        console.error('[v0] Sync error:', error)
+        console.error('[v0] [PROFILE-PAGE] Sync error:', error)
         setSyncMessage({
           type: 'error',
           text: error.error || 'Failed to sync profile. Please try again.',
         })
       }
     } catch (error) {
-      console.error('[v0] Error during sync:', error)
+      console.error('[v0] [PROFILE-PAGE] Error during sync:', error)
       setSyncMessage({
         type: 'error',
         text: 'An error occurred while syncing. Please try again.',
