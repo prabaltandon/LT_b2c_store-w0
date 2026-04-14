@@ -127,7 +127,8 @@ export async function PUT(request: NextRequest) {
 
     // Update existing user's phone number
     const docId = `user-${userId}`
-    const client = require('@/lib/cms').getCmsWriteClient()
+    const { getCmsWriteClient } = await import('@/lib/cms')
+    const client = getCmsWriteClient()
 
     const result = await client
       .patch(docId)
