@@ -8,6 +8,13 @@ import { cmsFetch, getCmsWriteClient } from '../config/client'
 import type { CMSUser, CMSUserAddress } from '../types'
 import { GET_USER_BY_CLERK_ID, GET_USER_BY_EMAIL } from '../queries/groq'
 
+/**
+ * In-memory map to track concurrent createOrUpdate operations per clerkId
+ * Key: clerkId, Value: Promise<CMSUser>
+ * This prevents thundering herd of concurrent create attempts
+ */
+const createUpdatePromises = new Map<string, Promise<CMSUser>>()
+
 export class UserService {
   /**
    * Get user by Clerk ID
@@ -70,6 +77,7 @@ export class UserService {
   /**
    * Create or update user (upsert operation)
    * Uses deterministic document ID based on clerkId to ensure only one document per user
+   * Deduplicates concurrent requests to prevent race conditions
    * Tries to create first, then patches if document already exists
    */
   static async createOrUpdate(userData: {
@@ -81,8 +89,52 @@ export class UserService {
     imageUrl?: string
     phone?: string
   }): Promise<CMSUser> {
+    const { clerkId } = userData
+
+    // Check if there's already a create/update in progress for this user
+    // If yes, wait for it and return the same result (deduplication)
+    if (createUpdatePromises.has(clerkId)) {
+      console.log('[CMS] [UPSERT] Create/update already in progress for clerkId:', clerkId, '- waiting for existing operation')
+      try {
+        return await createUpdatePromises.get(clerkId)!
+      } catch (error) {
+        console.error('[CMS] [UPSERT] Existing operation failed, retrying fresh')
+        createUpdatePromises.delete(clerkId)
+      }
+    }
+
+    // Create a new operation promise for this user
+    const operationPromise = this._performCreateOrUpdate(userData)
+    createUpdatePromises.set(clerkId, operationPromise)
+
     try {
-      console.log('[CMS] [UPSERT] Creating or updating user with clerkId:', userData.clerkId)
+      const result = await operationPromise
+      console.log('[CMS] [UPSERT] Create/update completed successfully for clerkId:', clerkId)
+      return result
+    } finally {
+      // Clean up the promise from the map after it completes
+      // Add a small delay to allow other concurrent requests to join the same promise
+      setTimeout(() => {
+        createUpdatePromises.delete(clerkId)
+      }, 100)
+    }
+  }
+
+  /**
+   * Performs the actual create or update operation
+   * This is only called once per clerkId even if multiple concurrent requests arrive
+   */
+  private static async _performCreateOrUpdate(userData: {
+    clerkId: string
+    email: string
+    firstName?: string
+    lastName?: string
+    fullName?: string
+    imageUrl?: string
+    phone?: string
+  }): Promise<CMSUser> {
+    try {
+      console.log('[CMS] [UPSERT] Performing create/update for clerkId:', userData.clerkId)
       
       const client = getCmsWriteClient()
       const timestamp = new Date().toISOString()
