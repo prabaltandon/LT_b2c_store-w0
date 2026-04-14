@@ -1,6 +1,3 @@
-// Force this route to be dynamic since it requires user authentication
-export const dynamic = 'force-dynamic'
-
 import { currentUser } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
 import { cms } from "@/lib/cms"

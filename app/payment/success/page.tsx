@@ -1,6 +1,3 @@
-// Force this route to be dynamic since it requires user authentication and dynamic data
-export const dynamic = 'force-dynamic'
-
 import { Suspense } from 'react'
 import { Spinner } from '@/components/ui/spinner'
 import { PaymentSuccessContent } from '@/components/payment-success-content'
