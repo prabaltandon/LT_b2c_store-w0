@@ -75,46 +75,72 @@ export default function CheckoutPage() {
         // Add a small delay to ensure user sync is complete
         await new Promise(resolve => setTimeout(resolve, 500))
         
+        console.log('[v0] [CHECKOUT] Fetching addresses and phone from APIs...')
+
         const [addressesRes, phoneRes] = await Promise.all([
           fetch('/api/user/addresses'),
           fetch('/api/user/phone'),
         ])
+
+        console.log('[v0] [CHECKOUT] API Responses:', {
+          addressesStatus: addressesRes.status,
+          phoneStatus: phoneRes.status,
+        })
         
         if (addressesRes.ok) {
           const data = await addressesRes.json()
-          console.log('[v0] Addresses fetched:', data)
+          console.log('[v0] [CHECKOUT] Addresses API Response:', {
+            addressesCount: data.addresses?.length || 0,
+            addresses: data.addresses,
+          })
           setAddresses(data.addresses || [])
           const defaultAddr = data.addresses?.find((a: Address) => a.isDefault)
           if (defaultAddr) {
+            console.log('[v0] [CHECKOUT] Setting default address:', defaultAddr.label)
             setSelectedAddress(defaultAddr)
           } else if (data.addresses?.length > 0) {
+            console.log('[v0] [CHECKOUT] Setting first address:', data.addresses[0].label)
             setSelectedAddress(data.addresses[0])
           }
+        } else {
+          const errorData = await addressesRes.text()
+          console.error('[v0] [CHECKOUT] Addresses API failed:', addressesRes.status, errorData)
         }
         
         if (phoneRes.ok) {
           const data = await phoneRes.json()
-          console.log('[v0] Phone fetched:', data)
+          console.log('[v0] [CHECKOUT] Phone API Response:', {
+            phone: data.phone || '(empty)',
+            phoneProvided: !!data.phone,
+            phoneLength: data.phone?.length,
+            userId: data.userId,
+          })
           // Only set phone if it's not empty to prevent overwriting with empty value
           if (data.phone && data.phone.trim() !== '') {
+            console.log('[v0] [CHECKOUT] Setting phone from CMS:', data.phone)
             setUserData({ phone: data.phone })
             setPhoneNumber(data.phone)
           } else {
+            console.log('[v0] [CHECKOUT] No phone found in CMS')
             // Initialize with empty state but don't overwrite if phoneNumber already has a value
             setUserData({ phone: '' })
             if (!phoneNumber) {
               setPhoneNumber('')
             }
           }
+        } else {
+          const errorData = await phoneRes.text()
+          console.error('[v0] [CHECKOUT] Phone API failed:', phoneRes.status, errorData)
         }
       } catch (error) {
-        console.error('[v0] Error fetching data:', error)
+        console.error('[v0] [CHECKOUT] Error fetching data:', error)
       } finally {
         setIsLoading(false)
       }
     }
 
     if (isSignedIn && isLoaded) {
+      console.log('[v0] [CHECKOUT] Starting data fetch, user is signed in')
       fetchData()
     }
   }, [isSignedIn, isLoaded, phoneNumber])
