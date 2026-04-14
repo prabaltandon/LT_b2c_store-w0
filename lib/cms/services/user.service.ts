@@ -298,9 +298,49 @@ export class UserService {
   }
 
   /**
-   * Remove product from user's wishlist
+   * Add product to user's wishlist
    * Uses deterministic document ID to avoid race conditions
    */
+  static async addToWishlist(clerkId: string, productId: string): Promise<CMSUser> {
+    try {
+      const client = getCmsWriteClient()
+      const docId = `user-${clerkId}`
+
+      // Get current wishlist to avoid duplicates
+      const user = await client.getDocument<CMSUser>(docId)
+      
+      if (!user) {
+        throw new Error(`User document not found for docId: ${docId}`)
+      }
+
+      const wishlist = Array.isArray(user.wishlist) ? user.wishlist : []
+      
+      // Check if product already in wishlist
+      if (wishlist.includes(productId)) {
+        console.log('[CMS] Product already in wishlist:', productId)
+        return user
+      }
+
+      // Add product to wishlist
+      const updatedWishlist = [...wishlist, productId]
+
+      const updatedUser = await client
+        .patch(docId)
+        .set({
+          wishlist: updatedWishlist,
+          updatedAt: new Date().toISOString(),
+        })
+        .commit()
+
+      console.log('[CMS] Product added to wishlist for user:', docId)
+      return updatedUser as CMSUser
+    } catch (error) {
+      console.error('[CMS] Error adding to wishlist:', error)
+      throw error
+    }
+  }
+
+  /**
   static async removeFromWishlist(clerkId: string, productId: string): Promise<CMSUser> {
     try {
       const client = getCmsWriteClient()
