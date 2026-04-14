@@ -21,11 +21,12 @@ if (!projectId || !dataset) {
 }
 
 // Read client for public data fetching
+// Use useCdn: false to ensure fresh data, especially for user queries that happen immediately after creation
 export const cmsReadClient = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: true,
+  useCdn: false, // Disabled to avoid stale cache issues with user queries
   token: readToken,
 })
 
@@ -70,10 +71,11 @@ export async function cmsFetch<T>({
       next: { tags },
     })
     
-    console.log('[CMS] [FETCH] Query result:', {
-      resultType: typeof data,
-      isArray: Array.isArray(data),
-      resultLength: Array.isArray(data) ? data.length : 'N/A',
+    console.log('[CMS] [FETCH] Raw data returned:', {
+      rawData: JSON.stringify(data),
+      dataType: typeof data,
+      isNull: data === null,
+      isUndefined: data === undefined,
       dataReceived: !!data,
     })
     
