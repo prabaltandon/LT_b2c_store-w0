@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getCmsWriteClient } from "@/lib/cms"
+import { cms } from "@/lib/cms"
 
 interface ReviewPayload {
   productId: string
@@ -9,51 +9,36 @@ interface ReviewPayload {
   email: string
 }
 
-// Helper function to convert plain text to Sanity block format
-function textToBlock(text: string) {
-  return [
-    {
-      _type: "block",
-      _key: Math.random().toString(36).substring(2),
-      style: "normal",
-      markDefs: [],
-      children: [
-        {
-          _type: "span",
-          _key: Math.random().toString(36).substring(2),
-          marks: [],
-          text: text,
-        },
-      ],
-    },
-  ]
-}
-
 export async function POST(request: NextRequest) {
   try {
     const body: ReviewPayload = await request.json()
     const { productId, rating, comment, customerName, email } = body
 
-    console.log("[v0] POST /api/reviews - Received payload:", { productId, rating, customerName, email, commentLength: comment?.length })
+    console.log("[v0] [REVIEWS-API] POST /api/reviews - Received payload:", { 
+      productId, 
+      rating, 
+      customerName, 
+      email, 
+      commentLength: comment?.length 
+    })
 
     // Validate input
     if (!productId || !rating || !comment || !customerName || !email) {
-      console.log("[v0] POST /api/reviews - Missing required fields")
+      console.log("[v0] [REVIEWS-API] POST - Missing required fields")
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
     }
 
     if (rating < 1 || rating > 5) {
-      console.log("[v0] POST /api/reviews - Invalid rating:", rating)
+      console.log("[v0] [REVIEWS-API] POST - Invalid rating:", rating)
       return NextResponse.json({ error: "Rating must be between 1 and 5" }, { status: 400 })
     }
 
-    // Convert plain text comment to Sanity block format
-    const commentBlocks = textToBlock(comment)
-    console.log("[v0] POST /api/reviews - Converted comment to blocks:", commentBlocks)
+    // Convert plain text comment to Sanity block format using the service
+    const commentBlocks = cms.reviews.convertCommentToBlocks(comment)
+    console.log("[v0] [REVIEWS-API] POST - Comment converted to blocks")
 
-    // Create the review object with block-formatted comment
-    const newReview = {
-      _key: Math.random().toString(36).substring(2),
+    // Create the review object
+    const newReviewPayload = {
       rating,
       comment: commentBlocks,
       customerName,
@@ -61,54 +46,49 @@ export async function POST(request: NextRequest) {
       createdAt: new Date().toISOString(),
     }
 
-    console.log("[v0] POST /api/reviews - Adding review to product:", productId)
-    console.log("[v0] POST /api/reviews - Review object:", JSON.stringify(newReview))
+    // Add review using the ReviewService
+    const newReview = await cms.reviews.addReview(productId, newReviewPayload)
 
-    // Get the write client and use it to patch the product
-    const client = getCmsWriteClient()
-    const result = await client
-      .patch(productId)
-      .setIfMissing({ reviews: [] })
-      .append("reviews", [newReview])
-      .commit()
-
-    console.log("[v0] POST /api/reviews - Mutation successful, result ID:", result._id)
-    
-    // Verify the review was actually saved by fetching the product
-    const verifyQuery = `*[_id == $productId][0] { reviews[] { _key, rating } }`
-    const verifyResult = await client.fetch(verifyQuery, { productId })
-    console.log("[v0] POST /api/reviews - Verification fetch - Reviews count after append:", verifyResult?.reviews?.length || 0)
-    if (verifyResult?.reviews?.length > 0) {
-      console.log("[v0] POST /api/reviews - Last review _key:", verifyResult.reviews[verifyResult.reviews.length - 1]._key)
-    }
+    console.log("[v0] [REVIEWS-API] POST - Review added successfully:", { 
+      productId, 
+      reviewKey: (newReview as any)._key,
+      rating: newReview.rating
+    })
 
     return NextResponse.json(newReview, { status: 201 })
   } catch (error) {
-    console.error("[v0] POST /api/reviews - Error:", error)
-    return NextResponse.json({ error: "Failed to add review" }, { status: 500 })
+    console.error("[v0] [REVIEWS-API] POST - Error:", error)
+    return NextResponse.json({ 
+      error: "Failed to add review",
+      details: error instanceof Error ? error.message : String(error)
+    }, { status: 500 })
   }
 }
 
 export async function GET(request: NextRequest) {
   try {
     const productId = request.nextUrl.searchParams.get("productId")
-    console.log("[v0] GET /api/reviews - productId:", productId)
+    console.log("[v0] [REVIEWS-API] GET /api/reviews - productId:", productId)
 
     if (!productId) {
-      console.log("[v0] GET /api/reviews - Missing productId")
+      console.log("[v0] [REVIEWS-API] GET - Missing productId")
       return NextResponse.json({ error: "Missing productId" }, { status: 400 })
     }
 
-    const client = getCmsWriteClient()
-    const query = `*[_id == $productId][0] { reviews }`
-    const result = await client.fetch(query, { productId })
+    // Fetch reviews using the ReviewService
+    const reviews = await cms.reviews.getReviewsByProductId(productId)
     
-    console.log("[v0] GET /api/reviews - Query result:", result)
-    console.log("[v0] GET /api/reviews - Reviews count:", result?.reviews?.length || 0)
+    console.log("[v0] [REVIEWS-API] GET - Reviews fetched:", { 
+      productId, 
+      reviewsCount: reviews.length 
+    })
 
-    return NextResponse.json(result?.reviews || [], { status: 200 })
+    return NextResponse.json(reviews, { status: 200 })
   } catch (error) {
-    console.error("[v0] GET /api/reviews - Error:", error)
-    return NextResponse.json({ error: "Failed to fetch reviews" }, { status: 500 })
+    console.error("[v0] [REVIEWS-API] GET - Error:", error)
+    return NextResponse.json({ 
+      error: "Failed to fetch reviews",
+      details: error instanceof Error ? error.message : String(error)
+    }, { status: 500 })
   }
 }

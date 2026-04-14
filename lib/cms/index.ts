@@ -12,11 +12,13 @@
 import { ProductService } from './services/product.service'
 import { OrderService } from './services/order.service'
 import { UserService } from './services/user.service'
+import { ReviewService } from './services/review.service'
 
 export const cms = {
   products: ProductService,
   orders: OrderService,
   users: UserService,
+  reviews: ReviewService,
 }
 
 // Re-export types for convenience
