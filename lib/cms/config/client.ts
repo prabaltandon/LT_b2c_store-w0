@@ -62,13 +62,24 @@ export async function cmsFetch<T>({
   tags?: string[]
 }): Promise<T> {
   try {
+    console.log('[CMS] [FETCH] Executing query with params:', { params, tags })
+    console.log('[CMS] [FETCH] Query:', query.substring(0, 100) + '...')
+    
     const data = await cmsReadClient.fetch<T>(query, params, {
       cache: 'force-cache',
       next: { tags },
     })
+    
+    console.log('[CMS] [FETCH] Query result:', {
+      resultType: typeof data,
+      isArray: Array.isArray(data),
+      resultLength: Array.isArray(data) ? data.length : 'N/A',
+      dataReceived: !!data,
+    })
+    
     return data
   } catch (error) {
-    console.error('[CMS] Fetch error:', error)
+    console.error('[CMS] [FETCH] Fetch error:', error)
     throw error
   }
 }

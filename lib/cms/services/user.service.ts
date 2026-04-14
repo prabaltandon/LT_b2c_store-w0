@@ -21,14 +21,26 @@ export class UserService {
    */
   static async getByClerkId(clerkId: string, tags?: string[]): Promise<CMSUser | null> {
     try {
+      console.log('[CMS] [USER-SERVICE] Fetching user by clerkId:', clerkId)
       const user = await cmsFetch<CMSUser>({
         query: GET_USER_BY_CLERK_ID,
         params: { clerkId },
         tags: tags || ['users', `user-${clerkId}`],
       })
+      
+      console.log('[CMS] [USER-SERVICE] Query result:', {
+        queryUsed: 'GET_USER_BY_CLERK_ID',
+        clerkId,
+        userFound: !!user,
+        userId: user?._id,
+        userClerkId: user?.clerkId,
+        userEmail: user?.email,
+        userPhone: user?.phone,
+      })
+      
       return user || null
     } catch (error) {
-      console.error('[CMS] Error fetching user by clerk ID:', error)
+      console.error('[CMS] [USER-SERVICE] Error fetching user by clerk ID:', error)
       throw error
     }
   }
