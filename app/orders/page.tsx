@@ -167,7 +167,7 @@ export default function OrdersPage() {
               Let&apos;s find you a T-shirt that speaks up.
             </p>
             <Link
-              href="/shop"
+              href="/"
               className="inline-flex items-center gap-2 px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
             >
               Start Shopping
