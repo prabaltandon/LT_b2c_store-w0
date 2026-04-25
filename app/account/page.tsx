@@ -11,15 +11,7 @@ export default async function AccountPage() {
     redirect("/sign-in")
   }
 
-  console.log('[v0] [ACCOUNT-PAGE] Fetching user from CMS, userId:', user.id)
-  
   const sanityUser = await cms.users.getByClerkId(user.id)
-  
-  console.log('[v0] [ACCOUNT-PAGE] User fetched from CMS:', {
-    found: !!sanityUser,
-    documentId: sanityUser?._id,
-    addressesCount: sanityUser?.addresses?.length || 0,
-  })
 
   return (
     <main className="min-h-screen pt-24 pb-16">

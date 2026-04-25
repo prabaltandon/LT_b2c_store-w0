@@ -63,20 +63,9 @@ export async function cmsFetch<T>({
   tags?: string[]
 }): Promise<T> {
   try {
-    console.log('[CMS] [FETCH] Executing query with params:', { params, tags })
-    console.log('[CMS] [FETCH] Query:', query.substring(0, 100) + '...')
-    
     const data = await cmsReadClient.fetch<T>(query, params, {
       cache: 'force-cache',
       next: { tags },
-    })
-    
-    console.log('[CMS] [FETCH] Raw data returned:', {
-      rawData: JSON.stringify(data),
-      dataType: typeof data,
-      isNull: data === null,
-      isUndefined: data === undefined,
-      dataReceived: !!data,
     })
     
     return data

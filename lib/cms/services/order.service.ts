@@ -18,118 +18,86 @@ export class OrderService {
    * Get order by ID
    */
   static async getById(orderId: string, tags?: string[]): Promise<CMSOrder | null> {
-    try {
-      const order = await cmsFetch<CMSOrder>({
-        query: GET_ORDER_BY_ID,
-        params: { orderId },
-        tags: tags || ['orders', `order-${orderId}`],
-      })
-      return order || null
-    } catch (error) {
-      console.error('[CMS] Error fetching order by ID:', error)
-      throw error
-    }
+    const order = await cmsFetch<CMSOrder>({
+      query: GET_ORDER_BY_ID,
+      params: { orderId },
+      tags: tags || ['orders', `order-${orderId}`],
+    })
+    return order || null
   }
 
   /**
    * Get all orders by user (clerk ID)
    */
   static async getByClerkId(clerkId: string, tags?: string[]): Promise<CMSOrder[]> {
-    try {
-      const orders = await cmsFetch<CMSOrder[]>({
-        query: GET_ORDERS_BY_CLERK_ID,
-        params: { clerkId },
-        tags: tags || ['orders', `user-orders-${clerkId}`],
-      })
-      return orders || []
-    } catch (error) {
-      console.error('[CMS] Error fetching orders by clerk ID:', error)
-      throw error
-    }
+    const orders = await cmsFetch<CMSOrder[]>({
+      query: GET_ORDERS_BY_CLERK_ID,
+      params: { clerkId },
+      tags: tags || ['orders', `user-orders-${clerkId}`],
+    })
+    return orders || []
   }
 
   /**
    * Get order by order number
    */
   static async getByOrderNumber(orderNumber: string, tags?: string[]): Promise<CMSOrder | null> {
-    try {
-      const order = await cmsFetch<CMSOrder>({
-        query: GET_ORDER_BY_NUMBER,
-        params: { orderNumber },
-        tags: tags || ['orders', `order-${orderNumber}`],
-      })
-      return order || null
-    } catch (error) {
-      console.error('[CMS] Error fetching order by number:', error)
-      throw error
-    }
+    const order = await cmsFetch<CMSOrder>({
+      query: GET_ORDER_BY_NUMBER,
+      params: { orderNumber },
+      tags: tags || ['orders', `order-${orderNumber}`],
+    })
+    return order || null
   }
 
   /**
    * Get recent orders
    */
   static async getRecent(tags?: string[]): Promise<CMSOrder[]> {
-    try {
-      const orders = await cmsFetch<CMSOrder[]>({
-        query: GET_RECENT_ORDERS,
-        tags: tags || ['orders', 'orders-recent'],
-      })
-      return orders || []
-    } catch (error) {
-      console.error('[CMS] Error fetching recent orders:', error)
-      throw error
-    }
+    const orders = await cmsFetch<CMSOrder[]>({
+      query: GET_RECENT_ORDERS,
+      tags: tags || ['orders', 'orders-recent'],
+    })
+    return orders || []
   }
 
   /**
    * Create a new order
    */
   static async create(orderData: Omit<CMSOrder, '_id' | '_type' | 'createdAt' | 'updatedAt'>): Promise<CMSOrder> {
-    try {
-      const client = getCmsWriteClient()
-      const timestamp = new Date().toISOString()
+    const client = getCmsWriteClient()
+    const timestamp = new Date().toISOString()
 
-      const newOrder = {
-        _type: 'order',
-        ...orderData,
-        createdAt: timestamp,
-        updatedAt: timestamp,
-      }
-
-      const result = await client.create(newOrder)
-      console.log('[CMS] Order created successfully:', result._id)
-      return result as CMSOrder
-    } catch (error) {
-      console.error('[CMS] Error creating order:', error)
-      throw error
+    const newOrder = {
+      _type: 'order',
+      ...orderData,
+      createdAt: timestamp,
+      updatedAt: timestamp,
     }
+
+    const result = await client.create(newOrder)
+    return result as CMSOrder
   }
 
   /**
    * Update order status
    */
   static async updateStatus(orderId: string, status: CMSOrder['status'], tags?: string[]): Promise<CMSOrder> {
-    try {
-      const client = getCmsWriteClient()
-      const updatedOrder = await client
-        .patch(orderId)
-        .set({
-          status,
-          updatedAt: new Date().toISOString(),
-        })
-        .commit()
+    const client = getCmsWriteClient()
+    const updatedOrder = await client
+      .patch(orderId)
+      .set({
+        status,
+        updatedAt: new Date().toISOString(),
+      })
+      .commit()
 
-      // Revalidate cache tags
-      if (tags) {
-        // Note: revalidateTag would be called from Next.js server action
-      }
-
-      console.log('[CMS] Order status updated:', orderId, status)
-      return updatedOrder as CMSOrder
-    } catch (error) {
-      console.error('[CMS] Error updating order status:', error)
-      throw error
+    // Revalidate cache tags
+    if (tags) {
+      // Note: revalidateTag would be called from Next.js server action
     }
+
+    return updatedOrder as CMSOrder
   }
 
   /**
@@ -140,22 +108,16 @@ export class OrderService {
     paymentInfo: Partial<CMSPaymentInfo>,
     tags?: string[]
   ): Promise<CMSOrder> {
-    try {
-      const client = getCmsWriteClient()
-      const updatedOrder = await client
-        .patch(orderId)
-        .set({
-          payment: paymentInfo,
-          updatedAt: new Date().toISOString(),
-        })
-        .commit()
+    const client = getCmsWriteClient()
+    const updatedOrder = await client
+      .patch(orderId)
+      .set({
+        payment: paymentInfo,
+        updatedAt: new Date().toISOString(),
+      })
+      .commit()
 
-      console.log('[CMS] Order payment info updated:', orderId)
-      return updatedOrder as CMSOrder
-    } catch (error) {
-      console.error('[CMS] Error updating payment info:', error)
-      throw error
-    }
+    return updatedOrder as CMSOrder
   }
 
   /**
@@ -170,22 +132,16 @@ export class OrderService {
       invoiceShareLink?: string
     }
   ): Promise<CMSOrder> {
-    try {
-      const client = getCmsWriteClient()
-      const updatedOrder = await client
-        .patch(orderId)
-        .set({
-          ...invoiceDetails,
-          updatedAt: new Date().toISOString(),
-        })
-        .commit()
+    const client = getCmsWriteClient()
+    const updatedOrder = await client
+      .patch(orderId)
+      .set({
+        ...invoiceDetails,
+        updatedAt: new Date().toISOString(),
+      })
+      .commit()
 
-      console.log('[CMS] Order invoice details updated:', orderId)
-      return updatedOrder as CMSOrder
-    } catch (error) {
-      console.error('[CMS] Error updating invoice details:', error)
-      throw error
-    }
+    return updatedOrder as CMSOrder
   }
 
   /**

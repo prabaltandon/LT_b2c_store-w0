@@ -7,8 +7,6 @@ import { NextResponse } from "next/server"
 export async function POST(req: Request) {
   const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET
 
-  console.log("[v0] [WEBHOOK] Clerk webhook received")
-
   if (!WEBHOOK_SECRET) {
     console.error("[v0] [WEBHOOK] Missing CLERK_WEBHOOK_SECRET environment variable")
     return NextResponse.json({ error: "Webhook secret not configured" }, { status: 500 })
@@ -42,7 +40,6 @@ export async function POST(req: Request) {
       "svix-timestamp": svix_timestamp,
       "svix-signature": svix_signature,
     }) as WebhookEvent
-    console.log("[v0] [WEBHOOK] Webhook signature verified successfully")
   } catch (err) {
     console.error("[v0] [WEBHOOK] Error verifying webhook:", err)
     return NextResponse.json({ error: "Error verifying webhook" }, { status: 400 })
@@ -50,20 +47,12 @@ export async function POST(req: Request) {
 
   // Handle the webhook event
   const eventType = evt.type
-  console.log("[v0] [WEBHOOK] Processing event type:", eventType)
 
   try {
     switch (eventType) {
       case "user.created":
       case "user.updated": {
         const { id, email_addresses, first_name, last_name, image_url, phone_numbers } = evt.data
-
-        console.log("[v0] [WEBHOOK] User data received:", {
-          id,
-          eventType,
-          email_count: email_addresses?.length,
-          phone_count: phone_numbers?.length,
-        })
 
         const primaryEmail = email_addresses?.find((e) => e.id === evt.data.primary_email_address_id)?.email_address
         const primaryPhone = phone_numbers?.find((p) => p.id === evt.data.primary_phone_number_id)?.phone_number
@@ -72,12 +61,6 @@ export async function POST(req: Request) {
           console.error("[v0] [WEBHOOK] No primary email found for user:", id)
           return NextResponse.json({ error: "No primary email found" }, { status: 400 })
         }
-
-        console.log("[v0] [WEBHOOK] Creating/updating user in CMS:", {
-          clerkId: id,
-          email: primaryEmail,
-          phone: primaryPhone,
-        })
 
         const result = await cms.users.createOrUpdate({
           clerkId: id,
@@ -88,26 +71,21 @@ export async function POST(req: Request) {
           imageUrl: image_url || undefined,
           phone: primaryPhone || undefined,
         })
-
-        console.log(`[v0] [WEBHOOK] User ${eventType === "user.created" ? "created" : "updated"} in CMS:`, result._id)
         break
       }
 
       case "user.deleted": {
         const { id } = evt.data
-        console.log("[v0] [WEBHOOK] Deleting user from CMS:", id)
         if (id) {
           await cms.users.delete(id)
-          console.log("[v0] [WEBHOOK] User deleted from CMS:", id)
         }
         break
       }
 
       default:
-        console.log("[v0] [WEBHOOK] Unhandled webhook event:", eventType)
+        break
     }
 
-    console.log("[v0] [WEBHOOK] Webhook processing completed successfully")
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error("[v0] [WEBHOOK] Error processing webhook:", error)

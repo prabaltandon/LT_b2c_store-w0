@@ -7,35 +7,19 @@ export async function GET(request: NextRequest) {
   try {
     const { userId } = await auth()
 
-    console.log('[v0] [PHONE-API] GET /api/user/phone called, userId:', userId)
-
     if (!userId) {
-      console.log('[v0] [PHONE-API] No userId from auth, returning 401')
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     // Fetch user from CMS
-    console.log('[v0] [PHONE-API] Fetching user from CMS with clerkId:', userId)
     const user = await cms.users.getByClerkId(userId)
     
-    console.log('[v0] [PHONE-API] User fetched from CMS:', {
-      found: !!user,
-      documentId: user?._id,
-      clerkId: user?.clerkId,
-      phone: user?.phone || '(no phone set)',
-      phoneType: typeof user?.phone,
-      phoneLength: user?.phone?.length,
-    })
-    
     if (!user) {
-      console.log('[v0] [PHONE-API] User not found in CMS')
       return NextResponse.json({
         phone: '',
         userId: null,
       })
     }
-
-    console.log('[v0] [PHONE-API] Returning phone data:', { phone: user.phone || '', userId: user._id })
 
     return NextResponse.json({
       phone: user.phone || '',
@@ -54,14 +38,12 @@ export async function GET(request: NextRequest) {
 export async function PUT(request: NextRequest) {
   try {
     const { userId } = await auth()
-    console.log('[v0] [PHONE-API] PUT phone request for user:', userId)
 
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     const { phone } = await request.json()
-    console.log('[v0] [PHONE-API] Received phone:', phone)
 
     if (!phone || phone.trim() === '') {
       return NextResponse.json(
@@ -84,7 +66,6 @@ export async function PUT(request: NextRequest) {
     let user = await cms.users.getByClerkId(userId)
 
     if (!user) {
-      console.log('[v0] [PHONE-API] User not found, creating user first')
       try {
         const clerkUser = await currentUser()
         
@@ -110,7 +91,6 @@ export async function PUT(request: NextRequest) {
           phone: phone,
         })
 
-        console.log('[v0] [PHONE-API] User created in CMS with phone:', user._id)
         return NextResponse.json({
           success: true,
           phone,
@@ -137,8 +117,6 @@ export async function PUT(request: NextRequest) {
         updatedAt: new Date().toISOString(),
       })
       .commit()
-
-    console.log('[v0] [PHONE-API] Phone updated in CMS:', result._id)
 
     return NextResponse.json({
       success: true,
