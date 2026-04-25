@@ -76,11 +76,18 @@ export async function GET(request: NextRequest) {
     }
 
     // Fetch reviews using the ReviewService
+    console.log("[v0] [REVIEWS-API] Calling cms.reviews.getReviewsByProductId with:", { productId })
     const reviews = await cms.reviews.getReviewsByProductId(productId)
     
-    console.log("[v0] [REVIEWS-API] GET - Reviews fetched:", { 
+    console.log("[v0] [REVIEWS-API] GET - Reviews fetched from service:", { 
       productId, 
-      reviewsCount: reviews.length 
+      reviewsCount: reviews.length,
+      reviewsData: JSON.stringify(reviews).substring(0, 200) + "...",
+    })
+
+    console.log("[v0] [REVIEWS-API] Sending response with reviews:", {
+      count: reviews.length,
+      statusCode: 200,
     })
 
     return NextResponse.json(reviews, { status: 200 })

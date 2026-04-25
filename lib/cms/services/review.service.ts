@@ -23,15 +23,38 @@ export class ReviewService {
         tags: tags || ['reviews', `product-reviews-${productId}`],
       })
 
-      console.log('[CMS] [REVIEW-SERVICE] Reviews fetched:', {
+      console.log('[CMS] [REVIEW-SERVICE] Reviews fetched - raw result:', {
         productId,
+        queryUsed: 'GET PRODUCT REVIEWS',
+        resultExists: !!result,
+        reviewsArray: result?.reviews,
         reviewsCount: result?.reviews?.length || 0,
         reviewsFound: !!result?.reviews,
       })
 
-      return result?.reviews || []
+      if (!result) {
+        console.warn('[CMS] [REVIEW-SERVICE] No result found for product:', productId)
+        return []
+      }
+
+      if (!result.reviews) {
+        console.warn('[CMS] [REVIEW-SERVICE] Product found but no reviews array:', productId)
+        return []
+      }
+
+      console.log('[CMS] [REVIEW-SERVICE] Successfully returning reviews:', {
+        productId,
+        count: result.reviews.length,
+        reviewIds: result.reviews.map(r => r._key || 'no-key'),
+      })
+
+      return result.reviews
     } catch (error) {
-      console.error('[CMS] [REVIEW-SERVICE] Error fetching reviews:', error)
+      console.error('[CMS] [REVIEW-SERVICE] Error fetching reviews:', {
+        productId,
+        error: error instanceof Error ? error.message : String(error),
+        stack: error instanceof Error ? error.stack : 'no-stack',
+      })
       throw error
     }
   }

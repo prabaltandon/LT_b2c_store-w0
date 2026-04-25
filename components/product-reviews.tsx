@@ -44,20 +44,31 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
       setIsLoadingReviews(true)
       const response = await fetch(`/api/reviews?productId=${productId}`)
       
+      console.log("[v0] [PRODUCT-REVIEWS] Fetch response status:", response.status)
+      
       if (!response.ok) {
-        console.error("[v0] [PRODUCT-REVIEWS] Failed to fetch reviews:", response.status)
-        throw new Error("Failed to fetch reviews")
+        console.error("[v0] [PRODUCT-REVIEWS] Failed to fetch reviews - Status:", response.status)
+        const errorText = await response.text()
+        console.error("[v0] [PRODUCT-REVIEWS] Error response:", errorText)
+        throw new Error(`Failed to fetch reviews: ${response.status}`)
       }
 
       const fetchedReviews = await response.json()
       console.log("[v0] [PRODUCT-REVIEWS] Reviews fetched from API:", {
         count: fetchedReviews.length,
-        reviews: fetchedReviews,
+        isArray: Array.isArray(fetchedReviews),
+        reviewsData: fetchedReviews,
+      })
+      
+      console.log("[v0] [PRODUCT-REVIEWS] Setting reviews state with:", {
+        reviewCount: fetchedReviews.length,
+        firstReview: fetchedReviews[0] || 'no reviews',
       })
       
       setReviews(fetchedReviews)
     } catch (error) {
       console.error("[v0] [PRODUCT-REVIEWS] Error fetching reviews:", error)
+      setReviews([]) // Set to empty array on error
     } finally {
       setIsLoadingReviews(false)
     }
