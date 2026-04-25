@@ -1,6 +1,6 @@
 # Page snapshot
 
-\`\`\`yaml
+```yaml
 - generic [active] [ref=e1]:
   - navigation [ref=e2]:
     - generic [ref=e3]:
@@ -145,79 +145,91 @@
               - paragraph [ref=e164]: ₹2,499
     - generic [ref=e166]:
       - heading "Our Philosophy" [level=2] [ref=e167]
-      - paragraph [ref=e171]: Philosophy image not available
-    - generic [ref=e173]:
-      - link "Shop Now" [ref=e174] [cursor=pointer]:
+      - generic [ref=e168]:
+        - generic [ref=e170]:
+          - heading "Wear Your Story." [level=1] [ref=e171]:
+            - strong [ref=e172]: Wear Your Story.
+          - paragraph [ref=e173]: Your clothes say a lot about where you’re going, but do they say anything about where you’re coming from?
+          - heading "Lagori Threads is a brand that is Rooted in Culture, Designed for Today" [level=2] [ref=e174]:
+            - strong [ref=e175]: Lagori Threads
+            - text: is a brand that is
+            - strong [ref=e176]: Rooted in Culture, Designed for Today
+          - paragraph [ref=e177]: Lagori Threads celebrates the joy of Indian childhood, culture, and connection — reimagined for today’s generation.
+          - paragraph [ref=e178]: We blend the retro charm of the Indian 90s with modern streetwear fits because the best stories aren't found in a feed—they're found in the memories we carry.
+          - paragraph [ref=e179]: Wrap yourself in the comfort of the past. Let your tee do the talking.
+        - paragraph [ref=e182]: Philosophy image not available
+    - generic [ref=e184]:
+      - link "90s Shop Now" [ref=e185] [cursor=pointer]:
         - /url: /shop/collection/90s
-        - generic [ref=e176]:
-          - heading [level=3]
-          - button "Shop Now" [ref=e177]
-      - link "Shop Now" [ref=e178] [cursor=pointer]:
-        - /url: /shop/collection/motivational
-        - generic [ref=e180]:
-          - heading [level=3]
-          - button "Shop Now" [ref=e181]
-  - contentinfo [ref=e182]:
-    - generic [ref=e183]:
-      - generic [ref=e184]:
-        - heading "Lagorithreads" [level=3] [ref=e185]
-        - paragraph [ref=e186]: Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
         - generic [ref=e187]:
-          - link "Follow us on Facebook" [ref=e188] [cursor=pointer]:
+          - heading "90s" [level=3] [ref=e188]
+          - button "Shop Now" [ref=e189]
+      - link "Motivational Shop Now" [ref=e190] [cursor=pointer]:
+        - /url: /shop/collection/motivational
+        - generic [ref=e192]:
+          - heading "Motivational" [level=3] [ref=e193]
+          - button "Shop Now" [ref=e194]
+  - contentinfo [ref=e195]:
+    - generic [ref=e196]:
+      - generic [ref=e197]:
+        - heading "Lagorithreads" [level=3] [ref=e198]
+        - paragraph [ref=e199]: Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
+        - generic [ref=e200]:
+          - link "Follow us on Facebook" [ref=e201] [cursor=pointer]:
             - /url: https://facebook.com/lagorithreads
-            - img [ref=e189]
-          - link "Follow us on Instagram" [ref=e191] [cursor=pointer]:
+            - img [ref=e202]
+          - link "Follow us on Instagram" [ref=e204] [cursor=pointer]:
             - /url: https://instagram.com/lagorithreads
-            - img [ref=e192]
-      - generic [ref=e195]:
-        - heading "Sitemap" [level=4] [ref=e196]
-        - list [ref=e197]:
-          - listitem [ref=e198]:
-            - link "Home" [ref=e199] [cursor=pointer]:
+            - img [ref=e205]
+      - generic [ref=e208]:
+        - heading "Sitemap" [level=4] [ref=e209]
+        - list [ref=e210]:
+          - listitem [ref=e211]:
+            - link "Home" [ref=e212] [cursor=pointer]:
               - /url: /
-          - listitem [ref=e200]:
-            - link "New Arrivals" [ref=e201] [cursor=pointer]:
-              - /url: /shop/new
-          - listitem [ref=e202]:
-            - link "Women" [ref=e203] [cursor=pointer]:
-              - /url: /shop/women
-          - listitem [ref=e204]:
-            - link "Men" [ref=e205] [cursor=pointer]:
-              - /url: /shop/men
-          - listitem [ref=e206]:
-            - link "Kids" [ref=e207] [cursor=pointer]:
-              - /url: /shop/kids
-          - listitem [ref=e208]:
-            - link "Featured" [ref=e209] [cursor=pointer]:
-              - /url: /shop/featured
-      - generic [ref=e210]:
-        - heading "Help" [level=4] [ref=e211]
-        - list [ref=e212]:
           - listitem [ref=e213]:
-            - button "Refund Policy" [ref=e214]
+            - link "New Arrivals" [ref=e214] [cursor=pointer]:
+              - /url: /shop/new
           - listitem [ref=e215]:
-            - button "Shipping Policy" [ref=e216]
+            - link "Women" [ref=e216] [cursor=pointer]:
+              - /url: /shop/women
           - listitem [ref=e217]:
-            - button "Privacy Policy" [ref=e218]
+            - link "Men" [ref=e218] [cursor=pointer]:
+              - /url: /shop/men
           - listitem [ref=e219]:
-            - button "Terms of Service" [ref=e220]
+            - link "Kids" [ref=e220] [cursor=pointer]:
+              - /url: /shop/kids
           - listitem [ref=e221]:
-            - link "Size Guide" [ref=e222] [cursor=pointer]:
+            - link "Featured" [ref=e222] [cursor=pointer]:
+              - /url: /shop/featured
+      - generic [ref=e223]:
+        - heading "Help" [level=4] [ref=e224]
+        - list [ref=e225]:
+          - listitem [ref=e226]:
+            - button "Refund Policy" [ref=e227]
+          - listitem [ref=e228]:
+            - button "Shipping Policy" [ref=e229]
+          - listitem [ref=e230]:
+            - button "Privacy Policy" [ref=e231]
+          - listitem [ref=e232]:
+            - button "Terms of Service" [ref=e233]
+          - listitem [ref=e234]:
+            - link "Size Guide" [ref=e235] [cursor=pointer]:
               - /url: "#"
-          - listitem [ref=e223]:
-            - button "Contact Us" [ref=e224]
-      - generic [ref=e225]:
-        - heading "Join Us" [level=4] [ref=e226]
-        - paragraph [ref=e227]: Subscribe for early access and sustainability updates.
-        - generic [ref=e228]:
-          - textbox "Email address" [ref=e229]
-          - button "Sign Up" [ref=e230]
-    - generic [ref=e231]:
-      - paragraph [ref=e232]: © 2025 Lagorithreads. All rights reserved.
-      - generic [ref=e233]:
-        - button "Privacy Policy" [ref=e234]
-        - button "Terms of Service" [ref=e235]
-  - button "Open Next.js Dev Tools" [ref=e241] [cursor=pointer]:
-    - img [ref=e242]
-  - alert [ref=e245]
-\`\`\`
+          - listitem [ref=e236]:
+            - button "Contact Us" [ref=e237]
+      - generic [ref=e238]:
+        - heading "Join Us" [level=4] [ref=e239]
+        - paragraph [ref=e240]: Subscribe for early access and sustainability updates.
+        - generic [ref=e241]:
+          - textbox "Email address" [ref=e242]
+          - button "Sign Up" [ref=e243]
+    - generic [ref=e244]:
+      - paragraph [ref=e245]: © 2025 Lagorithreads. All rights reserved.
+      - generic [ref=e246]:
+        - button "Privacy Policy" [ref=e247]
+        - button "Terms of Service" [ref=e248]
+  - button "Open Next.js Dev Tools" [ref=e254] [cursor=pointer]:
+    - img [ref=e255]
+  - alert [ref=e258]
+```

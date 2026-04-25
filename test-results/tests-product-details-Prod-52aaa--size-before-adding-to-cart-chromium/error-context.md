@@ -1,0 +1,180 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [active]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - navigation [ref=e7]:
+            - button "previous" [disabled] [ref=e8]:
+              - img "previous" [ref=e9]
+            - generic [ref=e11]:
+              - generic [ref=e12]: 1/
+              - text: "2"
+            - button "next" [ref=e13] [cursor=pointer]:
+              - img "next" [ref=e14]
+          - img
+        - generic [ref=e16]:
+          - link "Next.js 16.2.1 (stale) Turbopack" [ref=e17] [cursor=pointer]:
+            - /url: https://nextjs.org/docs/messages/version-staleness
+            - img [ref=e18]
+            - generic "There is a newer version (16.2.3) available, upgrade recommended!" [ref=e20]: Next.js 16.2.1 (stale)
+            - generic [ref=e21]: Turbopack
+          - img
+      - dialog "Console Error" [ref=e23]:
+        - generic [ref=e26]:
+          - generic [ref=e27]:
+            - generic [ref=e28]:
+              - generic [ref=e29]:
+                - generic [ref=e30]: Console Error
+                - generic [ref=e31]: Server
+              - generic [ref=e32]:
+                - button "Copy Error Info" [ref=e33] [cursor=pointer]:
+                  - img [ref=e34]
+                - button "No related documentation found" [disabled] [ref=e36]:
+                  - img [ref=e37]
+                - button "Attach Node.js inspector" [ref=e39] [cursor=pointer]:
+                  - img [ref=e40]
+            - generic [ref=e49]: "GROQ query parse error: 1 | > 2 | *[_type == \"product\" && slug.current == $slug][0] { | ^^^^ param $slug referenced, but not provided 3 | 4 | _id, 5 | _type,"
+          - generic [ref=e50]:
+            - generic [ref=e51]:
+              - paragraph [ref=e53]:
+                - img [ref=e55]
+                - generic [ref=e59]: node_modules/@sanity/client/src/http/request.ts (13:13) @ onResponse
+                - button "Open in editor" [ref=e60] [cursor=pointer]:
+                  - img [ref=e62]
+              - generic [ref=e65]:
+                - generic [ref=e66]: 11 | throw new ServerError(res)
+                - generic [ref=e67]: "12 | } else if (res.statusCode >= 400) {"
+                - generic [ref=e68]: "> 13 | throw new ClientError(res, context)"
+                - generic [ref=e69]: "| ^"
+                - generic [ref=e70]: "14 | }"
+                - generic [ref=e71]: 15 |
+                - generic [ref=e72]: 16 | return res
+            - generic [ref=e73]:
+              - generic [ref=e74]:
+                - paragraph [ref=e75]:
+                  - text: Call Stack
+                  - generic [ref=e76]: "25"
+                - button "Hide 17 ignore-listed frame(s)" [ref=e77] [cursor=pointer]:
+                  - text: Hide 17 ignore-listed frame(s)
+                  - img [ref=e78]
+              - generic [ref=e80]:
+                - generic [ref=e81]:
+                  - text: onResponse
+                  - button "Open onResponse in editor" [ref=e82] [cursor=pointer]:
+                    - img [ref=e83]
+                - text: node_modules/@sanity/client/src/http/request.ts (13:13)
+              - generic [ref=e85]:
+                - generic [ref=e86]:
+                  - text: <anonymous>
+                  - button "Open <anonymous> in editor" [ref=e87] [cursor=pointer]:
+                    - img [ref=e88]
+                - text: node_modules/get-it/src/util/middlewareReducer.ts (9:40)
+              - generic [ref=e90]:
+                - generic [ref=e91]:
+                  - text: <anonymous>
+                  - button "Open <anonymous> in editor" [ref=e92] [cursor=pointer]:
+                    - img [ref=e93]
+                - text: node_modules/get-it/src/createRequester.ts (62:22)
+              - generic [ref=e95]:
+                - generic [ref=e96]:
+                  - text: <anonymous>
+                  - button "Open <anonymous> in editor" [ref=e97] [cursor=pointer]:
+                    - img [ref=e98]
+                - text: node_modules/get-it/src/createRequester.ts (104:55)
+              - generic [ref=e100]:
+                - generic [ref=e101]:
+                  - text: <anonymous>
+                  - button "Open <anonymous> in editor" [ref=e102] [cursor=pointer]:
+                    - img [ref=e103]
+                - text: node_modules/get-it/src/request/browser-request.ts (225:5)
+              - generic [ref=e105]:
+                - generic [ref=e106]:
+                  - text: c.onreadystatechange
+                  - button "Open c.onreadystatechange in editor" [ref=e107] [cursor=pointer]:
+                    - img [ref=e108]
+                - text: node_modules/get-it/src/request/browser-request.ts (98:5)
+              - generic [ref=e110]:
+                - generic [ref=e111]:
+                  - text: <anonymous>
+                  - button "Open <anonymous> in editor" [ref=e112] [cursor=pointer]:
+                    - img [ref=e113]
+                - text: node_modules/get-it/src/request/browser/fetchXhr.ts (103:14)
+              - generic [ref=e115]:
+                - generic [ref=e116]: resolveErrorDev
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (3260:51)
+              - generic [ref=e117]:
+                - generic [ref=e118]: getOutlinedModel
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (2475:22)
+              - generic [ref=e119]:
+                - generic [ref=e120]: parseModelString
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (2679:15)
+              - generic [ref=e121]:
+                - generic [ref=e122]: reviveModel
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (4627:13)
+              - generic [ref=e123]:
+                - generic [ref=e124]: parseModel
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (4622:14)
+              - generic [ref=e125]:
+                - generic [ref=e126]: initializeModelChunk
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (1860:21)
+              - generic [ref=e127]:
+                - generic [ref=e128]: getOutlinedModel
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (2380:11)
+              - generic [ref=e129]:
+                - generic [ref=e130]: parseModelString
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (2777:15)
+              - generic [ref=e131]:
+                - generic [ref=e132]: reviveModel
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (4627:13)
+              - generic [ref=e133]:
+                - generic [ref=e134]: reviveModel
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (4632:22)
+              - generic [ref=e135]:
+                - generic [ref=e136]: parseModel
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (4622:14)
+              - generic [ref=e137]:
+                - generic [ref=e138]: initializeModelChunk
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (1860:21)
+              - generic [ref=e139]:
+                - generic [ref=e140]: resolveConsoleEntry
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (3552:13)
+              - generic [ref=e141]:
+                - generic [ref=e142]: processFullStringRow
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (4474:11)
+              - generic [ref=e143]:
+                - generic [ref=e144]: processFullBinaryRow
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (4370:7)
+              - generic [ref=e145]:
+                - generic [ref=e146]: processBinaryChunk
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (4593:19)
+              - generic [ref=e147]:
+                - generic [ref=e148]: progress
+                - text: node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js (4910:16)
+              - generic [ref=e149]:
+                - generic [ref=e150]: WomenProductPage
+                - text: <anonymous>
+        - generic [ref=e151]: "1"
+        - generic [ref=e152]: "2"
+    - generic [ref=e157] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=e158]:
+        - img [ref=e159]
+      - generic [ref=e162]:
+        - button "Open issues overlay" [ref=e163]:
+          - generic [ref=e164]:
+            - generic [ref=e165]: "1"
+            - generic [ref=e166]: "2"
+          - generic [ref=e167]:
+            - text: Issue
+            - generic [ref=e168]: s
+        - button "Collapse issues badge" [ref=e169]:
+          - img [ref=e170]
+  - generic [ref=e173]:
+    - img [ref=e174]
+    - heading "This page couldn’t load" [level=1] [ref=e176]
+    - paragraph [ref=e177]: A server error occurred. Reload to try again.
+    - button "Reload" [ref=e180] [cursor=pointer]
+  - paragraph [ref=e181]: ERROR 4131656452
+```

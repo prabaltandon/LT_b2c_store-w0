@@ -1,0 +1,129 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [active]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - navigation [ref=e7]:
+            - button "previous" [disabled] [ref=e8]:
+              - img "previous" [ref=e9]
+            - generic [ref=e11]:
+              - generic [ref=e12]: 1/
+              - text: "2"
+            - button "next" [ref=e13] [cursor=pointer]:
+              - img "next" [ref=e14]
+          - img
+        - generic [ref=e16]:
+          - link "Next.js 16.2.1 (stale) Turbopack" [ref=e17] [cursor=pointer]:
+            - /url: https://nextjs.org/docs/messages/version-staleness
+            - img [ref=e18]
+            - generic "There is a newer version (16.2.3) available, upgrade recommended!" [ref=e20]: Next.js 16.2.1 (stale)
+            - generic [ref=e21]: Turbopack
+          - img
+      - dialog "Console Error" [ref=e23]:
+        - generic [ref=e26]:
+          - generic [ref=e27]:
+            - generic [ref=e28]:
+              - generic [ref=e29]:
+                - generic [ref=e30]: Console Error
+                - generic [ref=e31]: Server
+              - generic [ref=e32]:
+                - button "Copy Error Info" [ref=e33] [cursor=pointer]:
+                  - img [ref=e34]
+                - button "No related documentation found" [disabled] [ref=e36]:
+                  - img [ref=e37]
+                - button "Attach Node.js inspector" [ref=e39] [cursor=pointer]:
+                  - img [ref=e40]
+            - generic [ref=e49]: "GROQ query parse error: 1 | > 2 | *[_type == \"product\" && slug.current == $slug][0] { | ^^^^ param $slug referenced, but not provided 3 | 4 | _id, 5 | _type,"
+          - generic [ref=e50]:
+            - generic [ref=e51]:
+              - paragraph [ref=e53]:
+                - img [ref=e55]
+                - generic [ref=e59]: node_modules/@sanity/client/src/http/request.ts (13:13) @ onResponse
+                - button "Open in editor" [ref=e60] [cursor=pointer]:
+                  - img [ref=e62]
+              - generic [ref=e65]:
+                - generic [ref=e66]: 11 | throw new ServerError(res)
+                - generic [ref=e67]: "12 | } else if (res.statusCode >= 400) {"
+                - generic [ref=e68]: "> 13 | throw new ClientError(res, context)"
+                - generic [ref=e69]: "| ^"
+                - generic [ref=e70]: "14 | }"
+                - generic [ref=e71]: 15 |
+                - generic [ref=e72]: 16 | return res
+            - generic [ref=e73]:
+              - generic [ref=e74]:
+                - paragraph [ref=e75]:
+                  - text: Call Stack
+                  - generic [ref=e76]: "25"
+                - button "Show 17 ignore-listed frame(s)" [ref=e77] [cursor=pointer]:
+                  - text: Show 17 ignore-listed frame(s)
+                  - img [ref=e78]
+              - generic [ref=e80]:
+                - generic [ref=e81]:
+                  - text: onResponse
+                  - button "Open onResponse in editor" [ref=e82] [cursor=pointer]:
+                    - img [ref=e83]
+                - text: node_modules/@sanity/client/src/http/request.ts (13:13)
+              - generic [ref=e85]:
+                - generic [ref=e86]:
+                  - text: <anonymous>
+                  - button "Open <anonymous> in editor" [ref=e87] [cursor=pointer]:
+                    - img [ref=e88]
+                - text: node_modules/get-it/src/util/middlewareReducer.ts (9:40)
+              - generic [ref=e90]:
+                - generic [ref=e91]:
+                  - text: <anonymous>
+                  - button "Open <anonymous> in editor" [ref=e92] [cursor=pointer]:
+                    - img [ref=e93]
+                - text: node_modules/get-it/src/createRequester.ts (62:22)
+              - generic [ref=e95]:
+                - generic [ref=e96]:
+                  - text: <anonymous>
+                  - button "Open <anonymous> in editor" [ref=e97] [cursor=pointer]:
+                    - img [ref=e98]
+                - text: node_modules/get-it/src/createRequester.ts (104:55)
+              - generic [ref=e100]:
+                - generic [ref=e101]:
+                  - text: <anonymous>
+                  - button "Open <anonymous> in editor" [ref=e102] [cursor=pointer]:
+                    - img [ref=e103]
+                - text: node_modules/get-it/src/request/browser-request.ts (225:5)
+              - generic [ref=e105]:
+                - generic [ref=e106]:
+                  - text: c.onreadystatechange
+                  - button "Open c.onreadystatechange in editor" [ref=e107] [cursor=pointer]:
+                    - img [ref=e108]
+                - text: node_modules/get-it/src/request/browser-request.ts (98:5)
+              - generic [ref=e110]:
+                - generic [ref=e111]:
+                  - text: <anonymous>
+                  - button "Open <anonymous> in editor" [ref=e112] [cursor=pointer]:
+                    - img [ref=e113]
+                - text: node_modules/get-it/src/request/browser/fetchXhr.ts (103:14)
+              - generic [ref=e115]:
+                - generic [ref=e116]: WomenProductPage
+                - text: <anonymous>
+        - generic [ref=e117]: "1"
+        - generic [ref=e118]: "2"
+    - generic [ref=e123] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=e124]:
+        - img [ref=e125]
+      - generic [ref=e128]:
+        - button "Open issues overlay" [ref=e129]:
+          - generic [ref=e130]:
+            - generic [ref=e131]: "1"
+            - generic [ref=e132]: "2"
+          - generic [ref=e133]:
+            - text: Issue
+            - generic [ref=e134]: s
+        - button "Collapse issues badge" [ref=e135]:
+          - img [ref=e136]
+  - generic [ref=e139]:
+    - img [ref=e140]
+    - heading "This page couldn’t load" [level=1] [ref=e142]
+    - paragraph [ref=e143]: A server error occurred. Reload to try again.
+    - button "Reload" [ref=e146] [cursor=pointer]
+  - paragraph [ref=e147]: ERROR 4131656452
+```

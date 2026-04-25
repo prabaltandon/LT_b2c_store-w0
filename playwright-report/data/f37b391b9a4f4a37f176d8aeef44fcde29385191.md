@@ -1,0 +1,232 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - button "Menu" [ref=e5]:
+          - img [ref=e6]
+        - link "Lagorithreads" [ref=e10] [cursor=pointer]:
+          - /url: /
+          - img [ref=e11]: LR
+          - generic [ref=e13]: Lagorithreads
+      - generic [ref=e14]:
+        - link "Women" [ref=e15] [cursor=pointer]:
+          - /url: /shop/women
+        - link "Men" [ref=e16] [cursor=pointer]:
+          - /url: /shop/men
+        - link "Kids" [ref=e17] [cursor=pointer]:
+          - /url: /shop/kids
+        - link "New Arrivals" [ref=e18] [cursor=pointer]:
+          - /url: /shop/new
+      - generic [ref=e19]:
+        - button "Search" [ref=e20]:
+          - img [ref=e21]
+        - link "Shopping bag" [ref=e24] [cursor=pointer]:
+          - /url: /cart
+          - img [ref=e25]
+  - generic [ref=e29]:
+    - navigation [ref=e30]:
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - button "Menu" [ref=e33]:
+            - img [ref=e34]
+          - link "Lagorithreads" [ref=e38] [cursor=pointer]:
+            - /url: /
+            - img [ref=e39]: LR
+            - generic [ref=e41]: Lagorithreads
+        - generic [ref=e42]:
+          - link "Women" [ref=e43] [cursor=pointer]:
+            - /url: /shop/women
+          - link "Men" [ref=e44] [cursor=pointer]:
+            - /url: /shop/men
+          - link "Kids" [ref=e45] [cursor=pointer]:
+            - /url: /shop/kids
+          - link "New Arrivals" [ref=e46] [cursor=pointer]:
+            - /url: /shop/new
+        - generic [ref=e47]:
+          - button "Search" [ref=e48]:
+            - img [ref=e49]
+          - link "Shopping bag" [ref=e52] [cursor=pointer]:
+            - /url: /cart
+            - img [ref=e53]
+    - generic [ref=e57]:
+      - generic [ref=e59]:
+        - link "Home" [ref=e60] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e61]: /
+        - link "Shop" [ref=e62] [cursor=pointer]:
+          - /url: /shop
+        - generic [ref=e63]: /
+        - generic [ref=e64]: Women
+      - generic [ref=e65]:
+        - generic [ref=e66]:
+          - generic [ref=e67]:
+            - heading "All Products" [level=2] [ref=e68]
+            - paragraph [ref=e69]: 2 items
+          - button "Sort by" [ref=e71]:
+            - text: Sort by
+            - img
+        - generic [ref=e72]:
+          - complementary [ref=e73]:
+            - generic [ref=e74]:
+              - heading "Category" [level=3] [ref=e75]
+              - generic [ref=e77] [cursor=pointer]:
+                - checkbox "tops" [ref=e78]
+                - generic [ref=e79]: tops
+            - generic [ref=e80]:
+              - heading "Color" [level=3] [ref=e81]
+              - generic [ref=e83] [cursor=pointer]:
+                - 'checkbox "Bottle green #2F6B3F" [ref=e84]'
+                - generic [ref=e86]: "Bottle green #2F6B3F"
+            - generic [ref=e87]:
+              - button "Apply Filters" [ref=e88]
+              - button "Clear Filters" [ref=e89]
+          - generic [ref=e90]:
+            - generic [ref=e91]:
+              - link "Minimalist Crop Top - Women Quick View tops Minimalist Crop Top - Women ₹1" [ref=e92] [cursor=pointer]:
+                - /url: /shop/women/minimalist-crop-top-women
+                - generic [ref=e93]:
+                  - generic [ref=e94]:
+                    - img "Minimalist Crop Top - Women" [ref=e95]
+                    - button "Quick View" [ref=e97]
+                  - generic [ref=e98]:
+                    - paragraph [ref=e99]: tops
+                    - heading "Minimalist Crop Top - Women" [level=3] [ref=e100]
+                    - paragraph [ref=e101]: ₹1
+              - link "Minimalist Crop Top - Women Quick View tops Minimalist Crop Top - Women ₹2,499" [ref=e102] [cursor=pointer]:
+                - /url: /shop/women/minimalist-crop-top-women
+                - generic [ref=e103]:
+                  - generic [ref=e104]:
+                    - img "Minimalist Crop Top - Women" [ref=e105]
+                    - button "Quick View" [ref=e107]
+                  - generic [ref=e108]:
+                    - paragraph [ref=e109]: tops
+                    - heading "Minimalist Crop Top - Women" [level=3] [ref=e110]
+                    - paragraph [ref=e111]: ₹2,499
+            - button "Load More Products" [ref=e113]
+    - contentinfo [ref=e114]:
+      - generic [ref=e115]:
+        - generic [ref=e116]:
+          - heading "Lagorithreads" [level=3] [ref=e117]
+          - paragraph [ref=e118]: Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
+          - generic [ref=e119]:
+            - link "Follow us on Facebook" [ref=e120] [cursor=pointer]:
+              - /url: https://facebook.com/lagorithreads
+              - img [ref=e121]
+            - link "Follow us on Instagram" [ref=e123] [cursor=pointer]:
+              - /url: https://instagram.com/lagorithreads
+              - img [ref=e124]
+        - generic [ref=e128]:
+          - heading "Sitemap" [level=4] [ref=e129]
+          - list [ref=e130]:
+            - listitem [ref=e131]:
+              - link "Home" [ref=e132] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e133]:
+              - link "New Arrivals" [ref=e134] [cursor=pointer]:
+                - /url: /shop/new
+            - listitem [ref=e135]:
+              - link "Women" [ref=e136] [cursor=pointer]:
+                - /url: /shop/women
+            - listitem [ref=e137]:
+              - link "Men" [ref=e138] [cursor=pointer]:
+                - /url: /shop/men
+            - listitem [ref=e139]:
+              - link "Kids" [ref=e140] [cursor=pointer]:
+                - /url: /shop/kids
+            - listitem [ref=e141]:
+              - link "Featured" [ref=e142] [cursor=pointer]:
+                - /url: /shop/featured
+        - generic [ref=e143]:
+          - heading "Help" [level=4] [ref=e144]
+          - list [ref=e145]:
+            - listitem [ref=e146]:
+              - button "Refund Policy" [ref=e147]
+            - listitem [ref=e148]:
+              - button "Shipping Policy" [ref=e149]
+            - listitem [ref=e150]:
+              - button "Privacy Policy" [ref=e151]
+            - listitem [ref=e152]:
+              - button "Terms of Service" [ref=e153]
+            - listitem [ref=e154]:
+              - link "Size Guide" [ref=e155] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e156]:
+              - button "Contact Us" [ref=e157]
+        - generic [ref=e158]:
+          - heading "Join Us" [level=4] [ref=e159]
+          - paragraph [ref=e160]: Subscribe for early access and sustainability updates.
+          - generic [ref=e161]:
+            - textbox "Email address" [ref=e162]
+            - button "Sign Up" [ref=e163]
+      - generic [ref=e164]:
+        - paragraph [ref=e165]: © 2025 Lagorithreads. All rights reserved.
+        - generic [ref=e166]:
+          - button "Privacy Policy" [ref=e167]
+          - button "Terms of Service" [ref=e168]
+  - contentinfo [ref=e169]:
+    - generic [ref=e170]:
+      - generic [ref=e171]:
+        - heading "Lagorithreads" [level=3] [ref=e172]
+        - paragraph [ref=e173]: Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
+        - generic [ref=e174]:
+          - link "Follow us on Facebook" [ref=e175] [cursor=pointer]:
+            - /url: https://facebook.com/lagorithreads
+            - img [ref=e176]
+          - link "Follow us on Instagram" [ref=e178] [cursor=pointer]:
+            - /url: https://instagram.com/lagorithreads
+            - img [ref=e179]
+      - generic [ref=e183]:
+        - heading "Sitemap" [level=4] [ref=e184]
+        - list [ref=e185]:
+          - listitem [ref=e186]:
+            - link "Home" [ref=e187] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e188]:
+            - link "New Arrivals" [ref=e189] [cursor=pointer]:
+              - /url: /shop/new
+          - listitem [ref=e190]:
+            - link "Women" [ref=e191] [cursor=pointer]:
+              - /url: /shop/women
+          - listitem [ref=e192]:
+            - link "Men" [ref=e193] [cursor=pointer]:
+              - /url: /shop/men
+          - listitem [ref=e194]:
+            - link "Kids" [ref=e195] [cursor=pointer]:
+              - /url: /shop/kids
+          - listitem [ref=e196]:
+            - link "Featured" [ref=e197] [cursor=pointer]:
+              - /url: /shop/featured
+      - generic [ref=e198]:
+        - heading "Help" [level=4] [ref=e199]
+        - list [ref=e200]:
+          - listitem [ref=e201]:
+            - button "Refund Policy" [ref=e202]
+          - listitem [ref=e203]:
+            - button "Shipping Policy" [ref=e204]
+          - listitem [ref=e205]:
+            - button "Privacy Policy" [ref=e206]
+          - listitem [ref=e207]:
+            - button "Terms of Service" [ref=e208]
+          - listitem [ref=e209]:
+            - link "Size Guide" [ref=e210] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e211]:
+            - button "Contact Us" [ref=e212]
+      - generic [ref=e213]:
+        - heading "Join Us" [level=4] [ref=e214]
+        - paragraph [ref=e215]: Subscribe for early access and sustainability updates.
+        - generic [ref=e216]:
+          - textbox "Email address" [ref=e217]
+          - button "Sign Up" [ref=e218]
+    - generic [ref=e219]:
+      - paragraph [ref=e220]: © 2025 Lagorithreads. All rights reserved.
+      - generic [ref=e221]:
+        - button "Privacy Policy" [ref=e222]
+        - button "Terms of Service" [ref=e223]
+  - button "Open Next.js Dev Tools" [ref=e229] [cursor=pointer]:
+    - img [ref=e230]
+  - alert [ref=e234]
+```
