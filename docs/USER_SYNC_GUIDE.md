@@ -83,7 +83,7 @@ Ensure the Clerk webhook is properly configured:
 
 If you need to sync all users immediately without waiting for individual user actions:
 
-```typescript
+\`\`\`typescript
 // This would need to be run as an admin/server script
 import { clerkClient } from '@clerk/nextjs/server'
 import { createOrUpdateUser } from '@/lib/sanity-write'
@@ -105,13 +105,13 @@ async function syncAllUsers() {
   
   console.log(`Synced ${users.length} users`)
 }
-```
+\`\`\`
 
 ## What Data Gets Synced
 
 When a user syncs, the following information is stored in Sanity CMS:
 
-```typescript
+\`\`\`typescript
 {
   _type: 'user',
   clerkId: string,              // Unique Clerk user ID
@@ -126,7 +126,7 @@ When a user syncs, the following information is stored in Sanity CMS:
   createdAt: ISO8601 timestamp, // When created
   updatedAt: ISO8601 timestamp  // When last updated
 }
-```
+\`\`\`
 
 ## Features That Require User Sync
 
@@ -186,13 +186,13 @@ The following features require the user to be synced in Sanity CMS:
 
 Ensure these are set in your `.env.local`:
 
-```
+\`\`\`
 CLERK_SECRET_KEY=your_clerk_secret_key
 CLERK_WEBHOOK_SECRET=your_webhook_secret
 NEXT_PUBLIC_SANITY_PROJECT_ID=your_sanity_project_id
 NEXT_PUBLIC_SANITY_DATASET=your_sanity_dataset
 SANITY_API_WRITE_TOKEN=your_sanity_write_token
-```
+\`\`\`
 
 ## API Reference
 
@@ -203,21 +203,21 @@ SANITY_API_WRITE_TOKEN=your_sanity_write_token
 **Authentication:** Required (Clerk session)
 
 **Response:**
-```json
+\`\`\`json
 {
   "success": true,
   "userId": "document_id_in_sanity",
   "existing": false
 }
-```
+\`\`\`
 
 **Error Response:**
-```json
+\`\`\`json
 {
   "error": "Failed to sync user",
   "details": "error message"
 }
-```
+\`\`\`
 
 ## Best Practices
 

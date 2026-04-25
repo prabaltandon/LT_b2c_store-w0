@@ -19,7 +19,7 @@ This document defines the principles and patterns for creating reusable, DRY (Do
 **When to use**: Multiple requests might perform the same operation simultaneously
 
 **Example implementation**:
-```typescript
+\`\`\`typescript
 import { createDeduplicator } from '@/lib/deduplicator'
 
 const dedup = createDeduplicator<ResultType>('operationName')
@@ -27,14 +27,14 @@ const dedup = createDeduplicator<ResultType>('operationName')
 const result = await dedup.deduplicate(uniqueKey, async () => {
   return await expensiveOperation()
 })
-```
+\`\`\`
 
 #### 2. Service Classes (`/lib/cms/services/*.ts`)
 
 **Purpose**: Encapsulate domain-specific operations
 
 **Structure**:
-```typescript
+\`\`\`typescript
 export class UserService {
   // Public: API for external use
   static async createOrUpdate(userData): Promise<CMSUser>
@@ -42,7 +42,7 @@ export class UserService {
   // Private: Implementation details
   private static async _performCreateOrUpdate(userData): Promise<CMSUser>
 }
-```
+\`\`\`
 
 **Rules**:
 - One service per domain (Users, Orders, Products, etc.)
@@ -66,7 +66,7 @@ export class UserService {
 
 ## File Organization
 
-```
+\`\`\`
 /lib
   ├── deduplicator.ts           # ← Shared utility for race conditions
   ├── image-utils.ts            # ← Image operations
@@ -79,14 +79,14 @@ export class UserService {
   │   ├── queries/groq.ts       # ← GROQ queries
   │   └── config/client.ts      # ← Sanity client config
   └── utils.ts                  # ← General utilities
-```
+\`\`\`
 
 ## Anti-Patterns to Avoid
 
 ### ❌ Duplicate Deduplication Logic
 
 **Bad**: Inline deduplication in every API route
-```typescript
+\`\`\`typescript
 // /app/api/users/sync/route.ts
 const syncMap = new Map()
 
@@ -95,30 +95,30 @@ const orderMap = new Map()
 
 // /app/api/payments/webhook/route.ts
 const paymentMap = new Map()
-```
+\`\`\`
 
 **Good**: Use shared RequestDeduplicator
-```typescript
+\`\`\`typescript
 import { createDeduplicator } from '@/lib/deduplicator'
 
 const userDedup = createDeduplicator('userSync')
 const orderDedup = createDeduplicator('orderCreate')
 const paymentDedup = createDeduplicator('paymentWebhook')
-```
+\`\`\`
 
 ### ❌ Inline Service Logic in API Routes
 
 **Bad**: Database operations scattered across routes
-```typescript
+\`\`\`typescript
 // /app/api/users/create/route.ts
 const user = await sanityClient.create({ ... })
 
 // /app/api/profile/update/route.ts
 const user = await sanityClient.patch(id).set({ ... })
-```
+\`\`\`
 
 **Good**: Centralized service classes
-```typescript
+\`\`\`typescript
 // /lib/cms/services/user.service.ts
 export class UserService {
   static async create() { ... }
@@ -127,12 +127,12 @@ export class UserService {
 
 // Routes use the service
 const user = await cms.users.create(...)
-```
+\`\`\`
 
 ### ❌ Repeated Data Transformations
 
 **Bad**: Transform data in multiple places
-```typescript
+\`\`\`typescript
 // Component 1
 const formatted = `${user.firstName} ${user.lastName}`
 
@@ -141,15 +141,15 @@ const name = user.firstName + ' ' + user.lastName
 
 // Component 3
 const displayName = [user.firstName, user.lastName].join(' ')
-```
+\`\`\`
 
 **Good**: Extract to utility
-```typescript
+\`\`\`typescript
 // /lib/user-utils.ts
 export function getFullName(user: User): string {
   return [user.firstName, user.lastName].filter(Boolean).join(' ')
 }
-```
+\`\`\`
 
 ## How to Add New Utilities
 
@@ -160,7 +160,7 @@ export function getFullName(user: User): string {
 
 ### Step 2: Extract to Module
 
-```typescript
+\`\`\`typescript
 // /lib/my-utility.ts
 export interface MyUtilityOptions {
   // ...
@@ -176,11 +176,11 @@ export class MyUtilityClass {
   
   async doSomething(): Promise<Result> { }
 }
-```
+\`\`\`
 
 ### Step 3: Add to Service Layer if Domain-Specific
 
-```typescript
+\`\`\`typescript
 // /lib/cms/services/my.service.ts
 import { myUtility } from '@/lib/my-utility'
 
@@ -189,11 +189,11 @@ export class MyService {
     return myUtility(...)
   }
 }
-```
+\`\`\`
 
 ### Step 4: Use Consistently
 
-```typescript
+\`\`\`typescript
 // Instead of:
 import { myUtility } from '@/lib/my-utility'
 const result = myUtility(input)
@@ -201,7 +201,7 @@ const result = myUtility(input)
 // Use service when domain-specific:
 import { cms } from '@/lib/cms'
 const result = await cms.my.myOperation()
-```
+\`\`\`
 
 ### Step 5: Document the Pattern
 

@@ -15,7 +15,7 @@ We implement race condition prevention using a **reusable RequestDeduplicator cl
 
 ### Architecture: Layered Deduplication
 
-```
+\`\`\`
 User Sign-In
     ↓
 Multiple concurrent requests arrive
@@ -27,7 +27,7 @@ Layer 2: CMS Service (createOrUpdate) - Uses RequestDeduplicator
 Layer 3: Deterministic Document ID + Conflict Handling
     ↓
 Single operation succeeds, all requests get same result
-```
+\`\`\`
 
 ## RequestDeduplicator Utility (`/lib/deduplicator.ts`)
 
@@ -35,7 +35,7 @@ A generic, reusable class for preventing concurrent execution of the same operat
 
 ### How It Works
 
-```typescript
+\`\`\`typescript
 // Create a deduplicator instance (globally shared)
 const dedup = createDeduplicator<CMSUser>('userSync')
 
@@ -47,7 +47,7 @@ const result = await dedup.deduplicate(userId, async () => {
 
 // First request executes the operation
 // Second+ requests wait for and get same result
-```
+\`\`\`
 
 ### Key Features
 
@@ -63,7 +63,7 @@ const result = await dedup.deduplicate(userId, async () => {
 
 **File**: `/app/api/user/sync/route.ts`
 
-```typescript
+\`\`\`typescript
 import { createDeduplicator } from '@/lib/deduplicator'
 
 const userSyncDedup = createDeduplicator<SyncResult>('userSync')
@@ -77,7 +77,7 @@ export async function POST(request: NextRequest) {
   )
   return NextResponse.json(result)
 }
-```
+\`\`\`
 
 **Result**: Only ONE sync executes per user, even if 10 requests arrive
 
@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
 
 **File**: `/lib/cms/services/user.service.ts`
 
-```typescript
+\`\`\`typescript
 import { createDeduplicator } from '@/lib/deduplicator'
 
 const userCreateUpdateDedup = createDeduplicator<CMSUser>('userCreateUpdate')
@@ -102,7 +102,7 @@ export class UserService {
     // Actual create/update logic
   }
 }
-```
+\`\`\`
 
 **Result**: Prevents thundering herd from wishlist, cart, and addresses APIs
 
@@ -110,7 +110,7 @@ export class UserService {
 
 **File**: `/lib/cms/services/user.service.ts`
 
-```typescript
+\`\`\`typescript
 // All users use predictable ID instead of random
 const docId = `user-${userData.clerkId}`
 
@@ -123,7 +123,7 @@ try {
     await client.patch(docId).set(...).commit()
   }
 }
-```
+\`\`\`
 
 **Result**: Even if both layers fail, Sanity prevents duplicates via unique ID
 
@@ -148,7 +148,7 @@ Use whenever you need to prevent thundering herd for:
 
 ### How to Implement
 
-```typescript
+\`\`\`typescript
 import { createDeduplicator } from '@/lib/deduplicator'
 
 // 1. Create singleton deduplicator
@@ -160,11 +160,11 @@ const result = await myOpDedup.deduplicate(uniqueKey, async () => {
 })
 
 // 3. Done! Concurrent requests are automatically deduplicated
-```
+\`\`\`
 
 ### Example: Order Processing
 
-```typescript
+\`\`\`typescript
 // Prevent multiple order creations for same payment intent
 const orderDedup = createDeduplicator<Order>('orderCreation')
 
@@ -177,11 +177,11 @@ export async function POST(req: NextRequest) {
   
   return NextResponse.json(order)
 }
-```
+\`\`\`
 
 ## Monitoring & Debugging
 
-```typescript
+\`\`\`typescript
 import { createDeduplicator, clearAllDeduplicators } from '@/lib/deduplicator'
 
 const dedup = createDeduplicator('userSync')
@@ -191,11 +191,11 @@ console.log(dedup.getPendingCount()) // 5 pending operations
 
 // Clear for testing
 clearAllDeduplicators()
-```
+\`\`\`
 
 ## Testing
 
-```typescript
+\`\`\`typescript
 import { createDeduplicator } from '@/lib/deduplicator'
 
 it('should deduplicate concurrent requests', async () => {
@@ -218,7 +218,7 @@ it('should deduplicate concurrent requests', async () => {
   // All got same result
   expect(results).toEqual(Array(100).fill(42))
 })
-```
+\`\`\`
 
 ## Implementation Checklist
 
@@ -242,7 +242,7 @@ static async createOrUpdate(userData) {
   createUpdatePromises.set(clerkId, promise)
   return await promise
 }
-```
+\`\`\`
 
 **Result:** Even if wishlist, cart, and addresses APIs all try to `createOrUpdate()` simultaneously, only ONE actual Sanity request executes. Others wait and get the same user document.
 
@@ -255,7 +255,7 @@ static async createOrUpdate(userData) {
 - If document exists (409 conflict), patches instead of failing
 
 **Code:**
-```typescript
+\`\`\`typescript
 const docId = `user-${userData.clerkId}` // Always the same for same user
 
 try {
@@ -269,7 +269,7 @@ try {
   }
   throw createError
 }
-```
+\`\`\`
 
 **Result:** Even if both layers fail and 100 concurrent requests hit Sanity, only ONE document gets created. Sanity's 409 conflict ensures the rest patch the existing document.
 
@@ -277,7 +277,7 @@ try {
 
 ### Scenario: User signs in, wishlist API called, cart API called simultaneously
 
-```
+\`\`\`
 t=0ms   Sign-in completes → userId available
         ├─ Sign-in page useEffect calls /api/user/sync
         ├─ Wishlist component tries addProduct (needs user sync)
@@ -302,7 +302,7 @@ t=50ms  Sanity create completes → ONE user document created
         → Sign-in, Wishlist, Cart all complete successfully
 
 Result: 1 Sanity request, 3 concurrent operations, 0 duplicates
-```
+\`\`\`
 
 ## Cleanup & Cache Expiry
 
@@ -314,7 +314,7 @@ Result: 1 Sanity request, 3 concurrent operations, 0 duplicates
 ## Error Handling
 
 If a promise fails:
-```typescript
+\`\`\`typescript
 try {
   return await existingPromise
 } catch (error) {
@@ -322,7 +322,7 @@ try {
   syncPromises.delete(userId)
   // Retry will create a new promise
 }
-```
+\`\`\`
 
 This ensures temporary failures don't block future sync attempts.
 
@@ -330,7 +330,7 @@ This ensures temporary failures don't block future sync attempts.
 
 To verify race condition prevention works:
 
-```javascript
+\`\`\`javascript
 // Simulate 10 concurrent requests at the exact same time
 const results = await Promise.all([
   fetch('/api/user/sync', { method: 'POST' }),
@@ -341,7 +341,7 @@ const results = await Promise.all([
 
 // Result: All return success, only 1 Sanity document created
 // Check Sanity: should have exactly 1 user document for this clerkId
-```
+\`\`\`
 
 ## Performance Impact
 

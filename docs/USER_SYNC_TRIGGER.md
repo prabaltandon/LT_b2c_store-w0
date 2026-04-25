@@ -13,7 +13,7 @@ User sync to Sanity CMS is now triggered **immediately** after successful Clerk 
 - `useEffect` watches `userId` and triggers sync when it changes
 - Calls `/api/user/sync` endpoint via HTTP POST
 
-```typescript
+\`\`\`typescript
 const { userId } = useAuth()
 
 useEffect(() => {
@@ -22,7 +22,7 @@ useEffect(() => {
     fetch("/api/user/sync", { method: "POST" })
   }
 }, [userId])
-```
+\`\`\`
 
 ### 2. Fallback Sync on Page Load
 **When**: Every page load for authenticated users
@@ -35,19 +35,19 @@ useEffect(() => {
 **Location**: `/app/api/user/sync/route.ts`
 
 ### Request
-```
+\`\`\`
 POST /api/user/sync
-```
+\`\`\`
 
 ### Response
-```json
+\`\`\`json
 {
   "success": true,
   "message": "User synced successfully",
   "userId": "user-clerk_user_id",
   "clerkId": "user_123abc"
 }
-```
+\`\`\`
 
 ### What Gets Synced
 - `clerkId` (Clerk user ID)
@@ -58,7 +58,7 @@ POST /api/user/sync
 
 ## Data Flow Diagram
 
-```
+\`\`\`
 User Clicks Sign-In
         ↓
 Clerk SignIn Component Completes
@@ -82,7 +82,7 @@ Success response sent back
 User redirected to home page
         ↓
 Layout also calls syncUserWithSanity() (but cache skips it)
-```
+\`\`\`
 
 ## Deduplication Safeguards
 

@@ -1,6 +1,6 @@
 # Page snapshot
 
-```yaml
+\`\`\`yaml
 - generic [active] [ref=e1]:
   - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]:
     - img [ref=e8]
@@ -92,4 +92,4 @@
         - button "Privacy Policy" [ref=e97]
         - button "Terms of Service" [ref=e98]
   - alert [ref=e99]
-```
+\`\`\`

@@ -8,14 +8,14 @@ This error occurred because the root layout was calling `await syncUserWithSanit
 ## Root Cause Analysis
 
 **Before Fix:**
-```typescript
+\`\`\`typescript
 // app/layout.tsx
 async function LayoutContent({ children }) {
   await syncUserWithSanity() // ❌ Calls auth() which uses headers()
   // This makes the ENTIRE layout dynamic
   return (...)
 }
-```
+\`\`\`
 
 **Result:** Every route becomes dynamic → build fails at static generation phase
 
@@ -27,7 +27,7 @@ We isolate the `auth()` call in a separate component wrapped with `<Suspense>`. 
 3. Keep product pages, home page, and other non-user-dependent routes static
 
 **After Fix:**
-```typescript
+\`\`\`typescript
 // components/user-sync-boundary.tsx
 async function UserSyncComponent() {
   const { userId } = await auth() // ✅ Only in Suspense boundary
@@ -41,9 +41,9 @@ export function UserSyncBoundary() {
     </Suspense>
   )
 }
-```
+\`\`\`
 
-```typescript
+\`\`\`typescript
 // app/layout.tsx
 async function LayoutContent({ children }) {
   // No await auth() call here!
@@ -54,7 +54,7 @@ async function LayoutContent({ children }) {
     </>
   )
 }
-```
+\`\`\`
 
 ## Implementation Changes
 
@@ -75,10 +75,10 @@ async function LayoutContent({ children }) {
 ### 3. Route-Level Dynamic Configuration
 User-specific routes must explicitly declare themselves as dynamic:
 
-```typescript
+\`\`\`typescript
 // Force route to be dynamic
 export const dynamic = 'force-dynamic'
-```
+\`\`\`
 
 **Routes Requiring Dynamic Export:**
 - `/account/*` - User profile, settings, addresses
@@ -140,7 +140,7 @@ export const dynamic = 'force-dynamic'
 
 Create or update these files with the dynamic export at the top:
 
-```typescript
+\`\`\`typescript
 // app/account/page.tsx
 export const dynamic = 'force-dynamic'
 
@@ -161,7 +161,7 @@ export const dynamic = 'force-dynamic'
 
 // app/payment/failure/page.tsx
 export const dynamic = 'force-dynamic'
-```
+\`\`\`
 
 ## Important Notes
 
@@ -175,13 +175,13 @@ export const dynamic = 'force-dynamic'
 
 After implementing, verify with:
 
-```bash
+\`\`\`bash
 # Build the application
 npm run build
 
 # Check for build errors - should see no "Route couldn't be rendered statically" errors
 # Build output should show which routes are static (green) vs dynamic (gray)
-```
+\`\`\`
 
 ## Migration Path
 
@@ -193,7 +193,7 @@ If you have other components or pages using `auth()` or `headers()` directly at 
 4. **Replace:** Use the wrapper component in layout/page instead
 
 Example:
-```typescript
+\`\`\`typescript
 // Before (breaks static generation)
 export default async function MyPage() {
   const { userId } = await auth() // ❌ Makes page dynamic
@@ -213,7 +213,7 @@ export default function MyPage() {
     </Suspense>
   )
 }
-```
+\`\`\`
 
 ## References
 

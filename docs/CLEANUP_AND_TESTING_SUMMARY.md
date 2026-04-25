@@ -140,7 +140,7 @@ All data operations now follow the consistent CMS service pattern:
 - Network idle waits for async operations
 
 **Running the Tests**:
-```bash
+\`\`\`bash
 # Run all product detail tests
 npx playwright test e2e/tests/product-details.spec.ts
 
@@ -152,7 +152,7 @@ npx playwright test e2e/tests/product-details.spec.ts --ui
 
 # Run in headed mode (see browser)
 npx playwright test e2e/tests/product-details.spec.ts --headed
-```
+\`\`\`
 
 ## Documentation Preserved
 

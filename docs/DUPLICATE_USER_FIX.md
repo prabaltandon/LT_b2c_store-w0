@@ -34,7 +34,7 @@ When multiple requests hit the server simultaneously:
 ## How It Works Now
 
 ### Normal Page Load (Automatic Sync)
-```
+\`\`\`
 User navigates to page
   ↓
 syncUserWithSanity() called from layout
@@ -48,7 +48,7 @@ getByClerkId() to check if user exists
   └─ NOT EXISTS: Create new user
   ↓
 Mark user as synced in cache
-```
+\`\`\`
 
 ### Concurrent Requests
 - Even if multiple requests hit simultaneously:
@@ -60,9 +60,9 @@ Mark user as synced in cache
 
 ### Sync Cache TTL (5 minutes)
 In `/lib/sync-user.ts`:
-```typescript
+\`\`\`typescript
 const SYNC_CACHE_TTL = 5 * 60 * 1000 // 5 minutes
-```
+\`\`\`
 
 Adjust if needed:
 - **Lower TTL**: More frequent syncs, higher Sanity API usage
@@ -81,22 +81,22 @@ Adjust if needed:
 ### Console Log Examples
 
 **First sync (creates user):**
-```
+\`\`\`
 [v0] [SYNC] Syncing user to Sanity - clerkId: user_abc123
 [v0] [SYNC] Creating/updating user in Sanity with: {...}
 [v0] [SYNC] User synced successfully: document_id_xyz
-```
+\`\`\`
 
 **Subsequent sync (skipped due to cache):**
-```
+\`\`\`
 [v0] [SYNC] User recently synced, skipping (12s ago)
-```
+\`\`\`
 
 **After 5 minutes (syncs again):**
-```
+\`\`\`
 [v0] [SYNC] Syncing user to Sanity - clerkId: user_abc123
 [v0] [SYNC] User already up-to-date, no changes needed
-```
+\`\`\`
 
 ## Data Integrity
 
@@ -110,13 +110,13 @@ Adjust if needed:
 To ensure only one user per email, you may want to add a unique constraint in Sanity Studio:
 - Go to Schema: User type
 - Add unique validation to email field:
-```javascript
+\`\`\`javascript
 defineField({
   name: 'email',
   type: 'string',
   validation: Rule => Rule.unique()
 })
-```
+\`\`\`
 
 ## Monitoring
 
@@ -138,9 +138,9 @@ If duplicates still occur (edge case):
 If you already have duplicate users in your CMS:
 
 1. Identify duplicates:
-```groq
+\`\`\`groq
 *[_type == "user"] | group(clerkId) | map(select(length > 1))
-```
+\`\`\`
 
 2. Option A: Keep latest, merge data
 3. Option B: Manually delete from Sanity Studio

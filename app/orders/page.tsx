@@ -162,9 +162,9 @@ export default function OrdersPage() {
         {!isLoading && orders.length === 0 && !error && (
           <div className="border border-dashed border-border rounded-lg p-12 text-center">
             <Package className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="font-semibold mb-2">No orders yet</h3>
+            <h3 className="font-semibold mb-2">It&apos;s quiet in here. A little too quiet.</h3>
             <p className="text-sm text-muted-foreground mb-6">
-              You haven't placed any orders yet. Start shopping to see your orders here.
+              Let&apos;s find you a T-shirt that speaks up.
             </p>
             <Link
               href="/shop"

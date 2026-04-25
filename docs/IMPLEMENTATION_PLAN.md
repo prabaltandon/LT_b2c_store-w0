@@ -8,9 +8,9 @@ Fixed the persistent build error "Route couldn't be rendered statically because 
 
 ### Root Cause
 The root layout called `await syncUserWithSanity()` directly, which internally uses:
-```
+\`\`\`
 syncUserWithSanity() → auth() → headers()
-```
+\`\`\`
 
 Since `headers()` cannot be used during static generation, the entire layout became dynamic, causing all routes to fail at build time.
 
@@ -29,7 +29,7 @@ The `auth()` call is only needed for authenticated users. By isolating it in a `
 3. **Result**: Static pages + runtime user sync = best of both worlds
 
 ### Implementation
-```
+\`\`\`
 ┌─────────────────────────────────────────────────────┐
 │ Root Layout (Static Shell)                          │
 ├─────────────────────────────────────────────────────┤
@@ -40,7 +40,7 @@ The `auth()` call is only needed for authenticated users. By isolating it in a `
 │   {children}                                         │
 │ </CartProvider>                                      │
 └─────────────────────────────────────────────────────┘
-```
+\`\`\`
 
 ## Changes Made
 
@@ -71,7 +71,7 @@ Ensures user-specific pages render dynamically when needed.
 ## Applied Pattern: Suspense Boundary for Dynamic Code
 
 ### Pattern Template
-```typescript
+\`\`\`typescript
 // Isolate dynamic code in separate component
 async function DynamicComponent() {
   const { userId } = await auth() // Dynamic code here
@@ -96,7 +96,7 @@ export default function Page() {
     </>
   )
 }
-```
+\`\`\`
 
 ### When to Use This Pattern
 - Wrapping `auth()` calls in layouts
@@ -144,9 +144,9 @@ export default function Page() {
 ## How to Verify
 
 ### 1. Build Successfully
-```bash
+\`\`\`bash
 npm run build
-```
+\`\`\`
 Should complete without errors.
 
 ### 2. Check Build Output

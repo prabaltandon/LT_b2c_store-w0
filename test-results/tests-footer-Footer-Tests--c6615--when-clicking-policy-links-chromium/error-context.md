@@ -1,6 +1,6 @@
 # Page snapshot
 
-```yaml
+\`\`\`yaml
 - generic [ref=e1]:
   - navigation [ref=e2]:
     - generic [ref=e3]:
@@ -273,4 +273,4 @@
         - text: You can cancel your order within
         - strong [ref=e291]: 24 hours
         - text: of placing it, provided it has not already been shipped. Once shipped, the order cannot be canceled.
-```
+\`\`\`

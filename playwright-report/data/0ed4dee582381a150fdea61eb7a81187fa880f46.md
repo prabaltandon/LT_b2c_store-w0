@@ -1,6 +1,6 @@
 # Page snapshot
 
-```yaml
+\`\`\`yaml
 - generic [ref=e1]:
   - generic [active]:
     - generic [ref=e4]:
@@ -177,4 +177,4 @@
     - paragraph [ref=e177]: A server error occurred. Reload to try again.
     - button "Reload" [ref=e180] [cursor=pointer]
   - paragraph [ref=e181]: ERROR 4131656452
-```
+\`\`\`

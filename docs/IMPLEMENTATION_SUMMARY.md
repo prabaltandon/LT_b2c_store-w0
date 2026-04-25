@@ -22,7 +22,7 @@ Implemented a **Suspense Boundary Approach** that isolates the dynamic `auth()` 
 - Handles sync for authenticated users transparently
 
 **Key Code:**
-```typescript
+\`\`\`typescript
 async function UserSyncComponent() {
   const { userId } = await auth() // Only in Suspense boundary
   if (!userId) return null
@@ -36,7 +36,7 @@ export function UserSyncBoundary() {
     </Suspense>
   )
 }
-```
+\`\`\`
 
 ### 2. Updated Root Layout
 **File:** `/app/layout.tsx`
@@ -47,15 +47,15 @@ export function UserSyncBoundary() {
 - Added: `<UserSyncBoundary />` component in JSX
 
 **Before:**
-```typescript
+\`\`\`typescript
 async function LayoutContent() {
   await syncUserWithSanity() // ❌ Forces entire layout to be dynamic
   return <>{children}</>
 }
-```
+\`\`\`
 
 **After:**
-```typescript
+\`\`\`typescript
 async function LayoutContent() {
   return (
     <>
@@ -64,7 +64,7 @@ async function LayoutContent() {
     </>
   )
 }
-```
+\`\`\`
 
 ### 3. Added Dynamic Route Exports
 Added `export const dynamic = 'force-dynamic'` to user-specific Server Components:
@@ -90,7 +90,7 @@ Added `export const dynamic = 'force-dynamic'` to user-specific Server Component
 
 ## Architecture Diagram
 
-```
+\`\`\`
 ┌─────────────────────────────────────────────────────────┐
 │ Root Layout (app/layout.tsx) - STATIC at build time    │
 ├─────────────────────────────────────────────────────────┤
@@ -129,7 +129,7 @@ Added `export const dynamic = 'force-dynamic'` to user-specific Server Component
     │ 🔄 /checkout (use client)                   │
     │ 🔄 /orders (use client)                     │
     └────────────────────────────────────────────┘
-```
+\`\`\`
 
 ## How It Works
 
@@ -163,19 +163,19 @@ Added `export const dynamic = 'force-dynamic'` to user-specific Server Component
 ## Verification Steps
 
 ### 1. Build the Application
-```bash
+\`\`\`bash
 npm run build
-```
+\`\`\`
 
 **Expected Output:**
-```
+\`\`\`
   ○ Prerendering /shop/women                       # Static
   ● Prerendering /shop/men                         # Static
   ● Prerendering /                                 # Static
   ◐ /account                                       # Dynamic
   ◐ /cart                                          # Dynamic
   ◐ /checkout                                      # Dynamic
-```
+\`\`\`
 
 ### 2. Check for Errors
 - ❌ Should NOT see: "Route couldn't be rendered statically"
@@ -220,12 +220,12 @@ If you need to revert these changes:
 
 ### Debug Logs
 Look for these logs in server output:
-```
+\`\`\`
 [v0] [SYNC] User synced successfully: <documentId>
 [v0] [SYNC] User recently synced, skipping
 [v0] [ACCOUNT-PAGE] User fetched from CMS
 [v0] [PROFILE-PAGE] Profile data fetched
-```
+\`\`\`
 
 ## Future Improvements
 

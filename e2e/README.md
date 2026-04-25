@@ -7,44 +7,44 @@ Comprehensive end-to-end testing setup for the B2C Clothing Website using Playwr
 ### Installation
 
 1. Install dependencies:
-```bash
+\`\`\`bash
 npm install
-```
+\`\`\`
 
 Playwright is already included in package.json dependencies.
 
 2. Install Playwright browsers:
-```bash
+\`\`\`bash
 npx playwright install
-```
+\`\`\`
 
 ## Running Tests
 
 ### Local Development
 
 **Run all tests in headless mode:**
-```bash
+\`\`\`bash
 npm test
-```
+\`\`\`
 
 **Run tests with browser visible (headed mode):**
-```bash
+\`\`\`bash
 npm run test:headed
-```
+\`\`\`
 
 **Run tests in debug mode (interactive):**
-```bash
+\`\`\`bash
 npm run test:debug
-```
+\`\`\`
 
 **Run tests in UI mode (with visual test editor):**
-```bash
+\`\`\`bash
 npm run test:ui
-```
+\`\`\`
 
 ### Run Specific Test Suites
 
-```bash
+\`\`\`bash
 # Collections tests
 npx playwright test e2e/tests/collections.spec.ts
 
@@ -65,46 +65,46 @@ npx playwright test e2e/tests/checkout.spec.ts
 
 # Account tests
 npx playwright test e2e/tests/account.spec.ts
-```
+\`\`\`
 
 ### Run Specific Test
 
-```bash
+\`\`\`bash
 # Run a single test by name
 npx playwright test e2e/tests/collections.spec.ts -g "CO-01"
 npx playwright test e2e/tests/philosophy.spec.ts -g "OP-05"
 npx playwright test e2e/tests/footer.spec.ts -g "FT-15"
-```
+\`\`\`
 
 ### Browser-Specific Testing
 
 **Run tests only on Chromium:**
-```bash
+\`\`\`bash
 npm run test:chrome
-```
+\`\`\`
 
 **Run tests only on Firefox:**
-```bash
+\`\`\`bash
 npm run test:firefox
-```
+\`\`\`
 
 **Run tests only on WebKit:**
-```bash
+\`\`\`bash
 npm run test:webkit
-```
+\`\`\`
 
 ### View Test Reports
 
 After running tests, view the HTML report:
-```bash
+\`\`\`bash
 npm run test:report
-```
+\`\`\`
 
 This opens an interactive HTML report showing test results, videos, and traces.
 
 ## Test Structure
 
-```
+\`\`\`
 e2e/
 ├── fixtures/
 │   ├── auth.fixture.ts          # Authentication setup
@@ -119,7 +119,7 @@ e2e/
     ├── collections.spec.ts        # Collections tests (NEW)
     ├── philosophy.spec.ts         # Our Philosophy section tests (NEW)
     └── footer.spec.ts             # Footer tests (NEW)
-```
+\`\`\`
 
 ## Test Coverage
 
@@ -197,7 +197,7 @@ All test data is centralized in `e2e/fixtures/test-data.ts`:
 
 ### New Selectors Added
 
-```typescript
+\`\`\`typescript
 // Collections
 collectionCard: '[data-testid="collection-card"]'
 collectionTitle: '[data-testid="collection-title"]'
@@ -220,7 +220,7 @@ footerSocial: 'footer a[href*="instagram"], footer a[href*="facebook"], footer a
 contactButton: 'footer button:has-text("Contact"), footer a:has-text("Contact")'
 policyLink: 'footer a:has-text("Policy"), footer a:has-text("Terms"), footer a:has-text("Privacy")'
 sitemapSection: 'footer text=Sitemap'
-```
+\`\`\`
 
 ## Utilities
 
@@ -286,29 +286,29 @@ Tests follow a consistent naming pattern with prefixes:
 ## Debugging
 
 ### View test execution:
-```bash
+\`\`\`bash
 npm run test:headed
-```
+\`\`\`
 
 ### Debug specific test:
-```bash
+\`\`\`bash
 npx playwright test e2e/tests/collections.spec.ts --debug
-```
+\`\`\`
 
 ### Debug specific test by ID:
-```bash
+\`\`\`bash
 npx playwright test e2e/tests/footer.spec.ts -g "FT-15" --debug
-```
+\`\`\`
 
 ### Generate trace for debugging:
-```bash
+\`\`\`bash
 npx playwright test --trace on
-```
+\`\`\`
 
 View traces in trace viewer:
-```bash
+\`\`\`bash
 npx playwright show-trace trace/file.zip
-```
+\`\`\`
 
 ## Performance Tips
 
@@ -365,7 +365,7 @@ When adding new tests:
 
 ## Test Execution Examples
 
-```bash
+\`\`\`bash
 # Run all collections tests
 npx playwright test e2e/tests/collections.spec.ts
 
@@ -383,7 +383,7 @@ npx playwright test && npx playwright show-report
 
 # Run with specific number of workers
 npx playwright test --workers=2
-```
+\`\`\`
 
 ## Resources
 
