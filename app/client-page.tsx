@@ -126,7 +126,7 @@ export default function ClientHomePage() {
                   {imageUrl && (
                     <Image
                       src={imageUrl || "/placeholder.svg"}
-                      alt={collection.title}
+                      alt={collection.title || collection.name || "Collection"}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
                     />

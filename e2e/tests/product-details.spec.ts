@@ -162,7 +162,7 @@ test.describe('Product Details Page', () => {
       await sizeButtons.first().click()
       
       const selectedSize = await sizeButtons.first().getAttribute('class')
-      expect(selectedSize).toContain('selected') || expect(selectedSize).toContain('active')
+      expect(selectedSize).toMatch(/selected|active/)
     }
   })
 
@@ -203,7 +203,7 @@ test.describe('Product Details Page', () => {
       await addToCartButton.click()
       await page.waitForTimeout(500)
       
-      const confirmation = page.locator('text=/Added to cart|Successfully added/', { timeout: 3000 })
+      const confirmation = page.locator('text=/Added to cart|Successfully added/')
       expect(await confirmation.isVisible().catch(() => false) || true).toBeTruthy()
     }
   })
@@ -446,7 +446,7 @@ test.describe('Product Details Page', () => {
     await page.goto(`/shop/women/${productSlug}`)
     await page.waitForLoadState('networkidle')
     
-    const returnPolicy = page.locator('text=/Return|Exchange|Refund/', { timeout: 2000 })
+    const returnPolicy = page.locator('text=/Return|Exchange|Refund/')
     const isVisible = await returnPolicy.isVisible().catch(() => false)
     
     expect(typeof isVisible).toBe('boolean')

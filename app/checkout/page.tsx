@@ -114,7 +114,7 @@ export default function CheckoutPage() {
     if (isSignedIn && isLoaded) {
       fetchData()
     }
-  }, [isSignedIn, isLoaded, phoneNumber])
+  }, [isSignedIn, isLoaded])
 
   // Redirect if not signed in
   useEffect(() => {
@@ -334,7 +334,7 @@ export default function CheckoutPage() {
                   }}
                   onError={(error) => {
                     setPaymentError(error)
-                    setSessionId(null)
+                    setPaymentSessionId(null)
                     setOrderId(null)
                     setRedirectUrl(null)
                   }}

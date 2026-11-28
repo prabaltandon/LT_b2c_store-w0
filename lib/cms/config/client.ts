@@ -57,10 +57,12 @@ export async function cmsFetch<T>({
   query,
   params = {},
   tags = [],
+  cache = 'force-cache',
 }: {
   query: string
   params?: Record<string, any>
   tags?: string[]
+  cache?: RequestCache
 }): Promise<T> {
   try {
     const data = await cmsReadClient.fetch<T>(query, params, {

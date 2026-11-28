@@ -49,17 +49,6 @@ export function WishlistClient() {
       console.log('[v0] [WISHLIST] Wishlist value:', wishlist)
 
       if (!wishlist) {
-        console.log('[v0] [WISHLIST] Wishlist field is null/undefined')
-        console.log('[v0] [WISHLIST] Calling debug endpoint to see actual user data structure')
-        try {
-          const debugResponse = await fetch('/api/debug/wishlist')
-          if (debugResponse.ok) {
-            const debugData = await debugResponse.json()
-            console.log('[v0] [WISHLIST] DEBUG RESPONSE:', JSON.stringify(debugData, null, 2))
-          }
-        } catch (debugErr) {
-          console.error('[v0] [WISHLIST] Debug fetch error:', debugErr)
-        }
         setProducts([])
         setIsLoading(false)
         return
@@ -119,9 +108,9 @@ export function WishlistClient() {
         console.log(JSON.stringify(productsData.products[0], null, 2))
       }
 
-      const finalProducts = productsData.products || []
+      const finalProducts: SanityProduct[] = productsData.products || []
       console.log('[v0] [WISHLIST] Setting products state with', finalProducts.length, 'items')
-      console.log('[v0] [WISHLIST] Final products to set:', finalProducts.map(p => ({ 
+      console.log('[v0] [WISHLIST] Final products to set:', finalProducts.map((p: SanityProduct) => ({
         _id: p._id, 
         name: p.name,
         price: p.price,

@@ -186,7 +186,7 @@ export function Footer({ initialPolicies }: { initialPolicies: SanityPolicy | nu
           isOpen={!!selectedPolicy}
           onClose={() => setSelectedPolicy(null)}
           title={selectedPolicy.title}
-          content={policyContent}
+          content={policyContent ?? undefined}
         />
       )}
     </>

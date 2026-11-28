@@ -38,6 +38,7 @@ export class UserService {
         query: GET_USER_BY_EMAIL,
         params: { email },
         tags: tags || ['users', `user-${email}`],
+        cache: 'no-store',
       })
       return user || null
     } catch (error) {
@@ -279,6 +280,8 @@ export class UserService {
   }
 
   /**
+   * Remove product from user's wishlist
+   */
   static async removeFromWishlist(clerkId: string, productId: string): Promise<CMSUser> {
     try {
       const client = getCmsWriteClient()
@@ -303,7 +306,7 @@ export class UserService {
         .commit()
 
       console.log('[CMS] Product removed from wishlist for user:', docId)
-      return updatedUser as CMSUser
+      return updatedUser as unknown as CMSUser
     } catch (error) {
       console.error('[CMS] Error removing from wishlist:', error)
       throw error

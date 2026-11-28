@@ -122,8 +122,10 @@ export function CashfreePayment({
       console.log('[v0] All validations passed, creating Cashfree instance')
 
       // Create Cashfree instance with paymentSessionId (camelCase)
+      const cashfreeMode =
+        process.env.NEXT_PUBLIC_CASHFREE_ENV === 'production' ? 'production' : 'sandbox'
       const cashfree = new window.Cashfree({
-        mode: 'sandbox', // Change to 'production' for live payments
+        mode: cashfreeMode,
         sessionToken: paymentSessionId,
       })
 

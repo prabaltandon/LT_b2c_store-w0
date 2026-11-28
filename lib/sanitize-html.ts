@@ -6,19 +6,35 @@ export function sanitizeHtml(html: string): string {
     return ''
   }
 
-  // Remove script tags and their content
-  let sanitized = html.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+  // Remove dangerous tags and their content
+  let sanitized = html.replace(/<(script|iframe|object|embed|svg|style|link|meta)\b[\s\S]*?(?:<\/\1>|\/?>)/gi, '')
 
-  // Remove event handlers
-  sanitized = sanitized.replace(/on\w+\s*=\s*["'][^"']*["']/gi, '')
+  // Remove inline event handlers (quoted and unquoted)
+  sanitized = sanitized.replace(/\bon\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
 
-  // Remove iframe tags
-  sanitized = sanitized.replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
-
-  // Remove object and embed tags
-  sanitized = sanitized.replace(/<(object|embed)\b[^>]*>/gi, '')
+  // Neutralize dangerous URI schemes
+  sanitized = sanitized.replace(/\b(javascript|vbscript|data):/gi, '')
 
   return sanitized
+}
+
+/**
+ * Validate whether a URL uses a safe scheme for links
+ */
+export function isSafeUrl(url: string | undefined): boolean {
+  if (!url || typeof url !== 'string') {
+    return false
+  }
+  const trimmed = url.trim()
+  if (trimmed.startsWith('/') || trimmed.startsWith('#')) {
+    return !trimmed.startsWith('//')
+  }
+  try {
+    const parsed = new URL(trimmed)
+    return ['http:', 'https:', 'mailto:', 'tel:'].includes(parsed.protocol)
+  } catch {
+    return false
+  }
 }
 
 /**
@@ -29,13 +45,15 @@ export function sanitizePortableTextBlock(block: any): any {
     return block
   }
 
+  let sanitizedBlock = { ...block }
+
   // Sanitize text content in children
-  if (Array.isArray(block.children)) {
-    return {
-      ...block,
-      children: block.children
+  if (Array.isArray(sanitizedBlock.children)) {
+    sanitizedBlock = {
+      ...sanitizedBlock,
+      children: sanitizedBlock.children
         .map((child: any) => {
-          if (typeof child === 'object' && child.text) {
+          if (typeof child === 'object' && child?.text) {
             return {
               ...child,
               text: sanitizeHtml(child.text),
@@ -44,7 +62,6 @@ export function sanitizePortableTextBlock(block: any): any {
           return child
         })
         .filter((child: any) => {
-          // Filter out script-related content
           if (typeof child?.text === 'string') {
             return !/<script/i.test(child.text)
           }
@@ -53,21 +70,22 @@ export function sanitizePortableTextBlock(block: any): any {
     }
   }
 
-  // Handle other block types
-  if (block._type === 'block' && block.markDefs) {
-    return {
-      ...block,
-      markDefs: block.markDefs.filter((mark: any) => {
-        // Remove dangerous mark definitions
-        if (!mark) return false
-        // Allow only safe marks like link, em, strong, etc.
-        const safeMark = ['link', 'em', 'strong', 'code', 'underline', 'strike-through']
-        return safeMark.includes(mark._type)
+  // Sanitize mark definitions (also runs on blocks that have children!)
+  if (sanitizedBlock._type === 'block' && Array.isArray(sanitizedBlock.markDefs)) {
+    const safeMark = ['link', 'em', 'strong', 'code', 'underline', 'strike-through']
+    sanitizedBlock = {
+      ...sanitizedBlock,
+      markDefs: sanitizedBlock.markDefs.filter((mark: any) => {
+        if (!mark || !safeMark.includes(mark._type)) return false
+        if (mark._type === 'link') {
+          return isSafeUrl(mark.href)
+        }
+        return true
       }),
     }
   }
 
-  return block
+  return sanitizedBlock
 }
 
 /**

@@ -6,7 +6,7 @@ import type { SanityProduct } from "@/lib/sanity-queries"
 
 interface ProductGridProps {
   products: SanityProduct[]
-  gender?: "men" | "women" | "kids"
+  gender?: "men" | "women" | "kids" | "new" | "featured"
 }
 
 export function ProductGrid({ products, gender = "kids" }: ProductGridProps) {
@@ -34,8 +34,9 @@ export function ProductGrid({ products, gender = "kids" }: ProductGridProps) {
       <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-6 gap-y-10 md:gap-y-12">
         {validProducts.length > 0 ? (
           validProducts.map((product) => {
-            // Use product's own gender if available, otherwise fall back to the provided gender prop
-            const productGender = (product.gender || gender) as "men" | "women" | "kids"
+            // Use product's own gender if available, otherwise fall back to a valid route gender
+            const fallbackGender = gender === "men" || gender === "women" || gender === "kids" ? gender : "women"
+            const productGender = (product.gender || fallbackGender) as "men" | "women" | "kids"
             return <ProductCard key={product._id} product={product} gender={productGender} />
           })
         ) : (

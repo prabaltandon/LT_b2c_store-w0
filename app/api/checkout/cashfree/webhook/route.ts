@@ -1,99 +1,90 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getSanityWriteClient } from '@/lib/sanity'
 import crypto from 'crypto'
+import { cms } from '@/lib/cms'
+import { confirmOrderPayment } from '@/lib/order-confirmation'
 
 interface CashfreeWebhookPayload {
-  order_id: string
-  order_amount: number
-  order_currency: string
-  customer_details: {
-    customer_name: string
-    customer_email: string
-    customer_phone: string
-  }
-  order_status: string
-  payment_method?: string
-  payment_amount?: number
+  type?: string
+  order_id?: string
+  order_amount?: number
+  order_status?: string
   cf_payment_id?: string
   cf_order_id?: string
-  settlement_utr?: string
-  created_at: string
-}
-
-// Helper function to send order confirmation email
-async function sendOrderConfirmationEmail(
-  email: string,
-  orderNumber: string,
-  customerName: string
-): Promise<void> {
-  try {
-    // Call email service API (you can implement with Resend, SendGrid, or AWS SES)
-    console.log('[v0] Sending order confirmation email to:', email)
-    
-    // Placeholder for email sending - implement with your preferred service
-    // Example with Resend:
-    // await resend.emails.send({
-    //   from: "orders@lagorithreads.co.in",
-    //   to: email,
-    //   subject: `Order Confirmed - ${orderNumber}`,
-    //   html: `<p>Thank you ${customerName}! Your order ${orderNumber} has been confirmed.</p>`
-    // })
-    
-    console.log('[v0] Order confirmation email sent successfully')
-  } catch (error) {
-    console.error('[v0] Error sending order confirmation email:', error)
-    // Don't fail the webhook if email fails - just log it
+  data?: {
+    order?: {
+      order_id?: string
+      order_amount?: number
+      order_status?: string
+    }
+    payment?: {
+      cf_payment_id?: string
+      payment_status?: string
+      payment_amount?: number
+    }
   }
 }
 
-// Helper function to verify Cashfree webhook signature
+function safeCompare(a: string, b: string): boolean {
+  const bufA = Buffer.from(a)
+  const bufB = Buffer.from(b)
+  if (bufA.length !== bufB.length) {
+    return false
+  }
+  return crypto.timingSafeEqual(bufA, bufB)
+}
+
+/**
+ * Verifies Cashfree webhook signatures (supports v3 x-webhook-signature + timestamp base64 and legacy hex).
+ */
 function verifyWebhookSignature(
-  body: string,
+  rawBody: string,
   signature: string,
+  timestamp: string | null,
   secretKey: string
 ): boolean {
   try {
-    // Cashfree uses SHA-256 HMAC for signature verification
-    const computedSignature = crypto
-      .createHmac('sha256', secretKey)
-      .update(body)
-      .digest('hex')
-    
-    console.log('[v0] Verifying webhook signature')
-    const isValid = computedSignature === signature
-    
-    if (!isValid) {
-      console.warn('[v0] Webhook signature verification failed')
+    if (timestamp) {
+      const expectedBase64 = crypto
+        .createHmac('sha256', secretKey)
+        .update(`${timestamp}${rawBody}`)
+        .digest('base64')
+      if (safeCompare(expectedBase64, signature)) {
+        return true
+      }
     }
-    
-    return isValid
+
+    const expectedHex = crypto
+      .createHmac('sha256', secretKey)
+      .update(rawBody)
+      .digest('hex')
+    return safeCompare(expectedHex, signature)
   } catch (error) {
-    console.error('[v0] Error verifying webhook signature:', error)
+    console.error('[WEBHOOK] Error verifying Cashfree signature:', error)
     return false
   }
 }
 
 export async function POST(request: NextRequest) {
   try {
-    // Get raw body for signature verification
     const body = await request.text()
-    const signature = request.headers.get('x-cashfree-signature')
-
-    console.log('[v0] Received Cashfree webhook')
+    const signature =
+      request.headers.get('x-webhook-signature') ||
+      request.headers.get('x-cashfree-signature')
+    const timestamp = request.headers.get('x-webhook-timestamp')
 
     const CASHFREE_SECRET_KEY = process.env.CASHFREE_SECRET_KEY
 
     if (!CASHFREE_SECRET_KEY) {
-      console.error('[v0] Cashfree secret key not configured')
+      console.error('[WEBHOOK] Cashfree secret key not configured')
       return NextResponse.json(
         { error: 'Server configuration error' },
         { status: 500 }
       )
     }
 
-    // Verify webhook signature for security
-    if (signature && !verifyWebhookSignature(body, signature, CASHFREE_SECRET_KEY)) {
-      console.error('[v0] Webhook signature verification failed - rejecting webhook')
+    // Signature is mandatory - reject unsigned requests
+    if (!signature || !verifyWebhookSignature(body, signature, timestamp, CASHFREE_SECRET_KEY)) {
+      console.error('[WEBHOOK] Missing or invalid Cashfree webhook signature')
       return NextResponse.json(
         { error: 'Invalid signature' },
         { status: 401 }
@@ -102,98 +93,82 @@ export async function POST(request: NextRequest) {
 
     const webhookPayload: CashfreeWebhookPayload = JSON.parse(body)
 
-    console.log('[v0] Webhook payload parsed:', {
-      order_id: webhookPayload.order_id,
-      order_status: webhookPayload.order_status,
-    })
+    const orderId = webhookPayload.data?.order?.order_id || webhookPayload.order_id
+    const orderAmount = webhookPayload.data?.order?.order_amount ?? webhookPayload.order_amount
+    const paymentStatus = (
+      webhookPayload.data?.payment?.payment_status ||
+      webhookPayload.data?.order?.order_status ||
+      webhookPayload.order_status ||
+      ''
+    ).toUpperCase()
+    const cfPaymentId = webhookPayload.data?.payment?.cf_payment_id || webhookPayload.cf_payment_id
+    const cfOrderId = webhookPayload.cf_order_id
 
-    // Get the write client
-    const sanityWriteClient = getSanityWriteClient()
+    if (!orderId) {
+      return NextResponse.json({ error: 'Missing order_id' }, { status: 400 })
+    }
 
-    // Update order status in Sanity based on payment status
-    if (webhookPayload.order_status === 'PAID' || webhookPayload.order_status === 'paid') {
-      console.log('[v0] Webhook: Payment successful for order:', webhookPayload.order_id)
+    const existingOrder = await cms.orders.getByOrderNumber(orderId)
 
-      // Find order in Sanity by orderNumber (which matches order_id)
-      const query = `*[_type == "order" && orderNumber == $orderId][0]`
-      const existingOrder = await sanityWriteClient.fetch(query, { orderId: webhookPayload.order_id })
-
-      if (existingOrder) {
-        // Update order status to payment_confirmed
-        await sanityWriteClient
-          .patch(existingOrder._id)
-          .set({
-            'status': 'payment_confirmed',
-            'payment.status': 'success',
-            'payment.paymentId': webhookPayload.cf_payment_id,
-            'payment.orderId': webhookPayload.cf_order_id,
-            'payment.transactionId': webhookPayload.cf_payment_id,
-            'payment.paidAt': new Date().toISOString(),
-            'updatedAt': new Date().toISOString(),
-          })
-          .commit()
-
-        console.log('[v0] Webhook: Order status updated to payment_confirmed:', existingOrder._id)
-
-        // Send order confirmation email (async, don't wait for it)
-        if (webhookPayload.customer_details?.customer_email) {
-          await sendOrderConfirmationEmail(
-            webhookPayload.customer_details.customer_email,
-            webhookPayload.order_id,
-            webhookPayload.customer_details.customer_name
-          )
-        }
-      } else {
-        console.warn('[v0] Webhook: Order not found for orderId:', webhookPayload.order_id)
-      }
-
-      return NextResponse.json({ 
-        status: 'success', 
-        message: 'Payment processed by webhook',
-        orderId: webhookPayload.order_id 
-      })
-    } else if (
-      webhookPayload.order_status === 'FAILED' ||
-      webhookPayload.order_status === 'failed' ||
-      webhookPayload.order_status === 'CANCELLED' ||
-      webhookPayload.order_status === 'cancelled'
+    if (
+      paymentStatus === 'PAID' ||
+      paymentStatus === 'SUCCESS' ||
+      webhookPayload.type === 'PAYMENT_SUCCESS_WEBHOOK'
     ) {
-      console.log('[v0] Webhook: Payment failed/cancelled for order:', webhookPayload.order_id)
-
-      // Find and update the order in Sanity
-      const query = `*[_type == "order" && orderNumber == $orderId][0]`
-      const existingOrder = await sanityWriteClient.fetch(query, { orderId: webhookPayload.order_id })
-
       if (existingOrder) {
-        await sanityWriteClient
-          .patch(existingOrder._id)
-          .set({
-            'status': 'failed',
-            'payment.status': 'failed',
-            'payment.orderId': webhookPayload.cf_order_id,
-            'payment.transactionId': webhookPayload.cf_payment_id,
-            'updatedAt': new Date().toISOString(),
+        // Verify paid amount matches stored order total (paise -> rupees)
+        const expectedRupees = (existingOrder.totalAmount || 0) / 100
+        if (typeof orderAmount === 'number' && Math.abs(orderAmount - expectedRupees) > 0.01) {
+          console.error('[WEBHOOK] Amount mismatch for order:', orderId, {
+            expectedRupees,
+            orderAmount,
           })
-          .commit()
+          return NextResponse.json({ error: 'Order amount mismatch' }, { status: 400 })
+        }
 
-        console.log('[v0] Webhook: Order status updated to failed:', existingOrder._id)
+        await confirmOrderPayment(existingOrder, {
+          paymentId: cfPaymentId,
+          orderId: cfOrderId,
+          transactionId: cfPaymentId,
+        })
       }
 
-      return NextResponse.json({ 
-        status: 'failed', 
-        message: 'Payment failed via webhook',
-        orderId: webhookPayload.order_id 
+      return NextResponse.json({
+        status: 'success',
+        message: 'Payment processed by webhook',
+        orderId,
       })
     }
 
-    console.log('[v0] Webhook received for order status:', webhookPayload.order_status)
-    return NextResponse.json({ 
-      status: 'acknowledged', 
+    if (
+      paymentStatus === 'FAILED' ||
+      paymentStatus === 'CANCELLED' ||
+      paymentStatus === 'USER_DROPPED' ||
+      webhookPayload.type === 'PAYMENT_FAILED_WEBHOOK'
+    ) {
+      if (existingOrder && existingOrder.status !== 'payment_confirmed') {
+        await cms.orders.updateStatus(existingOrder._id, 'failed')
+        await cms.orders.updatePaymentInfo(existingOrder._id, {
+          status: 'failed',
+          orderId: cfOrderId,
+          transactionId: cfPaymentId,
+        })
+      }
+
+      return NextResponse.json({
+        status: 'failed',
+        message: 'Payment failed via webhook',
+        orderId,
+      })
+    }
+
+    return NextResponse.json({
+      status: 'acknowledged',
       message: 'Webhook received',
-      orderId: webhookPayload.order_id 
+      orderId,
     })
   } catch (error) {
-    console.error('[v0] Error processing Cashfree webhook:', error)
+    console.error('[WEBHOOK] Error processing Cashfree webhook:', error)
     return NextResponse.json(
       { error: 'Internal server error', message: error instanceof Error ? error.message : 'Unknown error' },
       { status: 500 }

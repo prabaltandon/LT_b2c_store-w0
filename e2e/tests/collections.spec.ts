@@ -100,7 +100,7 @@ test.describe('Collections Tests', () => {
       await backButton.click()
       
       await page.waitForLoadState('networkidle')
-      expect(page.url()).toBe('/') || expect(page.url()).toContain('/')
+      expect(page.url()).toContain('/')
     }
   })
 

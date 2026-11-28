@@ -116,7 +116,7 @@ test.describe('Our Philosophy Section Tests', () => {
       const text = await sections.nth(i).textContent()
       if (text?.includes('Our Philosophy')) {
         const className = await sections.nth(i).getAttribute('class')
-        hasGrid = className?.includes('grid') || className?.includes('flex')
+        hasGrid = Boolean(className?.includes('grid') || className?.includes('flex'))
         break
       }
     }
@@ -221,7 +221,7 @@ test.describe('Our Philosophy Section Tests', () => {
       const text = await sections.nth(i).textContent()
       if (text?.includes('Our Philosophy')) {
         const className = await sections.nth(i).getAttribute('class')
-        hasSpacing = className?.includes('py-') || className?.includes('p-')
+        hasSpacing = Boolean(className?.includes('py-') || className?.includes('p-'))
         break
       }
     }

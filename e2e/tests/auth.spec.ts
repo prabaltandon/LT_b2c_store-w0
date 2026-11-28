@@ -265,13 +265,13 @@ test.describe('Authentication Tests', () => {
   })
 
   test('AU-21: should handle invalid URLs', async ({ page }) => {
-    await page.goto('/invalid-route-12345')
+    const response = await page.goto('/invalid-route-12345')
     
     // Should either show 404 or redirect
     const is404OrHome = page.url() === 'http://localhost:3001/' || 
                        await page.locator('text=404, text=not found').isVisible().catch(() => false)
     
-    expect(is404OrHome || page.status !== undefined).toBeTruthy()
+    expect(is404OrHome || response?.status() !== undefined).toBeTruthy()
   })
 
   test('AU-22: should preserve cart across sessions', async ({ page }) => {

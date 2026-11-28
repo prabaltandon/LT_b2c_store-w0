@@ -97,11 +97,14 @@ export const ORDER_FRAGMENT = `
   shippingCharge,
   subtotal,
   payment,
+  shipping,
   notes,
   zohoInvoiceId,
   zohoInvoiceNumber,
   zohoInvoiceUrl,
   invoiceShareLink,
+  createdAt,
+  updatedAt,
   _createdAt,
   _updatedAt
 `

@@ -7,21 +7,20 @@ export async function GET(request: NextRequest) {
   try {
     const { userId } = await auth()
     const { searchParams } = new URL(request.url)
-    const clerkId = searchParams.get('clerkId')
+    const requestedClerkId = searchParams.get('clerkId')
 
-    if (!userId && !clerkId) {
+    if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const userClerkId = clerkId || userId
+    if (requestedClerkId && requestedClerkId !== userId) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
 
-    console.log('[v0] [PROFILE-API] Fetching profile for clerkId:', userClerkId)
-
-    // Fetch user from CMS
-    const user = await cms.users.getByClerkId(userClerkId)
+    // Fetch authenticated user from CMS
+    const user = await cms.users.getByClerkId(userId)
 
     if (!user) {
-      console.log('[v0] [PROFILE-API] User not found:', userClerkId)
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 

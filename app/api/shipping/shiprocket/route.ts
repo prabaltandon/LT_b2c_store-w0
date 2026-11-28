@@ -39,11 +39,14 @@ async function getShiprocketToken(): Promise<string> {
   }
 
   const data = await tokenResponse.json()
+  if (!data.token || typeof data.token !== 'string') {
+    throw new Error('Shiprocket authentication did not return a token')
+  }
   cachedToken = data.token
   // Token expires in 24 hours, refresh after 23 hours
   tokenExpiry = Date.now() + 23 * 60 * 60 * 1000
 
-  return cachedToken
+  return data.token
 }
 
 interface CreateShipmentPayload {

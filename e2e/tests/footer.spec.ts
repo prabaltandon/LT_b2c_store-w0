@@ -404,7 +404,7 @@ test.describe('Footer Tests', () => {
     
     const box2 = await footer.boundingBox()
     
-    expect(box1?.top).toBe(box2?.top)
+    expect(box1?.y).toBe(box2?.y)
   })
 
   test('FT-38: should handle footer with lazy-loaded content', async ({ page }) => {

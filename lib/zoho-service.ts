@@ -35,27 +35,70 @@ interface ZohoInvoiceData {
   date?: string
 }
 
+let cachedZohoAccessToken: string | null = null
+let cachedZohoTokenExpiry = 0
+
 /**
- * Initialize Zoho Books API client
+ * Exchange Zoho refresh token for a short-lived OAuth access token.
  */
-function getZohoClient(): AxiosInstance {
+async function getZohoAccessToken(): Promise<string> {
+  if (cachedZohoAccessToken && Date.now() < cachedZohoTokenExpiry) {
+    return cachedZohoAccessToken
+  }
+
   const refreshToken = process.env.ZOHO_REFRESH_TOKEN
   const clientId = process.env.ZOHO_CLIENT_ID
   const clientSecret = process.env.ZOHO_CLIENT_SECRET
-  const organizationId = process.env.ZOHO_ORGANIZATION_ID
 
-  if (!refreshToken || !clientId || !clientSecret || !organizationId) {
+  if (!refreshToken || !clientId || !clientSecret) {
     throw new Error(
-      'Zoho credentials not configured. Set ZOHO_REFRESH_TOKEN, ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET, and ZOHO_ORGANIZATION_ID.'
+      'Zoho credentials not configured. Set ZOHO_REFRESH_TOKEN, ZOHO_CLIENT_ID, and ZOHO_CLIENT_SECRET.'
     )
   }
 
-  const baseURL = 'https://www.zohoapis.com/books/v3'
+  const tokenParams = new URLSearchParams({
+    refresh_token: refreshToken,
+    client_id: clientId,
+    client_secret: clientSecret,
+    grant_type: 'refresh_token',
+  })
+
+  const accountsDomain = process.env.ZOHO_ACCOUNTS_URL || 'https://accounts.zoho.com'
+  const tokenResponse = await axios.post(`${accountsDomain}/oauth/v2/token`, tokenParams.toString(), {
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+  })
+
+  const { access_token, expires_in } = tokenResponse.data
+  if (!access_token) {
+    throw new Error('Failed to obtain Zoho OAuth access token')
+  }
+
+  cachedZohoAccessToken = access_token
+  const ttlSeconds = typeof expires_in === 'number' ? expires_in : 3600
+  cachedZohoTokenExpiry = Date.now() + Math.max(ttlSeconds - 60, 60) * 1000
+  return access_token
+}
+
+function getZohoOrgId(): string {
+  const organizationId = process.env.ZOHO_ORGANIZATION_ID
+  if (!organizationId) {
+    throw new Error('ZOHO_ORGANIZATION_ID is not configured.')
+  }
+  return organizationId
+}
+
+/**
+ * Initialize Zoho Books API client
+ */
+async function getZohoClient(): Promise<AxiosInstance> {
+  const organizationId = getZohoOrgId()
+  const accessToken = await getZohoAccessToken()
+  const baseURL = process.env.ZOHO_API_BASE_URL || 'https://www.zohoapis.com/books/v3'
 
   return axios.create({
     baseURL,
     headers: {
-      'Authorization': `Bearer ${refreshToken}`,
+      Authorization: `Zoho-oauthtoken ${accessToken}`,
       'X-com-zoho-books-organizationid': organizationId,
       'Content-Type': 'application/x-www-form-urlencoded',
     },
@@ -69,10 +112,8 @@ export async function createOrGetZohoCustomer(
   customer: ZohoCustomer
 ): Promise<{ customer_id: string; customer_name: string }> {
   try {
-    console.log('[v0] Creating/Getting Zoho customer:', customer.customer_name)
-
-    const client = getZohoClient()
-    const organizationId = process.env.ZOHO_ORGANIZATION_ID
+    const client = await getZohoClient()
+    const organizationId = getZohoOrgId()
 
     // Search for existing customer by email
     const searchResponse = await client.get('/contacts', {
@@ -84,7 +125,6 @@ export async function createOrGetZohoCustomer(
 
     if (searchResponse.data.contacts && searchResponse.data.contacts.length > 0) {
       const existingCustomer = searchResponse.data.contacts[0]
-      console.log('[v0] Customer already exists in Zoho:', existingCustomer.contact_id)
       return {
         customer_id: existingCustomer.contact_id,
         customer_name: existingCustomer.contact_name,
@@ -92,30 +132,30 @@ export async function createOrGetZohoCustomer(
     }
 
     // Create new customer
-    console.log('[v0] Creating new customer in Zoho:', customer.customer_name)
-
-    const createResponse = await client.post('/contacts', new URLSearchParams({
-      organization_id: organizationId,
-      contact_name: customer.customer_name,
-      email: customer.email,
-      phone: customer.phone,
-      billing_address_street: customer.billing_address.address,
-      billing_address_city: customer.billing_address.city,
-      billing_address_state: customer.billing_address.state,
-      billing_address_zip: customer.billing_address.zip,
-      billing_address_country: customer.billing_address.country,
-      is_portal_enabled: false,
-    }).toString())
+    const createResponse = await client.post(
+      '/contacts',
+      new URLSearchParams({
+        organization_id: organizationId,
+        contact_name: customer.customer_name,
+        email: customer.email,
+        phone: customer.phone,
+        billing_address_street: customer.billing_address.address,
+        billing_address_city: customer.billing_address.city,
+        billing_address_state: customer.billing_address.state,
+        billing_address_zip: customer.billing_address.zip,
+        billing_address_country: customer.billing_address.country,
+        is_portal_enabled: 'false',
+      }).toString()
+    )
 
     const newCustomer = createResponse.data.contact
-    console.log('[v0] New Zoho customer created:', newCustomer.contact_id)
 
     return {
       customer_id: newCustomer.contact_id,
       customer_name: newCustomer.contact_name,
     }
   } catch (error) {
-    console.error('[v0] Error creating/getting Zoho customer:', error)
+    console.error('[Zoho] Error creating/getting Zoho customer:', error)
     throw error
   }
 }
@@ -129,10 +169,8 @@ export async function createZohoInvoice(invoiceData: ZohoInvoiceData): Promise<{
   invoice_url: string
 }> {
   try {
-    console.log('[v0] Creating Zoho invoice for customer:', invoiceData.customer_name)
-
-    const client = getZohoClient()
-    const organizationId = process.env.ZOHO_ORGANIZATION_ID
+    const client = await getZohoClient()
+    const organizationId = getZohoOrgId()
 
     // Prepare line items for Zoho format
     const lineItemsStr = invoiceData.line_items
@@ -164,12 +202,11 @@ export async function createZohoInvoice(invoiceData: ZohoInvoiceData): Promise<{
       params.append('shipping_charge', invoiceData.shipping_charge.toString())
     }
 
-    const formData = `${params.toString()}&${lineItemsStr}`
+    const formData = lineItemsStr ? `${params.toString()}&${lineItemsStr}` : params.toString()
 
     const createResponse = await client.post('/invoices', formData)
 
     const invoice = createResponse.data.invoice
-    console.log('[v0] Zoho invoice created successfully:', invoice.invoice_id)
 
     return {
       invoice_id: invoice.invoice_id,
@@ -177,7 +214,7 @@ export async function createZohoInvoice(invoiceData: ZohoInvoiceData): Promise<{
       invoice_url: invoice.invoice_url || `https://books.zoho.com/portal/lagorithreads/invoices/${invoice.invoice_id}`,
     }
   } catch (error) {
-    console.error('[v0] Error creating Zoho invoice:', error)
+    console.error('[Zoho] Error creating Zoho invoice:', error)
     throw error
   }
 }
@@ -187,10 +224,8 @@ export async function createZohoInvoice(invoiceData: ZohoInvoiceData): Promise<{
  */
 export async function sendZohoInvoice(invoiceId: string, recipientEmail: string): Promise<boolean> {
   try {
-    console.log('[v0] Sending Zoho invoice to:', recipientEmail)
-
-    const client = getZohoClient()
-    const organizationId = process.env.ZOHO_ORGANIZATION_ID
+    const client = await getZohoClient()
+    const organizationId = getZohoOrgId()
 
     const params = new URLSearchParams({
       organization_id: organizationId,
@@ -198,11 +233,9 @@ export async function sendZohoInvoice(invoiceId: string, recipientEmail: string)
     })
 
     await client.post(`/invoices/${invoiceId}/send`, params.toString())
-
-    console.log('[v0] Zoho invoice sent successfully to:', recipientEmail)
     return true
   } catch (error) {
-    console.error('[v0] Error sending Zoho invoice:', error)
+    console.error('[Zoho] Error sending Zoho invoice:', error)
     throw error
   }
 }
@@ -212,10 +245,8 @@ export async function sendZohoInvoice(invoiceId: string, recipientEmail: string)
  */
 export async function getZohoInvoicePDF(invoiceId: string): Promise<Buffer> {
   try {
-    console.log('[v0] Fetching Zoho invoice PDF:', invoiceId)
-
-    const client = getZohoClient()
-    const organizationId = process.env.ZOHO_ORGANIZATION_ID
+    const client = await getZohoClient()
+    const organizationId = getZohoOrgId()
 
     const response = await client.get(`/invoices/${invoiceId}/pdf`, {
       params: {
@@ -224,10 +255,9 @@ export async function getZohoInvoicePDF(invoiceId: string): Promise<Buffer> {
       responseType: 'arraybuffer',
     })
 
-    console.log('[v0] Zoho invoice PDF fetched successfully')
     return Buffer.from(response.data)
   } catch (error) {
-    console.error('[v0] Error fetching Zoho invoice PDF:', error)
+    console.error('[Zoho] Error fetching Zoho invoice PDF:', error)
     throw error
   }
 }
@@ -237,10 +267,8 @@ export async function getZohoInvoicePDF(invoiceId: string): Promise<Buffer> {
  */
 export async function generateZohoInvoiceShareLink(invoiceId: string): Promise<string> {
   try {
-    console.log('[v0] Generating Zoho invoice share link for:', invoiceId)
-
-    const client = getZohoClient()
-    const organizationId = process.env.ZOHO_ORGANIZATION_ID
+    const client = await getZohoClient()
+    const organizationId = getZohoOrgId()
 
     const params = new URLSearchParams({
       organization_id: organizationId,
@@ -248,17 +276,10 @@ export async function generateZohoInvoiceShareLink(invoiceId: string): Promise<s
 
     const response = await client.post(`/invoices/${invoiceId}/pdf/generate`, params.toString())
 
-    // Extract the share link from response
-    // Zoho returns the invoice with a share_url or we construct one
     const invoice = response.data.invoice || response.data
-    const shareLink = invoice.invoice_url || invoice.share_url || `https://books.zoho.com/portal/lagorithreads/invoices/${invoiceId}`
-
-    console.log('[v0] Zoho invoice share link generated successfully')
-    return shareLink
+    return invoice.invoice_url || invoice.share_url || `https://books.zoho.com/portal/lagorithreads/invoices/${invoiceId}`
   } catch (error) {
-    console.error('[v0] Error generating Zoho invoice share link:', error)
-    // Fallback to direct URL if generation fails
-    const invoiceId_str = invoiceId
-    return `https://books.zoho.com/portal/lagorithreads/invoices/${invoiceId_str}`
+    console.error('[Zoho] Error generating Zoho invoice share link:', error)
+    return `https://books.zoho.com/portal/lagorithreads/invoices/${invoiceId}`
   }
 }

@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { auth } from '@clerk/nextjs/server'
 import { cms } from '@/lib/cms'
-import { createOrGetZohoCustomer, createZohoInvoice, generateZohoInvoiceShareLink } from '@/lib/zoho-service'
-import { generateOrderConfirmationEmailHTML, generateOrderConfirmationEmailText } from '@/lib/email-templates'
-import { sendEmailViaSES } from '@/lib/ses-service'
+import { confirmOrderPayment } from '@/lib/order-confirmation'
 
 interface CashfreePaymentOrder {
   order_id: string
@@ -16,6 +15,14 @@ interface CashfreePaymentOrder {
 
 export async function GET(request: NextRequest) {
   try {
+    const { userId } = await auth()
+    if (!userId) {
+      return NextResponse.json(
+        { error: 'Unauthorized', verified: false },
+        { status: 401 }
+      )
+    }
+
     const { searchParams } = new URL(request.url)
     const orderId = searchParams.get('orderId')
 
@@ -26,11 +33,28 @@ export async function GET(request: NextRequest) {
       )
     }
 
+    // Find order in CMS and verify ownership before calling payment gateway
+    const sanityOrder = await cms.orders.getByOrderNumber(orderId)
+
+    if (!sanityOrder) {
+      return NextResponse.json(
+        { error: 'Order not found', verified: false },
+        { status: 404 }
+      )
+    }
+
+    if (sanityOrder.clerkId !== userId) {
+      return NextResponse.json(
+        { error: 'Forbidden', verified: false },
+        { status: 403 }
+      )
+    }
+
     const CASHFREE_APP_ID = process.env.CASHFREE_APP_ID
     const CASHFREE_SECRET_KEY = process.env.CASHFREE_SECRET_KEY
 
     if (!CASHFREE_APP_ID || !CASHFREE_SECRET_KEY) {
-      console.error('[v0] Cashfree credentials not configured')
+      console.error('[PAYMENT] Cashfree credentials not configured')
       return NextResponse.json(
         { error: 'Payment gateway not configured' },
         { status: 500 }
@@ -39,8 +63,8 @@ export async function GET(request: NextRequest) {
 
     // Determine API endpoint based on credentials
     const apiUrl = CASHFREE_APP_ID.startsWith('TEST')
-      ? `https://sandbox.cashfree.com/pg/orders/${orderId}`
-      : `https://api.cashfree.com/pg/orders/${orderId}`
+      ? `https://sandbox.cashfree.com/pg/orders/${encodeURIComponent(orderId)}`
+      : `https://api.cashfree.com/pg/orders/${encodeURIComponent(orderId)}`
 
     // Call Cashfree API to fetch order details
     const verifyResponse = await fetch(apiUrl, {
@@ -55,25 +79,13 @@ export async function GET(request: NextRequest) {
     const orderData: CashfreePaymentOrder = await verifyResponse.json()
 
     if (!verifyResponse.ok) {
-      console.error('[v0] Cashfree API error:', orderData)
+      console.error('[PAYMENT] Cashfree API error:', orderData)
       return NextResponse.json(
         { error: 'Failed to verify payment', verified: false },
         { status: 500 }
       )
     }
 
-    // Find order in CMS using the new facade
-    const sanityOrder = await cms.orders.getByOrderNumber(orderId)
-
-    if (!sanityOrder) {
-      console.error('[v0] Order not found in Sanity:', orderId)
-      return NextResponse.json(
-        { error: 'Order not found', verified: false },
-        { status: 404 }
-      )
-    }
-
-    // Verify payment status
     const isPaymentConfirmed =
       orderData.order_status === 'PAID' ||
       orderData.order_status === 'paid' ||
@@ -202,7 +214,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({
         verified: true,
         status: 'success',
-        orderId: orderId,
+        orderId,
         message: 'Payment verified successfully',
       })
     } else if (
@@ -223,7 +235,7 @@ export async function GET(request: NextRequest) {
         {
           verified: false,
           status: 'failed',
-          orderId: orderId,
+          orderId,
           message: 'Payment failed or was cancelled',
         },
         { status: 400 }
@@ -233,12 +245,12 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({
         verified: false,
         status: 'pending',
-        orderId: orderId,
+        orderId,
         message: 'Payment is still pending',
       })
     }
   } catch (error) {
-    console.error('[v0] Error verifying payment:', error)
+    console.error('[PAYMENT] Error verifying payment:', error)
     return NextResponse.json(
       {
         error: error instanceof Error ? error.message : 'Internal server error',

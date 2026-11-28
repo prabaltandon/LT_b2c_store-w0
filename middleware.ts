@@ -1,23 +1,11 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-const isProtectedRoute = (pathname: string) => {
-  return (
-    pathname.startsWith('/account') ||
-    pathname.startsWith('/orders') ||
-    pathname.startsWith('/wishlist') ||
-    pathname.startsWith('/checkout') ||
-    pathname.startsWith('/api/user') ||
-    pathname.startsWith('/api/checkout')
-  )
-}
-
-const isPublicRoute = (pathname: string) => pathname.startsWith('/api/webhooks')
+const isPublicRoute = (pathname: string) => pathname.startsWith('/api/webhooks') || pathname.startsWith('/api/checkout/cashfree/webhook')
 
 const isV0Preview = (host: string | null) => {
   return (
     host?.includes('vusercontent.net') ||
-    host?.includes('v0.dev') ||
-    host?.includes('localhost')
+    host?.includes('v0.dev')
   )
 }
 
@@ -64,8 +52,13 @@ function middlewareWithoutClerk(request: NextRequest) {
   // Basic auth for dev domain
   if (host?.includes('dev.lagorithreads.co.in')) {
     const authHeader = request.headers.get('authorization')
-    const username = process.env.BASIC_AUTH_USERNAME || 'admin'
-    const password = process.env.BASIC_AUTH_PASSWORD || 'lagorithreads123'
+    const username = process.env.BASIC_AUTH_USERNAME
+    const password = process.env.BASIC_AUTH_PASSWORD
+
+    if (!username || !password) {
+      return new NextResponse('Basic auth credentials not configured', { status: 503 })
+    }
+
     const credentials = Buffer.from(`${username}:${password}`).toString('base64')
 
     if (!authHeader || authHeader !== `Basic ${credentials}`) {

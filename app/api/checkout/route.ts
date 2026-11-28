@@ -1,15 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { auth } from '@clerk/nextjs/server'
+import { cms } from '@/lib/cms'
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
-    const { productId, productName, price, size, color, quantity } = body
-
-    if (!productName || !price || !size) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
+    const { userId } = await auth()
+    if (!userId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const amount = Math.round(price * 100 * (quantity || 1)) // Razorpay expects amount in paise
+    const body = await request.json()
+    const { productId, size, color, quantity = 1 } = body
+
+    if (!productId || !size || !Number.isInteger(quantity) || quantity <= 0) {
+      return NextResponse.json({ error: 'Missing or invalid required fields' }, { status: 400 })
+    }
+
+    const product = await cms.products.getById(productId)
+    if (!product || typeof product.price !== 'number' || product.price <= 0) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 })
+    }
+
+    const amount = Math.round(product.price * 100 * quantity) // Razorpay expects amount in paise
 
     // Create order with Razorpay
     const orderResponse = await fetch('https://api.razorpay.com/v1/orders', {
@@ -21,13 +33,14 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         amount,
         currency: 'INR',
-        receipt: `order_${productId}_${Date.now()}`,
+        receipt: `order_${product._id}_${Date.now()}`,
         notes: {
-          productId,
-          productName,
+          userId,
+          productId: product._id,
+          productName: product.name,
           size,
-          color,
-          quantity: quantity || 1,
+          color: color || product.color || '',
+          quantity,
         },
       }),
     })
@@ -45,7 +58,7 @@ export async function POST(request: NextRequest) {
       keyId: process.env.RAZORPAY_KEY_ID,
     })
   } catch (error) {
-    console.error('[v0] Razorpay checkout error:', error)
+    console.error('[CHECKOUT] Razorpay checkout error:', error)
     return NextResponse.json({ error: 'Failed to create checkout session' }, { status: 500 })
   }
 }

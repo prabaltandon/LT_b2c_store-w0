@@ -7,7 +7,7 @@ import { productDetailsStyles } from "@/lib/product-details-styles"
 
 interface ProductDetailsCollapsibleProps {
   title: string
-  content: any[] | string
+  content?: any[] | string | null
 }
 
 const sectionIcons: Record<string, string> = {
@@ -61,7 +61,7 @@ export function ProductDetailsCollapsible({ title, content }: ProductDetailsColl
         />
       </button>
 
-      {isOpen && (
+      {isOpen && parsedContent && (
         <div className={productDetailsStyles.content.container}>
           <PortableTextDescription value={parsedContent} />
         </div>

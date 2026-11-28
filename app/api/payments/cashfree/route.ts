@@ -1,34 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
-import { client as sanityClient } from '@/sanity/lib/client'
+import crypto from 'crypto'
+import { cms } from '@/lib/cms'
 
-// Cashfree API configuration
-const CASHFREE_API_BASE_URL = 'https://api.cashfree.com/pg'
-const CASHFREE_CLIENT_ID = process.env.CASHFREE_CLIENT_ID
-const CASHFREE_CLIENT_SECRET = process.env.CASHFREE_CLIENT_SECRET
+const CASHFREE_CLIENT_ID = process.env.CASHFREE_CLIENT_ID || process.env.CASHFREE_APP_ID
+const CASHFREE_CLIENT_SECRET = process.env.CASHFREE_CLIENT_SECRET || process.env.CASHFREE_SECRET_KEY
 const CASHFREE_VERSION = '2023-08-01'
 
 interface CheckoutPayload {
   productId: string
-  productName: string
-  price: number
   size: string
-  color: string
+  color?: string
   quantity: number
   userEmail: string
-  userName: string
+  userName?: string
 }
 
 export async function POST(request: NextRequest) {
   try {
     const { userId } = await auth()
-    
+
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     if (!CASHFREE_CLIENT_ID || !CASHFREE_CLIENT_SECRET) {
-      console.error('[v0] Cashfree credentials not configured')
+      console.error('[CASHFREE] Cashfree credentials not configured')
       return NextResponse.json(
         { error: 'Payment gateway not configured' },
         { status: 500 }
@@ -36,26 +33,25 @@ export async function POST(request: NextRequest) {
     }
 
     const body: CheckoutPayload = await request.json()
-    const { productId, productName, price, size, color, quantity, userEmail, userName } = body
+    const { productId, size, color, quantity = 1, userEmail, userName } = body
 
-    if (!productName || !price || !size || !userEmail) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
+    if (!productId || !size || !userEmail || !Number.isInteger(quantity) || quantity <= 0) {
+      return NextResponse.json({ error: 'Missing or invalid required fields' }, { status: 400 })
     }
 
-    // Calculate total amount in paise (Cashfree expects amount in paise)
-    const totalAmount = Math.round(price * 100 * quantity)
-    const orderId = `ORDER_${Date.now()}_${Math.random().toString(36).substr(2, 9).toUpperCase()}`
+    const product = await cms.products.getById(productId)
+    if (!product || typeof product.price !== 'number' || product.price <= 0) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 })
+    }
 
-    console.log('[v0] Creating Cashfree order:', {
-      orderId,
-      totalAmount,
-      userEmail,
-      productName,
-      quantity,
-    })
+    const totalAmountRupees = Number((product.price * quantity).toFixed(2))
+    const orderId = `ORDER_${Date.now()}_${crypto.randomBytes(4).toString('hex').toUpperCase()}`
+    const cashfreeApiBaseUrl = CASHFREE_CLIENT_ID.startsWith('TEST')
+      ? 'https://sandbox.cashfree.com/pg'
+      : 'https://api.cashfree.com/pg'
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin
 
-    // Create payment session with Cashfree
-    const cashfreeResponse = await fetch(`${CASHFREE_API_BASE_URL}/orders`, {
+    const cashfreeResponse = await fetch(`${cashfreeApiBaseUrl}/orders`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -65,23 +61,23 @@ export async function POST(request: NextRequest) {
       },
       body: JSON.stringify({
         order_id: orderId,
-        order_amount: totalAmount / 100, // Cashfree API expects amount in rupees
+        order_amount: totalAmountRupees,
         order_currency: 'INR',
         customer_details: {
           customer_id: userId,
           customer_email: userEmail,
-          customer_phone: '9999999999', // Will be updated from user data later
-          customer_name: userName,
+          customer_phone: '9999999999',
+          customer_name: userName || 'Customer',
         },
         order_meta: {
-          return_url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/payment-success?order_id=${orderId}`,
-          notify_url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/api/webhooks/cashfree`,
+          return_url: `${appUrl}/payment/success?orderId=${encodeURIComponent(orderId)}`,
+          notify_url: `${appUrl}/api/webhooks/cashfree`,
         },
-        order_note: `${productName} - Qty: ${quantity}, Size: ${size}`,
+        order_note: `${product.name} - Qty: ${quantity}, Size: ${size}`,
         order_tags: {
-          productId,
+          productId: product._id,
           size,
-          color,
+          color: color || product.color || '',
           quantity: String(quantity),
         },
       }),
@@ -89,23 +85,21 @@ export async function POST(request: NextRequest) {
 
     if (!cashfreeResponse.ok) {
       const errorData = await cashfreeResponse.json()
-      console.error('[v0] Cashfree API error:', errorData)
+      console.error('[CASHFREE] API error:', errorData)
       throw new Error(`Cashfree API error: ${errorData.message || 'Unknown error'}`)
     }
 
     const cashfreeOrder = await cashfreeResponse.json()
-    console.log('[v0] Cashfree order created:', cashfreeOrder)
 
-    // Return the payment session details
     return NextResponse.json({
       orderId: cashfreeOrder.order_id,
       paymentSessionId: cashfreeOrder.payment_session_id,
       amount: cashfreeOrder.order_amount,
       currency: cashfreeOrder.order_currency,
-      redirectUrl: cashfreeOrder.redirect_url,
+      redirectUrl: cashfreeOrder.redirect_url || cashfreeOrder.payment_link,
     })
   } catch (error) {
-    console.error('[v0] Cashfree checkout error:', error)
+    console.error('[CASHFREE] checkout error:', error)
     return NextResponse.json(
       {
         error: 'Failed to create checkout session',

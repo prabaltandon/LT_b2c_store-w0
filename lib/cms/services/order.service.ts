@@ -5,7 +5,7 @@
  */
 
 import { cmsFetch, getCmsWriteClient } from '../config/client'
-import type { CMSOrder, CMSOrderItem, CMSAddress, CMSPaymentInfo } from '../types'
+import type { CMSOrder, CMSOrderItem, CMSAddress, CMSPaymentInfo, CMSPolicy } from '../types'
 import {
   GET_ORDER_BY_ID,
   GET_ORDERS_BY_CLERK_ID,
@@ -105,8 +105,7 @@ export class OrderService {
    */
   static async updatePaymentInfo(
     orderId: string,
-    paymentInfo: Partial<CMSPaymentInfo>,
-    tags?: string[]
+    paymentInfo: Partial<CMSPaymentInfo>
   ): Promise<CMSOrder> {
     const client = getCmsWriteClient()
     const updatedOrder = await client
@@ -159,7 +158,7 @@ export class OrderService {
   /**
    * Get policies
    */
-  static async getPolicies() {
+  static async getPolicies(): Promise<CMSPolicy | null> {
     try {
       const query = `*[_type == "policy" && slug.current == "policies"][0] {
         _id,
@@ -171,7 +170,7 @@ export class OrderService {
         privacyPolicy,
         termsOfService
       }`
-      const policies = await cmsFetch({
+      const policies = await cmsFetch<CMSPolicy | null>({
         query,
         tags: ['policies'],
       })

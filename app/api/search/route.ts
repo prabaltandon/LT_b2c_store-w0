@@ -23,9 +23,9 @@ interface SearchResult {
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams
-  const query = searchParams.get('q')
+  const query = searchParams.get('q')?.trim()
 
-  if (!query || query.length < 5) {
+  if (!query || query.length < 2) {
     return NextResponse.json({ results: [] })
   }
 
@@ -35,9 +35,9 @@ export async function GET(request: NextRequest) {
 
     const sanityQuery = `
       *[_type == "product" && (
-        lower(name) match $query + "*" || 
-        lower(color) match $query + "*" ||
-        lower(category) match $query + "*"
+        lower(name) match $searchTerm + "*" || 
+        lower(color) match $searchTerm + "*" ||
+        lower(category) match $searchTerm + "*"
       )] | order(_createdAt desc) {
         _id,
         _type,
@@ -59,7 +59,7 @@ export async function GET(request: NextRequest) {
 
     const results = await cmsReadClient.fetch<SearchResult[]>(
       sanityQuery,
-      { query: lowerQuery },
+      { searchTerm: lowerQuery },
       { next: { revalidate: 60 } }
     )
 

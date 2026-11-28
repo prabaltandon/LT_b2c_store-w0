@@ -1,29 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@clerk/nextjs/server'
-import crypto from 'crypto'
+import { auth, currentUser } from '@clerk/nextjs/server'
+import { cms } from '@/lib/cms'
 
-interface OrderData {
-  orderNumber: string // Sanity order number
-  userEmail?: string // Actual user email
-  userName?: string // Actual user name
-  items: Array<{
-    productId: string
-    productName: string
-    price: number
-    quantity: number
-    size: string
-    color: string
-  }>
-  totalAmount: number
-  shippingAddress: {
-    fullName: string
-    phone: string
-    street: string
-    city: string
-    state: string
-    postalCode: string
-    country: string
-  }
+interface InitiatePaymentRequest {
+  orderNumber: string
+  userEmail?: string
+  userName?: string
 }
 
 export async function POST(request: NextRequest) {
@@ -37,116 +19,136 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const orderData: OrderData = await request.json()
+    const body: InitiatePaymentRequest = await request.json()
 
-    if (!orderData.orderNumber) {
+    if (!body.orderNumber) {
       return NextResponse.json(
         { error: 'Order number is required' },
         { status: 400 }
       )
     }
 
-    if (!orderData.items || orderData.items.length === 0) {
-      return NextResponse.json(
-        { error: 'Cart is empty' },
-        { status: 400 }
-      )
-    }
-
-    if (!orderData.totalAmount || orderData.totalAmount <= 0) {
-      return NextResponse.json(
-        { error: 'Invalid total amount' },
-        { status: 400 }
-      )
-    }
-
-    if (!orderData.shippingAddress) {
-      return NextResponse.json(
-        { error: 'Shipping address is required' },
-        { status: 400 }
-      )
-    }
-
     const CASHFREE_APP_ID = process.env.CASHFREE_APP_ID
     const CASHFREE_SECRET_KEY = process.env.CASHFREE_SECRET_KEY
-    const APP_URL = process.env.NEXT_PUBLIC_APP_URL
+    const APP_URL = process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin
 
     if (!CASHFREE_APP_ID || !CASHFREE_SECRET_KEY) {
-      console.error('[v0] Cashfree credentials not configured')
+      console.error('[CASHFREE] Cashfree credentials not configured')
       return NextResponse.json(
         { error: 'Payment gateway not configured' },
         { status: 500 }
       )
     }
 
-    // Use the Sanity order number as Cashfree order ID
-    const orderId = orderData.orderNumber
+    // Fetch authoritative order from Sanity and verify ownership
+    const sanityOrder = await cms.orders.getByOrderNumber(body.orderNumber)
 
-    console.log('[v0] Creating Cashfree payment session for Sanity order:', orderId)
+    if (!sanityOrder) {
+      return NextResponse.json(
+        { error: 'Order not found' },
+        { status: 404 }
+      )
+    }
+
+    if (sanityOrder.clerkId !== userId) {
+      return NextResponse.json(
+        { error: 'Forbidden' },
+        { status: 403 }
+      )
+    }
+
+    if (sanityOrder.status === 'payment_confirmed') {
+      return NextResponse.json(
+        { error: 'Order has already been paid' },
+        { status: 400 }
+      )
+    }
+
+    const orderAmountRupees = Number(((sanityOrder.totalAmount || 0) / 100).toFixed(2))
+    if (orderAmountRupees <= 0) {
+      return NextResponse.json(
+        { error: 'Invalid order total amount' },
+        { status: 400 }
+      )
+    }
+
+    const clerkUser = await currentUser()
+    const customerEmail =
+      sanityOrder.customerEmail ||
+      clerkUser?.primaryEmailAddress?.emailAddress ||
+      clerkUser?.emailAddresses?.[0]?.emailAddress ||
+      body.userEmail
+
+    if (!customerEmail || !customerEmail.includes('@')) {
+      return NextResponse.json(
+        { error: 'A valid customer email is required for payment' },
+        { status: 400 }
+      )
+    }
+
+    const customerName =
+      sanityOrder.customerName ||
+      body.userName ||
+      sanityOrder.shippingAddress?.fullName ||
+      'Customer'
+
+    const customerPhone =
+      sanityOrder.phone ||
+      sanityOrder.shippingAddress?.phone ||
+      '9999999999'
+
+    const orderId = sanityOrder.orderNumber
 
     // Prepare Cashfree API payload for v3 API
     const cashfreePayload = {
       order_id: orderId,
-      order_amount: orderData.totalAmount,
+      order_amount: orderAmountRupees,
       order_currency: 'INR',
       customer_details: {
         customer_id: userId,
-        customer_name: orderData.userName || orderData.shippingAddress.fullName, // Use actual user name if available
-        customer_email: orderData.userEmail || userId, // Use actual user email if available
-        customer_phone: orderData.shippingAddress.phone,
+        customer_name: customerName,
+        customer_email: customerEmail,
+        customer_phone: customerPhone,
       },
       order_meta: {
-        return_url: `${APP_URL}/payment/success?orderId=${orderId}`,
+        return_url: `${APP_URL}/payment/success?orderId=${encodeURIComponent(orderId)}`,
         notify_url: `${APP_URL}/api/checkout/cashfree/webhook`,
       },
       order_note: 'Order from Lagorithreads',
     }
 
-    console.log('[v0] Cashfree payload prepared:', cashfreePayload)
-    console.log('[v0] Using Cashfree credentials - App ID:', CASHFREE_APP_ID?.substring(0, 10) + '...')
-
-    // Call Cashfree v3 API to create session - using test endpoint for test credentials
-    const cashfreeApiUrl = CASHFREE_APP_ID?.startsWith('TEST') 
+    const cashfreeApiUrl = CASHFREE_APP_ID.startsWith('TEST')
       ? 'https://sandbox.cashfree.com/pg/orders'
       : 'https://api.cashfree.com/pg/orders'
 
-    console.log('[v0] Cashfree API URL:', cashfreeApiUrl)
-
-    const cashfreeResponse = await fetch(
-      cashfreeApiUrl,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-version': '2023-08-01',
-          'x-client-id': CASHFREE_APP_ID,
-          'x-client-secret': CASHFREE_SECRET_KEY,
-        },
-        body: JSON.stringify(cashfreePayload),
-      }
-    )
+    const cashfreeResponse = await fetch(cashfreeApiUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-version': '2023-08-01',
+        'x-client-id': CASHFREE_APP_ID,
+        'x-client-secret': CASHFREE_SECRET_KEY,
+      },
+      body: JSON.stringify(cashfreePayload),
+    })
 
     const cashfreeData = await cashfreeResponse.json()
 
     if (!cashfreeResponse.ok) {
-      console.error('[v0] Cashfree API error:', cashfreeData)
+      console.error('[CASHFREE] API error:', cashfreeData)
       return NextResponse.json(
         { error: cashfreeData.message || 'Failed to initiate payment' },
         { status: 500 }
       )
     }
 
-    console.log('[v0] Cashfree session created successfully:', cashfreeData)
-
-    // IMPORTANT: Cashfree API returns snake_case, but the frontend SDK requires camelCase
-    // Convert payment_session_id to paymentSessionId for the frontend
     return NextResponse.json({
-      paymentSessionId: cashfreeData.payment_session_id, // Convert to camelCase for SDK
-      orderId: orderId,
-      redirectUrl: cashfreeData.payment_link || cashfreeData.url,
+      paymentSessionId: cashfreeData.payment_session_id,
+      orderId,
+      redirectUrl: cashfreeData.payment_link || cashfreeData.url || `${APP_URL}/payment/success?orderId=${encodeURIComponent(orderId)}`,
     })
   } catch (error) {
-    console.error('[v0] Error initiating Cashfree payment:', error)
+    console.error('[CASHFREE] Error initiating Cashfree payment:', error)
     return NextResponse.json(
       { error: error instanceof Error ? error.message : 'Internal server error' },
       { status: 500 }

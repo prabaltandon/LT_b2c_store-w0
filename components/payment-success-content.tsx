@@ -209,7 +209,7 @@ export function PaymentSuccessContent() {
 
         {/* Action Buttons */}
         <div className="space-y-3">
-          <Link href="/account/orders" className="block">
+          <Link href="/orders" className="block">
             <Button className="w-full h-11 text-base">View My Orders</Button>
           </Link>
           <Link href="/" className="block">

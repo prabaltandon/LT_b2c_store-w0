@@ -1,7 +1,6 @@
 "use client"
 
 import { ProductCard } from "@/components/product-card"
-import { Navbar } from "@/components/navbar"
 import type { SanityProduct } from "@/lib/sanity-queries"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -14,8 +13,6 @@ interface FeaturedProductsPageProps {
 export default function FeaturedProductsPage({ products }: FeaturedProductsPageProps) {
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
-
       <main className="container mx-auto px-4 pt-24 pb-16">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 mb-8 text-sm text-muted-foreground">

@@ -4,7 +4,7 @@ import { fetchOrder, fetchUserOrders } from '@/lib/orders'
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { orderId?: string } }
+  { params }: { params: Promise<{ orderId: string[] }> }
 ) {
   try {
     const { userId } = await auth()
@@ -13,7 +13,8 @@ export async function GET(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const orderId = params.orderId?.[0]
+    const { orderId: orderIdSegments } = await params
+    const orderId = orderIdSegments?.[0]
 
     if (!orderId) {
       // Fetch all user orders
@@ -30,12 +31,12 @@ export async function GET(
 
     // Verify order belongs to user
     if (order.clerkId !== userId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
     return NextResponse.json({ order })
   } catch (error) {
-    console.error('[v0] Orders API error:', error)
+    console.error('[ORDERS-API] error:', error)
     return NextResponse.json(
       { error: 'Failed to fetch orders' },
       { status: 500 }

@@ -196,7 +196,7 @@ export async function fetchUserOrders(clerkId: string) {
 export async function fetchOrder(orderId: string) {
   try {
     const order = await cmsReadClient.fetch(
-      `*[_type == "order" && _id == $orderId][0]`,
+      `*[_type == "order" && (_id == $orderId || orderNumber == $orderId)][0]`,
       { orderId }
     )
     return order

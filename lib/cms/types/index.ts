@@ -7,6 +7,7 @@
 // ============= Product Types =============
 
 export interface CMSProductReview {
+  _key?: string
   rating: number
   comment: any[]
   customerName: string
@@ -61,7 +62,7 @@ export interface CMSProduct {
 export interface CMSOrderItem {
   productId: string
   productName: string
-  productSku: string
+  productSku?: string
   quantity: number
   size: string
   color: string
@@ -69,14 +70,20 @@ export interface CMSOrderItem {
 }
 
 export interface CMSAddress {
-  address: string
+  fullName?: string
+  phone?: string
+  address?: string
+  addressLine1?: string
+  addressLine2?: string
   city: string
   state: string
-  postalCode: string
+  postalCode?: string
+  pincode?: string
   country: string
 }
 
 export interface CMSPaymentInfo {
+  gateway?: string
   status: 'pending' | 'success' | 'failed'
   paymentId?: string
   orderId?: string
@@ -103,6 +110,15 @@ export interface CMSOrder {
   shippingCharge?: number
   subtotal?: number
   payment: CMSPaymentInfo
+  shipping?: {
+    shiprocketOrderId?: string
+    shiprocketShipmentId?: string
+    trackingNumber?: string
+    carrier?: string
+    carrierAwbNumber?: string
+    shippedAt?: string
+    shippingStatus?: string
+  }
   notes?: string
   zohoInvoiceId?: string
   zohoInvoiceNumber?: string
@@ -115,12 +131,15 @@ export interface CMSOrder {
 // ============= User Types =============
 
 export interface CMSUserAddress {
-  address: string
+  _key?: string
+  address?: string
+  street?: string
   city: string
   state: string
   postalCode: string
   country: string
   label?: string
+  isDefault?: boolean
 }
 
 export interface CMSUser {
@@ -146,10 +165,12 @@ export interface CMSCollection {
   _id: string
   _type: 'collection'
   name: string
+  title?: string
   slug: { current: string }
   description?: string
   image?: CMSProductImage
-  products?: string[] // Product IDs
+  fallbackImage?: string
+  products?: any[]
   createdAt?: string
 }
 
@@ -189,10 +210,21 @@ export interface CMSPolicy {
   _type: 'policy'
   title: string
   slug: { current: string }
-  content: any[]
+  content?: any[]
+  refundPolicy?: any[]
+  shippingPolicy?: any[]
+  privacyPolicy?: any[]
+  termsOfService?: any[]
   createdAt?: string
   updatedAt?: string
 }
+
+// Backward-compatible type aliases
+export type Product = CMSProduct
+export type User = CMSUser
+export type Order = CMSOrder
+export type Collection = CMSCollection
+export type Policy = CMSPolicy
 
 // ============= Generic Query Response Types =============
 

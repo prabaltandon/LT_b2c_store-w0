@@ -295,7 +295,7 @@ export function AddressSelector({
                   // Limit to 6 digits (valid PIN code length)
                   setFormData({ ...formData, postalCode: digits.slice(0, 6) })
                 }}
-                maxLength="6"
+                maxLength={6}
                 placeholder=""
                 className="w-full px-3 py-2 border border-border rounded-md text-sm"
               />
