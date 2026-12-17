@@ -3,7 +3,7 @@
  * Handles brand settings and legal policies stored in Supabase PostgreSQL.
  */
 
-import { getSupabaseAdmin, getSupabasePublic } from '@/lib/supabase/client'
+import { getSupabaseAdmin, getSupabasePublic, isSupabaseConfigured } from '@/lib/supabase/client'
 import { normalizeImageValue } from '@/lib/supabase/mappers'
 import type { CMSBrandSettings, CMSPolicy } from '../types'
 
@@ -44,6 +44,9 @@ export class SettingsService {
     brandDescription?: any[]
     philosophyImage?: { asset: { _ref: string; url: string } }
   }) | null> {
+    if (!isSupabaseConfigured()) {
+      return null
+    }
     try {
       const supabase = getSupabaseReader()
       const { data, error } = await supabase
@@ -88,6 +91,9 @@ export class SettingsService {
    * privacy_policy, terms_of_service columns) and multiple individual policy rows.
    */
   static async getPolicies(): Promise<CMSPolicy | null> {
+    if (!isSupabaseConfigured()) {
+      return null
+    }
     try {
       const supabase = getSupabaseReader()
       const { data: rows, error } = await supabase
