@@ -9,6 +9,23 @@ interface ReviewPayload {
   customerName?: string
 }
 
+function formatErrorDetails(error: unknown): string {
+  if (error instanceof Error) {
+    return error.message
+  }
+  if (error && typeof error === "object") {
+    const errObj = error as { code?: string; message?: string; details?: string; hint?: string }
+    const parts = [errObj.code, errObj.message, errObj.details, errObj.hint].filter(Boolean)
+    if (parts.length > 0) return parts.join(" - ")
+    try {
+      return JSON.stringify(error)
+    } catch {
+      return String(error)
+    }
+  }
+  return String(error)
+}
+
 export async function POST(request: NextRequest) {
   try {
     const { userId } = await auth()
@@ -51,7 +68,7 @@ export async function POST(request: NextRequest) {
       body.customerName?.trim() ||
       "Verified Customer"
 
-    // Convert plain text comment to Sanity block format using the service
+    // Convert plain text comment to PortableText block format using the service
     const commentBlocks = cms.reviews.convertCommentToBlocks(trimmedComment)
 
     // Create the review object
@@ -60,18 +77,20 @@ export async function POST(request: NextRequest) {
       comment: commentBlocks,
       customerName,
       email: userEmail,
+      clerkId: userId,
       createdAt: new Date().toISOString(),
     }
 
-    // Add review using the ReviewService
-    const newReview = await cms.reviews.addReview(productId, newReviewPayload)
+    // Add review using the resolved authoritative product primary key
+    const newReview = await cms.reviews.addReview(product._id, newReviewPayload)
 
     return NextResponse.json(newReview, { status: 201 })
   } catch (error) {
-    console.error("[REVIEWS-API] POST - Error:", error)
-    return NextResponse.json({ 
+    const details = formatErrorDetails(error)
+    console.error("[REVIEWS-API] POST - Error:", details, error)
+    return NextResponse.json({
       error: "Failed to add review",
-      details: error instanceof Error ? error.message : String(error)
+      details,
     }, { status: 500 })
   }
 }
@@ -103,10 +122,11 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(reviews, { status: 200 })
   } catch (error) {
-    console.error("[v0] [REVIEWS-API] GET - Error:", error)
-    return NextResponse.json({ 
+    const details = formatErrorDetails(error)
+    console.error("[v0] [REVIEWS-API] GET - Error:", details, error)
+    return NextResponse.json({
       error: "Failed to fetch reviews",
-      details: error instanceof Error ? error.message : String(error)
+      details,
     }, { status: 500 })
   }
 }

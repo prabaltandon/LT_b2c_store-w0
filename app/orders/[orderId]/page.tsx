@@ -42,7 +42,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
             <h1 className="text-3xl font-bold mb-1">Order {order.orderNumber}</h1>
             <p className="text-sm text-muted-foreground">
               Placed on{' '}
-              {new Date(order.createdAt || order._createdAt).toLocaleDateString('en-IN', {
+              {new Date(order.createdAt).toLocaleDateString('en-IN', {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric',

@@ -1,5 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
-import { cms, getCmsWriteClient } from '@/lib/cms'
+import { cms } from '@/lib/cms'
 import { NextResponse } from 'next/server'
 
 // DELETE - Clear saved cart after successful order
@@ -11,13 +11,8 @@ export async function DELETE() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const client = getCmsWriteClient()
-    const userDoc = await client.fetch<string | null>(
-      `*[_type == "user" && clerkId == $clerkId][0]._id`,
-      { clerkId: userId }
-    )
-
-    if (!userDoc) {
+    const user = await cms.users.getByClerkId(userId)
+    if (!user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 

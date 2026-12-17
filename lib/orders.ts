@@ -1,4 +1,4 @@
-import { cmsReadClient, getCmsWriteClient } from './cms/config/client'
+import { cms } from './cms'
 
 export interface OrderItemInput {
   productId: string
@@ -31,96 +31,64 @@ export interface CreateOrderPayload {
   orderId: string
 }
 
-// Generate unique order number
 export function generateOrderNumber(): string {
   const timestamp = Date.now()
-  const randomStr = Math.random().toString(36).substr(2, 9).toUpperCase()
+  const randomStr = Math.random().toString(36).substring(2, 11).toUpperCase()
   return `ORD-${timestamp}-${randomStr}`
 }
 
-// Create order in Sanity
 export async function createOrder(payload: CreateOrderPayload) {
-  try {
-    const orderNumber = generateOrderNumber()
-    const sanityClient = getCmsWriteClient()
+  const orderNumber = generateOrderNumber()
+  const created = await cms.orders.create({
+    orderNumber,
+    clerkId: payload.clerkId,
+    status: 'pending',
+    customerName: payload.shippingAddress.fullName,
+    customerEmail: '',
+    phone: payload.shippingAddress.phone,
+    items: payload.items.map((item) => ({
+      productId: item.productId,
+      productName: item.productName,
+      price: Math.round(item.price * 100),
+      quantity: item.quantity,
+      size: item.size,
+      color: item.color,
+    })),
+    totalAmount: Math.round(payload.totalAmount * 100),
+    shippingAddress: {
+      fullName: payload.shippingAddress.fullName,
+      phone: payload.shippingAddress.phone,
+      address: payload.shippingAddress.addressLine1,
+      addressLine1: payload.shippingAddress.addressLine1,
+      addressLine2: payload.shippingAddress.addressLine2 || '',
+      city: payload.shippingAddress.city,
+      state: payload.shippingAddress.state,
+      postalCode: payload.shippingAddress.pincode,
+      pincode: payload.shippingAddress.pincode,
+      country: payload.shippingAddress.country,
+    },
+    payment: {
+      gateway: payload.paymentGateway,
+      transactionId: payload.transactionId,
+      paymentId: payload.paymentId,
+      orderId: payload.orderId,
+      status: 'success',
+      paidAt: new Date().toISOString(),
+    },
+  })
 
-    const order = {
-      _type: 'order',
-      orderNumber,
-      clerkId: payload.clerkId,
-      status: 'pending',
-      items: payload.items.map((item) => ({
-        _type: 'object',
-        productId: item.productId,
-        productName: item.productName,
-        price: item.price,
-        quantity: item.quantity,
-        size: item.size,
-        color: item.color,
-      })),
-      totalAmount: Math.round(payload.totalAmount * 100), // Store in paise
-      shippingAddress: {
-        _type: 'object',
-        fullName: payload.shippingAddress.fullName,
-        phone: payload.shippingAddress.phone,
-        addressLine1: payload.shippingAddress.addressLine1,
-        addressLine2: payload.shippingAddress.addressLine2 || '',
-        city: payload.shippingAddress.city,
-        state: payload.shippingAddress.state,
-        pincode: payload.shippingAddress.pincode,
-        country: payload.shippingAddress.country,
-      },
-      payment: {
-        _type: 'object',
-        gateway: payload.paymentGateway,
-        transactionId: payload.transactionId,
-        paymentId: payload.paymentId,
-        orderId: payload.orderId,
-        status: 'success',
-        paidAt: new Date().toISOString(),
-      },
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    }
-
-    const createdOrder = await sanityClient.create(order)
-    console.log('[v0] Order created:', createdOrder._id)
-
-    return {
-      success: true,
-      orderId: createdOrder._id,
-      orderNumber: createdOrder.orderNumber,
-    }
-  } catch (error) {
-    console.error('[v0] Failed to create order:', error)
-    throw error
+  return {
+    success: true,
+    orderId: created._id,
+    orderNumber: created.orderNumber,
   }
 }
 
-// Update order status
-export async function updateOrderStatus(
-  orderId: string,
-  status: string
-) {
-  try {
-    const sanityClient = getCmsWriteClient()
-    const updatedOrder = await sanityClient
-      .patch(orderId)
-      .set({
-        status,
-        updatedAt: new Date().toISOString(),
-      })
-      .commit()
-
-    console.log('[v0] Order status updated:', status)
-    return { success: true }
-  } catch (error) {
-    console.error('[v0] Failed to update order status:', error)
-    throw error
-  }
+export async function updateOrderStatus(orderId: string, status: any) {
+  await cms.orders.updateStatus(orderId, status)
+  return { success: true }
 }
 
-// Update shipping information
 export async function updateOrderShipping(
   orderId: string,
   shippingData: {
@@ -133,75 +101,14 @@ export async function updateOrderShipping(
     shippingStatus?: string
   }
 ) {
-  try {
-    const sanityClient = getCmsWriteClient()
-    const updatePayload: any = {
-      'shipping.shiprocketOrderId': shippingData.shiprocketOrderId,
-      'shipping.shiprocketShipmentId': shippingData.shiprocketShipmentId,
-      'shipping.trackingNumber': shippingData.trackingNumber,
-      'shipping.carrier': shippingData.carrier,
-      'shipping.carrierAwbNumber': shippingData.carrierAwbNumber,
-      'shipping.shippedAt': shippingData.shippedAt,
-      'shipping.shippingStatus': shippingData.shippingStatus,
-      updatedAt: new Date().toISOString(),
-    }
-
-    // Remove undefined values
-    Object.keys(updatePayload).forEach((key) => {
-      if (updatePayload[key] === undefined) {
-        delete updatePayload[key]
-      }
-    })
-
-    const updatedOrder = await sanityClient
-      .patch(orderId)
-      .set(updatePayload)
-      .commit()
-
-    console.log('[v0] Order shipping updated')
-    return { success: true }
-  } catch (error) {
-    console.error('[v0] Failed to update order shipping:', error)
-    throw error
-  }
+  await cms.orders.updateShippingInfo(orderId, shippingData)
+  return { success: true }
 }
 
-// Fetch user orders
 export async function fetchUserOrders(clerkId: string) {
-  try {
-    const query = `
-      *[_type == "order" && clerkId == $clerkId] | order(createdAt desc) {
-        _id,
-        orderNumber,
-        status,
-        totalAmount,
-        items,
-        shippingAddress,
-        payment,
-        shipping,
-        createdAt,
-        updatedAt,
-      }
-    `
-
-    const orders = await cmsReadClient.fetch(query, { clerkId })
-    return orders
-  } catch (error) {
-    console.error('[v0] Failed to fetch orders:', error)
-    throw error
-  }
+  return cms.orders.getByClerkId(clerkId)
 }
 
-// Fetch single order
 export async function fetchOrder(orderId: string) {
-  try {
-    const order = await cmsReadClient.fetch(
-      `*[_type == "order" && (_id == $orderId || orderNumber == $orderId)][0]`,
-      { orderId }
-    )
-    return order
-  } catch (error) {
-    console.error('[v0] Failed to fetch order:', error)
-    throw error
-  }
+  return cms.orders.getById(orderId)
 }

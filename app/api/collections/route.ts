@@ -1,4 +1,4 @@
-import { getAllCollections } from "@/lib/sanity-queries"
+import { getAllCollections } from "@/lib/db-queries"
 import { NextResponse } from "next/server"
 
 export async function GET() {

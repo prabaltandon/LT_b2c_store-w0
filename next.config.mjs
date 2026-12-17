@@ -1,3 +1,5 @@
+import { withSentryConfig } from '@sentry/nextjs/config'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -6,4 +8,15 @@ const nextConfig = {
   },
 }
 
-export default nextConfig
+export default withSentryConfig(nextConfig, {
+  org: 'lagorithreads',
+  project: 'javascript-nextjs',
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  widenClientFileUpload: true,
+  sourcemaps: {
+    deleteSourcemapsAfterUpload: true,
+  },
+  silent: !process.env.CI,
+})
+
+import('@opennextjs/cloudflare').then((m) => m.initOpenNextCloudflareForDev())

@@ -15,7 +15,7 @@ export default function CartPage() {
 
   const handleClearCart = async () => {
     try {
-      // Clear saved cart from Sanity
+      // Clear saved cart from Supabase
       await clearSavedCart()
     } catch (error) {
       console.error('[v0] Error clearing saved cart:', error)

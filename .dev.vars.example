@@ -1,0 +1,46 @@
+# Wrangler local secrets template.
+# Copy to .dev.vars (default), .dev.vars.dev, .dev.vars.uat, or .dev.vars.production
+# For deployed Workers, upload per environment via:
+#   npx wrangler secret put <KEY> --env dev
+#   npx wrangler secret put <KEY> --env uat
+#   npx wrangler secret put <KEY> --env production
+
+NEXTJS_ENV=development
+APP_ENV=dev
+NEXT_PUBLIC_APP_ENV=dev
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+CLERK_WEBHOOK_SECRET=
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/auth-callback
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/auth-callback
+
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+CASHFREE_APP_ID=
+CASHFREE_SECRET_KEY=
+NEXT_PUBLIC_CASHFREE_ENV=sandbox
+
+SENTRY_DSN=
+NEXT_PUBLIC_SENTRY_DSN=
+
+AWS_REGION=ap-south-1
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_SES_FROM_EMAIL=noreply@lagorithreads.co.in
+
+ZOHO_CLIENT_ID=
+ZOHO_CLIENT_SECRET=
+ZOHO_REFRESH_TOKEN=
+ZOHO_ORGANIZATION_ID=
+ZOHO_ACCOUNTS_URL=https://accounts.zoho.com
+ZOHO_API_BASE_URL=https://www.zohoapis.com/books/v3
+
+SHIPROCKET_EMAIL=
+SHIPROCKET_PASSWORD=
+SHIPROCKET_API_TOKEN=

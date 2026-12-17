@@ -1,24 +1,38 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from './ui/button'
 import { Spinner } from './ui/spinner'
+
+const CASHFREE_V3_SDK_URL = 'https://sdk.cashfree.com/js/v3/cashfree.js'
+
+interface CashfreeCheckoutResult {
+  error?: { message?: string } | string
+  redirect?: boolean
+  paymentDetails?: Record<string, unknown>
+  status?: string
+  message?: string
+}
+
+interface CashfreeInstance {
+  checkout: (options: {
+    paymentSessionId: string
+    redirectTarget?: '_self' | '_modal' | '_blank' | HTMLElement
+  }) => Promise<CashfreeCheckoutResult>
+}
 
 interface CashfreePaymentProps {
   orderId: string
   paymentSessionId: string
   redirectUrl: string
+  mode?: 'sandbox' | 'production'
   onSuccess?: () => void
   onError?: (error: string) => void
 }
 
 declare global {
   interface Window {
-    Cashfree?: {
-      new (config: Record<string, unknown>): {
-        checkout: () => Promise<{ error?: { message?: string } | string; status?: string; message?: string }>
-      }
-    }
+    Cashfree?: (config: { mode: 'sandbox' | 'production' }) => CashfreeInstance
   }
 }
 
@@ -26,87 +40,87 @@ export function CashfreePayment({
   orderId,
   paymentSessionId,
   redirectUrl,
+  mode,
   onSuccess,
   onError,
 }: CashfreePaymentProps) {
   const [isProcessing, setIsProcessing] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [sdkLoaded, setSdkLoaded] = useState(false)
+  const [retryCount, setRetryCount] = useState(0)
 
-  // Load Cashfree SDK
+  const onErrorRef = useRef(onError)
+  onErrorRef.current = onError
+
+  // Load Cashfree v3 SDK
   useEffect(() => {
-    console.log('[v0] CashfreePayment component mounted with paymentSessionId:', paymentSessionId)
-    
-    // Don't load if already loading or loaded
     if (sdkLoaded || typeof window === 'undefined') return
 
-    // Check if SDK already exists globally
     if (window.Cashfree) {
-      console.log('[v0] Cashfree SDK already available globally')
       setSdkLoaded(true)
       return
     }
 
-    // Check if script is already in DOM
-    const existingScript = document.querySelector('script[src*="cashfree"]')
-    if (existingScript) {
-      console.log('[v0] Cashfree script already in DOM')
-      // Wait for it to load
-      const checkInterval = setInterval(() => {
-        if (window.Cashfree) {
-          console.log('[v0] Cashfree SDK became available')
-          setSdkLoaded(true)
-          clearInterval(checkInterval)
-        }
-      }, 100)
-      return () => clearInterval(checkInterval)
+    let cancelled = false
+
+    const handleLoaded = () => {
+      if (cancelled) return
+      if (window.Cashfree) {
+        setSdkLoaded(true)
+      } else {
+        setTimeout(() => {
+          if (cancelled) return
+          if (window.Cashfree) {
+            setSdkLoaded(true)
+          } else {
+            const msg = 'Payment gateway failed to initialize. Please refresh.'
+            setError(msg)
+            onErrorRef.current?.(msg)
+          }
+        }, 150)
+      }
     }
 
-    console.log('[v0] Loading Cashfree SDK from CDN')
-    const script = document.createElement('script')
-    script.src = 'https://sdk.cashfree.com/js/cashfree.js'
-    script.async = true
-
-    script.onload = () => {
-      console.log('[v0] Cashfree SDK script onload fired')
-      // Give it a moment to initialize
-      setTimeout(() => {
-        if (window.Cashfree) {
-          console.log('[v0] Cashfree SDK loaded and available')
-          setSdkLoaded(true)
-        } else {
-          console.error('[v0] Cashfree SDK loaded but not available on window')
-          setError('Payment gateway failed to initialize. Please refresh.')
-        }
-      }, 300)
+    const handleFailed = () => {
+      if (cancelled) return
+      const msg = 'Failed to load Cashfree v3 payment gateway. Please check your connection and try again.'
+      setError(msg)
+      onErrorRef.current?.('Failed to load payment gateway')
     }
 
-    script.onerror = (err) => {
-      console.error('[v0] Failed to load Cashfree SDK:', err)
-      setError('Failed to load payment gateway. Please refresh and try again.')
-      onError?.('Failed to load payment gateway')
+    // Remove any stale legacy non-v3 script if present
+    document.querySelectorAll('script[src*="cashfree"]').forEach((el) => {
+      if ((el as HTMLScriptElement).src !== CASHFREE_V3_SDK_URL) {
+        el.remove()
+      }
+    })
+
+    let script = document.querySelector<HTMLScriptElement>(
+      `script[src="${CASHFREE_V3_SDK_URL}"]`
+    )
+
+    if (!script) {
+      script = document.createElement('script')
+      script.src = CASHFREE_V3_SDK_URL
+      script.async = true
+      document.head.appendChild(script)
     }
 
-    document.head.appendChild(script)
-    console.log('[v0] Cashfree SDK script added to head')
+    script.addEventListener('load', handleLoaded)
+    script.addEventListener('error', handleFailed)
 
     return () => {
-      // Don't remove script on unmount since it might be used again
+      cancelled = true
+      script?.removeEventListener('load', handleLoaded)
+      script?.removeEventListener('error', handleFailed)
     }
-  }, [sdkLoaded, onError])
+  }, [sdkLoaded, retryCount])
 
   const handlePayment = async () => {
     try {
-      console.log('[v0] ===== PAYMENT BUTTON CLICKED =====')
-      console.log('[v0] SDK Loaded:', sdkLoaded)
-      console.log('[v0] Payment Session ID:', paymentSessionId)
-      console.log('[v0] Order ID:', orderId)
-      console.log('[v0] Window.Cashfree:', !!window.Cashfree)
-
       setIsProcessing(true)
       setError(null)
 
-      // Validations
       if (!paymentSessionId) {
         throw new Error('Session ID is missing. Please try again.')
       }
@@ -119,44 +133,45 @@ export function CashfreePayment({
         throw new Error('Payment gateway is not ready. Please wait and try again.')
       }
 
-      console.log('[v0] All validations passed, creating Cashfree instance')
+      const cashfreeMode: 'sandbox' | 'production' =
+        mode ||
+        (process.env.NEXT_PUBLIC_CASHFREE_ENV === 'production' ? 'production' : 'sandbox')
 
-      // Create Cashfree instance with paymentSessionId (camelCase)
-      const cashfreeMode =
-        process.env.NEXT_PUBLIC_CASHFREE_ENV === 'production' ? 'production' : 'sandbox'
-      const cashfree = new window.Cashfree({
-        mode: cashfreeMode,
-        sessionToken: paymentSessionId,
+      const cashfree = window.Cashfree({ mode: cashfreeMode })
+
+      const result = await cashfree.checkout({
+        paymentSessionId,
+        redirectTarget: '_modal',
       })
 
-      console.log('[v0] Cashfree instance created, calling checkout()')
-
-      // Call checkout - this should open the modal
-      const result = await cashfree.checkout()
-
-      console.log('[v0] Cashfree checkout completed with result:', result)
-
-      // Handle the response
-      if (result) {
-        if (result.error) {
-          const errorMsg = typeof result.error === 'string' ? result.error : result.error.message || 'Unknown error'
-          throw new Error(`Payment error: ${errorMsg}`)
-        }
-        if (result.status === 'error') {
-          throw new Error(`Payment failed: ${result.message || 'Unknown error'}`)
-        }
+      if (result?.error) {
+        const errorMsg =
+          typeof result.error === 'string'
+            ? result.error
+            : result.error.message || 'Unknown error'
+        throw new Error(`Payment error: ${errorMsg}`)
       }
 
-      console.log('[v0] Payment processed successfully')
-      onSuccess?.()
+      if (result?.status === 'error') {
+        throw new Error(`Payment failed: ${result.message || 'Unknown error'}`)
+      }
+
+      if (result?.paymentDetails) {
+        onSuccess?.()
+        return
+      }
+
+      if (result?.redirect && redirectUrl) {
+        return
+      }
+
+      // Modal closed without completion/error: re-enable button so user can retry
+      setIsProcessing(false)
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Payment initialization failed'
-      console.error('[v0] ===== PAYMENT ERROR =====')
-      console.error('[v0] Error:', errorMessage)
-      console.error('[v0] Full error object:', err)
-      
+      console.error('[v0] Cashfree payment error:', errorMessage, err)
       setError(errorMessage)
-      onError?.(errorMessage)
+      onErrorRef.current?.(errorMessage)
       setIsProcessing(false)
     }
   }
@@ -173,8 +188,11 @@ export function CashfreePayment({
           variant="outline"
           size="sm"
           onClick={() => {
+            document.querySelectorAll('script[src*="cashfree"]').forEach((el) => el.remove())
             setError(null)
+            setSdkLoaded(false)
             setIsProcessing(false)
+            setRetryCount((c) => c + 1)
           }}
           className="w-full"
         >

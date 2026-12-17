@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth, currentUser } from '@clerk/nextjs/server'
 import crypto from 'crypto'
-import { cms, getCmsWriteClient } from '@/lib/cms'
+import { cms } from '@/lib/cms'
 
 interface OrderItemInput {
   productId: string
@@ -127,11 +127,7 @@ export async function POST(request: NextRequest) {
     const randomString = crypto.randomBytes(3).toString('hex').toUpperCase()
     const orderNumber = `ORD${timestamp}${randomString}`
 
-    const sanityWriteClient = getCmsWriteClient()
-    const now = new Date().toISOString()
-
-    const order = await sanityWriteClient.create({
-      _type: 'order',
+    const order = await cms.orders.create({
       orderNumber,
       clerkId: userId,
       customerName,
@@ -156,8 +152,6 @@ export async function POST(request: NextRequest) {
         status: 'pending',
         transactionId: orderNumber,
       },
-      createdAt: now,
-      updatedAt: now,
     })
 
     return NextResponse.json({
@@ -167,9 +161,15 @@ export async function POST(request: NextRequest) {
       status: 'created',
     })
   } catch (error) {
-    console.error('[CHECKOUT] Error creating order:', error)
+    const details =
+      error instanceof Error
+        ? error.message
+        : error && typeof error === 'object'
+          ? JSON.stringify(error)
+          : String(error)
+    console.error('[CHECKOUT] Error creating order:', details, error)
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to create order' },
+      { error: 'Failed to create order', details },
       { status: 500 }
     )
   }

@@ -40,31 +40,31 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Fetch authoritative order from Sanity and verify ownership
-    const sanityOrder = await cms.orders.getByOrderNumber(body.orderNumber)
+    // Fetch authoritative order from Supabase and verify ownership
+    const existingOrder = await cms.orders.getByOrderNumber(body.orderNumber)
 
-    if (!sanityOrder) {
+    if (!existingOrder) {
       return NextResponse.json(
         { error: 'Order not found' },
         { status: 404 }
       )
     }
 
-    if (sanityOrder.clerkId !== userId) {
+    if (existingOrder.clerkId !== userId) {
       return NextResponse.json(
         { error: 'Forbidden' },
         { status: 403 }
       )
     }
 
-    if (sanityOrder.status === 'payment_confirmed') {
+    if (existingOrder.status === 'payment_confirmed') {
       return NextResponse.json(
         { error: 'Order has already been paid' },
         { status: 400 }
       )
     }
 
-    const orderAmountRupees = Number(((sanityOrder.totalAmount || 0) / 100).toFixed(2))
+    const orderAmountRupees = Number(((existingOrder.totalAmount || 0) / 100).toFixed(2))
     if (orderAmountRupees <= 0) {
       return NextResponse.json(
         { error: 'Invalid order total amount' },
@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
 
     const clerkUser = await currentUser()
     const customerEmail =
-      sanityOrder.customerEmail ||
+      existingOrder.customerEmail ||
       clerkUser?.primaryEmailAddress?.emailAddress ||
       clerkUser?.emailAddresses?.[0]?.emailAddress ||
       body.userEmail
@@ -87,17 +87,17 @@ export async function POST(request: NextRequest) {
     }
 
     const customerName =
-      sanityOrder.customerName ||
+      existingOrder.customerName ||
       body.userName ||
-      sanityOrder.shippingAddress?.fullName ||
+      existingOrder.shippingAddress?.fullName ||
       'Customer'
 
     const customerPhone =
-      sanityOrder.phone ||
-      sanityOrder.shippingAddress?.phone ||
+      existingOrder.phone ||
+      existingOrder.shippingAddress?.phone ||
       '9999999999'
 
-    const orderId = sanityOrder.orderNumber
+    const orderId = existingOrder.orderNumber
 
     // Prepare Cashfree API payload for v3 API
     const cashfreePayload = {
@@ -117,9 +117,14 @@ export async function POST(request: NextRequest) {
       order_note: 'Order from Lagorithreads',
     }
 
-    const cashfreeApiUrl = CASHFREE_APP_ID.startsWith('TEST')
-      ? 'https://sandbox.cashfree.com/pg/orders'
-      : 'https://api.cashfree.com/pg/orders'
+    const cashfreeMode: 'sandbox' | 'production' = CASHFREE_APP_ID.startsWith('TEST')
+      ? 'sandbox'
+      : 'production'
+
+    const cashfreeApiUrl =
+      cashfreeMode === 'sandbox'
+        ? 'https://sandbox.cashfree.com/pg/orders'
+        : 'https://api.cashfree.com/pg/orders'
 
     const cashfreeResponse = await fetch(cashfreeApiUrl, {
       method: 'POST',
@@ -145,6 +150,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       paymentSessionId: cashfreeData.payment_session_id,
       orderId,
+      mode: cashfreeMode,
       redirectUrl: cashfreeData.payment_link || cashfreeData.url || `${APP_URL}/payment/success?orderId=${encodeURIComponent(orderId)}`,
     })
   } catch (error) {

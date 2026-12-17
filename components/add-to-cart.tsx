@@ -45,6 +45,10 @@ export function AddToCart({
       alert('Please select a size')
       return
     }
+    if (quantity <= 0) {
+      alert('Please select a quantity of at least 1')
+      return
+    }
 
     addToCart({
       id: `${productId}-${selectedSize}-${productColor}-${Date.now()}`,
@@ -92,7 +96,7 @@ export function AddToCart({
       {/* Add to Cart Button */}
       <Button
         onClick={handleAddToCart}
-        disabled={!selectedSize}
+        disabled={!selectedSize || quantity <= 0}
         className="w-full h-12 text-base flex items-center justify-center gap-2"
         size="lg"
         variant={isAdded ? 'default' : 'outline'}

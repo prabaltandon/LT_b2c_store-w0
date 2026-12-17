@@ -1,13 +1,13 @@
 "use client"
 
 import { ProductCard } from "@/components/product-card"
-import type { SanityProduct } from "@/lib/sanity-queries"
+import type { Product } from "@/lib/db-queries"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ChevronRight } from "lucide-react"
 
 interface FeaturedProductsPageProps {
-  products: SanityProduct[]
+  products: Product[]
 }
 
 export default function FeaturedProductsPage({ products }: FeaturedProductsPageProps) {

@@ -18,7 +18,7 @@ export default function AccountSettingsPage() {
   useEffect(() => {
     if (isLoaded && userLoaded) {
       setIsLoading(false)
-      // Fetch phone number from Sanity API
+      // Fetch phone number from Supabase API
       const fetchPhone = async () => {
         try {
           const res = await fetch('/api/user/phone')

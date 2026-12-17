@@ -6,7 +6,7 @@ interface BrandLogoProps {
 }
 
 export function BrandLogo({ imageUrl, altText = "Lagorith Reads" }: BrandLogoProps) {
-  // Fallback hardcoded SVG icon if no image from Sanity
+  // Fallback hardcoded SVG icon if no logo image is configured
   if (!imageUrl) {
     return (
       <svg
@@ -34,7 +34,7 @@ export function BrandLogo({ imageUrl, altText = "Lagorith Reads" }: BrandLogoPro
     )
   }
 
-  // Display image from Sanity
+  // Display configured brand logo image
   return (
     <img
       src={imageUrl || "/placeholder.svg"}

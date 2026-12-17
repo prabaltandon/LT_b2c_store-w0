@@ -28,8 +28,8 @@ interface CartContextType {
   clearCart: () => void
   totalItems: number
   totalPrice: number
-  syncCartToSanity: () => Promise<void>
-  loadCartFromSanity: () => Promise<void>
+  syncCartToDb: () => Promise<void>
+  loadCartFromDb: () => Promise<void>
   clearSavedCart: () => Promise<void>
 }
 
@@ -101,20 +101,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems([])
   }
 
-  const syncCartToSanity = async () => {
+  const syncCartToDb = async () => {
     if (!isSignedIn) {
-      console.log('[v0] User not signed in, skipping cart sync')
       return
     }
 
     if (isSyncing) {
-      console.log('[v0] Cart sync already in progress')
       return
     }
 
     try {
       setIsSyncing(true)
-      console.log('[v0] Syncing cart to Sanity with', items.length, 'items')
 
       const response = await fetch('/api/user/cart', {
         method: 'POST',
@@ -125,30 +122,24 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       })
 
       if (!response.ok) {
-        throw new Error('Failed to sync cart to Sanity')
+        throw new Error('Failed to sync cart to database')
       }
-
-      const data = await response.json()
-      console.log('[v0] Cart synced successfully:', data)
     } catch (error) {
-      console.error('[v0] Error syncing cart to Sanity:', error)
+      console.error('[CART] Error syncing cart:', error)
       throw error
     } finally {
       setIsSyncing(false)
     }
   }
 
-  const loadCartFromSanity = async () => {
+  const loadCartFromDb = async () => {
     if (!isSignedIn) {
-      console.log('[v0] User not signed in, skipping cart load')
       return
     }
 
     try {
-      console.log('[v0] Loading cart from Sanity')
-
       const controller = new AbortController()
-      const timeoutId = setTimeout(() => controller.abort(), 5000) // 5 second timeout
+      const timeoutId = setTimeout(() => controller.abort(), 5000)
 
       const response = await fetch('/api/user/cart', {
         method: 'GET',
@@ -161,7 +152,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       clearTimeout(timeoutId)
 
       if (!response.ok) {
-        console.warn('[v0] Cart API returned status', response.status)
         return
       }
 
@@ -169,19 +159,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const savedCart = data.cart || []
 
       if (savedCart.length > 0) {
-        console.log('[v0] Loaded', savedCart.length, 'items from Sanity')
-        // Override local cart with saved cart if it exists in Sanity
         setItems(savedCart)
         localStorage.setItem('cart', JSON.stringify(savedCart))
-      } else {
-        console.log('[v0] No saved cart found in Sanity')
       }
     } catch (error) {
-      // Silently handle errors - network issues or timeouts shouldn't break the app
-      if (error instanceof Error && error.name === 'AbortError') {
-        console.warn('[v0] Cart load timeout')
-      } else {
-        console.warn('[v0] Non-critical error loading cart from Sanity:', error instanceof Error ? error.message : 'Unknown error')
+      if (error instanceof Error && error.name !== 'AbortError') {
+        console.warn('[CART] Non-critical error loading cart:', error.message)
       }
     }
   }
@@ -193,7 +176,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
 
     try {
-      console.log('[v0] Clearing saved cart from Sanity')
+      console.log('[CART] Clearing saved cart')
 
       const controller = new AbortController()
       const timeoutId = setTimeout(() => controller.abort(), 5000)
@@ -237,8 +220,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         clearCart, 
         totalItems, 
         totalPrice,
-        syncCartToSanity,
-        loadCartFromSanity,
+        syncCartToDb,
+        loadCartFromDb,
         clearSavedCart,
       }}
     >

@@ -4,12 +4,12 @@ import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 import { ProductImageGallery } from "@/components/product-image-gallery"
 import { X, ArrowRight } from "lucide-react"
-import type { SanityProduct } from "@/lib/sanity-queries"
+import type { Product } from "@/lib/db-queries"
 import { productDetailsStyles } from "@/lib/product-details-styles"
 import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
 
 interface QuickViewModalProps {
-  product: SanityProduct
+  product: Product
   isOpen: boolean
   onClose: () => void
   gender?: string
@@ -36,7 +36,7 @@ export function QuickViewModal({ product, isOpen, onClose, gender = "kids" }: Qu
           {/* Image Gallery */}
           <div>
             <ProductImageGallery
-              images={product.images || (product.image ? [product.image] : [])}
+              images={product.images && product.images.length > 0 ? product.images : (product.image ? [product.image] : [])}
               fallbackImage={product.fallbackImage}
               productName={product.name}
             />

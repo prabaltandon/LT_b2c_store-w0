@@ -1,6 +1,6 @@
 /**
  * CMS Data Types
- * All type definitions extracted from Sanity schemas
+ * All type definitions for database entities
  * Provides single source of truth for type-safe data
  */
 
@@ -210,11 +210,11 @@ export interface CMSPolicy {
   _type: 'policy'
   title: string
   slug: { current: string }
-  content?: any[]
-  refundPolicy?: any[]
-  shippingPolicy?: any[]
-  privacyPolicy?: any[]
-  termsOfService?: any[]
+  content?: any[] | string
+  refundPolicy?: any[] | string
+  shippingPolicy?: any[] | string
+  privacyPolicy?: any[] | string
+  termsOfService?: any[] | string
   createdAt?: string
   updatedAt?: string
 }

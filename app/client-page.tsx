@@ -4,7 +4,7 @@ import Image from "next/image"
 import { useState, useEffect } from "react"
 import { ContactModal } from "@/components/contact-modal"
 import { FeaturedProductsScroll } from "@/components/featured-products-scroll"
-import type { SanityProduct, SanityBrandSettings, SanityCollection } from "@/lib/sanity-queries"
+import type { Product, BrandSettings, Collection } from "@/lib/db-queries"
 import { HeroCarousel } from "@/components/hero-carousel"
 import { PortableText } from "@portabletext/react"
 import { sanitizePortableText } from "@/lib/sanitize-html"
@@ -12,9 +12,9 @@ import Link from "next/link"
 
 export default function ClientHomePage() {
   const [contactOpen, setContactOpen] = useState(false)
-  const [featuredProducts, setFeaturedProducts] = useState<SanityProduct[]>([])
-  const [brandSettings, setBrandSettings] = useState<SanityBrandSettings | null>(null)
-  const [collections, setCollections] = useState<SanityCollection[]>([])
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([])
+  const [brandSettings, setBrandSettings] = useState<BrandSettings | null>(null)
+  const [collections, setCollections] = useState<Collection[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -87,9 +87,13 @@ export default function ClientHomePage() {
             <div className="space-y-4 md:space-y-6 order-2 md:order-1">
               {brandSettings?.brandDescription ? (
                 <div className="prose prose-invert max-w-none text-sm md:text-base text-muted-foreground">
-                  <PortableText 
-                    value={sanitizePortableText(Array.isArray(brandSettings.brandDescription) ? brandSettings.brandDescription : [])}
-                  />
+                  {Array.isArray(brandSettings.brandDescription) ? (
+                    <PortableText
+                      value={sanitizePortableText(brandSettings.brandDescription)}
+                    />
+                  ) : typeof brandSettings.brandDescription === "string" ? (
+                    <p className="whitespace-pre-line">{brandSettings.brandDescription}</p>
+                  ) : null}
                 </div>
               ) : null}
             </div>

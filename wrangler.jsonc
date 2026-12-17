@@ -1,0 +1,149 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "lagorithreads-store",
+	"main": "./worker.ts",
+	"upload_source_maps": true,
+	"compatibility_date": "2026-12-17",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true,
+		"logs": {
+			"enabled": true,
+			"invocation_logs": true,
+			"persist": true
+		},
+		"traces": {
+			"enabled": true,
+			"head_sampling_rate": 0.1
+		}
+	},
+	"services": [
+		{
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "lagorithreads-store"
+		}
+	],
+	"images": {
+		"binding": "IMAGES"
+	},
+	"version_metadata": {
+		"binding": "CF_VERSION_METADATA"
+	},
+	"vars": {
+		"APP_ENV": "production",
+		"NEXT_PUBLIC_APP_ENV": "production",
+		"NEXTJS_ENV": "production"
+	},
+	"env": {
+		"dev": {
+			"name": "lagorithreads-store-dev",
+			"observability": {
+				"enabled": true,
+				"logs": {
+					"enabled": true,
+					"invocation_logs": true,
+					"persist": true
+				},
+				"traces": {
+					"enabled": true,
+					"head_sampling_rate": 1
+				}
+			},
+			"services": [
+				{
+					"binding": "WORKER_SELF_REFERENCE",
+					"service": "lagorithreads-store-dev"
+				}
+			],
+			"images": {
+				"binding": "IMAGES"
+			},
+			"version_metadata": {
+				"binding": "CF_VERSION_METADATA"
+			},
+			"vars": {
+				"APP_ENV": "dev",
+				"NEXT_PUBLIC_APP_ENV": "dev",
+				"NEXTJS_ENV": "development"
+			},
+			"routes": [
+				{ "pattern": "dev.lagorithreads.co.in", "custom_domain": true }
+			]
+		},
+		"uat": {
+			"name": "lagorithreads-store-uat",
+			"observability": {
+				"enabled": true,
+				"logs": {
+					"enabled": true,
+					"invocation_logs": true,
+					"persist": true
+				},
+				"traces": {
+					"enabled": true,
+					"head_sampling_rate": 0.5
+				}
+			},
+			"services": [
+				{
+					"binding": "WORKER_SELF_REFERENCE",
+					"service": "lagorithreads-store-uat"
+				}
+			],
+			"images": {
+				"binding": "IMAGES"
+			},
+			"version_metadata": {
+				"binding": "CF_VERSION_METADATA"
+			},
+			"vars": {
+				"APP_ENV": "uat",
+				"NEXT_PUBLIC_APP_ENV": "uat",
+				"NEXTJS_ENV": "production"
+			},
+			"routes": [
+				{ "pattern": "uat.lagorithreads.co.in", "custom_domain": true }
+			]
+		},
+		"production": {
+			"name": "lagorithreads-store-prod",
+			"observability": {
+				"enabled": true,
+				"logs": {
+					"enabled": true,
+					"invocation_logs": true,
+					"persist": true
+				},
+				"traces": {
+					"enabled": true,
+					"head_sampling_rate": 0.1
+				}
+			},
+			"services": [
+				{
+					"binding": "WORKER_SELF_REFERENCE",
+					"service": "lagorithreads-store-prod"
+				}
+			],
+			"images": {
+				"binding": "IMAGES"
+			},
+			"version_metadata": {
+				"binding": "CF_VERSION_METADATA"
+			},
+			"vars": {
+				"APP_ENV": "production",
+				"NEXT_PUBLIC_APP_ENV": "production",
+				"NEXTJS_ENV": "production"
+			},
+			"routes": [
+				{ "pattern": "lagorithreads.co.in", "custom_domain": true },
+				{ "pattern": "www.lagorithreads.co.in", "custom_domain": true }
+			]
+		}
+	}
+}

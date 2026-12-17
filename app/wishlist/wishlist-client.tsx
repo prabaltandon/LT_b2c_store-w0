@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import { ProductGrid } from '@/components/ProductFilters/ProductGrid'
-import type { SanityProduct } from '@/lib/sanity-queries'
+import type { Product } from '@/lib/db-queries'
 
 export function WishlistClient() {
-  const [products, setProducts] = useState<SanityProduct[]>([])
+  const [products, setProducts] = useState<Product[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -108,9 +108,9 @@ export function WishlistClient() {
         console.log(JSON.stringify(productsData.products[0], null, 2))
       }
 
-      const finalProducts: SanityProduct[] = productsData.products || []
+      const finalProducts: Product[] = productsData.products || []
       console.log('[v0] [WISHLIST] Setting products state with', finalProducts.length, 'items')
-      console.log('[v0] [WISHLIST] Final products to set:', finalProducts.map((p: SanityProduct) => ({
+      console.log('[v0] [WISHLIST] Final products to set:', finalProducts.map((p: Product) => ({
         _id: p._id, 
         name: p.name,
         price: p.price,

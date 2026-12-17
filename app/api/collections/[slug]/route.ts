@@ -1,4 +1,4 @@
-import { getCollectionBySlug } from "@/lib/sanity-queries"
+import { getCollectionBySlug } from "@/lib/db-queries"
 import { type NextRequest, NextResponse } from "next/server"
 
 function getFilterOptions(products: any[]) {

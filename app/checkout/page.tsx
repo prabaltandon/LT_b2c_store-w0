@@ -47,8 +47,9 @@ export default function CheckoutPage() {
   const [paymentSessionId, setPaymentSessionId] = useState<string | null>(null)
   const [orderId, setOrderId] = useState<string | null>(null)
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null)
+  const [paymentMode, setPaymentMode] = useState<'sandbox' | 'production' | undefined>(undefined)
 
-  // Sync user to Sanity on first load
+  // Sync user to Supabase on first load
   useEffect(() => {
     if (isSignedIn && user) {
       const syncUser = async () => {
@@ -146,7 +147,7 @@ export default function CheckoutPage() {
 
       console.log('[v0] Initiating Cashfree payment...')
 
-      // Create order in Sanity first
+      // Create order in Supabase first
       const orderResponse = await fetch('/api/checkout/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -167,18 +168,18 @@ export default function CheckoutPage() {
 
       if (!orderResponse.ok) {
         const error = await orderResponse.json()
-        throw new Error(error.error || 'Failed to create order')
+        throw new Error(error.details || error.error || 'Failed to create order')
       }
 
       const orderData = await orderResponse.json()
       console.log('[v0] Order created:', orderData)
 
-      // Initiate Cashfree payment with the Sanity order number
+      // Initiate Cashfree payment with the database order number
       const paymentResponse = await fetch('/api/checkout/cashfree/initiate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          orderNumber: orderData.orderNumber, // Pass the Sanity order number
+          orderNumber: orderData.orderNumber,
           userEmail: user?.emailAddresses?.[0]?.emailAddress, // Pass actual user email
           userName: user?.fullName || `${user?.firstName || ''} ${user?.lastName || ''}`.trim(), // Pass actual user name
           items,
@@ -197,7 +198,7 @@ export default function CheckoutPage() {
 
       if (!paymentResponse.ok) {
         const error = await paymentResponse.json()
-        throw new Error(error.error || 'Failed to initiate payment')
+        throw new Error(error.details || error.error || 'Failed to initiate payment')
       }
 
       const paymentData = await paymentResponse.json()
@@ -208,6 +209,7 @@ export default function CheckoutPage() {
       setPaymentSessionId(paymentData.paymentSessionId)
       setOrderId(paymentData.orderId)
       setRedirectUrl(paymentData.redirectUrl)
+      setPaymentMode(paymentData.mode)
       // Reset processing state so CashfreePayment component can be interacted with
       setIsProcessingPayment(false)
     } catch (error) {
@@ -326,6 +328,7 @@ export default function CheckoutPage() {
                   orderId={orderId}
                   paymentSessionId={paymentSessionId}
                   redirectUrl={redirectUrl}
+                  mode={paymentMode}
                   onSuccess={async () => {
                     console.log('[v0] Payment successful')
                     await clearCart()

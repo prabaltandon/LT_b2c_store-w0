@@ -9,7 +9,7 @@ import { CartRestoration } from "@/components/cart-restoration"
 import { UserSyncBoundary } from "@/components/user-sync-boundary"
 import { PoliciesProvider } from "@/contexts/policies-context"
 import { CartProvider } from "@/contexts/cart-context"
-import { getBrandSettings, getPolicies } from "@/lib/sanity-queries"
+import { getBrandSettings, getPolicies } from "@/lib/db-queries"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -79,7 +79,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <ClerkProvider publishableKey={clerkPublishableKey}>
+    <ClerkProvider
+      publishableKey={clerkPublishableKey}
+      signInFallbackRedirectUrl="/auth-callback"
+      signUpFallbackRedirectUrl="/auth-callback"
+    >
       <LayoutContent>{children}</LayoutContent>
     </ClerkProvider>
   )

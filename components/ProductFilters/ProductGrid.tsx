@@ -2,10 +2,10 @@
 
 import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
-import type { SanityProduct } from "@/lib/sanity-queries"
+import type { Product } from "@/lib/db-queries"
 
 interface ProductGridProps {
-  products: SanityProduct[]
+  products: Product[]
   gender?: "men" | "women" | "kids" | "new" | "featured"
 }
 

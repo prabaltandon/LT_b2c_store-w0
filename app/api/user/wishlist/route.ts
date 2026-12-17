@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
 
     console.log('[v0] [WISHLIST-API] Adding product to wishlist:', productId, 'for user:', userId)
 
-    // First, ensure user exists in Sanity
+    // First, ensure user exists in Supabase
     let user = await cms.users.getByClerkId(userId)
 
     if (!user) {
@@ -111,7 +111,7 @@ export async function POST(request: NextRequest) {
           phone: clerkUser.phoneNumbers[0]?.phoneNumber || undefined,
         })
 
-        console.log('[v0] [WISHLIST-API] User created in Sanity')
+        console.log('[WISHLIST-API] User created in Supabase')
       } catch (syncError) {
         console.error('[v0] [WISHLIST-API] Error creating user:', syncError)
         return NextResponse.json(

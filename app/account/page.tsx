@@ -11,7 +11,7 @@ export default async function AccountPage() {
     redirect("/sign-in")
   }
 
-  const sanityUser = await cms.users.getByClerkId(user.id)
+  const dbUser = await cms.users.getByClerkId(user.id)
 
   return (
     <main className="min-h-screen pt-24 pb-16">
@@ -70,7 +70,7 @@ export default async function AccountPage() {
               <MapPin className="w-5 h-5" />
               <div>
                 <h3 className="font-medium">Addresses</h3>
-                <p className="text-sm text-muted-foreground">{sanityUser?.addresses?.length || 0} saved addresses</p>
+                <p className="text-sm text-muted-foreground">{dbUser?.addresses?.length || 0} saved addresses</p>
               </div>
             </Link>
 

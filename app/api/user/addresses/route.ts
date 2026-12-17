@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth, currentUser } from '@clerk/nextjs/server'
-import { cms, getCmsWriteClient } from '@/lib/cms'
+import { cms } from '@/lib/cms'
 import type { CMSUserAddress } from '@/lib/cms/types'
 
 // GET user addresses
@@ -132,13 +132,7 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid address key' }, { status: 400 })
     }
 
-    const docId = `user-${userId}`
-    const client = getCmsWriteClient()
-
-    await client
-      .patch(docId)
-      .unset([`addresses[_key == "${addressKey}"]`])
-      .commit()
+    await cms.users.removeAddress(userId, addressKey)
 
     return NextResponse.json({ success: true })
   } catch (error) {

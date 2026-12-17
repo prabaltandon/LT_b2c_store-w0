@@ -1,55 +1,39 @@
 "use client"
 
 import type React from "react"
-
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo, useCallback } from "react"
 import { createPortal } from "react-dom"
 import Image from "next/image"
-import { getOptimizedImageUrl } from "@/lib/image-utils"
-import { ChevronLeft, ChevronRight, X } from "lucide-react"
-import type { SanityImageSource } from "@sanity/image-url/lib/types/types"
+import { getOptimizedImageUrl, type ImageSource } from "@/lib/image-utils"
+import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react"
 
 interface ProductImageGalleryProps {
-  images: SanityImageSource[]
+  images: ImageSource[]
   fallbackImage?: string
   productName: string
 }
 
 export function ProductImageGallery({ images, fallbackImage, productName }: ProductImageGalleryProps) {
-  const [displayedCount, setDisplayedCount] = useState(4) // Initially show 2x2 grid (4 images)
-  const [hasObserver, setHasObserver] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [mounted, setMounted] = useState(false)
 
-  const displayImages = images && images.length > 0 ? images : []
-  const visibleImages = displayImages.slice(0, displayedCount)
+  const displayImages = useMemo(() => {
+    const valid = (images || []).filter(Boolean)
+    if (valid.length > 0) return valid
+    return fallbackImage ? [fallbackImage] : []
+  }, [images, fallbackImage])
 
   useEffect(() => {
     setMounted(true)
   }, [])
 
+  // Reset active index if product/image list changes
   useEffect(() => {
-    if (!displayImages || displayImages.length <= displayedCount) return
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && displayedCount < displayImages.length) {
-        setDisplayedCount((prev) => Math.min(prev + 4, displayImages.length))
-      }
-    })
-
-    const lastElement = document.getElementById("gallery-sentinel")
-    if (lastElement) {
-      observer.observe(lastElement)
-      setHasObserver(true)
+    if (currentImageIndex >= displayImages.length) {
+      setCurrentImageIndex(0)
     }
-
-    return () => {
-      if (lastElement) {
-        observer.unobserve(lastElement)
-      }
-    }
-  }, [displayedCount, displayImages])
+  }, [displayImages.length, currentImageIndex])
 
   useEffect(() => {
     if (isModalOpen) {
@@ -63,114 +47,154 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
     }
   }, [isModalOpen])
 
+  const showPrevImage = useCallback(
+    (e?: React.MouseEvent) => {
+      e?.stopPropagation()
+      if (displayImages.length <= 1) return
+      setCurrentImageIndex((prev) => (prev === 0 ? displayImages.length - 1 : prev - 1))
+    },
+    [displayImages.length]
+  )
+
+  const showNextImage = useCallback(
+    (e?: React.MouseEvent) => {
+      e?.stopPropagation()
+      if (displayImages.length <= 1) return
+      setCurrentImageIndex((prev) => (prev === displayImages.length - 1 ? 0 : prev + 1))
+    },
+    [displayImages.length]
+  )
+
   useEffect(() => {
     if (!isModalOpen) return
 
-    const handleEscapeKey = (event: KeyboardEvent) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsModalOpen(false)
+      } else if (event.key === "ArrowLeft") {
+        showPrevImage()
+      } else if (event.key === "ArrowRight") {
+        showNextImage()
       }
     }
 
-    document.addEventListener("keydown", handleEscapeKey)
-    return () => document.removeEventListener("keydown", handleEscapeKey)
-  }, [isModalOpen])
+    document.addEventListener("keydown", handleKeyDown)
+    return () => document.removeEventListener("keydown", handleKeyDown)
+  }, [isModalOpen, showPrevImage, showNextImage])
 
-  const handlePrevImage = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    setCurrentImageIndex((prev) => (prev === 0 ? displayImages.length - 1 : prev - 1))
-  }
-
-  const handleNextImage = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    setCurrentImageIndex((prev) => (prev === displayImages.length - 1 ? 0 : prev + 1))
-  }
-
-  const handleImageClick = (index: number) => {
-    setCurrentImageIndex(index)
-    setIsModalOpen(true)
-  }
-
-  const handleThumbnailClick = (e: React.MouseEvent, index: number) => {
-    e.stopPropagation()
-    setCurrentImageIndex(index)
-  }
-
-  const handleBackdropClick = (e: React.MouseEvent) => {
-    if (e.target === e.currentTarget) {
-      setIsModalOpen(false)
+  const handleMainImageKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault()
+      showPrevImage()
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault()
+      showNextImage()
     }
   }
 
-  const modalContent = isModalOpen && (
-    <div
-      className="fixed inset-0 w-screen h-screen bg-black/80 backdrop-blur-sm z-70 overflow-hidden flex flex-col items-center justify-center pointer-events-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[75vw] md:h-[95vh] md:rounded-lg"
-      onClick={handleBackdropClick}
-    >
-      {/* Close button */}
-      <button
-        onClick={(e) => {
-          e.stopPropagation()
-          setIsModalOpen(false)
-        }}
-        className="absolute top-4 right-4 bg-white/20 hover:bg-white/30 text-white p-2 rounded-md transition-colors z-[9999]"
-        aria-label="Close modal"
-      >
-        <X size={20} />
-      </button>
-
-      {/* Previous button */}
-      <button
-        onClick={handlePrevImage}
-        className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-[9998]"
-        aria-label="Previous image"
-      >
-        <ChevronLeft size={32} />
-      </button>
-
-      {/* Main image display */}
-      <div
-        className="relative w-full h-full max-w-none flex items-center justify-center px-4 md:px-0 z-[9997]"
-        onClick={(e) => e.stopPropagation()}
-      >
+  if (displayImages.length === 0) {
+    return (
+      <div className="product-image-gallery relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg flex items-center justify-center">
         <Image
-          src={getOptimizedImageUrl(displayImages[currentImageIndex], fallbackImage, 1200, 1400) || "/placeholder.svg"}
-          alt={`${productName} - Image ${currentImageIndex + 1}`}
+          src={fallbackImage || "/diverse-products-still-life.png"}
+          alt={productName}
           fill
-          className="object-contain"
+          className="object-cover"
         />
       </div>
+    )
+  }
 
-      {/* Next button */}
-      <button
-        onClick={handleNextImage}
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:bg-white/10 p-2 rounded-full transition-colors z-[9998]"
-        aria-label="Next image"
+  const activeImageUrl =
+    getOptimizedImageUrl(displayImages[currentImageIndex], fallbackImage, 1000, 1250) ||
+    "/placeholder.svg"
+
+  const modalContent = isModalOpen && (
+    <div
+      className="fixed inset-0 w-screen h-screen bg-black/90 backdrop-blur-sm z-50 flex flex-col"
+      onClick={() => setIsModalOpen(false)}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${productName} image gallery`}
+    >
+      {/* Top Bar */}
+      <div
+        className="flex items-center justify-between px-4 py-3 text-white"
+        onClick={(e) => e.stopPropagation()}
       >
-        <ChevronRight size={32} />
-      </button>
-
-      {/* Bottom controls */}
-      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6 flex flex-col gap-4 z-[9996]">
-        <div className="text-white text-center text-sm">
+        <span className="text-sm font-medium">
           {currentImageIndex + 1} / {displayImages.length}
+        </span>
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(false)}
+          className="bg-white/20 hover:bg-white/30 text-white p-2 rounded-md transition-colors"
+          aria-label="Close modal"
+        >
+          <X size={20} />
+        </button>
+      </div>
+
+      {/* Main Modal Image */}
+      <div
+        className="relative flex-1 min-h-0 flex items-center justify-center px-12 md:px-16"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {displayImages.length > 1 && (
+          <button
+            type="button"
+            onClick={showPrevImage}
+            className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-10 text-white bg-black/40 hover:bg-black/60 p-2 rounded-full transition-colors"
+            aria-label="Previous image"
+          >
+            <ChevronLeft size={28} />
+          </button>
+        )}
+
+        <div className="relative w-full h-full">
+          <Image
+            src={activeImageUrl}
+            alt={`${productName} - Image ${currentImageIndex + 1}`}
+            fill
+            className="object-contain"
+          />
         </div>
 
-        <div className="flex gap-2 justify-center overflow-x-auto px-2">
+        {displayImages.length > 1 && (
+          <button
+            type="button"
+            onClick={showNextImage}
+            className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-10 text-white bg-black/40 hover:bg-black/60 p-2 rounded-full transition-colors"
+            aria-label="Next image"
+          >
+            <ChevronRight size={28} />
+          </button>
+        )}
+      </div>
+
+      {/* Modal Thumbnails */}
+      {displayImages.length > 1 && (
+        <div
+          className="p-4 flex gap-2 justify-center overflow-x-auto bg-black/60"
+          onClick={(e) => e.stopPropagation()}
+        >
           {displayImages.map((image, index) => {
-            const thumbUrl = getOptimizedImageUrl(image, fallbackImage, 80, 100)
+            const thumbUrl = getOptimizedImageUrl(image, fallbackImage, 120, 150)
             return (
               <button
                 key={index}
-                onClick={(e) => handleThumbnailClick(e, index)}
-                className={`relative w-16 h-20 rounded-md overflow-hidden flex-shrink-0 transition-all ${
-                  currentImageIndex === index ? "ring-2 ring-white opacity-100" : "opacity-60 hover:opacity-100"
+                type="button"
+                onClick={() => setCurrentImageIndex(index)}
+                className={`relative w-14 h-18 md:w-16 md:h-20 rounded-md overflow-hidden flex-shrink-0 transition-all ${
+                  currentImageIndex === index
+                    ? "ring-2 ring-white opacity-100"
+                    : "opacity-60 hover:opacity-100"
                 }`}
                 aria-label={`View image ${index + 1}`}
               >
                 <Image
                   src={thumbUrl || "/placeholder.svg"}
-                  alt={`Thumbnail ${index + 1}`}
+                  alt={`${productName} thumbnail ${index + 1}`}
                   fill
                   className="object-cover"
                 />
@@ -178,36 +202,93 @@ export function ProductImageGallery({ images, fallbackImage, productName }: Prod
             )
           })}
         </div>
-      </div>
+      )}
     </div>
   )
 
   return (
     <>
-      <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 gap-3 md:gap-4">
-          {visibleImages.map((image, index) => {
-            const imageUrl = getOptimizedImageUrl(image, fallbackImage, 400, 500)
-            return (
-              <div
-                key={index}
-                className="relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg cursor-pointer"
-                onClick={() => handleImageClick(index)}
+      <div className="product-image-gallery flex flex-col gap-3">
+        {/* Primary Viewer with Prev/Next Navigation */}
+        <div
+          tabIndex={0}
+          onKeyDown={handleMainImageKeyDown}
+          className="relative aspect-[3/4] overflow-hidden bg-secondary rounded-lg group focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          <Image
+            src={activeImageUrl}
+            alt={`${productName} - Image ${currentImageIndex + 1}`}
+            fill
+            priority
+            className="object-cover cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]"
+            onClick={() => setIsModalOpen(true)}
+          />
+
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="absolute top-3 right-3 bg-background/80 hover:bg-background text-foreground p-2 rounded-full shadow-sm transition-colors"
+            aria-label="Expand image"
+          >
+            <Expand className="w-4 h-4" />
+          </button>
+
+          {displayImages.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={showPrevImage}
+                className="absolute left-3 top-1/2 -translate-y-1/2 bg-background/85 hover:bg-background text-foreground p-2 rounded-full shadow-sm transition-colors"
+                aria-label="Previous image"
               >
-                <Image
-                  src={imageUrl || "/placeholder.svg"}
-                  alt={`${productName} - Image ${index + 1}`}
-                  fill
-                  className="object-cover transition-transform duration-300 hover:scale-110"
-                  loading={index < 2 ? "eager" : "lazy"}
-                />
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={showNextImage}
+                className="absolute right-3 top-1/2 -translate-y-1/2 bg-background/85 hover:bg-background text-foreground p-2 rounded-full shadow-sm transition-colors"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
+              <div className="absolute bottom-3 right-3 bg-black/65 text-white text-xs font-medium px-2.5 py-1 rounded-full">
+                {currentImageIndex + 1} / {displayImages.length}
               </div>
-            )
-          })}
+            </>
+          )}
         </div>
 
-        {/* Sentinel element for lazy loading trigger */}
-        {displayedCount < displayImages.length && <div id="gallery-sentinel" className="h-1" />}
+        {/* All Images Thumbnail Strip */}
+        {displayImages.length > 1 && (
+          <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
+            {displayImages.map((image, index) => {
+              const thumbUrl = getOptimizedImageUrl(image, fallbackImage, 240, 300)
+              return (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => setCurrentImageIndex(index)}
+                  className={`relative aspect-[3/4] rounded-md overflow-hidden bg-secondary transition-all ${
+                    currentImageIndex === index
+                      ? "ring-2 ring-primary ring-offset-2 opacity-100"
+                      : "opacity-70 hover:opacity-100"
+                  }`}
+                  aria-label={`Select image ${index + 1} of ${displayImages.length}`}
+                  aria-current={currentImageIndex === index ? "true" : undefined}
+                >
+                  <Image
+                    src={thumbUrl || "/placeholder.svg"}
+                    alt={`${productName} - Thumbnail ${index + 1}`}
+                    fill
+                    className="object-cover"
+                    loading={index < 4 ? "eager" : "lazy"}
+                  />
+                </button>
+              )
+            })}
+          </div>
+        )}
       </div>
 
       {mounted && createPortal(modalContent, document.body)}

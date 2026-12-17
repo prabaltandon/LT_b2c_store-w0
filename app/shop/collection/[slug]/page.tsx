@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { getCollectionBySlug } from "@/lib/sanity-queries"
+import { getCollectionBySlug } from "@/lib/db-queries"
 import CollectionClient from "./collection-client"
 
 interface CollectionPageProps {

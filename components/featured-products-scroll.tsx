@@ -1,6 +1,6 @@
 "use client"
 
-import type { SanityProduct } from "@/lib/sanity-queries"
+import type { Product } from "@/lib/db-queries"
 import { ProductCard } from "./product-card"
 import { Button } from "./ui/button"
 import Link from "next/link"
@@ -8,7 +8,7 @@ import { useRef, useState, useEffect } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
 interface FeaturedProductsScrollProps {
-  products: SanityProduct[]
+  products: Product[]
 }
 
 export function FeaturedProductsScroll({ products }: FeaturedProductsScrollProps) {

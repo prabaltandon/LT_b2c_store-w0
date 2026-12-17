@@ -1,18 +1,18 @@
 "use client"
 
 import { X } from "lucide-react"
-import { PortableText, type PortableTextReactComponents } from "next-sanity"
+import { PortableText, type PortableTextComponents } from "@portabletext/react"
 import React from "react"
-import { isSafeUrl, sanitizePortableText } from "@/lib/sanitize-html"
+import { isSafeUrl, sanitizeHtml, sanitizePortableText } from "@/lib/sanitize-html"
 
 interface PolicyModalProps {
   isOpen: boolean
   onClose: () => void
   title: string
-  content?: any[]
+  content?: any[] | string | null
 }
 
-const portableTextComponents: Partial<PortableTextReactComponents> = {
+const portableTextComponents: Partial<PortableTextComponents> = {
   types: {
     image: ({ value }: { value: any }) => (
       <img
@@ -77,6 +77,18 @@ const portableTextComponents: Partial<PortableTextReactComponents> = {
 export function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProps) {
   if (!isOpen) return null
 
+  let parsedContent: any[] | string | null | undefined = content
+  if (typeof content === "string" && content.trim().startsWith("[")) {
+    try {
+      const parsed = JSON.parse(content)
+      if (Array.isArray(parsed)) {
+        parsedContent = parsed
+      }
+    } catch {
+      parsedContent = content
+    }
+  }
+
   return (
     <>
       {/* Backdrop */}
@@ -100,11 +112,15 @@ export function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProp
 
             {/* Content */}
             <div className="p-6 text-foreground prose prose-sm dark:prose-invert max-w-none">
-              {content ? (
-                <PortableText 
-                  value={sanitizePortableText(Array.isArray(content) ? content : [])}
+              {Array.isArray(parsedContent) && parsedContent.length > 0 ? (
+                <PortableText
+                  value={sanitizePortableText(parsedContent)}
                   components={portableTextComponents}
                 />
+              ) : typeof parsedContent === "string" && parsedContent.trim() !== "" ? (
+                <div className="whitespace-pre-line leading-relaxed text-sm">
+                  {sanitizeHtml(parsedContent)}
+                </div>
               ) : (
                 <p className="text-muted-foreground">No content available for this policy.</p>
               )}

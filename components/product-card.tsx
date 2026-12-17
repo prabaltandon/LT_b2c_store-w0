@@ -6,17 +6,18 @@ import { Button } from "@/components/ui/button"
 import { getOptimizedImageUrl } from "@/lib/image-utils"
 import Link from "next/link"
 import { QuickViewModal } from "@/components/quick-view-modal"
-import type { SanityProduct } from "@/lib/sanity-queries"
+import type { Product } from "@/lib/db-queries"
 
 interface ProductCardProps {
-  product: SanityProduct
+  product: Product
   gender?: string
 }
 
 export function ProductCard({ product, gender = "kids" }: ProductCardProps) {
   const [isQuickViewOpen, setIsQuickViewOpen] = useState(false)
 
-  const imageUrl = getOptimizedImageUrl(product.image, product.fallbackImage, 400, 500)
+  const primaryImage = product.image || product.images?.[0]
+  const imageUrl = getOptimizedImageUrl(primaryImage, product.fallbackImage, 400, 500)
   const slugString = typeof product.slug === "string" ? product.slug : product.slug?.current || ""
   const productLink = slugString ? `/shop/${gender}/${slugString}` : "#"
 

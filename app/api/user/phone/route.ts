@@ -105,18 +105,8 @@ export async function PUT(request: NextRequest) {
       }
     }
 
-    // Update existing user's phone number
-    const docId = `user-${userId}`
-    const { getCmsWriteClient } = await import('@/lib/cms')
-    const client = getCmsWriteClient()
-
-    const result = await client
-      .patch(docId)
-      .set({ 
-        phone,
-        updatedAt: new Date().toISOString(),
-      })
-      .commit()
+    // Update existing user's phone number in Supabase
+    const result = await cms.users.updateProfile(userId, { phone })
 
     return NextResponse.json({
       success: true,

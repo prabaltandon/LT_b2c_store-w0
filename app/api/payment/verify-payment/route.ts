@@ -33,17 +33,16 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    // Find order in CMS and verify ownership before calling payment gateway
-    const sanityOrder = await cms.orders.getByOrderNumber(orderId)
+    const order = await cms.orders.getByOrderNumber(orderId)
 
-    if (!sanityOrder) {
+    if (!order) {
       return NextResponse.json(
         { error: 'Order not found', verified: false },
         { status: 404 }
       )
     }
 
-    if (sanityOrder.clerkId !== userId) {
+    if (order.clerkId !== userId) {
       return NextResponse.json(
         { error: 'Forbidden', verified: false },
         { status: 403 }
@@ -61,12 +60,10 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    // Determine API endpoint based on credentials
     const apiUrl = CASHFREE_APP_ID.startsWith('TEST')
       ? `https://sandbox.cashfree.com/pg/orders/${encodeURIComponent(orderId)}`
       : `https://api.cashfree.com/pg/orders/${encodeURIComponent(orderId)}`
 
-    // Call Cashfree API to fetch order details
     const verifyResponse = await fetch(apiUrl, {
       method: 'GET',
       headers: {
@@ -93,123 +90,19 @@ export async function GET(request: NextRequest) {
       orderData.payment_status === 'success'
 
     if (isPaymentConfirmed) {
-      // Update order status in CMS only if not already confirmed
-      if (sanityOrder.status !== 'payment_confirmed') {
-        // Update order using CMS service
-        await cms.orders.updateStatus(sanityOrder._id, 'payment_confirmed')
-
-        // Update payment info
-        await cms.orders.updatePaymentInfo(sanityOrder._id, {
-          status: 'success',
-          paymentId: orderData.cf_payment_id,
-          orderId: orderData.cf_order_id,
-          transactionId: orderData.cf_payment_id,
-          paidAt: new Date().toISOString(),
-          verifiedAt: new Date().toISOString(),
-        })
-
-        // Create invoice in Zoho
-        let invoiceShareLink = ''
-        try {
-
-          // Create or get customer in Zoho
-          const zohoCustomer = await createOrGetZohoCustomer({
-            customer_name: sanityOrder.customerName || 'Customer',
-            email: sanityOrder.customerEmail,
-            phone: sanityOrder.phone || '',
-            billing_address: {
-              address: sanityOrder.shippingAddress?.address || '',
-              city: sanityOrder.shippingAddress?.city || '',
-              state: sanityOrder.shippingAddress?.state || '',
-              zip: sanityOrder.shippingAddress?.postalCode || '',
-              country: sanityOrder.shippingAddress?.country || 'India',
-            },
-          })
-
-          // Transform order items to Zoho format
-          const lineItems = (sanityOrder.items || []).map((item: any) => ({
-            item_name: item.productName || item.name || 'Product',
-            quantity: item.quantity || 1,
-            unit_price: (item.price || 0) / 100, // Convert from paise to rupees
-            description: item.productSku || undefined,
-          }))
-
-          // Create invoice
-          const invoice = await createZohoInvoice({
-            customer_id: zohoCustomer.customer_id,
-            customer_name: sanityOrder.customerName || 'Customer',
-            customer_email: sanityOrder.customerEmail,
-            line_items: lineItems,
-            reference_number: sanityOrder.orderNumber || orderId,
-            notes: `Order placed via Lagorithreads\nOrder ID: ${orderId}\nPayment Method: Cashfree`,
-            tax_total: sanityOrder.taxAmount || undefined,
-            shipping_charge: sanityOrder.shippingCharge || undefined,
-            total: (sanityOrder.totalAmount || 0) / 100,
-            date: new Date().toISOString().split('T')[0],
-            due_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-          })
-
-          // Generate invoice share link
-          try {
-            invoiceShareLink = await generateZohoInvoiceShareLink(invoice.invoice_id)
-          } catch (linkError) {
-            console.error('[v0] Error generating invoice share link, using fallback:', linkError)
-            invoiceShareLink = `https://books.zoho.com/portal/lagorithreads/invoices/${invoice.invoice_id}`
-          }
-
-          // Update order with Zoho invoice details using CMS service
-          await cms.orders.updateInvoiceDetails(sanityOrder._id, {
-            zohoInvoiceId: invoice.invoice_id,
-            zohoInvoiceNumber: invoice.invoice_number,
-            zohoInvoiceUrl: invoice.invoice_url,
-            invoiceShareLink: invoiceShareLink,
-          })
-        } catch (zohoError) {
-          console.error('[v0] Failed to create Zoho invoice:', zohoError)
-          // Don't throw error - order is already confirmed even if invoice creation fails
-        }
-
-        // Send order confirmation email with invoice link
-        try {
-
-          const emailContent = {
-            orderNumber: sanityOrder.orderNumber || orderId,
-            customerName: sanityOrder.customerName || 'Valued Customer',
-            orderDate: sanityOrder.createdAt || new Date().toISOString(),
-            items: (sanityOrder.items || []).map((item: any) => ({
-              productName: item.productName || item.name || 'Product',
-              quantity: item.quantity || 1,
-              price: (item.price || 0) / 100, // Convert from paise to rupees
-            })),
-            subtotal: ((sanityOrder.totalAmount || 0) - (sanityOrder.taxAmount || 0) - (sanityOrder.shippingCharge || 0)) / 100,
-            taxAmount: (sanityOrder.taxAmount || 0) / 100,
-            shippingCharge: (sanityOrder.shippingCharge || 0) / 100,
-            totalAmount: (sanityOrder.totalAmount || 0) / 100,
-            shippingAddress: {
-              name: sanityOrder.customerName,
-              address: sanityOrder.shippingAddress?.address,
-              city: sanityOrder.shippingAddress?.city,
-              state: sanityOrder.shippingAddress?.state,
-              postalCode: sanityOrder.shippingAddress?.postalCode,
-              country: sanityOrder.shippingAddress?.country || 'India',
-            },
-            invoiceDownloadLink: invoiceShareLink || '#',
-          }
-
-          const htmlBody = generateOrderConfirmationEmailHTML(emailContent)
-          const textBody = generateOrderConfirmationEmailText(emailContent)
-
-          await sendEmailViaSES({
-            to: sanityOrder.customerEmail,
-            subject: `Order Confirmation - ${sanityOrder.orderNumber || orderId}`,
-            htmlBody,
-            textBody,
-          })
-        } catch (emailError) {
-          console.error('[v0] Error sending order confirmation email:', emailError)
-          // Don't fail the payment verification if email fails
-        }
+      const expectedRupees = (order.totalAmount || 0) / 100
+      if (typeof orderData.order_amount === 'number' && Math.abs(orderData.order_amount - expectedRupees) > 0.01) {
+        return NextResponse.json(
+          { error: 'Order amount mismatch', verified: false },
+          { status: 400 }
+        )
       }
+
+      await confirmOrderPayment(order, {
+        paymentId: orderData.cf_payment_id,
+        orderId: orderData.cf_order_id,
+        transactionId: orderData.cf_payment_id,
+      })
 
       return NextResponse.json({
         verified: true,
@@ -223,13 +116,13 @@ export async function GET(request: NextRequest) {
       orderData.order_status === 'CANCELLED' ||
       orderData.order_status === 'cancelled'
     ) {
-      // Update order to failed status using CMS service
-
-      await cms.orders.updateStatus(sanityOrder._id, 'cancelled')
-      await cms.orders.updatePaymentInfo(sanityOrder._id, {
-        status: 'failed',
-        transactionId: orderData.cf_payment_id,
-      })
+      if (order.status !== 'payment_confirmed') {
+        await cms.orders.updateStatus(order._id, 'cancelled')
+        await cms.orders.updatePaymentInfo(order._id, {
+          status: 'failed',
+          transactionId: orderData.cf_payment_id,
+        })
+      }
 
       return NextResponse.json(
         {
@@ -241,7 +134,6 @@ export async function GET(request: NextRequest) {
         { status: 400 }
       )
     } else {
-      // Payment is still pending
       return NextResponse.json({
         verified: false,
         status: 'pending',

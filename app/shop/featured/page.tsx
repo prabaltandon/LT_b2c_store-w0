@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { getFeaturedProducts } from "@/lib/sanity-queries"
+import { getFeaturedProducts } from "@/lib/db-queries"
 import FeaturedProductsPage from "./featured-client"
 
 export const metadata: Metadata = {

@@ -1,6 +1,7 @@
-import { NextResponse, type NextRequest } from 'next/server'
+import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
 
-const isPublicRoute = (pathname: string) => pathname.startsWith('/api/webhooks') || pathname.startsWith('/api/checkout/cashfree/webhook')
+const isPublicRoute = (pathname: string) =>
+  pathname.startsWith('/api/webhooks') || pathname.startsWith('/api/checkout/cashfree/webhook')
 
 const isV0Preview = (host: string | null) => {
   return (
@@ -9,13 +10,15 @@ const isV0Preview = (host: string | null) => {
   )
 }
 
-async function middlewareWithClerk(request: NextRequest) {
+async function middlewareWithClerk(request: NextRequest, event: NextFetchEvent) {
   const { clerkMiddleware, createRouteMatcher } = await import('@clerk/nextjs/server')
-  const isProtected = createRouteMatcher([
+  const isProtectedPage = createRouteMatcher([
     '/account(.*)',
     '/orders(.*)',
     '/wishlist(.*)',
     '/checkout(.*)',
+  ])
+  const isProtectedApi = createRouteMatcher([
     '/api/user(.*)',
     '/api/checkout(.*)',
   ])
@@ -27,29 +30,34 @@ async function middlewareWithClerk(request: NextRequest) {
       return NextResponse.next()
     }
 
-    if (isProtected(req)) {
+    if (isProtectedApi(req)) {
+      const { userId } = await auth()
+      if (!userId) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      }
+      return NextResponse.next()
+    }
+
+    if (isProtectedPage(req)) {
       await auth.protect()
     }
 
     return NextResponse.next()
-  })(request, {} as any)
+  })(request, event)
 }
 
 function middlewareWithoutClerk(request: NextRequest) {
   const host = request.headers.get('host')
   const pathname = request.nextUrl.pathname
 
-  // Skip for v0 preview
   if (isV0Preview(host)) {
     return NextResponse.next()
   }
 
-  // Skip for webhooks
   if (isPublicRoute(pathname)) {
     return NextResponse.next()
   }
 
-  // Basic auth for dev domain
   if (host?.includes('dev.lagorithreads.co.in')) {
     const authHeader = request.headers.get('authorization')
     const username = process.env.BASIC_AUTH_USERNAME
@@ -74,14 +82,14 @@ function middlewareWithoutClerk(request: NextRequest) {
   return NextResponse.next()
 }
 
-export default async function middleware(request: NextRequest) {
+export default async function middleware(request: NextRequest, event: NextFetchEvent) {
   const clerkEnabled = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
 
   if (clerkEnabled) {
     try {
-      return await middlewareWithClerk(request)
+      return await middlewareWithClerk(request, event)
     } catch (error) {
-      console.error('[v0] Clerk middleware error:', error)
+      console.error('[MIDDLEWARE] Clerk middleware error:', error)
       return middlewareWithoutClerk(request)
     }
   }

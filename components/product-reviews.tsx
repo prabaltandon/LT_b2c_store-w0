@@ -113,7 +113,10 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
       })
 
       if (!response.ok) {
-        throw new Error("Failed to submit review")
+        const errorBody = await response.json().catch(() => null)
+        const serverMessage =
+          errorBody?.details || errorBody?.error || `Failed to submit review (${response.status})`
+        throw new Error(serverMessage)
       }
 
       const newReview = await response.json()
@@ -132,8 +135,9 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
       setSuccessMessage("Thank you! Your review has been posted.")
       setTimeout(() => setSuccessMessage(""), 3000)
     } catch (error) {
-      setErrorMessage("Failed to submit review. Please try again.")
-      console.error("[v0] [PRODUCT-REVIEWS] Error submitting review:", error)
+      const message = error instanceof Error ? error.message : "Failed to submit review. Please try again."
+      setErrorMessage(message)
+      console.error("[v0] [PRODUCT-REVIEWS] Error submitting review:", message, error)
     } finally {
       setIsSubmitting(false)
     }

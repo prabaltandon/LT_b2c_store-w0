@@ -1,4 +1,4 @@
-import { getProductsByGender, getAllProducts, getFeaturedProducts } from "@/lib/sanity-queries"
+import { getProductsByGender, getAllProducts, getFeaturedProducts } from "@/lib/db-queries"
 import { type NextRequest, NextResponse } from "next/server"
 
 function getFilterOptions(products: any[]) {

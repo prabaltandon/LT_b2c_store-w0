@@ -1,10 +1,10 @@
 "use client"
 
-import { createContext, useContext, type ReactNode } from "react"
-import type { SanityPolicy } from "@/lib/sanity-queries"
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react"
+import type { Policy } from "@/lib/db-queries"
 
 interface PoliciesContextType {
-  policies: SanityPolicy | null
+  policies: Policy | null
 }
 
 const PoliciesContext = createContext<PoliciesContextType>({
@@ -13,11 +13,41 @@ const PoliciesContext = createContext<PoliciesContextType>({
 
 export function PoliciesProvider({
   children,
-  policies,
+  policies: initialPolicies,
 }: {
   children: ReactNode
-  policies: SanityPolicy | null
+  policies: Policy | null
 }) {
+  const [policies, setPolicies] = useState<Policy | null>(initialPolicies)
+  const hasFetchedRef = useRef(false)
+
+  useEffect(() => {
+    if (initialPolicies) {
+      setPolicies(initialPolicies)
+    }
+  }, [initialPolicies])
+
+  useEffect(() => {
+    if (policies || hasFetchedRef.current) return
+    hasFetchedRef.current = true
+
+    let cancelled = false
+    fetch("/api/policies")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data) {
+          setPolicies(data)
+        }
+      })
+      .catch(() => {
+        // Ignore non-critical fallback fetch errors
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [policies])
+
   return (
     <PoliciesContext.Provider value={{ policies }}>
       {children}

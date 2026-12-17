@@ -6,11 +6,13 @@ import { useState } from "react"
 import { ContactModal } from "@/components/contact-modal"
 import { SocialMediaLinks } from "@/components/social-media-links"
 import { PolicyModal } from "@/components/policy-modal"
-import type { SanityPolicy } from "@/lib/sanity-queries"
+import { usePolicies } from "@/contexts/policies-context"
+import type { Policy } from "@/lib/db-queries"
 
-export function Footer({ initialPolicies }: { initialPolicies: SanityPolicy | null }) {
+export function Footer({ initialPolicies }: { initialPolicies: Policy | null }) {
   const [contactOpen, setContactOpen] = useState(false)
-  const [policies] = useState<SanityPolicy | null>(initialPolicies)
+  const { policies: contextPolicies } = usePolicies()
+  const policies = contextPolicies || initialPolicies
   const [selectedPolicy, setSelectedPolicy] = useState<{
     type: "refundPolicy" | "shippingPolicy" | "privacyPolicy" | "termsOfService"
     title: string

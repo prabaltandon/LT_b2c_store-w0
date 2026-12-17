@@ -1,18 +1,13 @@
 import { auth, currentUser } from "@clerk/nextjs/server"
 import { cms } from "@/lib/cms"
 
-// Cache to track which users have been synced in this server instance
-// Key: clerkId, Value: timestamp
 const syncedUsers = new Map<string, number>()
-const SYNC_CACHE_TTL = 5 * 60 * 1000 // 5 minutes - only sync once per 5 minutes per user
+const SYNC_CACHE_TTL = 5 * 60 * 1000
 
 /**
- * Syncs the current authenticated user with CMS (Sanity)
- * Only syncs if user hasn't been synced recently to prevent duplicate creation
- * This ensures that every authenticated user has a document in CMS
- * Called automatically on each request - safe to call multiple times
+ * Syncs the current authenticated Clerk user into Supabase `users`.
  */
-export async function syncUserWithSanity() {
+export async function syncUserWithDatabase() {
   try {
     const { userId } = await auth()
 
@@ -20,10 +15,9 @@ export async function syncUserWithSanity() {
       return null
     }
 
-    // Check if user was recently synced to prevent race conditions
     const lastSyncTime = syncedUsers.get(userId)
     const now = Date.now()
-    
+
     if (lastSyncTime && now - lastSyncTime < SYNC_CACHE_TTL) {
       return null
     }
@@ -34,7 +28,6 @@ export async function syncUserWithSanity() {
       return null
     }
 
-    // Extract primary email
     const primaryEmail = user.emailAddresses?.find((e) => e.id === user.primaryEmailAddressId)?.emailAddress
     const primaryPhone = user.phoneNumbers?.find((p) => p.id === user.primaryPhoneNumberId)?.phoneNumber
 
@@ -54,30 +47,24 @@ export async function syncUserWithSanity() {
       phone: primaryPhone || undefined,
     })
 
-    // Mark user as synced
     syncedUsers.set(userId, now)
 
     return result
   } catch (error) {
-    console.error("[v0] [SYNC] Error syncing user with CMS:", error)
+    console.error("[SYNC] Error syncing user with Supabase:", error)
     return null
   }
 }
 
-/**
- * Force sync a user immediately (bypass cache)
- * Use this when you need to sync immediately, e.g., after profile updates
- */
-export async function forceSyncUserWithSanity() {
+export async function forceSyncUserWithDatabase() {
   try {
     const { userId } = await auth()
     if (userId) {
-      // Clear the cache for this user to force immediate sync
       syncedUsers.delete(userId)
-      return await syncUserWithSanity()
+      return await syncUserWithDatabase()
     }
   } catch (error) {
-    console.error("[v0] [SYNC] Error force syncing user:", error)
+    console.error("[SYNC] Error force syncing user:", error)
     return null
   }
 }

@@ -1,4 +1,4 @@
-import { getBrandSettings } from "@/lib/sanity-queries"
+import { getBrandSettings } from "@/lib/db-queries"
 import { NextResponse } from "next/server"
 
 export async function GET() {

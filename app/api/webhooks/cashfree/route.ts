@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
-import { cms, getCmsWriteClient } from '@/lib/cms'
+import { cms } from '@/lib/cms'
 import { confirmOrderPayment } from '@/lib/order-confirmation'
 
 const CASHFREE_CLIENT_SECRET = process.env.CASHFREE_CLIENT_SECRET || process.env.CASHFREE_SECRET_KEY
@@ -102,14 +102,18 @@ export async function POST(request: NextRequest) {
           paidAt: order.payment_time ? new Date(order.payment_time).toISOString() : undefined,
         })
       } else {
-        const writeClient = getCmsWriteClient()
-        await writeClient.create({
-          _type: 'order',
+        await cms.orders.create({
           orderNumber: order.order_id || `ORD-${Date.now()}`,
           clerkId: order.customer_details.customer_id,
           customerName: order.customer_details.customer_name,
           customerEmail: order.customer_details.customer_email,
           phone: order.customer_details.customer_phone,
+          items: [],
+          shippingAddress: {
+            city: '',
+            state: '',
+            country: 'India',
+          },
           status: 'payment_confirmed',
           totalAmount: Math.round(order.order_amount * 100),
           payment: {
@@ -120,8 +124,6 @@ export async function POST(request: NextRequest) {
             status: 'success',
             paidAt: order.payment_time ? new Date(order.payment_time).toISOString() : new Date().toISOString(),
           },
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
         })
       }
 

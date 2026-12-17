@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { ProductImageGallery } from "@/components/product-image-gallery"
-import { getProductBySlug } from "@/lib/sanity-queries"
+import { getProductBySlug } from "@/lib/db-queries"
 import { ArrowLeft } from "lucide-react"
 import { ProductShareButtons } from "@/components/product-share-buttons"
 import { ProductDetailsCollapsible } from "@/components/product-details-collapsible"
@@ -55,7 +55,7 @@ export default async function WomenProductPage({ params }: ProductPageProps) {
           {/* Left Column - Product Images */}
           <div className="md:sticky md:top-20 md:h-fit">
             <ProductImageGallery
-              images={product.images || (product.image ? [product.image] : [])}
+              images={product.images && product.images.length > 0 ? product.images : (product.image ? [product.image] : [])}
               fallbackImage={product.fallbackImage}
               productName={product.name}
             />

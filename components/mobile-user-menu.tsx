@@ -15,23 +15,16 @@ interface MobileUserMenuProps {
 export function MobileUserMenu({ displaySignOut = false, onMenuItemClick }: MobileUserMenuProps) {
   const { isSignedIn, user } = useUser()
   const { signOut } = useClerk()
-  const { syncCartToSanity, clearCart } = useCart()
+  const { syncCartToDb, clearCart } = useCart()
   const [isSigningOut, setIsSigningOut] = useState(false)
 
   const handleSignOut = async () => {
     try {
       setIsSigningOut(true)
-      console.log('[v0] Starting sign out process, syncing cart...')
-      
-      // Sync cart to Sanity before signing out
-      await syncCartToSanity()
-      
-      console.log('[v0] Cart synced, clearing local cart and signing out')
-      
-      // Clear local cart
+
+      await syncCartToDb()
+
       clearCart()
-      
-      // Then sign out
       await signOut({ redirectUrl: '/' })
     } catch (error) {
       console.error('[v0] Error during sign out process:', error)
