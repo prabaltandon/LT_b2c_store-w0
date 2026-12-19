@@ -94,9 +94,12 @@ create table if not exists public.products (
   materials text[] not null default '{}',
   size_inventory jsonb not null default '[]'::jsonb,
   amazon_link text,
+  is_active boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.products add column if not exists is_active boolean not null default true;
 
 create index if not exists idx_products_slug on public.products (slug);
 create index if not exists idx_products_gender on public.products (gender);
@@ -254,7 +257,7 @@ alter table public.policies enable row level security;
 drop policy if exists "Public can read products" on public.products;
 create policy "Public can read products"
   on public.products for select
-  using (true);
+  using (is_active = true);
 
 drop policy if exists "Public can read product reviews" on public.product_reviews;
 create policy "Public can read product reviews"

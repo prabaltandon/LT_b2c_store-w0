@@ -15,6 +15,26 @@ import type { CMSProduct } from '../types'
 
 let hasProductImagesTable: boolean | null = null
 let hasExternalIdColumn: boolean | null = null
+let hasIsActiveColumn: boolean | null = null
+
+async function runActiveProductQuery<T>(
+  execute: (onlyActive: boolean) => PromiseLike<{ data: T | null; error: any }>
+): Promise<{ data: T | null; error: any }> {
+  if (hasIsActiveColumn === false) {
+    return execute(false)
+  }
+
+  const result = await execute(true)
+  if (result.error && isMissingColumnError(result.error, 'is_active')) {
+    hasIsActiveColumn = false
+    return execute(false)
+  }
+
+  if (!result.error) {
+    hasIsActiveColumn = true
+  }
+  return result
+}
 
 async function fetchRelationalProductImages(productIds: string[]): Promise<Map<string, any[]>> {
   const map = new Map<string, any[]>()
@@ -152,11 +172,10 @@ export class ProductService {
   static async getBySlug(slug: string): Promise<CMSProduct | null> {
     try {
       const supabase = getSupabaseReader()
-      const { data, error } = await supabase
-        .from('products')
-        .select('*, product_reviews(*)')
-        .eq('slug', slug)
-        .maybeSingle()
+      const { data, error } = await runActiveProductQuery((onlyActive) => {
+        const query = supabase.from('products').select('*, product_reviews(*)').eq('slug', slug)
+        return (onlyActive ? query.eq('is_active', true) : query).maybeSingle()
+      })
 
       if (error) throw error
       if (!data) return null
@@ -174,11 +193,10 @@ export class ProductService {
   static async getByCategory(category: string): Promise<CMSProduct[]> {
     try {
       const supabase = getSupabaseReader()
-      const { data, error } = await supabase
-        .from('products')
-        .select('*')
-        .eq('category', category)
-        .order('name', { ascending: true })
+      const { data, error } = await runActiveProductQuery((onlyActive) => {
+        const query = supabase.from('products').select('*').eq('category', category)
+        return (onlyActive ? query.eq('is_active', true) : query).order('name', { ascending: true })
+      })
 
       if (error) throw error
       return mapProductsWithImages(data || [])
@@ -194,11 +212,10 @@ export class ProductService {
   static async getByGender(gender: string): Promise<CMSProduct[]> {
     try {
       const supabase = getSupabaseReader()
-      const { data, error } = await supabase
-        .from('products')
-        .select('*')
-        .eq('gender', gender)
-        .order('name', { ascending: true })
+      const { data, error } = await runActiveProductQuery((onlyActive) => {
+        const query = supabase.from('products').select('*').eq('gender', gender)
+        return (onlyActive ? query.eq('is_active', true) : query).order('name', { ascending: true })
+      })
 
       if (error) throw error
       return mapProductsWithImages(data || [])
@@ -214,10 +231,10 @@ export class ProductService {
   static async getAll(): Promise<CMSProduct[]> {
     try {
       const supabase = getSupabaseReader()
-      const { data, error } = await supabase
-        .from('products')
-        .select('*')
-        .order('name', { ascending: true })
+      const { data, error } = await runActiveProductQuery((onlyActive) => {
+        const query = supabase.from('products').select('*')
+        return (onlyActive ? query.eq('is_active', true) : query).order('name', { ascending: true })
+      })
 
       if (error) throw error
       return mapProductsWithImages(data || [])
@@ -233,11 +250,10 @@ export class ProductService {
   static async getFeatured(): Promise<CMSProduct[]> {
     try {
       const supabase = getSupabaseReader()
-      const { data, error } = await supabase
-        .from('products')
-        .select('*')
-        .eq('featured', true)
-        .order('name', { ascending: true })
+      const { data, error } = await runActiveProductQuery((onlyActive) => {
+        const query = supabase.from('products').select('*').eq('featured', true)
+        return (onlyActive ? query.eq('is_active', true) : query).order('name', { ascending: true })
+      })
 
       if (error) throw error
       return mapProductsWithImages(data || [])
@@ -253,10 +269,10 @@ export class ProductService {
   static async getColorsByCategory(category: string): Promise<string[]> {
     try {
       const supabase = getSupabaseReader()
-      const { data, error } = await supabase
-        .from('products')
-        .select('color')
-        .eq('category', category)
+      const { data, error } = await runActiveProductQuery((onlyActive) => {
+        const query = supabase.from('products').select('color').eq('category', category)
+        return onlyActive ? query.eq('is_active', true) : query
+      })
 
       if (error) throw error
       const colors = new Set<string>()
@@ -280,12 +296,15 @@ export class ProductService {
 
       const supabase = getSupabaseReader()
       const pattern = `%${cleaned}%`
-      const { data, error } = await supabase
-        .from('products')
-        .select('*')
-        .or(`name.ilike.${pattern},color.ilike.${pattern},category.ilike.${pattern}`)
-        .order('created_at', { ascending: false })
-        .limit(20)
+      const { data, error } = await runActiveProductQuery((onlyActive) => {
+        const query = supabase
+          .from('products')
+          .select('*')
+          .or(`name.ilike.${pattern},color.ilike.${pattern},category.ilike.${pattern}`)
+        return (onlyActive ? query.eq('is_active', true) : query)
+          .order('created_at', { ascending: false })
+          .limit(20)
+      })
 
       if (error) throw error
       return mapProductsWithImages(data || [])
@@ -307,11 +326,10 @@ export class ProductService {
       let row: any = null
 
       // 1. Try primary key `id` (ignore 22P02 when `id` is uuid and `cleaned` is a slug)
-      const byId = await supabase
-        .from('products')
-        .select('*, product_reviews(*)')
-        .eq('id', cleaned)
-        .maybeSingle()
+      const byId = await runActiveProductQuery((onlyActive) => {
+        const query = supabase.from('products').select('*, product_reviews(*)').eq('id', cleaned)
+        return (onlyActive ? query.eq('is_active', true) : query).maybeSingle()
+      })
 
       if (byId.error) {
         if (!isInvalidSyntaxError(byId.error)) {
@@ -323,11 +341,10 @@ export class ProductService {
 
       // 2. Fallback to `slug`
       if (!row) {
-        const bySlug = await supabase
-          .from('products')
-          .select('*, product_reviews(*)')
-          .eq('slug', cleaned)
-          .maybeSingle()
+        const bySlug = await runActiveProductQuery((onlyActive) => {
+          const query = supabase.from('products').select('*, product_reviews(*)').eq('slug', cleaned)
+          return (onlyActive ? query.eq('is_active', true) : query).maybeSingle()
+        })
 
         if (bySlug.error) {
           if (!isMissingColumnError(bySlug.error, 'slug')) {
@@ -340,11 +357,13 @@ export class ProductService {
 
       // 3. Fallback to optional `external_id` if supported by schema
       if (!row && hasExternalIdColumn !== false) {
-        const byExternalId = await supabase
-          .from('products')
-          .select('*, product_reviews(*)')
-          .eq('external_id', cleaned)
-          .maybeSingle()
+        const byExternalId = await runActiveProductQuery((onlyActive) => {
+          const query = supabase
+            .from('products')
+            .select('*, product_reviews(*)')
+            .eq('external_id', cleaned)
+          return (onlyActive ? query.eq('is_active', true) : query).maybeSingle()
+        })
 
         if (byExternalId.error) {
           if (isMissingColumnError(byExternalId.error, 'external_id')) {
@@ -392,10 +411,10 @@ export class ProductService {
       }
 
       // 1. Match by `id` (retry with UUID-only subset if `id` is uuid and slugs triggered 22P02)
-      const byId = await supabase
-        .from('products')
-        .select('*')
-        .in('id', cleanedIds)
+      const byId = await runActiveProductQuery((onlyActive) => {
+        const query = supabase.from('products').select('*').in('id', cleanedIds)
+        return onlyActive ? query.eq('is_active', true) : query
+      })
 
       if (byId.error) {
         if (!isInvalidSyntaxError(byId.error)) {
@@ -403,10 +422,10 @@ export class ProductService {
         }
         const uuidIds = cleanedIds.filter(looksLikeUuid)
         if (uuidIds.length > 0) {
-          const byUuid = await supabase
-            .from('products')
-            .select('*')
-            .in('id', uuidIds)
+          const byUuid = await runActiveProductQuery((onlyActive) => {
+            const query = supabase.from('products').select('*').in('id', uuidIds)
+            return onlyActive ? query.eq('is_active', true) : query
+          })
           if (byUuid.error) throw byUuid.error
           collectRows(byUuid.data)
         }
@@ -417,10 +436,10 @@ export class ProductService {
       // 2. Match remaining keys by `slug`
       const afterIdRemaining = cleanedIds.filter((id) => !matchedKeys.has(id))
       if (afterIdRemaining.length > 0) {
-        const bySlug = await supabase
-          .from('products')
-          .select('*')
-          .in('slug', afterIdRemaining)
+        const bySlug = await runActiveProductQuery((onlyActive) => {
+          const query = supabase.from('products').select('*').in('slug', afterIdRemaining)
+          return onlyActive ? query.eq('is_active', true) : query
+        })
 
         if (bySlug.error) {
           if (!isMissingColumnError(bySlug.error, 'slug')) {
@@ -434,10 +453,13 @@ export class ProductService {
       // 3. Match remaining keys by optional `external_id`
       const afterSlugRemaining = cleanedIds.filter((id) => !matchedKeys.has(id))
       if (afterSlugRemaining.length > 0 && hasExternalIdColumn !== false) {
-        const byExternalId = await supabase
-          .from('products')
-          .select('*')
-          .in('external_id', afterSlugRemaining)
+        const byExternalId = await runActiveProductQuery((onlyActive) => {
+          const query = supabase
+            .from('products')
+            .select('*')
+            .in('external_id', afterSlugRemaining)
+          return onlyActive ? query.eq('is_active', true) : query
+        })
 
         if (byExternalId.error) {
           if (isMissingColumnError(byExternalId.error, 'external_id')) {

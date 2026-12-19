@@ -54,7 +54,7 @@ export class CollectionService {
 
       const productRows = (links || [])
         .map((link: any) => link.products)
-        .filter(Boolean)
+        .filter((p: any) => Boolean(p) && p.is_active !== false)
       const products: CMSProduct[] = await mapProductsWithImages(productRows)
 
       return mapCollectionRow(collection, products)
