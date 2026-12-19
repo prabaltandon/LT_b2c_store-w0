@@ -44,3 +44,7 @@ ZOHO_API_BASE_URL=https://www.zohoapis.com/books/v3
 SHIPROCKET_EMAIL=
 SHIPROCKET_PASSWORD=
 SHIPROCKET_API_TOKEN=
+
+# Dev Domain Basic Auth (required for dev.lagorithreads.co.in)
+BASIC_AUTH_USERNAME=
+BASIC_AUTH_PASSWORD=
