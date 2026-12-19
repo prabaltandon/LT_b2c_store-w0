@@ -3,7 +3,7 @@
  * Handles all collection queries against PostgreSQL in Supabase.
  */
 
-import { getSupabasePublic } from '@/lib/supabase/client'
+import { getSupabaseReader } from '@/lib/supabase/client'
 import { mapCollectionRow } from '@/lib/supabase/mappers'
 import { mapProductsWithImages } from './product.service'
 import type { CMSCollection, CMSProduct } from '../types'
@@ -14,14 +14,15 @@ export class CollectionService {
    */
   static async getAll(): Promise<CMSCollection[]> {
     try {
-      const supabase = getSupabasePublic()
+      const supabase = getSupabaseReader()
       const { data, error } = await supabase
         .from('collections')
         .select('*')
-        .order('name', { ascending: true })
 
       if (error) throw error
-      return (data || []).map((row) => mapCollectionRow(row))
+      return (data || [])
+        .map((row) => mapCollectionRow(row))
+        .sort((a, b) => (a.title || a.name || '').localeCompare(b.title || b.name || ''))
     } catch (error) {
       console.error('[Supabase] Error fetching collections:', error)
       return []
@@ -33,7 +34,7 @@ export class CollectionService {
    */
   static async getBySlug(slug: string): Promise<CMSCollection | null> {
     try {
-      const supabase = getSupabasePublic()
+      const supabase = getSupabaseReader()
       const { data: collection, error } = await supabase
         .from('collections')
         .select('*')

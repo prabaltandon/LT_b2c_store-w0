@@ -3,17 +3,9 @@
  * Handles brand settings and legal policies stored in Supabase PostgreSQL.
  */
 
-import { getSupabaseAdmin, getSupabasePublic, isSupabaseConfigured } from '@/lib/supabase/client'
+import { getSupabaseReader, isSupabaseConfigured } from '@/lib/supabase/client'
 import { normalizeImageValue } from '@/lib/supabase/mappers'
 import type { CMSBrandSettings, CMSPolicy } from '../types'
-
-function getSupabaseReader() {
-  // Prefer admin client on server when available so RLS/grant quirks never block reads
-  if (typeof window === 'undefined' && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    return getSupabaseAdmin()
-  }
-  return getSupabasePublic()
-}
 
 function normalizePolicyField(value: unknown): any[] | string | undefined {
   if (value === null || value === undefined) return undefined

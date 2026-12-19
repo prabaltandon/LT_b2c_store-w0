@@ -66,6 +66,17 @@ export function getSupabasePublic(): SupabaseClient {
 }
 
 /**
+ * Read-only Supabase client helper for catalog/settings queries.
+ * Prefers service-role on the server when configured so RLS/grant differences never block public reads.
+ */
+export function getSupabaseReader(): SupabaseClient {
+  if (typeof window === 'undefined' && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return getSupabaseAdmin()
+  }
+  return getSupabasePublic()
+}
+
+/**
  * Helper indicating whether Supabase is configured in the current environment.
  */
 export function isSupabaseConfigured(): boolean {

@@ -3,7 +3,7 @@
  * Handles all product catalog queries against PostgreSQL in Supabase.
  */
 
-import { getSupabasePublic } from '@/lib/supabase/client'
+import { getSupabaseReader } from '@/lib/supabase/client'
 import {
   isInvalidSyntaxError,
   isMissingColumnError,
@@ -23,7 +23,7 @@ async function fetchRelationalProductImages(productIds: string[]): Promise<Map<s
   }
 
   try {
-    const supabase = getSupabasePublic()
+    const supabase = getSupabaseReader()
     const { data, error } = await supabase
       .from('product_images')
       .select('*')
@@ -95,7 +95,7 @@ async function fetchRelationalProductSizes(rows: any[]): Promise<Map<string, any
     return map
   }
 
-  const supabase = getSupabasePublic()
+  const supabase = getSupabaseReader()
 
   for (const table of tablesToTry) {
     try {
@@ -151,7 +151,7 @@ export class ProductService {
    */
   static async getBySlug(slug: string): Promise<CMSProduct | null> {
     try {
-      const supabase = getSupabasePublic()
+      const supabase = getSupabaseReader()
       const { data, error } = await supabase
         .from('products')
         .select('*, product_reviews(*)')
@@ -173,7 +173,7 @@ export class ProductService {
    */
   static async getByCategory(category: string): Promise<CMSProduct[]> {
     try {
-      const supabase = getSupabasePublic()
+      const supabase = getSupabaseReader()
       const { data, error } = await supabase
         .from('products')
         .select('*')
@@ -193,7 +193,7 @@ export class ProductService {
    */
   static async getByGender(gender: string): Promise<CMSProduct[]> {
     try {
-      const supabase = getSupabasePublic()
+      const supabase = getSupabaseReader()
       const { data, error } = await supabase
         .from('products')
         .select('*')
@@ -213,7 +213,7 @@ export class ProductService {
    */
   static async getAll(): Promise<CMSProduct[]> {
     try {
-      const supabase = getSupabasePublic()
+      const supabase = getSupabaseReader()
       const { data, error } = await supabase
         .from('products')
         .select('*')
@@ -232,7 +232,7 @@ export class ProductService {
    */
   static async getFeatured(): Promise<CMSProduct[]> {
     try {
-      const supabase = getSupabasePublic()
+      const supabase = getSupabaseReader()
       const { data, error } = await supabase
         .from('products')
         .select('*')
@@ -252,7 +252,7 @@ export class ProductService {
    */
   static async getColorsByCategory(category: string): Promise<string[]> {
     try {
-      const supabase = getSupabasePublic()
+      const supabase = getSupabaseReader()
       const { data, error } = await supabase
         .from('products')
         .select('color')
@@ -278,7 +278,7 @@ export class ProductService {
       const cleaned = sanitizePostgrestFilterValue(searchTerm)
       if (!cleaned) return []
 
-      const supabase = getSupabasePublic()
+      const supabase = getSupabaseReader()
       const pattern = `%${cleaned}%`
       const { data, error } = await supabase
         .from('products')
@@ -303,7 +303,7 @@ export class ProductService {
       const cleaned = sanitizePostgrestFilterValue(productId)
       if (!cleaned) return null
 
-      const supabase = getSupabasePublic()
+      const supabase = getSupabaseReader()
       let row: any = null
 
       // 1. Try primary key `id` (ignore 22P02 when `id` is uuid and `cleaned` is a slug)
@@ -378,7 +378,7 @@ export class ProductService {
 
       if (cleanedIds.length === 0) return []
 
-      const supabase = getSupabasePublic()
+      const supabase = getSupabaseReader()
       const rowsById = new Map<string, any>()
       const matchedKeys = new Set<string>()
 
