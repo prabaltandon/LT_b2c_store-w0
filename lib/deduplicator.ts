@@ -49,40 +49,28 @@ export class RequestDeduplicator<T> {
    * @throws Error from the operation if it fails
    */
   async deduplicate(key: string, operation: () => Promise<T>): Promise<T> {
-    // Check if operation is already in progress
     const pending = this.pendingOperations.get(key)
     if (pending) {
-      console.log(
-        `[Deduplicator] Operation already in progress for key: ${key}, waiting for existing...`
-      )
       try {
         return await pending.promise
-      } catch (error) {
-        console.error(`[Deduplicator] Existing operation failed for key: ${key}, retrying fresh`)
+      } catch {
         this.pendingOperations.delete(key)
-        // Fall through to create new operation
       }
     }
 
-    // Create new operation promise
-    console.log(`[Deduplicator] Starting new operation for key: ${key}`)
     const operationPromise = operation()
-    
+
     this.pendingOperations.set(key, {
       promise: operationPromise,
       timestamp: Date.now(),
     })
 
     try {
-      const result = await operationPromise
-      console.log(`[Deduplicator] Operation completed successfully for key: ${key}`)
-      return result
+      return await operationPromise
     } finally {
-      // Clean up after a grace period to allow concurrent requests to join
-      setTimeout(() => {
+      if (this.pendingOperations.get(key)?.promise === operationPromise) {
         this.pendingOperations.delete(key)
-        console.log(`[Deduplicator] Cleaned up operation for key: ${key}`)
-      }, this.cleanupDelay)
+      }
     }
   }
 
@@ -92,7 +80,6 @@ export class RequestDeduplicator<T> {
    */
   clear(): void {
     this.pendingOperations.clear()
-    console.log('[Deduplicator] Cleared all pending operations')
   }
 
   /**
@@ -137,5 +124,4 @@ export function createDeduplicator<T>(name: string): RequestDeduplicator<T> {
 export function clearAllDeduplicators(): void {
   deduplicatorInstances.forEach((dedup) => dedup.clear())
   deduplicatorInstances.clear()
-  console.log('[Deduplicator] Cleared all deduplicator instances')
 }

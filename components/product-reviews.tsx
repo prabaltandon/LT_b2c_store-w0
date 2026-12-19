@@ -40,34 +40,19 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
   // Fetch reviews from API
   const fetchReviews = async () => {
     try {
-      console.log("[v0] [PRODUCT-REVIEWS] Fetching reviews for product:", productId)
       setIsLoadingReviews(true)
       const response = await fetch(`/api/reviews?productId=${productId}`)
-      
-      console.log("[v0] [PRODUCT-REVIEWS] Fetch response status:", response.status)
-      
+
       if (!response.ok) {
-        console.error("[v0] [PRODUCT-REVIEWS] Failed to fetch reviews - Status:", response.status)
         const errorText = await response.text()
-        console.error("[v0] [PRODUCT-REVIEWS] Error response:", errorText)
+        console.error("[PRODUCT-REVIEWS] Failed to fetch reviews:", response.status, errorText)
         throw new Error(`Failed to fetch reviews: ${response.status}`)
       }
 
       const fetchedReviews = await response.json()
-      console.log("[v0] [PRODUCT-REVIEWS] Reviews fetched from API:", {
-        count: fetchedReviews.length,
-        isArray: Array.isArray(fetchedReviews),
-        reviewsData: fetchedReviews,
-      })
-      
-      console.log("[v0] [PRODUCT-REVIEWS] Setting reviews state with:", {
-        reviewCount: fetchedReviews.length,
-        firstReview: fetchedReviews[0] || 'no reviews',
-      })
-      
       setReviews(fetchedReviews)
     } catch (error) {
-      console.error("[v0] [PRODUCT-REVIEWS] Error fetching reviews:", error)
+      console.error("[PRODUCT-REVIEWS] Error fetching reviews:", error)
       setReviews([]) // Set to empty array on error
     } finally {
       setIsLoadingReviews(false)
@@ -97,12 +82,6 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
     setSuccessMessage("")
 
     try {
-      console.log("[v0] [PRODUCT-REVIEWS] Submitting review:", {
-        productId,
-        rating: formData.rating,
-        customerName: formData.customerName,
-      })
-
       const response = await fetch("/api/reviews", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -119,11 +98,7 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
         throw new Error(serverMessage)
       }
 
-      const newReview = await response.json()
-      console.log("[v0] [PRODUCT-REVIEWS] Review submitted successfully:", newReview)
-      
-      // Fetch fresh reviews from API to get the updated list with the new review
-      console.log("[v0] [PRODUCT-REVIEWS] Fetching fresh reviews after submission...")
+      await response.json()
       await fetchReviews()
       
       setFormData({

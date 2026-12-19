@@ -6,33 +6,12 @@
 import crypto from 'crypto'
 import { getSupabaseAdmin, getSupabasePublic } from '@/lib/supabase/client'
 import { mapReviewRow } from '@/lib/supabase/mappers'
+import {
+  formatSupabaseError,
+  isMissingColumnError,
+  resolveUserIdFromClerkId,
+} from '@/lib/supabase/helpers'
 import type { CMSProductReview } from '../types'
-
-function formatSupabaseError(error: unknown): string {
-  if (error instanceof Error) {
-    return error.message
-  }
-  if (error && typeof error === 'object') {
-    const err = error as { code?: string; message?: string; details?: string; hint?: string }
-    const parts = [err.code, err.message, err.details, err.hint].filter(Boolean)
-    if (parts.length > 0) return parts.join(' - ')
-    try {
-      return JSON.stringify(error)
-    } catch {
-      return String(error)
-    }
-  }
-  return String(error)
-}
-
-function isMissingColumnError(err: any, columnName: string): boolean {
-  if (!err) return false
-  const msg = String(err.message || '')
-  return (
-    (err.code === '42703' || err.code === 'PGRST204') &&
-    msg.includes(columnName)
-  )
-}
 
 function extractPlainTextFromComment(comment: unknown): string {
   if (typeof comment === 'string') return comment
@@ -49,18 +28,6 @@ function extractPlainTextFromComment(comment: unknown): string {
       .join('\n')
   }
   return String(comment ?? '')
-}
-
-async function resolveSupabaseUserId(clerkId?: string): Promise<string | null> {
-  if (!clerkId) return null
-  const supabase = getSupabaseAdmin()
-  const { data } = await supabase
-    .from('users')
-    .select('id')
-    .eq('clerk_id', clerkId)
-    .maybeSingle()
-
-  return data?.id || null
 }
 
 export class ReviewService {
@@ -126,7 +93,7 @@ export class ReviewService {
           delete payload.clerk_id
           if (!triedUserId) {
             triedUserId = true
-            const resolvedUserId = await resolveSupabaseUserId(review.clerkId)
+            const resolvedUserId = await resolveUserIdFromClerkId(review.clerkId)
             if (resolvedUserId) {
               payload.user_id = resolvedUserId
             }

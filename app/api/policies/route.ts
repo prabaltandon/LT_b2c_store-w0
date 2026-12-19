@@ -6,7 +6,7 @@ export async function GET() {
     const policies = await getPolicies()
     return NextResponse.json(policies, {
       headers: {
-        'Cache-Control': 'no-store',
+        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=7200',
       },
     })
   } catch (error) {

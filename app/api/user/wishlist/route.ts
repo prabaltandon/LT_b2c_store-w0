@@ -7,20 +7,13 @@ export async function GET(request: NextRequest) {
   try {
     const { userId } = await auth()
 
-    console.log('[v0] [WISHLIST-API] GET /api/user/wishlist called')
-    console.log('[v0] [WISHLIST-API] Auth userId:', userId)
-
     if (!userId) {
-      console.log('[v0] [WISHLIST-API] No userId from auth, returning 401')
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
-
-    console.log('[v0] [WISHLIST-API] Fetching wishlist for user:', userId)
 
     const user = await cms.users.getByClerkId(userId)
 
     if (!user) {
-      console.log('[v0] [WISHLIST-API] User document not found, returning empty wishlist')
       return NextResponse.json(
         {
           success: true,
@@ -35,11 +28,6 @@ export async function GET(request: NextRequest) {
     }
 
     const wishlist = Array.isArray(user.wishlist) ? user.wishlist : []
-
-    console.log('[v0] [WISHLIST-API] Final wishlist to return:', {
-      count: wishlist.length,
-      items: wishlist,
-    })
 
     return NextResponse.json(
       {
@@ -80,13 +68,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Product ID is required' }, { status: 400 })
     }
 
-    console.log('[v0] [WISHLIST-API] Adding product to wishlist:', productId, 'for user:', userId)
-
     // First, ensure user exists in Supabase
     let user = await cms.users.getByClerkId(userId)
 
     if (!user) {
-      console.log('[v0] [WISHLIST-API] User not found, creating user first')
       try {
         const clerkUser = await currentUser()
 
@@ -110,8 +95,6 @@ export async function POST(request: NextRequest) {
           imageUrl: clerkUser.imageUrl || undefined,
           phone: clerkUser.phoneNumbers[0]?.phoneNumber || undefined,
         })
-
-        console.log('[WISHLIST-API] User created in Supabase')
       } catch (syncError) {
         console.error('[v0] [WISHLIST-API] Error creating user:', syncError)
         return NextResponse.json(
@@ -124,7 +107,6 @@ export async function POST(request: NextRequest) {
     // Add product to wishlist
     try {
       const updatedUser = await cms.users.addToWishlist(userId, productId)
-      console.log('[v0] [WISHLIST-API] Product added to wishlist successfully')
 
       return NextResponse.json({
         success: true,
@@ -162,11 +144,8 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Product ID is required' }, { status: 400 })
     }
 
-    console.log('[v0] [WISHLIST-API] Removing product from wishlist:', productId, 'for user:', userId)
-
     try {
       const updatedUser = await cms.users.removeFromWishlist(userId, productId)
-      console.log('[v0] [WISHLIST-API] Product removed from wishlist successfully')
 
       return NextResponse.json({
         success: true,

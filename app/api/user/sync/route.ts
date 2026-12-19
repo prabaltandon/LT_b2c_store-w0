@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { cms } from '@/lib/cms'
 import { createDeduplicator } from '@/lib/deduplicator'
+import { formatSupabaseError } from '@/lib/supabase/helpers'
 
 const userSyncDedup = createDeduplicator<{
   success: boolean
@@ -9,23 +10,6 @@ const userSyncDedup = createDeduplicator<{
   userId: string
   clerkId: string
 }>('userSync')
-
-function formatErrorDetails(error: unknown): string {
-  if (error instanceof Error) {
-    return error.message
-  }
-  if (error && typeof error === 'object') {
-    const errObj = error as { message?: string; details?: string; hint?: string; code?: string }
-    const parts = [errObj.code, errObj.message, errObj.details, errObj.hint].filter(Boolean)
-    if (parts.length > 0) return parts.join(' - ')
-    try {
-      return JSON.stringify(error)
-    } catch {
-      return String(error)
-    }
-  }
-  return String(error)
-}
 
 /**
  * POST /api/user/sync
@@ -42,7 +26,7 @@ export async function POST() {
     const result = await userSyncDedup.deduplicate(userId, () => performUserSync(userId))
     return NextResponse.json(result)
   } catch (error) {
-    const details = formatErrorDetails(error)
+    const details = formatSupabaseError(error)
     console.error('[USER-SYNC-API] Error in sync endpoint:', details, error)
     return NextResponse.json(
       {

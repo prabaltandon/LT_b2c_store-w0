@@ -8,6 +8,7 @@
 import { getSupabaseAdmin } from '@/lib/supabase/client'
 import { mapUserRow } from '@/lib/supabase/mappers'
 import { createDeduplicator } from '@/lib/deduplicator'
+import { isMissingColumnError } from '@/lib/supabase/helpers'
 import type { CMSUser, CMSUserAddress } from '../types'
 
 const userCreateUpdateDedup = createDeduplicator<CMSUser>('userCreateUpdate')
@@ -15,15 +16,6 @@ const userCreateUpdateDedup = createDeduplicator<CMSUser>('userCreateUpdate')
 type OwnerColumn = 'clerk_id' | 'user_id'
 let cachedAddressOwnerCol: OwnerColumn | null = null
 let cachedWishlistOwnerCol: OwnerColumn | null = null
-
-function isMissingColumnError(err: any, columnName: string): boolean {
-  if (!err) return false
-  const msg = String(err.message || '')
-  return (
-    (err.code === '42703' || err.code === 'PGRST204') &&
-    msg.includes(columnName)
-  )
-}
 
 async function selectRowsForUser(
   table: 'user_addresses' | 'user_wishlist',

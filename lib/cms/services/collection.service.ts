@@ -45,7 +45,7 @@ export class CollectionService {
 
       const { data: links, error: linksError } = await supabase
         .from('collection_products')
-        .select('position, products(*, product_reviews(*))')
+        .select('position, products(*)')
         .eq('collection_id', collection.id)
         .order('position', { ascending: true })
 

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { isDevelopment } from '@/lib/environment'
 import { auth } from '@clerk/nextjs/server'
 import { cms } from '@/lib/cms'
 
@@ -10,7 +11,7 @@ import { cms } from '@/lib/cms'
  */
 export async function GET(request: NextRequest) {
   try {
-    if (process.env.NODE_ENV === 'production') {
+    if (!isDevelopment()) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 })
     }
 

@@ -145,8 +145,6 @@ export default function CheckoutPage() {
       setIsProcessingPayment(true)
       setPaymentError(null)
 
-      console.log('[v0] Initiating Cashfree payment...')
-
       // Create order in Supabase first
       const orderResponse = await fetch('/api/checkout/create-order', {
         method: 'POST',
@@ -172,7 +170,6 @@ export default function CheckoutPage() {
       }
 
       const orderData = await orderResponse.json()
-      console.log('[v0] Order created:', orderData)
 
       // Initiate Cashfree payment with the database order number
       const paymentResponse = await fetch('/api/checkout/cashfree/initiate', {
@@ -202,7 +199,6 @@ export default function CheckoutPage() {
       }
 
       const paymentData = await paymentResponse.json()
-      console.log('[v0] Payment session created:', paymentData)
 
       // Set payment details for rendering the payment component
       // NOTE: Backend returns paymentSessionId in camelCase (required by Cashfree SDK)
@@ -330,7 +326,6 @@ export default function CheckoutPage() {
                   redirectUrl={redirectUrl}
                   mode={paymentMode}
                   onSuccess={async () => {
-                    console.log('[v0] Payment successful')
                     await clearCart()
                     await clearSavedCart()
                     router.push(`/payment/success?orderId=${orderId}`)

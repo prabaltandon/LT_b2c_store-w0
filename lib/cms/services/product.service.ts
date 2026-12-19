@@ -4,30 +4,17 @@
  */
 
 import { getSupabasePublic } from '@/lib/supabase/client'
+import {
+  isInvalidSyntaxError,
+  isMissingColumnError,
+  looksLikeUuid,
+  sanitizePostgrestFilterValue,
+} from '@/lib/supabase/helpers'
 import { mapProductRow } from '@/lib/supabase/mappers'
 import type { CMSProduct } from '../types'
 
-function sanitizePostgrestFilterValue(value: string): string {
-  // Strip PostgREST filter syntax characters to keep .or() filters safe
-  return value.replace(/[(),.%*\\]/g, '').trim()
-}
-
 let hasProductImagesTable: boolean | null = null
 let hasExternalIdColumn: boolean | null = null
-
-function isMissingColumnError(err: any, columnName: string): boolean {
-  if (!err) return false
-  const msg = String(err.message || '')
-  return (err.code === '42703' || err.code === 'PGRST204') && msg.includes(columnName)
-}
-
-function isInvalidSyntaxError(err: any): boolean {
-  return err?.code === '22P02'
-}
-
-function looksLikeUuid(value: string): boolean {
-  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)
-}
 
 async function fetchRelationalProductImages(productIds: string[]): Promise<Map<string, any[]>> {
   const map = new Map<string, any[]>()
@@ -189,7 +176,7 @@ export class ProductService {
       const supabase = getSupabasePublic()
       const { data, error } = await supabase
         .from('products')
-        .select('*, product_reviews(*)')
+        .select('*')
         .eq('category', category)
         .order('name', { ascending: true })
 
@@ -209,7 +196,7 @@ export class ProductService {
       const supabase = getSupabasePublic()
       const { data, error } = await supabase
         .from('products')
-        .select('*, product_reviews(*)')
+        .select('*')
         .eq('gender', gender)
         .order('name', { ascending: true })
 
@@ -229,7 +216,7 @@ export class ProductService {
       const supabase = getSupabasePublic()
       const { data, error } = await supabase
         .from('products')
-        .select('*, product_reviews(*)')
+        .select('*')
         .order('name', { ascending: true })
 
       if (error) throw error
@@ -248,7 +235,7 @@ export class ProductService {
       const supabase = getSupabasePublic()
       const { data, error } = await supabase
         .from('products')
-        .select('*, product_reviews(*)')
+        .select('*')
         .eq('featured', true)
         .order('name', { ascending: true })
 
@@ -295,7 +282,7 @@ export class ProductService {
       const pattern = `%${cleaned}%`
       const { data, error } = await supabase
         .from('products')
-        .select('*, product_reviews(*)')
+        .select('*')
         .or(`name.ilike.${pattern},color.ilike.${pattern},category.ilike.${pattern}`)
         .order('created_at', { ascending: false })
         .limit(20)
@@ -407,7 +394,7 @@ export class ProductService {
       // 1. Match by `id` (retry with UUID-only subset if `id` is uuid and slugs triggered 22P02)
       const byId = await supabase
         .from('products')
-        .select('*, product_reviews(*)')
+        .select('*')
         .in('id', cleanedIds)
 
       if (byId.error) {
@@ -418,7 +405,7 @@ export class ProductService {
         if (uuidIds.length > 0) {
           const byUuid = await supabase
             .from('products')
-            .select('*, product_reviews(*)')
+            .select('*')
             .in('id', uuidIds)
           if (byUuid.error) throw byUuid.error
           collectRows(byUuid.data)
@@ -432,7 +419,7 @@ export class ProductService {
       if (afterIdRemaining.length > 0) {
         const bySlug = await supabase
           .from('products')
-          .select('*, product_reviews(*)')
+          .select('*')
           .in('slug', afterIdRemaining)
 
         if (bySlug.error) {
@@ -449,7 +436,7 @@ export class ProductService {
       if (afterSlugRemaining.length > 0 && hasExternalIdColumn !== false) {
         const byExternalId = await supabase
           .from('products')
-          .select('*, product_reviews(*)')
+          .select('*')
           .in('external_id', afterSlugRemaining)
 
         if (byExternalId.error) {

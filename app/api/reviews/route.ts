@@ -1,29 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth, currentUser } from "@clerk/nextjs/server"
 import { cms } from "@/lib/cms"
+import { formatSupabaseError } from "@/lib/supabase/helpers"
 
 interface ReviewPayload {
   productId: string
   rating: number
   comment: string
   customerName?: string
-}
-
-function formatErrorDetails(error: unknown): string {
-  if (error instanceof Error) {
-    return error.message
-  }
-  if (error && typeof error === "object") {
-    const errObj = error as { code?: string; message?: string; details?: string; hint?: string }
-    const parts = [errObj.code, errObj.message, errObj.details, errObj.hint].filter(Boolean)
-    if (parts.length > 0) return parts.join(" - ")
-    try {
-      return JSON.stringify(error)
-    } catch {
-      return String(error)
-    }
-  }
-  return String(error)
 }
 
 export async function POST(request: NextRequest) {
@@ -86,7 +70,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(newReview, { status: 201 })
   } catch (error) {
-    const details = formatErrorDetails(error)
+    const details = formatSupabaseError(error)
     console.error("[REVIEWS-API] POST - Error:", details, error)
     return NextResponse.json({
       error: "Failed to add review",
@@ -98,32 +82,17 @@ export async function POST(request: NextRequest) {
 export async function GET(request: NextRequest) {
   try {
     const productId = request.nextUrl.searchParams.get("productId")
-    console.log("[v0] [REVIEWS-API] GET /api/reviews - productId:", productId)
 
     if (!productId) {
-      console.log("[v0] [REVIEWS-API] GET - Missing productId")
       return NextResponse.json({ error: "Missing productId" }, { status: 400 })
     }
 
-    // Fetch reviews using the ReviewService
-    console.log("[v0] [REVIEWS-API] Calling cms.reviews.getReviewsByProductId with:", { productId })
     const reviews = await cms.reviews.getReviewsByProductId(productId)
-    
-    console.log("[v0] [REVIEWS-API] GET - Reviews fetched from service:", { 
-      productId, 
-      reviewsCount: reviews.length,
-      reviewsData: JSON.stringify(reviews).substring(0, 200) + "...",
-    })
-
-    console.log("[v0] [REVIEWS-API] Sending response with reviews:", {
-      count: reviews.length,
-      statusCode: 200,
-    })
 
     return NextResponse.json(reviews, { status: 200 })
   } catch (error) {
-    const details = formatErrorDetails(error)
-    console.error("[v0] [REVIEWS-API] GET - Error:", details, error)
+    const details = formatSupabaseError(error)
+    console.error("[REVIEWS-API] GET - Error:", details, error)
     return NextResponse.json({
       error: "Failed to fetch reviews",
       details,

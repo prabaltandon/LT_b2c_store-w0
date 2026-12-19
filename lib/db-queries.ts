@@ -3,7 +3,10 @@
  * Single query module for products, collections, brand settings, and policies.
  */
 
+import { cache } from 'react'
+import { unstable_cache } from 'next/cache'
 import { cms } from './cms'
+import { isSupabaseConfigured } from './supabase/client'
 import type {
   CMSProduct,
   CMSCollection,
@@ -56,10 +59,28 @@ export async function getCollectionBySlug(slug: string) {
   return cms.collections.getBySlug(slug)
 }
 
-export async function getBrandSettings(): Promise<BrandSettings | null> {
-  return cms.settings.getBrandSettings()
-}
+const fetchCachedBrandSettings = unstable_cache(
+  async () => cms.settings.getBrandSettings(),
+  ['brand-settings'],
+  { revalidate: 300, tags: ['brand-settings'] }
+)
 
-export async function getPolicies(): Promise<Policy | null> {
-  return cms.settings.getPolicies()
-}
+const fetchCachedPolicies = unstable_cache(
+  async () => cms.settings.getPolicies(),
+  ['policies'],
+  { revalidate: 300, tags: ['policies'] }
+)
+
+export const getBrandSettings = cache(async (): Promise<BrandSettings | null> => {
+  if (!isSupabaseConfigured()) {
+    return null
+  }
+  return fetchCachedBrandSettings()
+})
+
+export const getPolicies = cache(async (): Promise<Policy | null> => {
+  if (!isSupabaseConfigured()) {
+    return null
+  }
+  return fetchCachedPolicies()
+})

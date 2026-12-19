@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
-import { fetchOrder, fetchUserOrders } from '@/lib/orders'
+import { cms } from '@/lib/cms'
 
 export async function GET(
   request: NextRequest,
@@ -18,12 +18,12 @@ export async function GET(
 
     if (!orderId) {
       // Fetch all user orders
-      const orders = await fetchUserOrders(userId)
+      const orders = await cms.orders.getByClerkId(userId)
       return NextResponse.json({ orders })
     }
 
     // Fetch single order
-    const order = await fetchOrder(orderId)
+    const order = await cms.orders.getById(orderId)
 
     if (!order) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 })

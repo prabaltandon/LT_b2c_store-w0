@@ -28,34 +28,20 @@ export default function AccountAddressesPage() {
   useEffect(() => {
     const fetchAddresses = async () => {
       try {
-        console.log('[v0] [ADDRESSES-PAGE] Starting fetch addresses')
         const response = await fetch('/api/user/addresses')
 
-        console.log('[v0] [ADDRESSES-PAGE] Response status:', response.status)
         if (response.ok) {
           const data = await response.json()
-          console.log('[v0] [ADDRESSES-PAGE] Fetched addresses data:', data)
-          console.log('[v0] [ADDRESSES-PAGE] Addresses count:', data.addresses?.length || 0)
-          
           setAddresses(data.addresses || [])
-          
-          if (data.addresses && data.addresses.length > 0) {
-            console.log('[v0] [ADDRESSES-PAGE] Address details:')
-            data.addresses.forEach((addr: Address, index: number) => {
-              console.log(`  [${index}]: ${addr.label} - ${addr.street}, ${addr.city}, ${addr.state} ${addr.postalCode}`)
-            })
-          }
-          
+
           const defaultAddr = data.addresses?.find((a: Address) => a.isDefault)
           if (defaultAddr) {
-            console.log('[v0] [ADDRESSES-PAGE] Default address found:', defaultAddr.label)
             setSelectedAddress(defaultAddr)
           } else if (data.addresses?.length > 0) {
-            console.log('[v0] [ADDRESSES-PAGE] No default address, using first')
             setSelectedAddress(data.addresses[0])
           }
         } else {
-          console.error('[v0] [ADDRESSES-PAGE] API response not OK:', response.status)
+          console.error('[ADDRESSES-PAGE] API response not OK:', response.status)
         }
       } catch (error) {
         console.error('[v0] [ADDRESSES-PAGE] Error fetching addresses:', error)

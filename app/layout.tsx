@@ -1,7 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
 import { ClerkProvider } from "@clerk/nextjs"
 import { Navbar } from "@/components/navbar"
 import { ClientFooter } from "@/components/client-footer"
@@ -27,7 +26,6 @@ export const metadata: Metadata = {
   title: "Lagorithreads - Sustainable Fashion",
   description:
     "Discover Lagorithreads: Premium sustainable fashion designed with minimalist aesthetics and ethical craftsmanship. Shop timeless essentials for men and women.",
-  generator: "v0.app",
   icons: {
     icon: [
       {
@@ -48,11 +46,12 @@ export const metadata: Metadata = {
 }
 
 async function LayoutContent({ children }: Readonly<{ children: React.ReactNode }>) {
-  const brandSettings = await getBrandSettings()
+  // Fetch brand settings and policies in parallel for the layout
+  const [brandSettings, policies] = await Promise.all([
+    getBrandSettings(),
+    getPolicies(),
+  ])
   const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
-  
-  // Fetch policies on the server - once for the entire app
-  const policies = await getPolicies()
 
   return (
     <html lang="en" className="scroll-smooth">
@@ -67,7 +66,6 @@ async function LayoutContent({ children }: Readonly<{ children: React.ReactNode 
             <ClientFooter policies={policies} />
           </PoliciesProvider>
         </CartProvider>
-        <Analytics />
       </body>
     </html>
   )

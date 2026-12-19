@@ -15,8 +15,20 @@ export function UserSyncBoundary() {
 
   useEffect(() => {
     if (!isLoaded || !userId || !clerkUserId) {
-      if (!userId) attemptedUserIdRef.current = null
+      if (!userId) {
+        attemptedUserIdRef.current = null
+      }
       return
+    }
+
+    const syncStorageKey = `lt_user_synced_${userId}`
+    try {
+      if (typeof window !== 'undefined' && window.sessionStorage.getItem(syncStorageKey) === '1') {
+        attemptedUserIdRef.current = userId
+        return
+      }
+    } catch {
+      // Ignore storage access failures in restricted browsing contexts
     }
 
     if (attemptedUserIdRef.current === userId) {
@@ -41,7 +53,13 @@ export function UserSyncBoundary() {
           parsedBody = null
         }
 
-        if (!response.ok && !cancelled) {
+        if (response.ok) {
+          try {
+            window.sessionStorage.setItem(syncStorageKey, '1')
+          } catch {
+            // Ignore storage access failures
+          }
+        } else if (!cancelled) {
           console.error('[SYNC] Sync failed:', {
             status: response.status,
             error: parsedBody?.error || rawText || response.statusText || 'Unknown error',

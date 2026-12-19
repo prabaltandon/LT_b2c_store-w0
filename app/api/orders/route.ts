@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
-import { fetchUserOrders } from '@/lib/orders'
+import { cms } from '@/lib/cms'
 
 export async function GET(request: NextRequest) {
   try {
@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Fetch all user orders
-    const orders = await fetchUserOrders(userId)
+    const orders = await cms.orders.getByClerkId(userId)
     return NextResponse.json({ orders })
   } catch (error) {
     console.error('[v0] Orders API error:', error)

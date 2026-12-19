@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import ClientMenPage from "./ClientMenPage"
+import { ProductCategoryClient } from "@/components/product-category-client"
 
 export const metadata: Metadata = {
   title: "Men's Sustainable Fashion Collection | Lagorithreads",
@@ -10,5 +10,9 @@ export const metadata: Metadata = {
 }
 
 export default function MenPage() {
-  return <ClientMenPage />
+  return (
+    <div className="min-h-screen bg-background">
+      <ProductCategoryClient category="men" title="All Products" breadcrumbLabel="Men" />
+    </div>
+  )
 }

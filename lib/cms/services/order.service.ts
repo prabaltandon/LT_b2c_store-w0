@@ -5,6 +5,15 @@
 
 import crypto from 'crypto'
 import { getSupabaseAdmin } from '@/lib/supabase/client'
+import {
+  extractMissingColumn,
+  formatSupabaseError,
+  isInvalidSyntaxError,
+  isMissingColumnError,
+  resolveClerkIdFromUserId,
+  resolveUserIdFromClerkId,
+  sanitizePostgrestFilterValue,
+} from '@/lib/supabase/helpers'
 import { mapOrderRow } from '@/lib/supabase/mappers'
 import { SettingsService } from './settings.service'
 import type {
@@ -12,40 +21,6 @@ import type {
   CMSPaymentInfo,
   CMSPolicy,
 } from '../types'
-
-function sanitizeOrderLookup(value: string): string {
-  return value.replace(/[(),.%*\\]/g, '').trim()
-}
-
-function formatSupabaseError(error: unknown): string {
-  if (error instanceof Error) {
-    return error.message
-  }
-  if (error && typeof error === 'object') {
-    const err = error as { code?: string; message?: string; details?: string; hint?: string }
-    const parts = [err.code, err.message, err.details, err.hint].filter(Boolean)
-    if (parts.length > 0) return parts.join(' - ')
-    try {
-      return JSON.stringify(error)
-    } catch {
-      return String(error)
-    }
-  }
-  return String(error)
-}
-
-function extractMissingColumn(err: any): string | null {
-  if (!err || (err.code !== '42703' && err.code !== 'PGRST204')) return null
-  const msg = String(err.message || '')
-  const pgrstMatch = msg.match(/Could not find the '([^']+)' column/i)
-  if (pgrstMatch?.[1]) return pgrstMatch[1]
-  const pgMatch = msg.match(/column (?:\w+\.)?"?([a-zA-Z0-9_]+)"?(?: of relation "[^"]+")? does not exist/i)
-  return pgMatch?.[1] || null
-}
-
-function isInvalidSyntaxError(err: any): boolean {
-  return err?.code === '22P02'
-}
 
 const OPTIONAL_ORDER_COLUMNS = new Set([
   'billing_address',
@@ -74,26 +49,6 @@ const OPTIONAL_ORDER_ITEM_COLUMNS = new Set([
 
 let cachedOrdersOwnerCol: 'clerk_id' | 'user_id' | null = null
 
-async function resolveUserIdFromClerkId(clerkId: string): Promise<string | null> {
-  const supabase = getSupabaseAdmin()
-  const { data } = await supabase
-    .from('users')
-    .select('id')
-    .eq('clerk_id', clerkId)
-    .maybeSingle()
-  return data?.id || null
-}
-
-async function resolveClerkIdFromUserId(userId: string): Promise<string | null> {
-  const supabase = getSupabaseAdmin()
-  const { data } = await supabase
-    .from('users')
-    .select('clerk_id')
-    .eq('id', userId)
-    .maybeSingle()
-  return data?.clerk_id || null
-}
-
 async function mapOrderRowWithClerkId(row: any): Promise<CMSOrder> {
   const mapped = mapOrderRow(row, row.order_items || [])
   if (!row.clerk_id && row.user_id) {
@@ -101,14 +56,6 @@ async function mapOrderRowWithClerkId(row: any): Promise<CMSOrder> {
     if (clerkId) mapped.clerkId = clerkId
   }
   return mapped
-}
-
-function isMissingOrderColumnError(err: any, col: string): boolean {
-  return Boolean(
-    err &&
-      (err.code === '42703' || err.code === 'PGRST204') &&
-      String(err.message || '').includes(col)
-  )
 }
 
 async function updateOrderWithFallback(
@@ -154,7 +101,7 @@ export class OrderService {
    */
   static async getById(orderId: string): Promise<CMSOrder | null> {
     try {
-      const cleaned = sanitizeOrderLookup(orderId)
+      const cleaned = sanitizePostgrestFilterValue(orderId)
       if (!cleaned) return null
 
       const supabase = getSupabaseAdmin()
@@ -215,7 +162,7 @@ export class OrderService {
         .eq(ownerCol, ownerVal)
         .order('created_at', { ascending: false })
 
-      if (error && isMissingOrderColumnError(error, ownerCol)) {
+      if (error && isMissingColumnError(error, ownerCol)) {
         const fallbackCol = ownerCol === 'clerk_id' ? 'user_id' : 'clerk_id'
         cachedOrdersOwnerCol = fallbackCol
         const fallbackVal =
@@ -334,7 +281,7 @@ export class OrderService {
           break
         }
 
-        if (isMissingOrderColumnError(error, ownerCol) && !triedOwnerFallback) {
+        if (isMissingColumnError(error, ownerCol) && !triedOwnerFallback) {
           triedOwnerFallback = true
           delete payload[ownerCol]
           const fallbackCol = ownerCol === 'clerk_id' ? 'user_id' : 'clerk_id'
@@ -345,7 +292,7 @@ export class OrderService {
           continue
         }
 
-        if (isMissingOrderColumnError(error, ownerCol)) {
+        if (isMissingColumnError(error, ownerCol)) {
           delete payload[ownerCol]
           continue
         }
@@ -459,7 +406,7 @@ export class OrderService {
         .single()
 
       if (fetchError) {
-        if (isMissingOrderColumnError(fetchError, 'payment')) {
+        if (isMissingColumnError(fetchError, 'payment')) {
           const fallbackOrder = await this.getById(orderId)
           if (fallbackOrder) return fallbackOrder
         }
@@ -502,7 +449,7 @@ export class OrderService {
         .single()
 
       if (fetchError) {
-        if (isMissingOrderColumnError(fetchError, 'shipping')) {
+        if (isMissingColumnError(fetchError, 'shipping')) {
           const fallbackOrder = await this.getById(orderId)
           if (fallbackOrder) return fallbackOrder
         }

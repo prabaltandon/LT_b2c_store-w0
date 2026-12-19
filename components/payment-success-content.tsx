@@ -29,14 +29,12 @@ export function PaymentSuccessContent() {
   useEffect(() => {
     async function verifyPayment() {
       if (!orderId) {
-        console.log('[v0] No order ID provided')
         setIsVerifying(false)
         setVerificationError('No order ID provided')
         return
       }
 
       try {
-        console.log('[v0] Starting payment verification for order:', orderId)
         setIsVerifying(true)
         setVerificationError(null)
 
@@ -44,20 +42,16 @@ export function PaymentSuccessContent() {
         const response = await fetch(`/api/payment/verify-payment?orderId=${orderId}`)
         const result: VerificationResult = await response.json()
 
-        console.log('[v0] Payment verification result:', result)
-
         setVerificationResult(result)
 
         // If payment is verified as successful, clear the cart
         if (result.verified && result.status === 'success') {
-          console.log('[v0] Payment verified successfully, clearing cart')
           try {
             await clearCart()
             await clearSavedCart()
-            console.log('[v0] Cart cleared')
             setShowConfetti(true)
           } catch (error) {
-            console.error('[v0] Error clearing cart:', error)
+            console.error('[PAYMENT] Error clearing cart:', error)
           }
         }
 

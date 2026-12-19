@@ -2,7 +2,7 @@ import { auth } from '@clerk/nextjs/server'
 import { notFound, redirect } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Package, MapPin, CreditCard, FileText } from 'lucide-react'
-import { fetchOrder } from '@/lib/orders'
+import { cms } from '@/lib/cms'
 
 interface OrderDetailPageProps {
   params: Promise<{ orderId: string }>
@@ -15,7 +15,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
   }
 
   const { orderId } = await params
-  const order = await fetchOrder(orderId)
+  const order = await cms.orders.getById(orderId)
 
   if (!order || order.clerkId !== userId) {
     notFound()

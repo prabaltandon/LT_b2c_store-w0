@@ -14,7 +14,7 @@ export default withSentryConfig(nextConfig, {
   authToken: process.env.SENTRY_AUTH_TOKEN,
   widenClientFileUpload: true,
   sourcemaps: {
-    deleteSourcemapsAfterUpload: true,
+    delete: true,
   },
   silent: !process.env.CI,
 })

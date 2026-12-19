@@ -24,9 +24,6 @@ export default function AccountSettingsPage() {
           const res = await fetch('/api/user/phone')
           if (res.ok) {
             const data = await res.json()
-            console.log('[v0] Fetched phone from API:', data.phone)
-            // Set phone number regardless of whether it's empty or not
-            // This allows the component to render for adding a new phone number
             setPhoneNumber(data.phone || '')
           }
         } catch (err) {
@@ -64,7 +61,6 @@ export default function AccountSettingsPage() {
   const handlePhoneUpdate = async (phoneNumber: string) => {
     // Guard: Don't save empty phone numbers
     if (!phoneNumber || phoneNumber.trim() === '') {
-      console.log('[v0] Skipping phone update with empty value')
       throw new Error('Phone number cannot be empty')
     }
 
@@ -81,9 +77,6 @@ export default function AccountSettingsPage() {
       }
 
       const data = await response.json()
-      console.log('[v0] Phone updated successfully:', data)
-      
-      // Update local state with the saved phone
       setPhoneNumber(data.phone)
       
       setSuccess('Phone number updated successfully!')

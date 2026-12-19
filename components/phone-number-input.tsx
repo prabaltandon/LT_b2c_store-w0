@@ -29,14 +29,12 @@ export function PhoneNumberInput({
   // Only initialize and update component with non-empty values
   useEffect(() => {
     if (value && value.trim() !== '') {
-      console.log('[v0] PhoneNumberInput - Setting value from prop:', value)
       const cleanedPhone = value.replace(/\D/g, '').slice(-10)
       setPhoneNumber(cleanedPhone)
       setDisplayValue(value)
       // Store as the saved value - this is our safety reference
       savedValueRef.current = value
     } else {
-      console.log('[v0] PhoneNumberInput - Received empty value, preserving saved value:', savedValueRef.current)
       // If we receive an empty value but we have a saved value, restore it
       if (savedValueRef.current && savedValueRef.current.trim() !== '') {
         setDisplayValue(savedValueRef.current)
@@ -68,9 +66,7 @@ export function PhoneNumberInput({
     setSaving(true)
     try {
       const phoneWithCountryCode = `+91${cleanPhone}`
-      console.log('[v0] Saving phone:', phoneWithCountryCode)
       await onSave(phoneWithCountryCode)
-      console.log('[v0] Phone saved successfully')
       // Update the saved value ref after successful save
       savedValueRef.current = phoneWithCountryCode
       setDisplayValue(phoneWithCountryCode)
