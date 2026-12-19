@@ -1,7 +1,7 @@
 "use client"
 
 import { PortableText, type PortableTextComponents } from "@portabletext/react"
-import { sanitizeHtml, sanitizePortableText } from "@/lib/sanitize-html"
+import { hasHtmlTags, sanitizePortableText, sanitizeRichHtml } from "@/lib/sanitize-html"
 
 // Custom components for rendering block content
 const components: PortableTextComponents = {
@@ -50,9 +50,29 @@ export function PortableTextDescription({ value }: PortableTextDescriptionProps)
   }
 
   if (typeof value === "string") {
-    // Sanitize string content
-    const sanitized = sanitizeHtml(value)
-    return <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-line">{sanitized}</p>
+    const trimmed = value.trim()
+    if (!trimmed) {
+      return <p className="text-xs text-muted-foreground leading-relaxed">No description available.</p>
+    }
+    if (trimmed.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(trimmed)
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return <PortableText value={sanitizePortableText(parsed)} components={components} />
+        }
+      } catch {
+        // Fall through to HTML/plain text rendering
+      }
+    }
+    if (hasHtmlTags(trimmed)) {
+      return (
+        <div
+          className="text-xs text-muted-foreground leading-relaxed space-y-1.5 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:list-inside [&_ul]:space-y-1 [&_ol]:list-decimal [&_ol]:list-inside [&_ol]:space-y-1 [&_strong]:font-semibold [&_b]:font-semibold [&_a]:text-primary [&_a]:underline"
+          dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(trimmed) }}
+        />
+      )
+    }
+    return <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-line">{trimmed}</p>
   }
 
   if (!Array.isArray(value)) {

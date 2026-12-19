@@ -7,7 +7,7 @@ import { FeaturedProductsScroll } from "@/components/featured-products-scroll"
 import type { Product, BrandSettings, Collection } from "@/lib/db-queries"
 import { HeroCarousel } from "@/components/hero-carousel"
 import { PortableText } from "@portabletext/react"
-import { sanitizePortableText } from "@/lib/sanitize-html"
+import { hasHtmlTags, sanitizePortableText, sanitizeRichHtml } from "@/lib/sanitize-html"
 import Link from "next/link"
 
 export default function ClientHomePage() {
@@ -92,7 +92,14 @@ export default function ClientHomePage() {
                       value={sanitizePortableText(brandSettings.brandDescription)}
                     />
                   ) : typeof brandSettings.brandDescription === "string" ? (
-                    <p className="whitespace-pre-line">{brandSettings.brandDescription}</p>
+                    hasHtmlTags(brandSettings.brandDescription) ? (
+                      <div
+                        className="space-y-2 leading-relaxed [&_p]:my-2 [&_strong]:font-semibold [&_a]:text-primary [&_a]:underline"
+                        dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(brandSettings.brandDescription) }}
+                      />
+                    ) : (
+                      <p className="whitespace-pre-line">{brandSettings.brandDescription}</p>
+                    )
                   ) : null}
                 </div>
               ) : null}

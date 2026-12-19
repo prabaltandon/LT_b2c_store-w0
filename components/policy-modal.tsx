@@ -3,7 +3,7 @@
 import { X } from "lucide-react"
 import { PortableText, type PortableTextComponents } from "@portabletext/react"
 import React from "react"
-import { isSafeUrl, sanitizeHtml, sanitizePortableText } from "@/lib/sanitize-html"
+import { hasHtmlTags, isSafeUrl, sanitizePortableText, sanitizeRichHtml } from "@/lib/sanitize-html"
 
 interface PolicyModalProps {
   isOpen: boolean
@@ -99,7 +99,7 @@ export function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProp
         <div className="flex items-center justify-center min-h-screen p-4">
           <div className="bg-background border border-border rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-border sticky top-0 bg-background">
+            <div className="flex items-center justify-between p-6 border-b border-border sticky top-0 z-10 bg-background">
               <h2 className="text-2xl font-bold text-foreground">{title}</h2>
               <button
                 onClick={onClose}
@@ -118,9 +118,16 @@ export function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProp
                   components={portableTextComponents}
                 />
               ) : typeof parsedContent === "string" && parsedContent.trim() !== "" ? (
-                <div className="whitespace-pre-line leading-relaxed text-sm">
-                  {sanitizeHtml(parsedContent)}
-                </div>
+                hasHtmlTags(parsedContent) ? (
+                  <div
+                    className="text-sm leading-relaxed text-foreground space-y-2 [&_div]:leading-relaxed [&_p]:my-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:my-2 [&_li]:my-1 [&_strong]:font-semibold [&_b]:font-semibold [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-xs [&_a]:text-primary [&_a]:underline [&_h1]:text-xl [&_h1]:font-bold [&_h1]:mt-4 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:mt-3 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:mt-2"
+                    dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(parsedContent) }}
+                  />
+                ) : (
+                  <div className="whitespace-pre-line leading-relaxed text-sm">
+                    {parsedContent}
+                  </div>
+                )
               ) : (
                 <p className="text-muted-foreground">No content available for this policy.</p>
               )}
