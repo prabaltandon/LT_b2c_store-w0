@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@clerk/nextjs/server'
-import { sanityWriteClient } from '@/lib/sanity-write'
+import { auth, currentUser } from '@clerk/nextjs/server'
+import { cms } from '@/lib/cms'
 
-// GET user phone number
+// GET user phone number from CMS profile
 export async function GET(request: NextRequest) {
   try {
     const { userId } = await auth()
@@ -11,33 +11,39 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const user = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0] { phone, _id }`,
-      { clerkId: userId }
-    )
+    // Fetch user from CMS
+    const user = await cms.users.getByClerkId(userId)
+    
+    if (!user) {
+      return NextResponse.json({
+        phone: '',
+        userId: null,
+      })
+    }
 
     return NextResponse.json({
-      phone: user?.phone || '',
-      userId: user?._id,
+      phone: user.phone || '',
+      userId: user._id,
     })
   } catch (error) {
-    console.error('[v0] Get phone error:', error)
+    console.error('[v0] [PHONE-API] Get phone error:', error)
     return NextResponse.json(
-      { error: 'Failed to fetch phone number' },
+      { error: 'Failed to fetch phone number', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
     )
   }
 }
 
-// PUT update phone number
+// PUT update phone number in CMS profile
 export async function PUT(request: NextRequest) {
   try {
     const { userId } = await auth()
-    const { phone } = await request.json()
 
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+
+    const { phone } = await request.json()
 
     if (!phone || phone.trim() === '') {
       return NextResponse.json(
@@ -49,33 +55,68 @@ export async function PUT(request: NextRequest) {
     // Validate phone format: should be +91 followed by 10 digits
     const phoneRegex = /^\+91\d{10}$/
     if (!phoneRegex.test(phone)) {
+      console.error('[v0] [PHONE-API] Invalid phone format:', phone)
       return NextResponse.json(
         { error: 'Invalid phone number format. Expected +91 followed by 10 digits' },
         { status: 400 }
       )
     }
 
-    // Get the user document ID
-    const userDoc = await sanityWriteClient.fetch(
-      `*[_type == "user" && clerkId == $clerkId][0]._id`,
-      { clerkId: userId }
-    )
+    // Get or create user
+    let user = await cms.users.getByClerkId(userId)
 
-    if (!userDoc) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 })
+    if (!user) {
+      try {
+        const clerkUser = await currentUser()
+        
+        if (!clerkUser) {
+          return NextResponse.json({ error: 'Failed to get current user information' }, { status: 401 })
+        }
+
+        // Create user with phone
+        const fullName = [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(' ') || ''
+        const primaryEmail = clerkUser.emailAddresses?.[0]?.emailAddress
+
+        if (!primaryEmail) {
+          return NextResponse.json({ error: 'User has no email address' }, { status: 400 })
+        }
+
+        user = await cms.users.createOrUpdate({
+          clerkId: userId,
+          email: primaryEmail,
+          firstName: clerkUser.firstName || undefined,
+          lastName: clerkUser.lastName || undefined,
+          fullName: fullName || undefined,
+          imageUrl: clerkUser.imageUrl || undefined,
+          phone: phone,
+        })
+
+        return NextResponse.json({
+          success: true,
+          phone,
+          userId: user._id,
+        })
+      } catch (syncError) {
+        console.error('[v0] [PHONE-API] Error creating user:', syncError)
+        return NextResponse.json(
+          { error: 'User not found and could not be created. Please refresh and try again.' },
+          { status: 500 }
+        )
+      }
     }
 
-    // Update phone number
-    await sanityWriteClient.patch(userDoc).set({ phone }).commit()
+    // Update existing user's phone number in Supabase
+    const result = await cms.users.updateProfile(userId, { phone })
 
     return NextResponse.json({
       success: true,
       phone,
+      userId: result._id,
     })
   } catch (error) {
-    console.error('[v0] Update phone error:', error)
+    console.error('[v0] [PHONE-API] Update phone error:', error)
     return NextResponse.json(
-      { error: 'Failed to update phone number' },
+      { error: 'Failed to update phone number', details: error instanceof Error ? error.message : String(error) },
       { status: 500 }
     )
   }

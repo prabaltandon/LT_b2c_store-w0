@@ -1,6 +1,6 @@
 import { currentUser } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
-import { getUserByClerkId } from "@/lib/sanity-write"
+import { cms } from "@/lib/cms"
 import Link from "next/link"
 import { User, Package, Heart, MapPin, Settings } from "lucide-react"
 
@@ -11,7 +11,7 @@ export default async function AccountPage() {
     redirect("/sign-in")
   }
 
-  const sanityUser = await getUserByClerkId(user.id)
+  const dbUser = await cms.users.getByClerkId(user.id)
 
   return (
     <main className="min-h-screen pt-24 pb-16">
@@ -43,6 +43,7 @@ export default async function AccountPage() {
             <Link
               href="/orders"
               className="flex items-center gap-4 p-4 border rounded-lg hover:bg-secondary/30 transition-colors"
+              data-testid="orders-link"
             >
               <Package className="w-5 h-5" />
               <div>
@@ -69,13 +70,14 @@ export default async function AccountPage() {
               <MapPin className="w-5 h-5" />
               <div>
                 <h3 className="font-medium">Addresses</h3>
-                <p className="text-sm text-muted-foreground">{sanityUser?.addresses?.length || 0} saved addresses</p>
+                <p className="text-sm text-muted-foreground">{dbUser?.addresses?.length || 0} saved addresses</p>
               </div>
             </Link>
 
             <Link
               href="/account/settings"
               className="flex items-center gap-4 p-4 border rounded-lg hover:bg-secondary/30 transition-colors"
+              data-testid="settings-link"
             >
               <Settings className="w-5 h-5" />
               <div>

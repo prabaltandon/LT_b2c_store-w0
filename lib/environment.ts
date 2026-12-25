@@ -1,56 +1,62 @@
 /**
- * Environment detection utilities for dataset selection
- * Production: lagorithreads.co.in -> 'production' dataset
- * Development: dev.lagorithreads.co.in, localhost -> 'development' dataset
+ * Environment detection utilities for dev, UAT, and production.
  */
 
-export function getEnvironment(): "production" | "development" {
-  // Check if running on server
-  if (typeof window === "undefined") {
-    // Server-side: use environment variable or default to development
-    const nodeEnv = process.env.NODE_ENV
-    const vercelEnv = process.env.VERCEL_ENV
+export type AppEnvironment = 'dev' | 'uat' | 'production'
 
-    // Production deployment
-    if (vercelEnv === "production" || nodeEnv === "production") {
-      // Double check we're not on dev subdomain
-      const host = process.env.VERCEL_URL || process.env.NEXT_PUBLIC_VERCEL_URL || ""
-      if (host.includes("dev.lagorithreads")) {
-        return "development"
-      }
-      return "production"
-    }
-
-    return "development"
+export function normalizeAppEnvironment(value?: string | null): AppEnvironment | null {
+  if (!value) return null
+  const normalized = value.trim().toLowerCase()
+  if (normalized === 'dev' || normalized === 'development' || normalized === 'local') {
+    return 'dev'
   }
-
-  // Client-side: check hostname
-  const hostname = window.location.hostname
-
-  if (hostname === "lagorithreads.co.in" || hostname === "www.lagorithreads.co.in") {
-    return "production"
+  if (normalized === 'uat' || normalized === 'staging' || normalized === 'preview') {
+    return 'uat'
   }
-
-  // dev.lagorithreads.co.in, localhost, or any other domain
-  return "development"
+  if (normalized === 'prod' || normalized === 'production') {
+    return 'production'
+  }
+  return null
 }
 
-export function getSanityDataset(): string {
-  // First check if explicitly set via environment variable
-  const explicitDataset = process.env.LT_PUBLIC_SANITY_DATASET || process.env.NEXT_PUBLIC_SANITY_DATASET
+export function getEnvironment(): AppEnvironment {
+  const explicit =
+    normalizeAppEnvironment(process.env.NEXT_PUBLIC_APP_ENV) ||
+    (typeof window === 'undefined' ? normalizeAppEnvironment(process.env.APP_ENV) : null)
 
-  if (explicitDataset) {
-    return explicitDataset
+  if (explicit) {
+    return explicit
   }
 
-  // Otherwise, determine based on environment
-  return getEnvironment()
+  if (typeof window === 'undefined') {
+    const host = process.env.VERCEL_URL || process.env.NEXT_PUBLIC_VERCEL_URL || ''
+    if (host.includes('uat.lagorithreads')) return 'uat'
+    if (host.includes('dev.lagorithreads') || host.includes('localhost')) return 'dev'
+
+    const vercelEnv = normalizeAppEnvironment(process.env.VERCEL_ENV)
+    if (vercelEnv) return vercelEnv
+
+    return process.env.NODE_ENV === 'production' ? 'production' : 'dev'
+  }
+
+  const hostname = window.location.hostname
+  if (hostname === 'lagorithreads.co.in' || hostname === 'www.lagorithreads.co.in' || hostname === 'lagorithreads.com' || hostname === 'www.lagorithreads.com') {
+    return 'production'
+  }
+  if (hostname.includes('uat.') || hostname.includes('-uat.')) {
+    return 'uat'
+  }
+  return 'dev'
 }
 
 export function isProduction(): boolean {
-  return getEnvironment() === "production"
+  return getEnvironment() === 'production'
+}
+
+export function isUAT(): boolean {
+  return getEnvironment() === 'uat'
 }
 
 export function isDevelopment(): boolean {
-  return getEnvironment() === "development"
+  return getEnvironment() === 'dev'
 }

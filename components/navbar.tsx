@@ -1,24 +1,22 @@
 "use client"
+
 import Link from "next/link"
 import { ShoppingBag, Menu, X, Search } from "lucide-react"
 import { useState } from "react"
-import { SignInButton, useAuth, useClerk, useUser } from "@clerk/nextjs"
+import { useUser } from "@clerk/nextjs"
 import { BrandLogo } from "./brand-logo"
-import { UserButton } from "./user-button"
 import { SearchBar } from "./search-bar"
-import { Button } from "./ui/button"
 import { useCart } from "@/contexts/cart-context"
+import { MobileUserMenu } from "./mobile-user-menu"
 
 export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { isSignedIn } = useAuth()
-  const { user } = useUser()
-  const { signOut } = useClerk()
+  const { isSignedIn } = useUser()
   const { totalItems } = useCart()
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-navbar bg-background/80 backdrop-blur-md border-b border-border/50">
+      <nav className="fixed top-0 left-0 right-0 z-navbar bg-background/80 backdrop-blur-md border-b border-border/50" data-testid="navbar">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           {/* Left: Hamburger + Logo */}
           <div className="flex items-center gap-2 md:gap-4">
@@ -60,7 +58,7 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
             </Link>
           </div>
 
-          {/* Right: Search, Cart, User */}
+          {/* Right: Search, Cart */}
           <div className="flex items-center gap-2 md:gap-4">
             <SearchBar />
             <Link
@@ -75,9 +73,6 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 </span>
               )}
             </Link>
-            <div className="flex items-center">
-              <UserButton />
-            </div>
           </div>
         </div>
       </nav>
@@ -102,13 +97,14 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 <BrandLogo imageUrl={brandLogoUrl} altText="Lagorithreads" />
                 <span className="text-lg font-serif tracking-tighter">Lagorithreads</span>
               </Link>
-              {/* User Name Display */}
-              {isSignedIn && user && (
-                <p className="text-sm text-muted-foreground mt-3">
-                  {user.firstName ? `Welcome, ${user.firstName}` : user.emailAddresses?.[0]?.emailAddress}
-                </p>
-              )}
             </div>
+
+            {/* User Info - Only show when signed in */}
+            {isSignedIn && (
+              <div className="px-4 py-3 border-b border-border">
+                <MobileUserMenu onMenuItemClick={() => setMobileMenuOpen(false)} />
+              </div>
+            )}
 
             <div className="pt-6 px-4 flex flex-col gap-1">
               <Link
@@ -149,27 +145,9 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 </Link>
               </div>
 
-              {/* Sign In/Sign Out Section */}
-              <div className="border-t border-border mt-6 pt-6">
-                {isSignedIn ? (
-                  <Button
-                    className="w-full bg-transparent"
-                    variant="outline"
-                    onClick={() => {
-                      signOut(() => {
-                        setMobileMenuOpen(false)
-                      })
-                    }}
-                  >
-                    Sign Out
-                  </Button>
-                ) : (
-                  <SignInButton mode="modal">
-                    <Button className="w-full" onClick={() => setMobileMenuOpen(false)}>
-                      Sign In
-                    </Button>
-                  </SignInButton>
-                )}
+              {/* Sign Out Button */}
+              <div className="border-t border-border mt-4 pt-4">
+                <MobileUserMenu displaySignOut={true} onMenuItemClick={() => setMobileMenuOpen(false)} />
               </div>
             </div>
           </div>

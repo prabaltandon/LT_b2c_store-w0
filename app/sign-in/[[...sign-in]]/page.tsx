@@ -7,17 +7,9 @@ export default function SignInPage() {
     <div className="min-h-screen flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <SignIn
-          routing="path"
-          path="/sign-in"
+          fallbackRedirectUrl="/auth-callback"
+          signUpFallbackRedirectUrl="/auth-callback"
           signUpUrl="/sign-up"
-          fallbackRedirectUrl="/"
-          appearance={{
-            elements: {
-              rootBox: "mx-auto",
-              card: "shadow-lg border border-border",
-              formButtonPrimary: "bg-primary hover:bg-primary/90",
-            },
-          }}
         />
       </div>
     </div>

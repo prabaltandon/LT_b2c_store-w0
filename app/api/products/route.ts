@@ -1,4 +1,4 @@
-import { getProductsByGender, getAllProducts, getFeaturedProducts } from "@/lib/sanity-queries"
+import { getProductsByGender, getAllProducts, getFeaturedProducts } from "@/lib/db-queries"
 import { type NextRequest, NextResponse } from "next/server"
 
 function getFilterOptions(products: any[]) {
@@ -22,14 +22,13 @@ export async function GET(request: NextRequest) {
     const gender = searchParams.get("gender")
     const featured = searchParams.get("featured")
 
-    console.log("[v0] API products route - featured:", featured, "gender:", gender)
-
     let products = []
+    let cacheControl = "public, s-maxage=300, stale-while-revalidate=600" // 5 min cache for general products
 
     if (featured === "true") {
-      console.log("[v0] Fetching featured products from API...")
       products = await getFeaturedProducts()
-      console.log("[v0] Featured products returned from API:", products.length)
+      // Featured products cache longer since they change infrequently
+      cacheControl = "public, s-maxage=3600, stale-while-revalidate=7200"
     } else if (gender) {
       products = await getProductsByGender(gender)
     } else {
@@ -42,7 +41,7 @@ export async function GET(request: NextRequest) {
       { products, filterOptions },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120",
+          "Cache-Control": cacheControl,
         },
       },
     )

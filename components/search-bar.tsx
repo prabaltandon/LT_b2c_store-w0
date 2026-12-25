@@ -47,7 +47,7 @@ export function SearchBar() {
       clearTimeout(debounceTimer.current)
     }
 
-    if (query.length < 5) {
+    if (query.trim().length < 2) {
       setResults([])
       return
     }
@@ -95,7 +95,7 @@ export function SearchBar() {
   }, [isOpen])
 
   const handleViewAll = () => {
-    if (query.length >= 5) {
+    if (query.trim().length >= 2) {
       router.push(`/shop/search?q=${encodeURIComponent(query)}`)
       closeSearch()
     }
@@ -152,15 +152,15 @@ export function SearchBar() {
                 </div>
               )}
 
-              {query.length > 0 && query.length < 5 && !isLoading && (
+              {query.trim().length > 0 && query.trim().length < 2 && !isLoading && (
                 <div className="text-center py-8">
                   <p className="text-sm text-muted-foreground">
-                    Enter at least 5 characters to search
+                    Enter at least 2 characters to search
                   </p>
                 </div>
               )}
 
-              {query.length >= 5 && results.length === 0 && !isLoading && (
+              {query.trim().length >= 2 && results.length === 0 && !isLoading && (
                 <div className="text-center py-8">
                   <p className="text-sm text-muted-foreground">No products found</p>
                 </div>

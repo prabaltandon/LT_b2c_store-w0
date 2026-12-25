@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import type { SanityProduct } from "@/lib/sanity-queries"
+import type { Product } from "@/lib/db-queries"
 
 interface FilterOptions {
   categories: string[]
@@ -9,7 +9,7 @@ interface FilterOptions {
 }
 
 export function useProductFilters(gender?: string) {
-  const [products, setProducts] = useState<SanityProduct[]>([])
+  const [products, setProducts] = useState<Product[]>([])
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
 
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])

@@ -4,72 +4,73 @@ import Image from "next/image"
 import { useState, useEffect } from "react"
 import { ContactModal } from "@/components/contact-modal"
 import { FeaturedProductsScroll } from "@/components/featured-products-scroll"
-import type { SanityProduct, SanityBrandSettings, SanityCollection } from "@/lib/sanity-queries"
+import type { Product, BrandSettings, Collection } from "@/lib/db-queries"
 import { HeroCarousel } from "@/components/hero-carousel"
 import { PortableText } from "@portabletext/react"
+import { hasHtmlTags, sanitizePortableText, sanitizeRichHtml } from "@/lib/sanitize-html"
 import Link from "next/link"
 
 export default function ClientHomePage() {
   const [contactOpen, setContactOpen] = useState(false)
-  const [featuredProducts, setFeaturedProducts] = useState<SanityProduct[]>([])
-  const [brandSettings, setBrandSettings] = useState<SanityBrandSettings | null>(null)
-  const [collections, setCollections] = useState<SanityCollection[]>([])
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([])
+  const [brandSettings, setBrandSettings] = useState<BrandSettings | null>(null)
+  const [collections, setCollections] = useState<Collection[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    async function fetchData() {
+    async function fetchAllData() {
       try {
-        const response = await fetch("/api/products?featured=true")
-        if (response.ok) {
-          const result = await response.json()
-          const products = result.products || result.data || []
-          setFeaturedProducts(Array.isArray(products) ? products.slice(0, 8) : [])
-          console.log("[v0] Featured products set to state:", products.slice(0, 8))
-        } else {
-          console.log("[v0] API response not ok:", response.status)
+        // Parallel fetch all required data with error handling
+        const results = await Promise.allSettled([
+          fetch("/api/products?featured=true"),
+          fetch("/api/brand-settings"),
+          fetch("/api/collections"),
+        ])
+
+        // Process featured products
+        if (results[0].status === 'fulfilled') {
+          try {
+            if (results[0].value.ok) {
+              const result = await results[0].value.json()
+              const products = result.products || result.data || []
+              setFeaturedProducts(Array.isArray(products) ? products.slice(0, 8) : [])
+            }
+          } catch (error) {
+            console.error("[v0] Error processing featured products:", error)
+          }
+        }
+
+        // Process brand settings
+        if (results[1].status === 'fulfilled') {
+          try {
+            if (results[1].value.ok) {
+              const result = await results[1].value.json()
+              setBrandSettings(result)
+            }
+          } catch (error) {
+            console.error("[v0] Error processing brand settings:", error)
+          }
+        }
+
+        // Process collections
+        if (results[2].status === 'fulfilled') {
+          try {
+            if (results[2].value.ok) {
+              const result = await results[2].value.json()
+              setCollections(Array.isArray(result) ? result : [])
+            }
+          } catch (error) {
+            console.error("[v0] Error processing collections:", error)
+          }
         }
       } catch (error) {
-        console.error("[v0] Error fetching featured products:", error)
+        console.error("[v0] Error fetching homepage data:", error)
       } finally {
         setLoading(false)
       }
     }
 
-    fetchData()
-  }, [])
-
-  useEffect(() => {
-    async function fetchBrandSettings() {
-      try {
-        const response = await fetch("/api/brand-settings")
-        if (response.ok) {
-          const result = await response.json()
-          setBrandSettings(result)
-        }
-      } catch (error) {
-        console.error("Error fetching brand settings:", error)
-      }
-    }
-
-    fetchBrandSettings()
-  }, [])
-
-  useEffect(() => {
-    async function fetchCollections() {
-      try {
-        console.log("[v0] Fetching collections...")
-        const response = await fetch("/api/collections")
-        if (response.ok) {
-          const result = await response.json()
-          console.log("[v0] Collections fetched:", result)
-          setCollections(Array.isArray(result) ? result : [])
-        }
-      } catch (error) {
-        console.error("[v0] Error fetching collections:", error)
-      }
-    }
-
-    fetchCollections()
+    fetchAllData()
   }, [])
 
   return (
@@ -86,7 +87,20 @@ export default function ClientHomePage() {
             <div className="space-y-4 md:space-y-6 order-2 md:order-1">
               {brandSettings?.brandDescription ? (
                 <div className="prose prose-invert max-w-none text-sm md:text-base text-muted-foreground">
-                  <PortableText value={brandSettings.brandDescription} />
+                  {Array.isArray(brandSettings.brandDescription) ? (
+                    <PortableText
+                      value={sanitizePortableText(brandSettings.brandDescription)}
+                    />
+                  ) : typeof brandSettings.brandDescription === "string" ? (
+                    hasHtmlTags(brandSettings.brandDescription) ? (
+                      <div
+                        className="space-y-2 leading-relaxed [&_p]:my-2 [&_strong]:font-semibold [&_a]:text-primary [&_a]:underline"
+                        dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(brandSettings.brandDescription) }}
+                      />
+                    ) : (
+                      <p className="whitespace-pre-line">{brandSettings.brandDescription}</p>
+                    )
+                  ) : null}
                 </div>
               ) : null}
             </div>
@@ -123,7 +137,7 @@ export default function ClientHomePage() {
                   {imageUrl && (
                     <Image
                       src={imageUrl || "/placeholder.svg"}
-                      alt={collection.title}
+                      alt={collection.title || collection.name || "Collection"}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
                     />

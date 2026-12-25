@@ -1,13 +1,14 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
 import { ClerkProvider } from "@clerk/nextjs"
 import { Navbar } from "@/components/navbar"
 import { ClientFooter } from "@/components/client-footer"
+import { CartRestoration } from "@/components/cart-restoration"
+import { UserSyncBoundary } from "@/components/user-sync-boundary"
 import { PoliciesProvider } from "@/contexts/policies-context"
 import { CartProvider } from "@/contexts/cart-context"
-import { getBrandSettings, getPolicies } from "@/lib/sanity-queries"
+import { getBrandSettings, getPolicies } from "@/lib/db-queries"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -15,7 +16,6 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 // Environment variable check for Clerk
 const clerkPublishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
-const clerkSecretKey = process.env.CLERK_SECRET_KEY
 
 // Validate Clerk keys are set
 if (!clerkPublishableKey) {
@@ -23,10 +23,9 @@ if (!clerkPublishableKey) {
 }
 
 export const metadata: Metadata = {
-  title: "Lagorithreads - Coming Soon",
+  title: "Lagorithreads - Sustainable Fashion",
   description:
-    "Lagorithreads is coming soon. Premium sustainable fashion designed with minimalist aesthetics and ethical craftsmanship.",
-  generator: "v0.app",
+    "Discover Lagorithreads: Premium sustainable fashion designed with minimalist aesthetics and ethical craftsmanship. Shop timeless essentials for men and women.",
   icons: {
     icon: [
       {
@@ -47,23 +46,26 @@ export const metadata: Metadata = {
 }
 
 async function LayoutContent({ children }: Readonly<{ children: React.ReactNode }>) {
-  const brandSettings = await getBrandSettings()
+  // Fetch brand settings and policies in parallel for the layout
+  const [brandSettings, policies] = await Promise.all([
+    getBrandSettings(),
+    getPolicies(),
+  ])
   const brandLogoUrl = brandSettings?.brandLogo?.asset?.url
-  
-  // Fetch policies on the server - once for the entire app
-  const policies = await getPolicies()
 
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`font-sans antialiased overflow-x-hidden`}>
         <CartProvider>
+          {/* User sync isolated in Suspense boundary to allow static page generation */}
+          <UserSyncBoundary />
+          <CartRestoration />
           <PoliciesProvider policies={policies}>
             <Navbar brandLogoUrl={brandLogoUrl} />
             {children}
             <ClientFooter policies={policies} />
           </PoliciesProvider>
         </CartProvider>
-        <Analytics />
       </body>
     </html>
   )
@@ -77,7 +79,8 @@ export default function RootLayout({
   return (
     <ClerkProvider
       publishableKey={clerkPublishableKey}
-      secretKey={clerkSecretKey}
+      signInFallbackRedirectUrl="/auth-callback"
+      signUpFallbackRedirectUrl="/auth-callback"
     >
       <LayoutContent>{children}</LayoutContent>
     </ClerkProvider>

@@ -4,8 +4,6 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { Suspense, useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Navbar } from '@/components/navbar'
-import { Footer } from '@/components/footer'
 import { ChevronLeft } from 'lucide-react'
 
 interface SearchResult {
@@ -34,7 +32,7 @@ function SearchResultsContent() {
   const [isLoading, setIsLoading] = useState(!!query)
 
   useEffect(() => {
-    if (!query || query.length < 5) {
+    if (!query || query.trim().length < 2) {
       setResults([])
       setIsLoading(false)
       return
@@ -59,8 +57,6 @@ function SearchResultsContent() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Navbar />
-
       {/* Breadcrumb & Back Button */}
       <div className="container mx-auto px-4 py-6 md:py-8">
         <button
@@ -142,15 +138,13 @@ function SearchResultsContent() {
                   <p className="text-sm text-muted-foreground mb-2">{product.color}</p>
                 )}
                 {product.price && (
-                  <p className="text-sm font-semibold text-foreground">${product.price}</p>
+                  <p className="text-sm font-semibold text-foreground">₹{product.price.toLocaleString('en-IN')}</p>
                 )}
               </Link>
             ))}
           </div>
         )}
       </div>
-
-      <Footer />
     </div>
   )
 }

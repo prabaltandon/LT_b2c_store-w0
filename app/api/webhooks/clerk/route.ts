@@ -1,14 +1,14 @@
 import { Webhook } from "svix"
 import { headers } from "next/headers"
 import type { WebhookEvent } from "@clerk/nextjs/server"
-import { createOrUpdateUser, deleteUser } from "@/lib/sanity-write"
+import { cms } from "@/lib/cms"
 import { NextResponse } from "next/server"
 
 export async function POST(req: Request) {
   const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET
 
   if (!WEBHOOK_SECRET) {
-    console.error("Missing CLERK_WEBHOOK_SECRET environment variable")
+    console.error("[v0] [WEBHOOK] Missing CLERK_WEBHOOK_SECRET environment variable")
     return NextResponse.json({ error: "Webhook secret not configured" }, { status: 500 })
   }
 
@@ -20,6 +20,7 @@ export async function POST(req: Request) {
 
   // If there are no headers, error out
   if (!svix_id || !svix_timestamp || !svix_signature) {
+    console.error("[v0] [WEBHOOK] Missing svix headers")
     return NextResponse.json({ error: "Missing svix headers" }, { status: 400 })
   }
 
@@ -40,7 +41,7 @@ export async function POST(req: Request) {
       "svix-signature": svix_signature,
     }) as WebhookEvent
   } catch (err) {
-    console.error("Error verifying webhook:", err)
+    console.error("[v0] [WEBHOOK] Error verifying webhook:", err)
     return NextResponse.json({ error: "Error verifying webhook" }, { status: 400 })
   }
 
@@ -57,11 +58,11 @@ export async function POST(req: Request) {
         const primaryPhone = phone_numbers?.find((p) => p.id === evt.data.primary_phone_number_id)?.phone_number
 
         if (!primaryEmail) {
-          console.error("No primary email found for user:", id)
+          console.error("[v0] [WEBHOOK] No primary email found for user:", id)
           return NextResponse.json({ error: "No primary email found" }, { status: 400 })
         }
 
-        await createOrUpdateUser({
+        const result = await cms.users.createOrUpdate({
           clerkId: id,
           email: primaryEmail,
           firstName: first_name || undefined,
@@ -70,27 +71,24 @@ export async function POST(req: Request) {
           imageUrl: image_url || undefined,
           phone: primaryPhone || undefined,
         })
-
-        console.log(`User ${eventType === "user.created" ? "created" : "updated"} in Sanity:`, id)
         break
       }
 
       case "user.deleted": {
         const { id } = evt.data
         if (id) {
-          await deleteUser(id)
-          console.log("User deleted from Sanity:", id)
+          await cms.users.delete(id)
         }
         break
       }
 
       default:
-        console.log("Unhandled webhook event:", eventType)
+        break
     }
 
     return NextResponse.json({ success: true })
   } catch (error) {
-    console.error("Error processing webhook:", error)
+    console.error("[v0] [WEBHOOK] Error processing webhook:", error)
     return NextResponse.json({ error: "Error processing webhook" }, { status: 500 })
   }
 }

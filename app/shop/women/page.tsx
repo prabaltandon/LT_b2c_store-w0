@@ -1,4 +1,4 @@
-import WomenClient from "./women-client"
+import { ProductCategoryClient } from "@/components/product-category-client"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -10,5 +10,9 @@ export const metadata: Metadata = {
 }
 
 export default function WomenPage() {
-  return <WomenClient />
+  return (
+    <div className="min-h-screen bg-background">
+      <ProductCategoryClient category="women" title="All Products" breadcrumbLabel="Women" />
+    </div>
+  )
 }

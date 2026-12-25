@@ -7,12 +7,21 @@ import { useCart } from '@/contexts/cart-context'
 import { Button } from '@/components/ui/button'
 import { CheckoutButton } from '@/components/checkout-button'
 import { ArrowLeft, Trash2, Plus, Minus } from 'lucide-react'
+import { getOptimizedImageUrl } from '@/lib/image-utils'
 
 export default function CartPage() {
   const router = useRouter()
-  const { items, removeFromCart, updateQuantity, totalPrice, clearCart } = useCart()
+  const { items, removeFromCart, updateQuantity, totalPrice, clearCart, clearSavedCart } = useCart()
 
-  const handleClearCart = () => {
+  const handleClearCart = async () => {
+    try {
+      // Clear saved cart from Supabase
+      await clearSavedCart()
+    } catch (error) {
+      console.error('[v0] Error clearing saved cart:', error)
+    }
+    
+    // Clear local cart
     clearCart()
     router.push('/')
   }
@@ -66,16 +75,16 @@ export default function CartPage() {
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className="flex gap-4 p-6 border-b border-border last:border-b-0"
+                  className="flex flex-col sm:flex-row gap-4 p-6 border-b border-border last:border-b-0"
                 >
                   {/* Product Image */}
                   <Link
                     href={`/shop/${item.gender || 'women'}/${item.slug || item.productId}`}
                     className="relative w-20 h-20 flex-shrink-0 rounded overflow-hidden hover:opacity-80 transition-opacity"
                   >
-                    {item.image?.asset?.url ? (
+                    {item.image ? (
                       <Image
-                        src={item.image.asset.url}
+                        src={getOptimizedImageUrl(item.image, undefined, 80, 80)}
                         alt={item.productName}
                         fill
                         className="object-cover"
@@ -87,56 +96,59 @@ export default function CartPage() {
                     )}
                   </Link>
 
-                  {/* Product Details */}
-                  <div className="flex-1 min-w-0">
-                    <Link
-                      href={`/shop/${item.gender || 'women'}/${item.slug || item.productId}`}
-                      className="font-medium text-foreground hover:text-primary truncate mb-1 inline-block transition-colors"
-                    >
-                      {item.productName}
-                    </Link>
-                    <p className="text-sm text-muted-foreground mb-2">
-                      Size: <span className="font-medium">{item.size}</span> | Color:{' '}
-                      <span className="font-medium">{item.color}</span>
-                    </p>
-                    <p className="text-sm font-semibold">
-                      ₹{item.price.toLocaleString('en-IN')} each
-                    </p>
-                  </div>
-
-                  {/* Quantity Controls */}
-                  <div className="flex flex-col items-end gap-3">
-                    <div className="flex items-center gap-2 border border-border rounded bg-secondary">
-                      <button
-                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                        className="p-1 hover:bg-background rounded transition-colors"
-                        aria-label="Decrease quantity"
+                  {/* Product Details and Controls Container */}
+                  <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-start gap-4">
+                    {/* Product Details */}
+                    <div className="flex-1 min-w-0">
+                      <Link
+                        href={`/shop/${item.gender || 'women'}/${item.slug || item.productId}`}
+                        className="font-medium text-foreground hover:text-primary mb-1 block break-words transition-colors"
                       >
-                        <Minus className="w-4 h-4" />
-                      </button>
-                      <span className="w-8 text-center font-semibold text-sm">
-                        {item.quantity}
-                      </span>
-                      <button
-                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                        className="p-1 hover:bg-background rounded transition-colors"
-                        aria-label="Increase quantity"
-                      >
-                        <Plus className="w-4 h-4" />
-                      </button>
+                        {item.productName}
+                      </Link>
+                      <p className="text-sm text-muted-foreground mb-2">
+                        Size: <span className="font-medium">{item.size}</span> | Color:{' '}
+                        <span className="font-medium">{item.color}</span>
+                      </p>
+                      <p className="text-sm font-semibold">
+                        ₹{item.price.toLocaleString('en-IN')} each
+                      </p>
                     </div>
 
-                    <div className="text-right">
-                      <p className="text-sm font-semibold mb-2">
-                        ₹{(item.price * item.quantity).toLocaleString('en-IN')}
-                      </p>
-                      <button
-                        onClick={() => removeFromCart(item.id)}
-                        className="p-1.5 hover:bg-destructive/10 rounded text-destructive transition-colors"
-                        aria-label="Remove item"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                    {/* Quantity Controls */}
+                    <div className="flex flex-col items-start sm:items-end gap-3">
+                      <div className="flex items-center gap-2 border border-border rounded bg-secondary">
+                        <button
+                          onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                          className="p-1 hover:bg-background rounded transition-colors"
+                          aria-label="Decrease quantity"
+                        >
+                          <Minus className="w-4 h-4" />
+                        </button>
+                        <span className="w-8 text-center font-semibold text-sm">
+                          {item.quantity}
+                        </span>
+                        <button
+                          onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                          className="p-1 hover:bg-background rounded transition-colors"
+                          aria-label="Increase quantity"
+                        >
+                          <Plus className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      <div className="text-left sm:text-right">
+                        <p className="text-sm font-semibold mb-2">
+                          ₹{(item.price * item.quantity).toLocaleString('en-IN')}
+                        </p>
+                        <button
+                          onClick={() => removeFromCart(item.id)}
+                          className="p-1.5 hover:bg-destructive/10 rounded text-destructive transition-colors"
+                          aria-label="Remove item"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>

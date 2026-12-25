@@ -30,16 +30,17 @@ export function SizeSelection({ sizes, onSizeSelect, selectedSize }: SizeSelecti
     <div className="space-y-3">
       <p className="text-sm font-medium">Select Size</p>
       <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
-        {availableSizes.map((option) => (
+        {sizes.map((option) => (
           <button
             key={option.size}
-            onClick={() => onSizeSelect(option.size)}
+            type="button"
+            onClick={() => option.quantity > 0 && onSizeSelect(option.size)}
             className={`py-2 px-3 rounded-lg border-2 transition-all text-sm font-medium ${
               selectedSize === option.size
                 ? 'border-primary bg-primary text-primary-foreground'
                 : 'border-border hover:border-primary'
-            } ${option.quantity === 0 ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-            disabled={option.quantity === 0}
+            } ${option.quantity <= 0 ? 'opacity-50 cursor-not-allowed line-through' : 'cursor-pointer'}`}
+            disabled={option.quantity <= 0}
           >
             {option.size}
           </button>

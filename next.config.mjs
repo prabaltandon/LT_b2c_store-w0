@@ -1,12 +1,22 @@
+import { withSentryConfig } from '@sentry/nextjs/config'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     unoptimized: true,
+    qualities: [75, 85],
   },
- 
 }
 
-export default nextConfig
+export default withSentryConfig(nextConfig, {
+  org: 'lagorithreads',
+  project: 'javascript-nextjs',
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  widenClientFileUpload: true,
+  sourcemaps: {
+    delete: true,
+  },
+  silent: !process.env.CI,
+})
+
+import('@opennextjs/cloudflare').then((m) => m.initOpenNextCloudflareForDev())

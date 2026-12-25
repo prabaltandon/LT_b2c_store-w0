@@ -6,6 +6,7 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Star } from "lucide-react"
 import { PortableText } from "@portabletext/react"
+import { sanitizePortableText } from "@/lib/sanitize-html"
 
 interface Review {
   rating: number
@@ -13,6 +14,7 @@ interface Review {
   customerName: string
   email: string
   createdAt: string
+  _key?: string
 }
 
 interface ProductReviewsProps {
@@ -25,6 +27,7 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
   const { user, isSignedIn } = useUser()
   const [reviews, setReviews] = useState<Review[]>(existingReviews)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isLoadingReviews, setIsLoadingReviews] = useState(false)
   const [formData, setFormData] = useState({
     rating: 5,
     comment: "",
@@ -33,6 +36,33 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
   })
   const [successMessage, setSuccessMessage] = useState("")
   const [errorMessage, setErrorMessage] = useState("")
+
+  // Fetch reviews from API
+  const fetchReviews = async () => {
+    try {
+      setIsLoadingReviews(true)
+      const response = await fetch(`/api/reviews?productId=${productId}`)
+
+      if (!response.ok) {
+        const errorText = await response.text()
+        console.error("[PRODUCT-REVIEWS] Failed to fetch reviews:", response.status, errorText)
+        throw new Error(`Failed to fetch reviews: ${response.status}`)
+      }
+
+      const fetchedReviews = await response.json()
+      setReviews(fetchedReviews)
+    } catch (error) {
+      console.error("[PRODUCT-REVIEWS] Error fetching reviews:", error)
+      setReviews([]) // Set to empty array on error
+    } finally {
+      setIsLoadingReviews(false)
+    }
+  }
+
+  // Load reviews on mount
+  useEffect(() => {
+    fetchReviews()
+  }, [productId])
 
   // Pre-fill form with user data when user logs in
   useEffect(() => {
@@ -62,11 +92,15 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
       })
 
       if (!response.ok) {
-        throw new Error("Failed to submit review")
+        const errorBody = await response.json().catch(() => null)
+        const serverMessage =
+          errorBody?.details || errorBody?.error || `Failed to submit review (${response.status})`
+        throw new Error(serverMessage)
       }
 
-      const newReview = await response.json()
-      setReviews([newReview, ...reviews])
+      await response.json()
+      await fetchReviews()
+      
       setFormData({
         rating: 5,
         comment: "",
@@ -76,8 +110,9 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
       setSuccessMessage("Thank you! Your review has been posted.")
       setTimeout(() => setSuccessMessage(""), 3000)
     } catch (error) {
-      setErrorMessage("Failed to submit review. Please try again.")
-      console.error("[v0] Error submitting review:", error)
+      const message = error instanceof Error ? error.message : "Failed to submit review. Please try again."
+      setErrorMessage(message)
+      console.error("[v0] [PRODUCT-REVIEWS] Error submitting review:", message, error)
     } finally {
       setIsSubmitting(false)
     }
@@ -111,19 +146,22 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
             <div className="text-3xl font-serif">{averageRating}</div>
             <div className="space-y-2">
               {renderStars(Number(averageRating))}
-              <p className="text-sm text-muted-foreground">{reviews.length} reviews</p>
+              <p className="text-sm text-muted-foreground">{reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}</p>
             </div>
           </div>
         </div>
 
         {/* Reviews List */}
         <div className="space-y-4">
-          {reviews.length === 0 ? (
+          {isLoadingReviews ? (
+            <p className="text-muted-foreground text-center py-8">Loading reviews...</p>
+          ) : reviews.length === 0 ? (
             <p className="text-muted-foreground text-center py-8">No reviews yet. Be the first to review!</p>
           ) : (
             reviews.map((review, idx) => (
-              <div key={idx} className="border rounded-lg p-4 space-y-3">
+              <div key={review._key || idx} className="border rounded-lg p-4 space-y-3">
                 <div className="flex flex-col gap-2">
+                  <p className="font-medium text-sm">{review.customerName}</p>
                   <p className="text-xs text-muted-foreground">
                     Reviewed on {new Date(review.createdAt).toLocaleDateString()}
                   </p>
@@ -131,7 +169,9 @@ export function ProductReviews({ productId, productSlug, existingReviews = [] }:
                 </div>
                 <div className="text-sm text-foreground prose prose-invert max-w-none">
                   {Array.isArray(review.comment) ? (
-                    <PortableText value={review.comment} />
+                    <PortableText 
+                      value={sanitizePortableText(review.comment)}
+                    />
                   ) : (
                     <p>{review.comment}</p>
                   )}

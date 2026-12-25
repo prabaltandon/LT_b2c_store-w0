@@ -111,7 +111,7 @@ export function HeroCarousel({ items = DEFAULT_ITEMS }: HeroCarouselProps) {
                 alt={item.alt}
                 fill
                 className="object-cover"
-                priority={currentIndex === 0}
+                priority={isActive}
                 quality={85}
               />
               {/* Dark Overlay */}

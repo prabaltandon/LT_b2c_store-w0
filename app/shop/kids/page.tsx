@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import KidsClientPage from "./kids-client"
+import { ProductCategoryClient } from "@/components/product-category-client"
 
 export const metadata: Metadata = {
   title: "Kids' Sustainable Fashion | Safe & Comfortable Clothing | Lagorithreads",
@@ -10,5 +10,9 @@ export const metadata: Metadata = {
 }
 
 export default function KidsPage() {
-  return <KidsClientPage />
+  return (
+    <div className="min-h-screen bg-background">
+      <ProductCategoryClient category="kids" title="All Products" breadcrumbLabel="Kids" />
+    </div>
+  )
 }

@@ -7,6 +7,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useCart } from '@/contexts/cart-context'
 import { AddressSelector } from '@/components/address-selector'
+import { CheckoutPhoneDisplay } from '@/components/checkout-phone-display'
+import { CashfreePayment } from '@/components/cashfree-payment'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft } from 'lucide-react'
 
@@ -33,23 +35,27 @@ export default function CheckoutPage() {
   const router = useRouter()
   const { isSignedIn, isLoaded } = useAuth()
   const { user } = useUser()
-  const { items, totalPrice } = useCart()
+  const { items, totalPrice, clearCart, clearSavedCart } = useCart()
 
   const [addresses, setAddresses] = useState<Address[]>([])
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [userData, setUserData] = useState<User | null>(null)
-  const [editingPhone, setEditingPhone] = useState(false)
   const [phoneNumber, setPhoneNumber] = useState('')
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false)
+  const [paymentError, setPaymentError] = useState<string | null>(null)
+  const [paymentSessionId, setPaymentSessionId] = useState<string | null>(null)
+  const [orderId, setOrderId] = useState<string | null>(null)
+  const [redirectUrl, setRedirectUrl] = useState<string | null>(null)
+  const [paymentMode, setPaymentMode] = useState<'sandbox' | 'production' | undefined>(undefined)
 
-  // Sync user to Sanity on first load
+  // Sync user to Supabase on first load
   useEffect(() => {
     if (isSignedIn && user) {
       const syncUser = async () => {
         try {
           const syncResponse = await fetch('/api/user/sync', { method: 'POST' })
           const syncData = await syncResponse.json()
-          console.log('[v0] User sync response:', syncResponse.status, syncData)
           
           if (!syncResponse.ok) {
             console.error('[v0] User sync failed:', syncData.error)
@@ -68,7 +74,7 @@ export default function CheckoutPage() {
       try {
         // Add a small delay to ensure user sync is complete
         await new Promise(resolve => setTimeout(resolve, 500))
-        
+
         const [addressesRes, phoneRes] = await Promise.all([
           fetch('/api/user/addresses'),
           fetch('/api/user/phone'),
@@ -76,7 +82,6 @@ export default function CheckoutPage() {
         
         if (addressesRes.ok) {
           const data = await addressesRes.json()
-          console.log('[v0] Addresses fetched:', data)
           setAddresses(data.addresses || [])
           const defaultAddr = data.addresses?.find((a: Address) => a.isDefault)
           if (defaultAddr) {
@@ -88,12 +93,20 @@ export default function CheckoutPage() {
         
         if (phoneRes.ok) {
           const data = await phoneRes.json()
-          console.log('[v0] Phone fetched:', data)
-          setUserData({ phone: data.phone })
-          setPhoneNumber(data.phone || '')
+          // Only set phone if it's not empty to prevent overwriting with empty value
+          if (data.phone && data.phone.trim() !== '') {
+            setUserData({ phone: data.phone })
+            setPhoneNumber(data.phone)
+          } else {
+            // Initialize with empty state but don't overwrite if phoneNumber already has a value
+            setUserData({ phone: '' })
+            if (!phoneNumber) {
+              setPhoneNumber('')
+            }
+          }
         }
       } catch (error) {
-        console.error('[v0] Error fetching data:', error)
+        console.error('[v0] [CHECKOUT] Error fetching data:', error)
       } finally {
         setIsLoading(false)
       }
@@ -115,40 +128,91 @@ export default function CheckoutPage() {
     return null
   }
 
-  const handlePhoneUpdate = async () => {
-    // Validate phone number: only digits, minimum 10 digits
-    const cleanPhone = phoneNumber.replace(/\D/g, '')
-    
-    if (cleanPhone.length < 10) {
-      alert('Please enter a valid 10-digit mobile number')
+
+
+  const handleProceedToPayment = async () => {
+    if (!selectedAddress) {
+      setPaymentError('Please select a delivery address')
       return
     }
 
-    if (cleanPhone.length > 10) {
-      alert('Mobile number should not exceed 10 digits')
+    if (!phoneNumber) {
+      setPaymentError('Please add a phone number in your account settings before proceeding')
       return
     }
 
     try {
-      // Prepend +91 to the phone number
-      const phoneWithCountryCode = `+91${cleanPhone}`
-      
-      const response = await fetch('/api/user/phone', {
-        method: 'PUT',
+      setIsProcessingPayment(true)
+      setPaymentError(null)
+
+      // Create order in Supabase first
+      const orderResponse = await fetch('/api/checkout/create-order', {
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: phoneWithCountryCode }),
+        body: JSON.stringify({
+          items,
+          totalAmount: totalPrice,
+          shippingAddress: {
+            fullName: selectedAddress.label,
+            phone: phoneNumber,
+            street: selectedAddress.street,
+            city: selectedAddress.city,
+            state: selectedAddress.state,
+            postalCode: selectedAddress.postalCode,
+            country: selectedAddress.country,
+          },
+        }),
       })
 
-      if (response.ok) {
-        setEditingPhone(false)
-        setUserData({ phone: phoneWithCountryCode })
-      } else {
-        const error = await response.json()
-        alert(error.error || 'Failed to update phone number')
+      if (!orderResponse.ok) {
+        const error = await orderResponse.json()
+        throw new Error(error.details || error.error || 'Failed to create order')
       }
+
+      const orderData = await orderResponse.json()
+
+      // Initiate Cashfree payment with the database order number
+      const paymentResponse = await fetch('/api/checkout/cashfree/initiate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderNumber: orderData.orderNumber,
+          userEmail: user?.emailAddresses?.[0]?.emailAddress, // Pass actual user email
+          userName: user?.fullName || `${user?.firstName || ''} ${user?.lastName || ''}`.trim(), // Pass actual user name
+          items,
+          totalAmount: totalPrice,
+          shippingAddress: {
+            fullName: selectedAddress.label,
+            phone: phoneNumber,
+            street: selectedAddress.street,
+            city: selectedAddress.city,
+            state: selectedAddress.state,
+            postalCode: selectedAddress.postalCode,
+            country: selectedAddress.country,
+          },
+        }),
+      })
+
+      if (!paymentResponse.ok) {
+        const error = await paymentResponse.json()
+        throw new Error(error.details || error.error || 'Failed to initiate payment')
+      }
+
+      const paymentData = await paymentResponse.json()
+
+      // Set payment details for rendering the payment component
+      // NOTE: Backend returns paymentSessionId in camelCase (required by Cashfree SDK)
+      setPaymentSessionId(paymentData.paymentSessionId)
+      setOrderId(paymentData.orderId)
+      setRedirectUrl(paymentData.redirectUrl)
+      setPaymentMode(paymentData.mode)
+      // Reset processing state so CashfreePayment component can be interacted with
+      setIsProcessingPayment(false)
     } catch (error) {
-      console.error('[v0] Error updating phone:', error)
-      alert('Failed to update phone number')
+      const errorMessage = error instanceof Error ? error.message : 'Failed to process payment'
+      setPaymentError(errorMessage)
+      console.error('[v0] Payment error:', error)
+      setIsProcessingPayment(false)
     }
   }
 
@@ -184,7 +248,7 @@ export default function CheckoutPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Checkout Form */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 space-y-6">
             {isLoading ? (
               <div className="text-center py-12">Loading address information...</div>
             ) : (
@@ -203,83 +267,23 @@ export default function CheckoutPage() {
                     setSelectedAddress(newAddresses[0] || null)
                   }
                 }}
+                canDelete={false}
               />
             )}
 
             {/* Mobile Number Section */}
             {!isLoading && (
-              <div className="mt-8 p-4 border border-border rounded-lg">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-semibold">Contact Number</h3>
-                  {!editingPhone && (
-                    <button
-                      onClick={() => setEditingPhone(true)}
-                      className="text-sm text-primary hover:underline"
-                    >
-                      Edit
-                    </button>
-                  )}
-                </div>
-
-                {editingPhone ? (
-                  <div className="space-y-3">
-                    <div className="flex items-center border border-border rounded-md overflow-hidden">
-                      <span className="bg-secondary px-3 py-2 font-medium text-sm whitespace-nowrap">+91</span>
-                      <input
-                        type="text"
-                        inputMode="numeric"
-                        value={phoneNumber}
-                        onChange={(e) => {
-                          // Allow only digits
-                          const digits = e.target.value.replace(/\D/g, '')
-                          // Limit to 10 digits
-                          setPhoneNumber(digits.slice(0, 10))
-                        }}
-                        placeholder="98765 43210"
-                        maxLength="10"
-                        className="flex-1 px-3 py-2 text-sm outline-none bg-background"
-                      />
-                    </div>
-                    <p className="text-xs text-muted-foreground">
-                      Enter 10-digit mobile number
-                    </p>
-                    <div className="flex gap-2">
-                      <Button
-                        onClick={handlePhoneUpdate}
-                        size="sm"
-                        className="flex-1"
-                      >
-                        Save
-                      </Button>
-                      <Button
-                        onClick={() => {
-                          setEditingPhone(false)
-                          // Extract just the digits from stored phone number
-                          const stored = userData?.phone || ''
-                          const digits = stored.replace(/\D/g, '')
-                          setPhoneNumber(digits)
-                        }}
-                        variant="outline"
-                        size="sm"
-                        className="flex-1"
-                      >
-                        Cancel
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <p className="text-sm text-muted-foreground">
-                    {userData?.phone || 'No phone number added yet'}
-                  </p>
-                )}
-              </div>
+              <CheckoutPhoneDisplay
+                value={phoneNumber}
+                isLoading={isLoading}
+              />
             )}
 
           </div>
 
-          {/* Order Summary Sidebar */}
-          <div className="lg:col-span-1">
-            <div className="bg-secondary rounded-lg p-6 sticky top-4">
+              {/* Order Summary Sidebar */}
+              <div className="lg:col-span-1">
+            <div className="bg-secondary rounded-lg p-6 sticky top-4" data-testid="order-summary">
               <h2 className="text-lg font-semibold mb-4">Order Summary</h2>
 
               {/* Items */}
@@ -315,13 +319,42 @@ export default function CheckoutPage() {
               </div>
 
               {/* Checkout Button */}
-              <Button
-                disabled={!selectedAddress}
-                className="w-full h-12"
-                size="lg"
-              >
-                {selectedAddress ? 'Proceed to Payment' : 'Select Address to Continue'}
-              </Button>
+              {paymentSessionId && orderId && redirectUrl ? (
+                <CashfreePayment
+                  orderId={orderId}
+                  paymentSessionId={paymentSessionId}
+                  redirectUrl={redirectUrl}
+                  mode={paymentMode}
+                  onSuccess={async () => {
+                    await clearCart()
+                    await clearSavedCart()
+                    router.push(`/payment/success?orderId=${orderId}`)
+                  }}
+                  onError={(error) => {
+                    setPaymentError(error)
+                    setPaymentSessionId(null)
+                    setOrderId(null)
+                    setRedirectUrl(null)
+                  }}
+                />
+              ) : (
+                <>
+                  <Button
+                    disabled={!selectedAddress || isProcessingPayment}
+                    className="w-full h-12"
+                    size="lg"
+                    onClick={handleProceedToPayment}
+                  >
+                    {isProcessingPayment ? 'Processing...' : 'Proceed to Payment'}
+                  </Button>
+
+                  {paymentError && (
+                    <div className="mt-4 p-3 bg-destructive/10 text-destructive text-sm rounded-lg">
+                      {paymentError}
+                    </div>
+                  )}
+                </>
+              )}
 
               <p className="text-xs text-muted-foreground text-center mt-4">
                 By placing an order, you agree to our Terms & Conditions
