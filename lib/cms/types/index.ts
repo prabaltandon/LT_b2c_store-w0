@@ -176,20 +176,17 @@ export interface CMSCollection {
 
 // ============= Brand Settings Types =============
 
-export interface CMSBrandSettings {
-  _id: string
-  _type: 'brandSettings'
-  brandName: string
-  logo?: CMSProductImage
-  contactEmail?: string
-  phone?: string
-  address?: string
-  socialLinks?: {
-    instagram?: string
-    facebook?: string
-    twitter?: string
-  }
+export interface BrandSettings {
+  id: string
+  singleton_key: string
+  brand_name: string
+  brand_logo_url: string | null
+  brand_description: string | null
+  philosophy_image_url: string | null
+  updated_at: string
 }
+
+export type CMSBrandSettings = BrandSettings
 
 // ============= Hero Section Types =============
 

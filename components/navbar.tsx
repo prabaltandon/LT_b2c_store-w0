@@ -9,7 +9,13 @@ import { SearchBar } from "./search-bar"
 import { useCart } from "@/contexts/cart-context"
 import { MobileUserMenu } from "./mobile-user-menu"
 
-export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
+export function Navbar({
+  brandLogoUrl,
+  brandName = "LagoRithreads",
+}: {
+  brandLogoUrl?: string | null
+  brandName?: string
+}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { isSignedIn } = useUser()
   const { totalItems } = useCart()
@@ -28,8 +34,8 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
             <Link href="/" className="flex items-center gap-2 hover:opacity-70 transition-opacity">
-              <BrandLogo imageUrl={brandLogoUrl} altText="Lagorithreads" />
-              <span className="hidden sm:inline text-lg md:text-xl font-serif tracking-tighter">Lagorithreads</span>
+              <BrandLogo imageUrl={brandLogoUrl} altText={brandName} />
+              <span className="hidden sm:inline text-lg md:text-xl font-serif tracking-tighter">{brandName}</span>
             </Link>
           </div>
 
@@ -94,8 +100,8 @@ export function Navbar({ brandLogoUrl }: { brandLogoUrl?: string }) {
                 className="flex items-center gap-3 hover:opacity-70 transition-opacity"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                <BrandLogo imageUrl={brandLogoUrl} altText="Lagorithreads" />
-                <span className="text-lg font-serif tracking-tighter">Lagorithreads</span>
+                <BrandLogo imageUrl={brandLogoUrl} altText={brandName} />
+                <span className="text-lg font-serif tracking-tighter">{brandName}</span>
               </Link>
             </div>
 

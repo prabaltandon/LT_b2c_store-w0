@@ -29,6 +29,7 @@ export type {
   CMSUser,
   CMSCollection,
   CMSPolicy,
+  BrandSettings,
   CMSBrandSettings,
   HeroSlide,
 } from './types'

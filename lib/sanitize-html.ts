@@ -27,11 +27,32 @@ export function sanitizeHtml(html: string): string {
 }
 
 /**
- * Check whether a string appears to contain HTML markup.
+ * Check whether a string appears to contain HTML markup (or WYSIWYG-escaped HTML tags).
  */
 export function hasHtmlTags(value: string): boolean {
   if (!value || typeof value !== 'string') return false
-  return /<\/?[a-z][\w:-]*(?:\s[^>]*)?>/i.test(value)
+  return (
+    /<\/?[a-z][\w:-]*(?:\s[^>]*)?>/i.test(value) ||
+    /&lt;\/?(?:section|article|div|p|h[1-6]|ul|ol|li|strong|em|b|i|a|blockquote|hr|br)\b/i.test(value)
+  )
+}
+
+function decodeEscapedRichHtmlIfNeeded(html: string): string {
+  if (!/&lt;\/?(?:section|article|div|p|h[1-6]|ul|ol|li|strong|em|b|i|a|blockquote|hr|br)\b/i.test(html)) {
+    return html
+  }
+
+  return html
+    .replace(/<\/div>\s*<div>/gi, '\n')
+    .replace(/<\/?div\b[^>]*>/gi, '\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&#x27;/gi, "'")
+    .trim()
 }
 
 /**
@@ -43,7 +64,7 @@ export function sanitizeRichHtml(html: string): string {
     return ''
   }
 
-  let cleaned = sanitizeHtml(html)
+  let cleaned = sanitizeHtml(decodeEscapedRichHtmlIfNeeded(html))
 
   // Convert leaf bold <span> elements (e.g. from pasted rich text) into <strong> before stripping class/style
   cleaned = cleaned.replace(

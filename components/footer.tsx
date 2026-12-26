@@ -9,7 +9,13 @@ import { PolicyModal } from "@/components/policy-modal"
 import { usePolicies } from "@/contexts/policies-context"
 import type { Policy } from "@/lib/db-queries"
 
-export function Footer({ initialPolicies }: { initialPolicies: Policy | null }) {
+export function Footer({
+  initialPolicies,
+  brandName = "LagoRithreads",
+}: {
+  initialPolicies: Policy | null
+  brandName?: string
+}) {
   const [contactOpen, setContactOpen] = useState(false)
   const { policies: contextPolicies } = usePolicies()
   const policies = contextPolicies || initialPolicies
@@ -26,7 +32,7 @@ export function Footer({ initialPolicies }: { initialPolicies: Policy | null }) 
       <footer className="bg-primary text-primary-foreground py-16 md:py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
           <div className="space-y-6">
-            <h3 className="text-2xl font-serif tracking-tighter">Lagorithreads</h3>
+            <h3 className="text-2xl font-serif tracking-tighter">{brandName}</h3>
             <p className="text-primary-foreground/60 text-sm leading-relaxed max-w-xs">
               Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
             </p>
@@ -153,7 +159,7 @@ export function Footer({ initialPolicies }: { initialPolicies: Policy | null }) 
           </div>
         </div>
         <div className="container mx-auto px-4 mt-20 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-[0.2em] text-primary-foreground/40">
-          <p>© 2025 Lagorithreads. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {brandName}. All rights reserved.</p>
           <div className="flex gap-8">
             <button
               onClick={() => {

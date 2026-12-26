@@ -211,14 +211,11 @@ create index if not exists idx_order_items_order_id on public.order_items (order
 -- 8. Brand Settings & Legal Policies
 -- -----------------------------------------------------------------------------
 create table if not exists public.brand_settings (
-  id text primary key default 'default',
-  brand_name text not null default 'Lagorithreads',
-  logo_url text,
-  contact_email text,
-  phone text,
-  address text,
-  social_links jsonb,
-  brand_description jsonb,
+  id uuid primary key default gen_random_uuid(),
+  singleton_key text not null unique default 'default' check (singleton_key = 'default'),
+  brand_name text not null default 'LagoRithreads',
+  brand_logo_url text,
+  brand_description text,
   philosophy_image_url text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

@@ -10,20 +10,27 @@ import { isSupabaseConfigured } from './supabase/client'
 import type {
   CMSProduct,
   CMSCollection,
-  CMSBrandSettings,
+  BrandSettings,
   CMSPolicy,
   HeroSlide,
 } from './cms/types'
 
 export type Product = CMSProduct
 export type Collection = CMSCollection
-export type BrandSettings = CMSBrandSettings & {
-  brandLogo?: { asset: { _ref: string; url: string } }
-  brandDescription?: any[]
-  philosophyImage?: { asset: { _ref: string; url: string } }
-}
+export type { BrandSettings }
 export type Policy = CMSPolicy
 export type { HeroSlide }
+
+export function resolveBrandSettings(
+  brandSettings: BrandSettings | null | undefined
+): Pick<BrandSettings, 'brand_name' | 'brand_logo_url' | 'brand_description' | 'philosophy_image_url'> {
+  return {
+    brand_name: brandSettings?.brand_name || 'LagoRithreads',
+    brand_logo_url: brandSettings?.brand_logo_url || null,
+    brand_description: brandSettings?.brand_description || null,
+    philosophy_image_url: brandSettings?.philosophy_image_url || null,
+  }
+}
 
 export interface ProductReview {
   rating: number
@@ -68,7 +75,7 @@ export async function getCollectionBySlug(slug: string) {
 const fetchCachedBrandSettings = unstable_cache(
   async () => cms.settings.getBrandSettings(),
   ['brand-settings'],
-  { revalidate: 300, tags: ['brand-settings'] }
+  { revalidate: 60, tags: ['brand-settings'] }
 )
 
 const fetchCachedPolicies = unstable_cache(

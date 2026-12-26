@@ -3,9 +3,11 @@
  * Handles brand settings and legal policies stored in Supabase PostgreSQL.
  */
 
-import { getSupabaseReader, isSupabaseConfigured } from '@/lib/supabase/client'
-import { normalizeImageValue } from '@/lib/supabase/mappers'
-import type { CMSBrandSettings, CMSPolicy } from '../types'
+import { getSupabasePublic, getSupabaseReader, isSupabaseConfigured } from '@/lib/supabase/client'
+import type { BrandSettings, CMSPolicy } from '../types'
+
+const BRAND_SETTINGS_COLUMNS =
+  'id, singleton_key, brand_name, brand_logo_url, brand_description, philosophy_image_url, updated_at'
 
 function normalizePolicyField(value: unknown): any[] | string | undefined {
   if (value === null || value === undefined) return undefined
@@ -28,23 +30,19 @@ function normalizePolicyField(value: unknown): any[] | string | undefined {
 
 export class SettingsService {
   /**
-   * Get brand settings from Supabase.
+   * Get singleton brand settings row from Supabase (`singleton_key = 'default'`).
    * Returns null gracefully if the table or row does not exist yet.
    */
-  static async getBrandSettings(): Promise<(CMSBrandSettings & {
-    brandLogo?: { asset: { _ref: string; url: string } }
-    brandDescription?: any[]
-    philosophyImage?: { asset: { _ref: string; url: string } }
-  }) | null> {
+  static async getBrandSettings(): Promise<BrandSettings | null> {
     if (!isSupabaseConfigured()) {
       return null
     }
     try {
-      const supabase = getSupabaseReader()
+      const supabase = getSupabasePublic()
       const { data, error } = await supabase
         .from('brand_settings')
-        .select('*')
-        .limit(1)
+        .select(BRAND_SETTINGS_COLUMNS)
+        .eq('singleton_key', 'default')
         .maybeSingle()
 
       if (error) {
@@ -55,21 +53,14 @@ export class SettingsService {
       }
       if (!data) return null
 
-      const logo = normalizeImageValue(data.logo_url ?? data.logo)
-      const philosophyImage = normalizeImageValue(data.philosophy_image_url ?? data.philosophy_image)
-
       return {
-        _id: data.id,
-        _type: 'brandSettings',
-        brandName: data.brand_name || data.brandName || 'Lagorithreads',
-        logo,
-        brandLogo: logo,
-        contactEmail: data.contact_email || data.contactEmail || undefined,
-        phone: data.phone || undefined,
-        address: data.address || undefined,
-        socialLinks: data.social_links || data.socialLinks || undefined,
-        brandDescription: data.brand_description || data.brandDescription || undefined,
-        philosophyImage,
+        id: String(data.id),
+        singleton_key: data.singleton_key || 'default',
+        brand_name: data.brand_name || 'LagoRithreads',
+        brand_logo_url: data.brand_logo_url || null,
+        brand_description: data.brand_description || null,
+        philosophy_image_url: data.philosophy_image_url || null,
+        updated_at: data.updated_at || '',
       }
     } catch (err) {
       console.error('[Supabase] Unexpected error fetching brand_settings:', err)
