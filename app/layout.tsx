@@ -22,14 +22,6 @@ if (!clerkPublishableKey) {
   console.warn("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is not set")
 }
 
-// Environment variable check for Clerk
-const clerkPublishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
-
-// Validate Clerk keys are set
-if (!clerkPublishableKey) {
-  console.warn("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is not set")
-}
-
 export async function generateMetadata(): Promise<Metadata> {
   const brandSettings = await getBrandSettings()
   const brand = resolveBrandSettings(brandSettings)
