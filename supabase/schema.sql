@@ -236,6 +236,23 @@ create table if not exists public.policies (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists public.hero_sections (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  slug text not null unique,
+  description text,
+  image_url text,
+  fallback_image text,
+  cta_text text,
+  cta_link text,
+  sort_order integer not null default 0,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_hero_sections_active_sort on public.hero_sections (sort_order) where is_active = true;
+
 -- -----------------------------------------------------------------------------
 -- 9. Row Level Security (RLS)
 -- Server routes use SUPABASE_SERVICE_ROLE_KEY (bypasses RLS) and enforce
@@ -253,6 +270,7 @@ alter table public.collections enable row level security;
 alter table public.collection_products enable row level security;
 alter table public.brand_settings enable row level security;
 alter table public.policies enable row level security;
+alter table public.hero_sections enable row level security;
 
 drop policy if exists "Public can read products" on public.products;
 create policy "Public can read products"
@@ -284,6 +302,11 @@ create policy "Public can read policies"
   on public.policies for select
   using (true);
 
+drop policy if exists "Public can read hero sections" on public.hero_sections;
+create policy "Public can read hero sections"
+  on public.hero_sections for select
+  using (true);
+
 -- -----------------------------------------------------------------------------
 -- 10. PostgREST Role Grants
 -- Required on Supabase projects where new tables do not inherit default grants.
@@ -291,7 +314,7 @@ create policy "Public can read policies"
 grant usage on schema public to anon, authenticated, service_role;
 grant all privileges on all tables in schema public to service_role;
 grant all privileges on all sequences in schema public to service_role;
-grant select on public.products, public.product_reviews, public.collections, public.collection_products, public.brand_settings, public.policies to anon, authenticated;
+grant select on public.products, public.product_reviews, public.collections, public.collection_products, public.brand_settings, public.policies, public.hero_sections to anon, authenticated;
 
 -- Reload PostgREST schema cache so newly added columns are immediately visible
 notify pgrst, 'reload schema';

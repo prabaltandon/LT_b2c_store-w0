@@ -9,6 +9,7 @@ import { OrderService } from './services/order.service'
 import { UserService } from './services/user.service'
 import { ReviewService } from './services/review.service'
 import { SettingsService } from './services/settings.service'
+import { HeroService } from './services/hero.service'
 
 export const cms = {
   products: ProductService,
@@ -17,6 +18,7 @@ export const cms = {
   users: UserService,
   reviews: ReviewService,
   settings: SettingsService,
+  hero: HeroService,
 }
 
 export const db = cms
@@ -28,6 +30,7 @@ export type {
   CMSCollection,
   CMSPolicy,
   CMSBrandSettings,
+  HeroSlide,
 } from './types'
 export type {
   CMSOrderItem,

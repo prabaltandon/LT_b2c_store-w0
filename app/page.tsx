@@ -1,5 +1,8 @@
 import type { Metadata } from "next"
 import ClientHomePage from "./client-page"
+import { getHeroSlides } from "@/lib/db-queries"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Lagorithreads - Sustainable Fashion for Men, Women & Kids",
@@ -9,6 +12,7 @@ export const metadata: Metadata = {
     "sustainable fashion, eco-friendly clothing, organic cotton, minimalist design, men's fashion, women's fashion, kids clothing",
 }
 
-export default function HomePage() {
-  return <ClientHomePage />
+export default async function HomePage() {
+  const heroSlides = await getHeroSlides()
+  return <ClientHomePage heroSlides={heroSlides} />
 }

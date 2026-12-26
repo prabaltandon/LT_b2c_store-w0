@@ -4,13 +4,17 @@ import Image from "next/image"
 import { useState, useEffect } from "react"
 import { ContactModal } from "@/components/contact-modal"
 import { FeaturedProductsScroll } from "@/components/featured-products-scroll"
-import type { Product, BrandSettings, Collection } from "@/lib/db-queries"
+import type { Product, BrandSettings, Collection, HeroSlide } from "@/lib/db-queries"
 import { HeroCarousel } from "@/components/hero-carousel"
 import { PortableText } from "@portabletext/react"
 import { hasHtmlTags, sanitizePortableText, sanitizeRichHtml } from "@/lib/sanitize-html"
 import Link from "next/link"
 
-export default function ClientHomePage() {
+interface ClientHomePageProps {
+  heroSlides?: HeroSlide[]
+}
+
+export default function ClientHomePage({ heroSlides = [] }: ClientHomePageProps) {
   const [contactOpen, setContactOpen] = useState(false)
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([])
   const [brandSettings, setBrandSettings] = useState<BrandSettings | null>(null)
@@ -75,7 +79,7 @@ export default function ClientHomePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <HeroCarousel />
+      <HeroCarousel slides={heroSlides} />
 
       {!loading && <FeaturedProductsScroll products={featuredProducts} />}
 

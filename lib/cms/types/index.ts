@@ -193,6 +193,18 @@ export interface CMSBrandSettings {
 
 // ============= Hero Section Types =============
 
+export interface HeroSlide {
+  id: string
+  title: string
+  slug: string
+  description: string | null
+  image_url: string | null
+  fallback_image: string | null
+  cta_text: string | null
+  cta_link: string | null
+  sort_order: number
+}
+
 export interface CMSHeroSection {
   _id: string
   _type: 'heroSection'

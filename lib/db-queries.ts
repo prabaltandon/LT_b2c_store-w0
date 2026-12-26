@@ -12,6 +12,7 @@ import type {
   CMSCollection,
   CMSBrandSettings,
   CMSPolicy,
+  HeroSlide,
 } from './cms/types'
 
 export type Product = CMSProduct
@@ -22,6 +23,7 @@ export type BrandSettings = CMSBrandSettings & {
   philosophyImage?: { asset: { _ref: string; url: string } }
 }
 export type Policy = CMSPolicy
+export type { HeroSlide }
 
 export interface ProductReview {
   rating: number
@@ -45,6 +47,10 @@ export async function getFeaturedProducts() {
 
 export async function getProductBySlug(slug: string) {
   return cms.products.getBySlug(slug)
+}
+
+export async function getHeroSlides(): Promise<HeroSlide[]> {
+  return cms.hero.getActiveSlides()
 }
 
 export async function getHeroSection(slug: string) {
