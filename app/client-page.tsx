@@ -4,26 +4,38 @@ import Image from "next/image"
 import { useState, useEffect } from "react"
 import { ContactModal } from "@/components/contact-modal"
 import { FeaturedProductsScroll } from "@/components/featured-products-scroll"
-import type { Product, BrandSettings, Collection } from "@/lib/db-queries"
+import type { Product, BrandSettings, Collection, HeroSlide } from "@/lib/db-queries"
 import { HeroCarousel } from "@/components/hero-carousel"
-import { PortableText } from "@portabletext/react"
-import { hasHtmlTags, sanitizePortableText, sanitizeRichHtml } from "@/lib/sanitize-html"
+import { hasHtmlTags, sanitizeRichHtml } from "@/lib/sanitize-html"
 import Link from "next/link"
 
-export default function ClientHomePage() {
+interface ClientHomePageProps {
+  heroSlides?: HeroSlide[]
+  brandSettings?: BrandSettings | null
+}
+
+export default function ClientHomePage({
+  heroSlides = [],
+  brandSettings = null,
+}: ClientHomePageProps) {
   const [contactOpen, setContactOpen] = useState(false)
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([])
-  const [brandSettings, setBrandSettings] = useState<BrandSettings | null>(null)
   const [collections, setCollections] = useState<Collection[]>([])
   const [loading, setLoading] = useState(true)
+
+  const brandName = brandSettings?.brand_name || "LagoRithreads"
+  const brandDescription = brandSettings?.brand_description?.trim() || null
+  const philosophyImageUrl = brandSettings?.philosophy_image_url || null
+  const isPhilosophyGif = Boolean(
+    philosophyImageUrl?.split("?")[0].toLowerCase().endsWith(".gif")
+  )
 
   useEffect(() => {
     async function fetchAllData() {
       try {
-        // Parallel fetch all required data with error handling
+        // Parallel fetch featured products and collections
         const results = await Promise.allSettled([
           fetch("/api/products?featured=true"),
-          fetch("/api/brand-settings"),
           fetch("/api/collections"),
         ])
 
@@ -40,23 +52,11 @@ export default function ClientHomePage() {
           }
         }
 
-        // Process brand settings
+        // Process collections
         if (results[1].status === 'fulfilled') {
           try {
             if (results[1].value.ok) {
               const result = await results[1].value.json()
-              setBrandSettings(result)
-            }
-          } catch (error) {
-            console.error("[v0] Error processing brand settings:", error)
-          }
-        }
-
-        // Process collections
-        if (results[2].status === 'fulfilled') {
-          try {
-            if (results[2].value.ok) {
-              const result = await results[2].value.json()
               setCollections(Array.isArray(result) ? result : [])
             }
           } catch (error) {
@@ -75,49 +75,47 @@ export default function ClientHomePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <HeroCarousel />
+      <HeroCarousel slides={heroSlides} />
 
       {!loading && <FeaturedProductsScroll products={featuredProducts} />}
 
       {/* Philosophy Section */}
-      <section className="bg-secondary py-8 md:py-12 overflow-hidden">
+      <section id="our-philosophy" className="bg-secondary py-8 md:py-12 overflow-hidden scroll-mt-20">
         <div className="container mx-auto px-4">
           <h2 className="text-2xl md:text-3xl font-serif mb-6 md:mb-8">Our Philosophy</h2>
-          <div className="grid md:grid-cols-2 gap-6 md:gap-10 items-start">
-            <div className="space-y-4 md:space-y-6 order-2 md:order-1">
-              {brandSettings?.brandDescription ? (
-                <div className="prose prose-invert max-w-none text-sm md:text-base text-muted-foreground">
-                  {Array.isArray(brandSettings.brandDescription) ? (
-                    <PortableText
-                      value={sanitizePortableText(brandSettings.brandDescription)}
-                    />
-                  ) : typeof brandSettings.brandDescription === "string" ? (
-                    hasHtmlTags(brandSettings.brandDescription) ? (
-                      <div
-                        className="space-y-2 leading-relaxed [&_p]:my-2 [&_strong]:font-semibold [&_a]:text-primary [&_a]:underline"
-                        dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(brandSettings.brandDescription) }}
-                      />
-                    ) : (
-                      <p className="whitespace-pre-line">{brandSettings.brandDescription}</p>
-                    )
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-            <div className="relative h-64 md:h-80 w-full order-1 md:order-2">
-              {brandSettings?.philosophyImage?.asset?.url ? (
-                <Image
-                  src={brandSettings.philosophyImage.asset.url || "/placeholder.svg"}
-                  alt="Our Philosophy"
-                  fill
-                  className="object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
-                />
+          <div className={philosophyImageUrl ? "grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-12 items-center" : "max-w-3xl"}>
+            <div className={philosophyImageUrl ? "space-y-4 md:space-y-6 order-2 md:order-1" : "space-y-4 md:space-y-6"}>
+              {brandDescription ? (
+                hasHtmlTags(brandDescription) ? (
+                  <div
+                    className="max-w-none text-sm md:text-base text-muted-foreground leading-relaxed space-y-3 [&_h1]:text-2xl [&_h1]:font-serif [&_h1]:text-foreground [&_h1]:mt-2 [&_h2]:text-xl [&_h2]:md:text-2xl [&_h2]:font-serif [&_h2]:text-foreground [&_h2]:mt-2 [&_h2]:mb-2 [&_h3]:text-lg [&_h3]:font-serif [&_h3]:text-foreground [&_h3]:mt-3 [&_p]:my-2.5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5 [&_strong]:font-semibold [&_strong]:text-foreground [&_b]:font-semibold [&_b]:text-foreground [&_em]:italic [&_hr]:my-4 [&_hr]:border-border [&_a]:text-primary [&_a]:underline"
+                    dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(brandDescription) }}
+                  />
+                ) : (
+                  <p className="whitespace-pre-line text-sm md:text-base text-muted-foreground leading-relaxed">
+                    {brandDescription}
+                  </p>
+                )
               ) : (
-                <div className="w-full h-full bg-muted rounded-2xl flex items-center justify-center">
-                  <p className="text-muted-foreground text-sm">Philosophy image not available</p>
-                </div>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  Pioneering sustainable fashion through minimalist design and ethical craftsmanship.
+                </p>
               )}
             </div>
+            {philosophyImageUrl ? (
+              <div className="relative w-full order-1 md:order-2 overflow-hidden rounded-2xl">
+                <Image
+                  src={philosophyImageUrl}
+                  alt={`${brandName} philosophy`}
+                  width={1024}
+                  height={768}
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  loading="lazy"
+                  unoptimized={isPhilosophyGif}
+                  className="w-full h-auto max-h-[300px] sm:max-h-[380px] md:max-h-[420px] lg:max-h-[480px] xl:max-h-[560px] object-cover rounded-2xl transition-transform duration-500 hover:scale-[1.02]"
+                />
+              </div>
+            ) : null}
           </div>
         </div>
       </section>

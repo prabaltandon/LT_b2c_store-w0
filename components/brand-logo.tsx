@@ -1,12 +1,14 @@
 "use client"
 
+import Image from "next/image"
+
 interface BrandLogoProps {
-  imageUrl?: string
+  imageUrl?: string | null
   altText?: string
 }
 
-export function BrandLogo({ imageUrl, altText = "Lagorith Reads" }: BrandLogoProps) {
-  // Fallback hardcoded SVG icon if no logo image is configured
+export function BrandLogo({ imageUrl, altText = "LagoRithreads" }: BrandLogoProps) {
+  // Fallback SVG monogram if no logo image is configured
   if (!imageUrl) {
     return (
       <svg
@@ -16,6 +18,7 @@ export function BrandLogo({ imageUrl, altText = "Lagorith Reads" }: BrandLogoPro
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="text-foreground"
+        aria-hidden="true"
       >
         <rect width="40" height="40" rx="8" fill="currentColor" />
         <text
@@ -34,14 +37,18 @@ export function BrandLogo({ imageUrl, altText = "Lagorith Reads" }: BrandLogoPro
     )
   }
 
-  // Display configured brand logo image
+  const isGif = Boolean(imageUrl.split("?")[0].toLowerCase().endsWith(".gif"))
+
   return (
-    <img
-      src={imageUrl || "/placeholder.svg"}
+    <Image
+      src={imageUrl}
       alt={altText}
-      width={40}
+      width={120}
       height={40}
-      className="rounded-lg object-cover"
+      unoptimized={isGif}
+      priority
+      loading="eager"
+      className="h-9 w-auto max-w-[140px] rounded-md object-contain"
     />
   )
 }
