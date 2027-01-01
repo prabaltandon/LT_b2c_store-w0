@@ -22,12 +22,49 @@ if (!clerkPublishableKey) {
   console.warn("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is not set")
 }
 
+function inferIconMimeType(url: string): string | undefined {
+  const path = url.split("?")[0].toLowerCase()
+  if (path.endsWith(".svg")) return "image/svg+xml"
+  if (path.endsWith(".png")) return "image/png"
+  if (path.endsWith(".webp")) return "image/webp"
+  if (path.endsWith(".gif")) return "image/gif"
+  if (path.endsWith(".ico")) return "image/x-icon"
+  return undefined
+}
+
+const FALLBACK_ICONS: Metadata["icons"] = {
+  icon: [
+    {
+      url: "/icon-light-32x32.png",
+      media: "(prefers-color-scheme: light)",
+    },
+    {
+      url: "/icon-dark-32x32.png",
+      media: "(prefers-color-scheme: dark)",
+    },
+    {
+      url: "/icon.svg",
+      type: "image/svg+xml",
+    },
+  ],
+  shortcut: ["/icon-light-32x32.png"],
+  apple: "/apple-icon.png",
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const brandSettings = await getBrandSettings()
   const brand = resolveBrandSettings(brandSettings)
   const title = `${brand.brand_name} - Sustainable Fashion`
   const description =
     `Discover ${brand.brand_name}: Premium sustainable fashion designed with minimalist aesthetics and ethical craftsmanship. Shop timeless essentials for men and women.`
+  const iconType = brand.brand_logo_url ? inferIconMimeType(brand.brand_logo_url) : undefined
+  const icons: Metadata["icons"] = brand.brand_logo_url
+    ? {
+        icon: [{ url: brand.brand_logo_url, ...(iconType ? { type: iconType } : {}) }],
+        shortcut: [brand.brand_logo_url],
+        apple: [{ url: brand.brand_logo_url }],
+      }
+    : FALLBACK_ICONS
 
   return {
     title: {
@@ -40,23 +77,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       siteName: brand.brand_name,
     },
-    icons: {
-      icon: [
-        {
-          url: "/icon-light-32x32.png",
-          media: "(prefers-color-scheme: light)",
-        },
-        {
-          url: "/icon-dark-32x32.png",
-          media: "(prefers-color-scheme: dark)",
-        },
-        {
-          url: "/icon.svg",
-          type: "image/svg+xml",
-        },
-      ],
-      apple: "/apple-icon.png",
-    },
+    icons,
   }
 }
 

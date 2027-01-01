@@ -88,7 +88,12 @@ export const getBrandSettings = cache(async (): Promise<BrandSettings | null> =>
   if (!isSupabaseConfigured()) {
     return null
   }
-  return fetchCachedBrandSettings()
+  try {
+    return await fetchCachedBrandSettings()
+  } catch (err) {
+    console.error('[BrandSettings] Cache/DB read failed, using fallback:', err)
+    return null
+  }
 })
 
 export const getPolicies = cache(async (): Promise<Policy | null> => {
